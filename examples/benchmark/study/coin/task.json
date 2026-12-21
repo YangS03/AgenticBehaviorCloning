@@ -1,0 +1,117 @@
+{
+  "schema": "ars.task.v1",
+  "name": "study-coin",
+  "scene": "scene.json",
+  "scene_sha256": "6de35b61b616a60de8d626056b781df376ff90304c1d765c0a9b8320a78e6211",
+  "goal": {
+    "kind": "sequence",
+    "of": [
+      {
+        "kind": "hold_for",
+        "seconds": 0.1,
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "contact_force",
+                "subject": "coin/coin",
+                "other": "desk",
+                "lower": 0.05
+              },
+              {
+                "kind": "contact_force",
+                "subject": "coin/coin",
+                "other": "left_arm",
+                "upper": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "hold_for",
+        "seconds": 0.5,
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "body_axis",
+                "subject": "coin/coin",
+                "index": 2,
+                "lower": 0.801
+              },
+              {
+                "kind": "contact_force",
+                "subject": "coin/coin",
+                "targets": [
+                  "left_arm/hand__right_thumb_MC",
+                  "left_arm/hand__right_thumb_PP",
+                  "left_arm/hand__right_thumb_DP"
+                ],
+                "lower": 0.05
+              },
+              {
+                "kind": "contact_force",
+                "subject": "coin/coin",
+                "targets": [
+                  "left_arm/hand__right_index_PP",
+                  "left_arm/hand__right_index_MP",
+                  "left_arm/hand__right_index_DP",
+                  "left_arm/hand__right_middle_PP",
+                  "left_arm/hand__right_middle_MP",
+                  "left_arm/hand__right_middle_DP",
+                  "left_arm/hand__right_ring_PP",
+                  "left_arm/hand__right_ring_MP",
+                  "left_arm/hand__right_ring_DP",
+                  "left_arm/hand__right_pinky_PP",
+                  "left_arm/hand__right_pinky_MP",
+                  "left_arm/hand__right_pinky_DP"
+                ],
+                "lower": 0.05
+              },
+              {
+                "kind": "contact_force",
+                "subject": "coin/coin",
+                "other": "desk",
+                "upper": 0
+              },
+              {
+                "kind": "body_speed",
+                "subject": "coin/coin",
+                "upper": 0.035
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 3500,
+  "instructions": [
+    "The coin lies flat on the desk. With the hand, slide it to the front edge of the desk until part of it hangs over, pinch it there between the thumb and a finger, and lift it. Hold it still at least 6 cm above the desk for half a second, touching nothing but the hand."
+  ],
+  "seed": 1169,
+  "start_state": {
+    "objects": [
+      {
+        "bodies": [
+          "coin"
+        ],
+        "x_m": [
+          -0.015,
+          0.015
+        ],
+        "y_m": [
+          -0.01,
+          0.01
+        ],
+        "yaw_deg": [
+          -8,
+          8
+        ]
+      }
+    ]
+  }
+}

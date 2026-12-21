@@ -1,0 +1,54 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "iRobot Create 3 / TurtleBot 4",
+    "hardware": "irobot-create-3",
+    "firmware": "not stated"
+  },
+  "sources": {
+    "maker": {
+      "url": "https://github.com/iRobotEducation/create3_docs/blob/HEAD/docs/api/safety.md"
+    }
+  },
+  "default_mode": "velocity command",
+  "recommended_mode": {
+    "name": "velocity command",
+    "reason": "The real base takes speed commands, and the default model already does."
+  },
+  "simulated_as": "The wanted speed runs through the speed and acceleration limits of the base and becomes wheel speeds; velocity actuators drive the wheels up to their torque limit.",
+  "modes": {
+    "velocity command": {
+      "kind": "base_velocity",
+      "law": "the base takes forward and turning speed and controls its wheel speeds itself"
+    }
+  },
+  "base": {
+    "forward_acceleration": {
+      "value": 0.9,
+      "unit": "m/s^2",
+      "source": "maker",
+      "level": "datasheet"
+    },
+    "forward_speed": {
+      "value": 0.306,
+      "unit": "m/s",
+      "source": "maker",
+      "level": "datasheet",
+      "note": "0.46 m/s with the safety limits off"
+    }
+  },
+  "not_published": [
+    {
+      "what": "turning speed limit, turning acceleration limit",
+      "instead": "the values and sources in part.json"
+    },
+    {
+      "what": "gains of the wheel speed loop, delay",
+      "instead": "the chosen stiffness of the wheel actuators, no delay"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

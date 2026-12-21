@@ -1,0 +1,175 @@
+{
+ "schema": "ars.hand-import.v2",
+ "id": "shadow-dexee",
+ "source": {
+  "xml": "shadow_dexee/shadow_dexee.xml",
+  "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/shadow_dexee"
+ },
+ "vendor": "shadow",
+ "product": {
+  "value": "shadow.dex_ee",
+  "source": "https://shadowrobot.com/dex-ee/",
+  "level": "datasheet"
+ },
+ "license": "Apache-2.0 (Menagerie model, third_party/mujoco_menagerie/shadow_dexee/LICENSE)",
+ "mount": {
+  "body": "hand_base",
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "standard": {
+   "value": null,
+   "source": "Shadow DEX-EE: mounting interface not in the public specification; adapters are generated",
+   "level": "inferred"
+  },
+  "source": "base puck of hand_base (Menagerie attachment_site at z=0; puck mesh reaches z=-0.007 m)",
+  "level": "model"
+ },
+ "contact_pads": {
+  "radius_m": 0.005,
+  "rolling_length_m": 0.0005,
+  "regions": [
+   {
+    "geoms": [
+     ".//geom[@class='finger/collision_soft']"
+    ],
+    "thickness_m": 0.002,
+    "shore_a": 30,
+    "level": "estimated",
+    "source": "Silicone skin imaged from the inside by cameras (https://shadowrobot.com/dex-ee/); hardness and thickness are not published. Estimate: 2 mm of Shore A 30."
+   }
+  ],
+  "source": "Early DEX-EE soft distal collision caps (coverage provisional). https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971/shadow_dexee"
+ },
+ "fingers": {
+  "F0": {
+   "joints": "^F0/",
+   "tip_site": "F0/fingertip_site",
+   "thumb": true
+  },
+  "F1": {
+   "joints": "^F1/",
+   "tip_site": "F1/fingertip_site"
+  },
+  "F2": {
+   "joints": "^F2/",
+   "tip_site": "F2/fingertip_site"
+  }
+ },
+ "grasp": {
+  "open": {
+   "patterns": [
+    [
+     "J1",
+     0.2
+    ]
+   ]
+  },
+  "closed": {
+   "patterns": [
+    [
+     "J0",
+     "home"
+    ],
+    [
+     "J1",
+     0.3
+    ],
+    [
+     "J2",
+     1.0
+    ],
+    [
+     "J3",
+     0.0
+    ]
+   ]
+  },
+  "source": "designed pinch synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): open spreads the three fingers (J1 at 0.2 of its range); closed is the J1/J2/J3 setting with the smallest mean fingertip spread in a grid over their ranges (gravity off); checked by the contact grasp in tests/integration/test_hand_library.py",
+  "object": {
+   "value": {
+    "shape": "cylinder",
+    "radius_m": 0.015,
+    "half_height_m": 0.05,
+    "mass_kg": 0.1,
+    "friction": 1.0,
+    "contact": {
+     "priority": 1,
+     "solref": "0.004 1",
+     "solimp": "0.95 0.99 0.0005"
+    },
+    "in_palm_m": [
+     0.228,
+     -0.023,
+     -0.0838
+    ],
+    "approach_in_palm": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "source": "designed rigid test cylinder standing on a pedestal of its own footprint; its contact takes precedence over the hand's (priority 1) with solref 0.004 s (two 2 ms steps) and solimp 0.95 0.99 0.5 mm, so the measured depth is the geometry, not solver softness; in_palm_m (palm frame) is a point of a sweep of in_palm_m (+-15 mm, then +-6 mm in 3 mm steps), radius and approach axis around the closed-grasp centre (midpoint of the closed thumb tip and the mean closed finger tip) that met the shared playtest lift/slip/depth bounds; DEX-EE pinches ahead of its fingertips, so the hand approaches along its finger axis (approach_in_palm)",
+   "level": "designed"
+  }
+ },
+ "properties": {
+  "rated_mass_kg": {
+   "value": 4.1,
+   "source": "https://www.mybotshop.de/Shadow-DEX-EE-Hand_3 (4.1 kg)",
+   "level": "listing"
+  }
+ },
+ "channel_meaning": "DEX-EE joint position targets in rad: fingers F0 (opposed), F1, F2, joints J0-J3 each; position servos (Menagerie PID gains, P and D terms)",
+ "conversion": "Menagerie 6da8b971 shadow_dexee/shadow_dexee.xml unchanged except: meshes referenced in the submodule, home key, mount/palm sites, mujoco.pid plugin actuators replaced by position servos (ARS backends run no MJCF plugins; kp and kv = kd kept, integral term and slew limit dropped); F0 recorded as the opposed (thumb-like) finger",
+ "frames": {
+  "tcp": "tcp"
+ },
+ "look": {
+  "materials": {
+   "white_aluminium": {
+    "rgba": [
+     0.6313,
+     0.6313,
+     0.62745,
+     1
+    ],
+    "metallic": 0.8,
+    "roughness": 0.35
+   },
+   "graphite_black": {
+    "rgba": [
+     0.1529,
+     0.16078,
+     0.16862,
+     1
+    ],
+    "metallic": 0.2,
+    "roughness": 0.45
+   },
+   "jet_black": {
+    "rgba": [
+     0.0549,
+     0.0549,
+     0.06274,
+     1
+    ],
+    "metallic": 0.0,
+    "roughness": 0.5
+   }
+  },
+  "geoms": [
+   {
+    "mesh": "^r3_finger_(base|base_tb|pulley_block|proximal)$",
+    "material": "graphite_black"
+   },
+   {
+    "mesh": "^r3_finger_distal$",
+    "material": "jet_black"
+   }
+  ],
+  "source": "https://shadowrobot.com/dex-ee/ and the Menagerie shadow_dexee.png render: black hand with aluminium lids; the finger frames, pulley blocks, proximal and distal phalanges the model leaves uncoloured are the dark anodised/black parts of the product"
+ }
+}

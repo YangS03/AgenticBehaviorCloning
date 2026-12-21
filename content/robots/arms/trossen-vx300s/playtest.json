@@ -1,0 +1,311 @@
+{
+  "rated_payload_kg": {
+    "value": 0.75,
+    "source": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html; working payload applies inside recommended reach"
+  },
+  "grasp_objects": [
+    {
+      "shape": "cylinder",
+      "size_m": {
+        "value": [
+          0.033,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    },
+    {
+      "shape": "box",
+      "size_m": {
+        "value": [
+          0.066,
+          0.066,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    }
+  ],
+  "grasp_position_m": {
+    "value": [
+      0.35,
+      0.0,
+      0.1
+    ],
+    "source": "Inferred test fixture inside vx300s reach; same grasp height as original acceptance"
+  },
+  "grasp_quaternion_xyzw": {
+    "value": [
+      0.0,
+      0.7071067811865476,
+      0.0,
+      0.7071067811865476
+    ],
+    "source": "Inferred downward approach for native pinch site; robot-packs aloha physical verification"
+  },
+  "gripper": {
+    "stroke_m": {
+      "value": 0.114,
+      "source": "mujoco_menagerie/trossen_vx300s/vx300s.xml: finger opening 2 * 0.057 m"
+    },
+    "open": {
+      "value": 0.057,
+      "source": "mujoco_menagerie/trossen_vx300s/vx300s.xml: gripper ctrlrange"
+    },
+    "closed": {
+      "value": 0.021,
+      "source": "mujoco_menagerie/trossen_vx300s/vx300s.xml: gripper ctrlrange"
+    }
+  },
+  "rollout": {
+    "format": "assets",
+    "timestamp_column": "timestamp",
+    "principal_view": "cam_high",
+    "actions": {
+      "waist": {
+        "column": "action",
+        "units": "rad",
+        "index": 0
+      },
+      "shoulder": {
+        "column": "action",
+        "units": "rad",
+        "index": 1
+      },
+      "elbow": {
+        "column": "action",
+        "units": "rad",
+        "index": 2
+      },
+      "forearm_roll": {
+        "column": "action",
+        "units": "rad",
+        "index": 3
+      },
+      "wrist_angle": {
+        "column": "action",
+        "units": "rad",
+        "index": 4
+      },
+      "wrist_rotate": {
+        "column": "action",
+        "units": "rad",
+        "index": 5
+      }
+    },
+    "states": {
+      "waist": {
+        "column": "observation.state",
+        "units": "rad",
+        "index": 0
+      },
+      "shoulder": {
+        "column": "observation.state",
+        "units": "rad",
+        "index": 1
+      },
+      "elbow": {
+        "column": "observation.state",
+        "units": "rad",
+        "index": 2
+      },
+      "forearm_roll": {
+        "column": "observation.state",
+        "units": "rad",
+        "index": 3
+      },
+      "wrist_angle": {
+        "column": "observation.state",
+        "units": "rad",
+        "index": 4
+      },
+      "wrist_rotate": {
+        "column": "observation.state",
+        "units": "rad",
+        "index": 5
+      },
+      "right_finger": {
+        "column": "observation.state",
+        "units": "normalized",
+        "scale": {
+          "value": -0.03956,
+          "source": "https://github.com/tonyzhaozh/aloha/blob/main/aloha_scripts/constants.py: PUPPET_GRIPPER_POSITION_CLOSE=0.01844, OPEN=0.05800 m; mirrored right finger: mujoco_menagerie/trossen_vx300s/vx300s.xml equality polycoef 0 -1 0 0 0"
+        },
+        "offset": {
+          "value": -0.01844,
+          "source": "https://github.com/tonyzhaozh/aloha/blob/main/aloha_scripts/constants.py: PUPPET_GRIPPER_POSITION_CLOSE=0.01844, OPEN=0.05800 m; mirrored right finger: mujoco_menagerie/trossen_vx300s/vx300s.xml equality polycoef 0 -1 0 0 0"
+        },
+        "index": 6
+      }
+    },
+    "gripper": {
+      "action": {
+        "column": "action",
+        "units": "normalized",
+        "scale": {
+          "value": 0.03956,
+          "source": "https://github.com/tonyzhaozh/aloha/blob/main/aloha_scripts/constants.py: PUPPET_GRIPPER_POSITION_CLOSE=0.01844, OPEN=0.05800 m"
+        },
+        "offset": {
+          "value": 0.01844,
+          "source": "https://github.com/tonyzhaozh/aloha/blob/main/aloha_scripts/constants.py: PUPPET_GRIPPER_POSITION_CLOSE=0.01844, OPEN=0.05800 m"
+        },
+        "index": 6
+      },
+      "state": {
+        "column": "observation.state",
+        "units": "normalized",
+        "scale": {
+          "value": 0.03956,
+          "source": "https://github.com/tonyzhaozh/aloha/blob/main/aloha_scripts/constants.py: PUPPET_GRIPPER_POSITION_CLOSE=0.01844, OPEN=0.05800 m"
+        },
+        "offset": {
+          "value": 0.01844,
+          "source": "https://github.com/tonyzhaozh/aloha/blob/main/aloha_scripts/constants.py: PUPPET_GRIPPER_POSITION_CLOSE=0.01844, OPEN=0.05800 m"
+        },
+        "index": 6
+      },
+      "measurement_joint": "left_finger"
+    }
+  },
+  "static_sag": {
+    "points": {
+      "value": [
+        {
+          "t_s": 5.960000038146973,
+          "command": {
+            "waist": 0.007315908666127003,
+            "shoulder": -0.012389845143143948,
+            "elbow": 0.7103511186746451,
+            "forearm_roll": 0.029145635664463043,
+            "wrist_angle": -0.09693579117839153,
+            "wrist_rotate": 0.0400604996830225
+          },
+          "gap": {
+            "waist": 0.0027729655490615047,
+            "shoulder": -0.029440632734734278,
+            "elbow": -0.022950697403687697,
+            "forearm_roll": -0.0015339814126491547,
+            "wrist_angle": -0.0094988841850024,
+            "wrist_rotate": -0.001356983557343483
+          }
+        },
+        {
+          "t_s": 13.039999961853027,
+          "command": {
+            "waist": 0.006194922589482023,
+            "shoulder": -0.5134115952711839,
+            "elbow": 0.8490583896636963,
+            "forearm_roll": 0.7766662744375376,
+            "wrist_angle": -0.12879539166505521,
+            "wrist_rotate": -0.6070433900906489
+          },
+          "gap": {
+            "waist": 0.002477969087731953,
+            "shoulder": -0.011799885676457332,
+            "elbow": -0.011327848984644963,
+            "forearm_roll": -0.003126965119288518,
+            "wrist_angle": -0.008613894192072062,
+            "wrist_rotate": -0.0012389834110553449
+          }
+        },
+        {
+          "t_s": 15.9399995803833,
+          "command": {
+            "waist": 0.09870576543303636,
+            "shoulder": -0.5137065924130954,
+            "elbow": 0.9567320484381455,
+            "forearm_roll": 0.7574915152329665,
+            "wrist_angle": -0.15894401302704445,
+            "wrist_rotate": -0.6035624811282525
+          },
+          "gap": {
+            "waist": 0.002654964247575173,
+            "shoulder": -0.013156864505547743,
+            "elbow": -0.010442852973937988,
+            "forearm_roll": -0.0008849914257342999,
+            "wrist_angle": -0.007256913070495312,
+            "wrist_rotate": 0.0015929570564856897
+          }
+        },
+        {
+          "t_s": 16.15999984741211,
+          "command": {
+            "waist": 0.09888276285850085,
+            "shoulder": -0.5152405775510348,
+            "elbow": 0.9602130147127005,
+            "forearm_roll": 0.7573735163762019,
+            "wrist_angle": -0.15900301245542672,
+            "wrist_rotate": -0.6028544902801514
+          },
+          "gap": {
+            "waist": 0.0026549633878927966,
+            "shoulder": -0.013215871957632212,
+            "elbow": -0.010619837504166823,
+            "forearm_roll": -0.0010029902824988733,
+            "wrist_angle": -0.0074339102093990035,
+            "wrist_rotate": 0.0016519794097313513
+          }
+        },
+        {
+          "t_s": 17.559999465942383,
+          "command": {
+            "waist": 0.09888276285850085,
+            "shoulder": -0.5262144116254953,
+            "elbow": 0.9842257178746737,
+            "forearm_roll": 0.7575505146613488,
+            "wrist_angle": -0.1664369192260962,
+            "wrist_rotate": -0.6013205051422119
+          },
+          "gap": {
+            "waist": 0.002536964531128223,
+            "shoulder": -0.010973834074460544,
+            "elbow": -0.010383844375610352,
+            "forearm_roll": -0.0005899942838228666,
+            "wrist_angle": -0.00843689705316837,
+            "wrist_rotate": 0.0015339851379394531
+          }
+        },
+        {
+          "t_s": 21.979999542236328,
+          "command": {
+            "waist": 0.13192234933376312,
+            "shoulder": -0.5323503521772531,
+            "elbow": 0.9507731061715347,
+            "forearm_roll": 0.612825334072113,
+            "wrist_angle": -0.45801128103182864,
+            "wrist_rotate": -0.5597260273419894
+          },
+          "gap": {
+            "waist": 0.0030679553747177124,
+            "shoulder": -0.01174084498332097,
+            "elbow": -0.028024668876941387,
+            "forearm_roll": -0.0023009777069091797,
+            "wrist_angle": -0.008908883883402897,
+            "wrist_rotate": 0.0014749857095571665
+          }
+        }
+      ],
+      "source": "recorded command minus state, mean over 0.5 s windows where command and state stayed within 0.01; rollout 007_aloha_coffee_complete (actions.parquet sha256 86a5278e560a561db4c50921ce0a2696af411750aead12bebeba806b34df0130, states.parquet sha256 003230088b99555ad24e74b722fcc614240e5e1174f09ef8435a8f014b59d545, meta.json sha256 0f1ed48d46a6187b59c9477b7da8b738c4005cbb1e463fa7e1adc1b3d98dfa84, view_cam_high.mp4 sha256 b10ceabf7c90ab2bea281965a2a9699b287e2f84e57dfb734dec07c8bd33ebd0)"
+    },
+    "tolerance": {
+      "value": {
+        "waist": 0.0032684753589592155,
+        "shoulder": 0.003989338744206114,
+        "elbow": 0.006568003409322832,
+        "forearm_roll": 0.0029880651869143545,
+        "wrist_angle": 0.0040516661731855065,
+        "wrist_rotate": 0.0025588050302343466
+      },
+      "source": "per joint: max(3 sigma of the gap within those windows, smallest recorded state step); rollout 007_aloha_coffee_complete (actions.parquet sha256 86a5278e560a561db4c50921ce0a2696af411750aead12bebeba806b34df0130, states.parquet sha256 003230088b99555ad24e74b722fcc614240e5e1174f09ef8435a8f014b59d545, meta.json sha256 0f1ed48d46a6187b59c9477b7da8b738c4005cbb1e463fa7e1adc1b3d98dfa84, view_cam_high.mp4 sha256 b10ceabf7c90ab2bea281965a2a9699b287e2f84e57dfb734dec07c8bd33ebd0)"
+    }
+  }
+}

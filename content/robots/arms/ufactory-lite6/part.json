@@ -1,0 +1,198 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/ufactory-lite6",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "ufactory:xarm-6xM6",
+        "source": "UFACTORY Lite 6 technical specifications, end flange DIN ISO 9409-1-A50/63 (M6 x 6): https://docs.lite6.ufactory.cc/9.technical_specifications.html",
+        "level": "datasheet"
+      },
+      "frame": {
+        "site": "attachment_site"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 0.6,
+          "source": "UFACTORY Lite 6 specifications: https://www.ufactory.cc/lite-6-collaborative-robot/",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "Menagerie attachment_site (+Z out of the face)",
+        "level": "datasheet"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "UFACTORY xArm/Lite 6 controller holds commanded joint positions under load (industrial servo with gravity model): https://www.ufactory.cc/xarm-collaborative-robot/",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 7.57594,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.74987049903507,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "ufactory",
+    "ars:morphology": "serial-6r",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/ufactory-lite6/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "ufactory.lite.lite6",
+      "source": "https://www.ufactory.cc/lite-6-collaborative-robot/",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "ars_actuator_0": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (Lite 6: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 81.6,
+        "source": "https://github.com/xArm-Developer/xarm_ros2/blob/HEAD/xarm_description/config/lite6/joint_limits.yaml (maker's description: rated motor torque x gear 100 x overload 2.55)",
+        "level": "model"
+      }
+    },
+    "ars_actuator_1": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (Lite 6: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 81.6,
+        "source": "https://github.com/xArm-Developer/xarm_ros2/blob/HEAD/xarm_description/config/lite6/joint_limits.yaml (maker's description: rated motor torque x gear 100 x overload 2.55)",
+        "level": "model"
+      }
+    },
+    "ars_actuator_2": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (Lite 6: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 30.6,
+        "source": "https://github.com/xArm-Developer/xarm_ros2/blob/HEAD/xarm_description/config/lite6/joint_limits.yaml (maker's description: rated motor torque x gear 100 x overload 2.55)",
+        "level": "model"
+      }
+    },
+    "ars_actuator_3": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (Lite 6: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 32,
+        "source": "value of the pack model; the maker publishes no usable number (its description gives 1.36/3.27/1.36 N*m for J4-J6 with an unfinished gear entry)",
+        "level": "inferred"
+      }
+    },
+    "ars_actuator_4": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (Lite 6: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 32,
+        "source": "value of the pack model; the maker publishes no usable number (its description gives 1.36/3.27/1.36 N*m for J4-J6 with an unfinished gear entry)",
+        "level": "inferred"
+      }
+    },
+    "ars_actuator_5": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (Lite 6: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 20,
+        "source": "value of the pack model; the maker publishes no usable number (its description gives 1.36/3.27/1.36 N*m for J4-J6 with an unfinished gear entry)",
+        "level": "inferred"
+      }
+    }
+  }
+}

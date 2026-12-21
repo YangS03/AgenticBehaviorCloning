@@ -1,0 +1,343 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/assemblies/realman-rm75b-pika",
+  "control_hz": 100.0,
+  "checklist": "playtest",
+  "checklist_inputs_sha256": "aceb1734bb5999514b97bb68dc01b80a20c2fca551981ff6727f0cec5388b5fd",
+  "engines": {
+    "mujoco": "4.1.0",
+    "newton": "1.9.0rc1",
+    "warp-lang": "1.19.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.0005,
+    0.001,
+    0.00125,
+    0.0016666666666666668,
+    0.0025,
+    0.005
+  ],
+  "verified_timestep_s": 0.005,
+  "failing_at_finest": [
+    "actuation.health",
+    "sweep"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.0005,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.0035231638840953587,
+          "fault": null,
+          "failed": [
+            "penetration 3.5 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 2.8388107289623834e-13,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 3.7537504388517736e-07,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 3.5 mm > 3 mm (['arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_left_link', 'arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_right_link'], gripper)",
+            "self-collision 3.9 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 3.926307947507971e-13,
+            "rotation_deg": 2.4148365394514667e-06
+          },
+          "stretched": {
+            "displacement_m": 1.5369389692161766e-06,
+            "rotation_deg": 0.0002015339880590134
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.001,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.004586386401059456,
+          "fault": null,
+          "failed": [
+            "penetration 4.6 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 6.123757924778311e-13,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 4.586277749897064e-07,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 4.6 mm > 3 mm (['arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_left_link', 'arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_right_link'], gripper)",
+            "self-collision 5.1 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 6.791263747339657e-13,
+            "rotation_deg": 2.4148365394514667e-06
+          },
+          "stretched": {
+            "displacement_m": 1.5337388045989577e-06,
+            "rotation_deg": 0.0002011502306782056
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.00125,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.003311922047948024,
+          "fault": null,
+          "failed": [
+            "penetration 3.3 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.165691389683568e-13,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 1.6497807134359574e-07,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 3.3 mm > 3 mm (['arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_left_link', 'arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_right_link'], gripper)",
+            "self-collision 3.5 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 3.8694714747838984e-13,
+            "rotation_deg": 2.9575586669421963e-06
+          },
+          "stretched": {
+            "displacement_m": 1.523030861250898e-06,
+            "rotation_deg": 0.00019975384224769528
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0016666666666666668,
+      "substeps": 6,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.005241449882547735,
+          "fault": null,
+          "failed": [
+            "penetration 5.2 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 3.3603626467279856e-13,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 7.920741261601093e-08,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 5.2 mm > 3 mm (['arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_left_link', 'arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_right_link'], gripper)",
+            "self-collision 5.2 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 4.133896317538822e-13,
+            "rotation_deg": 2.9575586669421963e-06
+          },
+          "stretched": {
+            "displacement_m": 9.177389045290461e-07,
+            "rotation_deg": 0.00014787793334712008
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 4,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.00402133795405898,
+          "fault": null,
+          "failed": [
+            "penetration 4.0 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 1.5567492412474544e-13,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 7.835231682941475e-08,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 4.0 mm > 3 mm (['arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_left_link', 'arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_right_link'], gripper)"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 3.4865065170690987e-13,
+            "rotation_deg": 2.4148365394514667e-06
+          },
+          "stretched": {
+            "displacement_m": 4.1767732244730205e-07,
+            "rotation_deg": 0.00010338772312993217
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 2,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.004969009890505433,
+          "fault": null,
+          "failed": [
+            "penetration 5.0 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 2.4535978181442474e-12,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 4.706953332624062e-07,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 5.0 mm > 3 mm (['arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_left_link', 'arm_realman-rm75b_worldbody_base_link_Link1_Link2_Link3_Link4_Link5_Link6_Link7_assembly_flange_assembly_adapter_gripper__gripper_base_link_gripper__gripper_right_link'], gripper)",
+            "self-collision 3.7 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 2.886591027395091e-12,
+            "rotation_deg": 2.4148365394514667e-06
+          },
+          "stretched": {
+            "displacement_m": 4.2724722250517124e-07,
+            "rotation_deg": 9.565313543607474e-05
+          },
+          "failed": []
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

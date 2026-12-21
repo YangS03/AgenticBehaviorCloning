@@ -1,0 +1,192 @@
+{
+  "home": "home",
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "fixed",
+      "physics",
+      "planar3"
+    ]
+  },
+  "joint_groups": {
+    "base": [
+      "left_wheel_steer",
+      "right_wheel_steer",
+      "rear_wheel_steer",
+      "left_wheel_drive",
+      "right_wheel_drive",
+      "rear_wheel_drive"
+    ],
+    "torso": [
+      "lift_joint"
+    ],
+    "head": [
+      "head_joint1",
+      "head_joint2"
+    ],
+    "left_arm": [
+      "arm_l_joint1",
+      "arm_l_joint2",
+      "arm_l_joint3",
+      "arm_l_joint4",
+      "arm_l_joint5",
+      "arm_l_joint6",
+      "arm_l_joint7"
+    ],
+    "right_arm": [
+      "arm_r_joint1",
+      "arm_r_joint2",
+      "arm_r_joint3",
+      "arm_r_joint4",
+      "arm_r_joint5",
+      "arm_r_joint6",
+      "arm_r_joint7"
+    ],
+    "left_gripper": [
+      "gripper_l_joint1",
+      "gripper_l_joint2",
+      "gripper_l_joint3",
+      "gripper_l_joint4"
+    ],
+    "right_gripper": [
+      "gripper_r_joint1",
+      "gripper_r_joint2",
+      "gripper_r_joint3",
+      "gripper_r_joint4"
+    ]
+  },
+  "channels": {
+    "base": {
+      "kind": "base",
+      "actuators": [
+        "left_wheel_steer",
+        "right_wheel_steer",
+        "rear_wheel_steer",
+        "left_wheel_drive",
+        "right_wheel_drive",
+        "rear_wheel_drive"
+      ],
+      "meaning": "3-wheel swerve steering (rad) and wheel velocity (rad/s) targets"
+    },
+    "torso": {
+      "kind": "torso",
+      "actuators": [
+        "lift_joint"
+      ],
+      "meaning": "vertical lift column position target (m)"
+    },
+    "head": {
+      "actuators": [
+        "head_joint1",
+        "head_joint2"
+      ],
+      "meaning": "2-DoF head tilt/pan targets (rad)"
+    },
+    "left_arm": {
+      "actuators": [
+        "arm_l_joint1",
+        "arm_l_joint2",
+        "arm_l_joint3",
+        "arm_l_joint4",
+        "arm_l_joint5",
+        "arm_l_joint6",
+        "arm_l_joint7"
+      ],
+      "meaning": "left 7-DoF arm joint targets (rad)"
+    },
+    "right_arm": {
+      "actuators": [
+        "arm_r_joint1",
+        "arm_r_joint2",
+        "arm_r_joint3",
+        "arm_r_joint4",
+        "arm_r_joint5",
+        "arm_r_joint6",
+        "arm_r_joint7"
+      ],
+      "meaning": "right 7-DoF arm joint targets (rad)"
+    },
+    "left_gripper": {
+      "kind": "gripper",
+      "actuators": [
+        "gripper_l_joint1"
+      ],
+      "meaning": "left RH-P12-RN gripper target (rad, 0 open .. 1.1 closed)"
+    },
+    "right_gripper": {
+      "kind": "gripper",
+      "actuators": [
+        "gripper_r_joint1"
+      ],
+      "meaning": "right RH-P12-RN gripper target (rad, 0 open .. 1.1 closed)"
+    }
+  },
+  "tcp_frames": {
+    "left": {
+      "site": "tcp_left",
+      "joints": [
+        "arm_l_joint1",
+        "arm_l_joint2",
+        "arm_l_joint3",
+        "arm_l_joint4",
+        "arm_l_joint5",
+        "arm_l_joint6",
+        "arm_l_joint7"
+      ],
+      "actuators": [
+        "arm_l_joint1",
+        "arm_l_joint2",
+        "arm_l_joint3",
+        "arm_l_joint4",
+        "arm_l_joint5",
+        "arm_l_joint6",
+        "arm_l_joint7"
+      ],
+      "gripper": [
+        "gripper_l_joint1"
+      ]
+    },
+    "right": {
+      "site": "tcp_right",
+      "joints": [
+        "arm_r_joint1",
+        "arm_r_joint2",
+        "arm_r_joint3",
+        "arm_r_joint4",
+        "arm_r_joint5",
+        "arm_r_joint6",
+        "arm_r_joint7"
+      ],
+      "actuators": [
+        "arm_r_joint1",
+        "arm_r_joint2",
+        "arm_r_joint3",
+        "arm_r_joint4",
+        "arm_r_joint5",
+        "arm_r_joint6",
+        "arm_r_joint7"
+      ],
+      "gripper": [
+        "gripper_r_joint1"
+      ]
+    }
+  },
+  "gripper_tips": {
+    "left_gripper": {
+      "left_tip": {
+        "site": "left_gripper_left_tip"
+      },
+      "right_tip": {
+        "site": "left_gripper_right_tip"
+      }
+    },
+    "right_gripper": {
+      "left_tip": {
+        "site": "right_gripper_left_tip"
+      },
+      "right_tip": {
+        "site": "right_gripper_right_tip"
+      }
+    }
+  }
+}

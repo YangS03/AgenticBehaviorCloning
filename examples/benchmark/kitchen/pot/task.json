@@ -1,0 +1,177 @@
+{
+  "schema": "ars.task.v2",
+  "name": "pot",
+  "scene": "../../../fluids-granular/kitchen-pour/eval/pot_scene.json",
+  "scene_sha256": "5ee7bd2405f30bb19d2213f7b156545c177cd08acaa1e1e486ef2aa30eef5bd1",
+  "max_steps": 3600,
+  "seed": 0,
+  "instructions": [
+    "Grasp the black handle of the pot between the thumb and fingers while the pot stands on the board. Lift the pot by the handle until its base is at least 8 cm above the board, and hold it still there for one second. Do not touch the metal pot body, and keep the pot clear of everything except the hand."
+  ],
+  "goal": {
+    "kind": "sequence",
+    "of": [
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "contact_force",
+            "subject": "saucepan/handle",
+            "targets": [
+              "arm_hand/hand__th_proximal",
+              "arm_hand/hand__th_medial",
+              "arm_hand/hand__th_distal",
+              "arm_hand/hand__th_tip"
+            ],
+            "lower": 0.3
+          },
+          {
+            "kind": "contact_force",
+            "subject": "saucepan/handle",
+            "targets": [
+              "arm_hand/hand__ff_proximal",
+              "arm_hand/hand__ff_medial",
+              "arm_hand/hand__ff_distal",
+              "arm_hand/hand__ff_tip",
+              "arm_hand/hand__mf_proximal",
+              "arm_hand/hand__mf_medial",
+              "arm_hand/hand__mf_distal",
+              "arm_hand/hand__mf_tip",
+              "arm_hand/hand__rf_proximal",
+              "arm_hand/hand__rf_medial",
+              "arm_hand/hand__rf_distal",
+              "arm_hand/hand__rf_tip"
+            ],
+            "lower": 0.3
+          },
+          {
+            "kind": "body_axis",
+            "subject": "saucepan/body",
+            "index": 2,
+            "upper": 0.92
+          }
+        ]
+      },
+      {
+        "kind": "hold_for",
+        "seconds": 1,
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "contact_force",
+                "subject": "saucepan/handle",
+                "targets": [
+                  "arm_hand/hand__th_proximal",
+                  "arm_hand/hand__th_medial",
+                  "arm_hand/hand__th_distal",
+                  "arm_hand/hand__th_tip"
+                ],
+                "lower": 0.3
+              },
+              {
+                "kind": "contact_force",
+                "subject": "saucepan/handle",
+                "targets": [
+                  "arm_hand/hand__ff_proximal",
+                  "arm_hand/hand__ff_medial",
+                  "arm_hand/hand__ff_distal",
+                  "arm_hand/hand__ff_tip",
+                  "arm_hand/hand__mf_proximal",
+                  "arm_hand/hand__mf_medial",
+                  "arm_hand/hand__mf_distal",
+                  "arm_hand/hand__mf_tip",
+                  "arm_hand/hand__rf_proximal",
+                  "arm_hand/hand__rf_medial",
+                  "arm_hand/hand__rf_distal",
+                  "arm_hand/hand__rf_tip"
+                ],
+                "lower": 0.3
+              },
+              {
+                "kind": "body_axis",
+                "subject": "saucepan/body",
+                "index": 2,
+                "lower": 0.976
+              },
+              {
+                "kind": "body_speed",
+                "subject": "saucepan/body",
+                "upper": 0.05
+              },
+              {
+                "kind": "contact_force",
+                "subject": "saucepan/body",
+                "upper": 0
+              },
+              {
+                "kind": "contact_force",
+                "subject": "saucepan/handle",
+                "targets": [
+                  "kitchen_room"
+                ],
+                "upper": 0
+              },
+              {
+                "kind": "contact_force",
+                "subject": "saucepan/handle",
+                "targets": [
+                  "pour_cup"
+                ],
+                "upper": 0
+              },
+              {
+                "kind": "contact_force",
+                "subject": "saucepan/handle",
+                "targets": [
+                  "dough_stamp"
+                ],
+                "upper": 0
+              },
+              {
+                "kind": "contact_force",
+                "subject": "saucepan/handle",
+                "targets": [
+                  "catch_bowl"
+                ],
+                "upper": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "text": "Grasp the black handle of the pot between the thumb and fingers while the pot stands on the board. Lift the pot by the handle until its base is at least 8 cm above the board, and hold it still there for one second. Do not touch the metal pot body, and keep the pot clear of everything except the hand.",
+  "roles": [
+    {
+      "role": "student",
+      "tier": 3
+    }
+  ],
+  "budgets": {
+    "sim_steps": 3600
+  },
+  "start_state": {
+    "objects": [
+      {
+        "bodies": [
+          "saucepan"
+        ],
+        "x_m": [
+          -0.004,
+          0.004
+        ],
+        "y_m": [
+          -0.004,
+          0.004
+        ],
+        "yaw_deg": [
+          -2,
+          2
+        ]
+      }
+    ]
+  }
+}

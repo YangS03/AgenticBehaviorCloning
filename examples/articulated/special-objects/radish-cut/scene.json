@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "control_hz": 50.0,
+  "substeps": 8,
+  "solver_iterations": 20,
+  "contact_gap": 0.001,
+  "bodies": [
+    {
+      "name": "knife",
+      "position": [
+        -0.025,
+        0.0,
+        0.1
+      ],
+      "half_extents": [
+        0.0005,
+        0.045,
+        0.02
+      ],
+      "density": 7800.0,
+      "friction": 0.3
+    }
+  ],
+  "statics": [
+    {
+      "name": "board",
+      "kind": "box",
+      "position": [
+        0.0,
+        0.0,
+        0.01
+      ],
+      "half_extents": [
+        0.15,
+        0.1,
+        0.01
+      ],
+      "friction": 0.6
+    }
+  ],
+  "camera_rig": {
+    "schema": "ars.camera-rig.v1",
+    "cameras": [
+      {
+        "id": "board",
+        "model": "pinhole",
+        "width": 640,
+        "height": 400,
+        "intrinsics": {
+          "fx": 620.0,
+          "fy": 620.0,
+          "cx": 319.5,
+          "cy": 199.5
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.1,
+            -0.24,
+            0.17
+          ],
+          "quaternion": [
+            -0.841844,
+            -0.168369,
+            0.100566,
+            0.502829
+          ]
+        }
+      }
+    ]
+  },
+  "cuttables": [
+    {
+      "name": "radish",
+      "position": [
+        -0.08,
+        0.0,
+        0.034
+      ],
+      "surface": {
+        "root": ".",
+        "path": "radish.npz",
+        "sha256": "0385ab7f23a92fd6a4ee6604b05c78deb6938e9371535261e689b83ef99681ec",
+        "license": "CC0-1.0",
+        "unit": "m",
+        "scale": 1.0
+      },
+      "density": 1000.0,
+      "entry_force_n": 0.25,
+      "cutting_force_n_per_m": 15.0,
+      "material_source": "Simulation prior: 0.25 N entry from the ARS rigid cutting spike; 15 N/m provisional line resistance.",
+      "color": [
+        0.62,
+        0.05,
+        0.09
+      ],
+      "cut_color": [
+        0.95,
+        0.94,
+        0.88
+      ]
+    }
+  ],
+  "blades": [
+    {
+      "body": "knife",
+      "edge": [
+        [
+          0.0,
+          -0.045,
+          -0.02
+        ],
+        [
+          0.0,
+          0.045,
+          -0.02
+        ]
+      ],
+      "feed": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "half_thickness": 0.0005
+    }
+  ]
+}

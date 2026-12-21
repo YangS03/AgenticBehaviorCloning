@@ -1,0 +1,201 @@
+{
+  "home": "home",
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 420.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: traction-limited planar force mu*m*g = 0.8 * 53.73 kg * 9.81 m/s^2",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 125.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: yaw torque from 4 omni wheels at radius 0.306 m bounded by traction",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 7.0,
+        "source": "Inferred planar base velocity tracking bandwidth (7 Hz, matching toyota-hsr-base)",
+        "level": "inferred"
+      }
+    }
+  },
+  "joint_groups": {
+    "torso": [
+      "astribot_torso_joint_1",
+      "astribot_torso_joint_2",
+      "astribot_torso_joint_3",
+      "astribot_torso_joint_4"
+    ],
+    "head": [
+      "astribot_head_joint_1",
+      "astribot_head_joint_2"
+    ],
+    "left_arm": [
+      "astribot_arm_left_joint_1",
+      "astribot_arm_left_joint_2",
+      "astribot_arm_left_joint_3",
+      "astribot_arm_left_joint_4",
+      "astribot_arm_left_joint_5",
+      "astribot_arm_left_joint_6",
+      "astribot_arm_left_joint_7"
+    ],
+    "right_arm": [
+      "astribot_arm_right_joint_1",
+      "astribot_arm_right_joint_2",
+      "astribot_arm_right_joint_3",
+      "astribot_arm_right_joint_4",
+      "astribot_arm_right_joint_5",
+      "astribot_arm_right_joint_6",
+      "astribot_arm_right_joint_7"
+    ],
+    "left_gripper": [
+      "astribot_gripper_left_joint_L1",
+      "astribot_gripper_left_joint_L11",
+      "astribot_gripper_left_joint_L2",
+      "astribot_gripper_left_joint_R1",
+      "astribot_gripper_left_joint_R11",
+      "astribot_gripper_left_joint_R2"
+    ],
+    "right_gripper": [
+      "astribot_gripper_right_joint_L1",
+      "astribot_gripper_right_joint_L11",
+      "astribot_gripper_right_joint_L2",
+      "astribot_gripper_right_joint_R1",
+      "astribot_gripper_right_joint_R11",
+      "astribot_gripper_right_joint_R2"
+    ]
+  },
+  "channels": {
+    "torso": {
+      "kind": "torso",
+      "actuators": [
+        "astribot_torso_joint_1",
+        "astribot_torso_joint_2",
+        "astribot_torso_joint_3",
+        "astribot_torso_joint_4"
+      ],
+      "meaning": "4-DoF torso joint targets (rad)"
+    },
+    "head": {
+      "actuators": [
+        "astribot_head_joint_1",
+        "astribot_head_joint_2"
+      ],
+      "meaning": "2-DoF head pan/tilt targets (rad)"
+    },
+    "left_arm": {
+      "actuators": [
+        "astribot_arm_left_joint_1",
+        "astribot_arm_left_joint_2",
+        "astribot_arm_left_joint_3",
+        "astribot_arm_left_joint_4",
+        "astribot_arm_left_joint_5",
+        "astribot_arm_left_joint_6",
+        "astribot_arm_left_joint_7"
+      ],
+      "meaning": "left 7-DoF arm joint targets (rad)"
+    },
+    "right_arm": {
+      "actuators": [
+        "astribot_arm_right_joint_1",
+        "astribot_arm_right_joint_2",
+        "astribot_arm_right_joint_3",
+        "astribot_arm_right_joint_4",
+        "astribot_arm_right_joint_5",
+        "astribot_arm_right_joint_6",
+        "astribot_arm_right_joint_7"
+      ],
+      "meaning": "right 7-DoF arm joint targets (rad)"
+    },
+    "left_gripper": {
+      "kind": "gripper",
+      "actuators": [
+        "astribot_gripper_left_joint_L1"
+      ],
+      "meaning": "left parallel linkage gripper target (rad, 0 open .. 0.93 closed)"
+    },
+    "right_gripper": {
+      "kind": "gripper",
+      "actuators": [
+        "astribot_gripper_right_joint_L1"
+      ],
+      "meaning": "right parallel linkage gripper target (rad, 0 open .. 0.93 closed)"
+    }
+  },
+  "tcp_frames": {
+    "left": {
+      "site": "tcp_left",
+      "joints": [
+        "astribot_arm_left_joint_1",
+        "astribot_arm_left_joint_2",
+        "astribot_arm_left_joint_3",
+        "astribot_arm_left_joint_4",
+        "astribot_arm_left_joint_5",
+        "astribot_arm_left_joint_6",
+        "astribot_arm_left_joint_7"
+      ],
+      "actuators": [
+        "astribot_arm_left_joint_1",
+        "astribot_arm_left_joint_2",
+        "astribot_arm_left_joint_3",
+        "astribot_arm_left_joint_4",
+        "astribot_arm_left_joint_5",
+        "astribot_arm_left_joint_6",
+        "astribot_arm_left_joint_7"
+      ],
+      "gripper": [
+        "astribot_gripper_left_joint_L1"
+      ]
+    },
+    "right": {
+      "site": "tcp_right",
+      "joints": [
+        "astribot_arm_right_joint_1",
+        "astribot_arm_right_joint_2",
+        "astribot_arm_right_joint_3",
+        "astribot_arm_right_joint_4",
+        "astribot_arm_right_joint_5",
+        "astribot_arm_right_joint_6",
+        "astribot_arm_right_joint_7"
+      ],
+      "actuators": [
+        "astribot_arm_right_joint_1",
+        "astribot_arm_right_joint_2",
+        "astribot_arm_right_joint_3",
+        "astribot_arm_right_joint_4",
+        "astribot_arm_right_joint_5",
+        "astribot_arm_right_joint_6",
+        "astribot_arm_right_joint_7"
+      ],
+      "gripper": [
+        "astribot_gripper_right_joint_L1"
+      ]
+    }
+  },
+  "gripper_tips": {
+    "left_gripper": {
+      "left_tip": {
+        "site": "astribot_gripper_left_tip_L112"
+      },
+      "right_tip": {
+        "site": "astribot_gripper_left_tip_R112"
+      }
+    },
+    "right_gripper": {
+      "left_tip": {
+        "site": "astribot_gripper_right_tip_L112"
+      },
+      "right_tip": {
+        "site": "astribot_gripper_right_tip_R112"
+      }
+    }
+  }
+}

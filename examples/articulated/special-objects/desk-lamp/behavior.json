@@ -1,0 +1,17 @@
+{
+  "schema": "ars.object-behavior.v1",
+  "state": [{"name": "lit", "initial": 0, "lower": 0, "upper": 1},
+            {"name": "pressed", "initial": 0, "lower": 0, "upper": 1},
+            {"name": "presses", "initial": 0, "lower": 0}],
+  "drives": [{"joint": "pusher/x", "ke": 2000, "kd": 60}, {"joint": "pusher/y", "ke": 2000, "kd": 60},
+             {"joint": "pusher/z", "ke": 2000, "kd": 60}],
+  "script": {"path": "behavior.py", "params": {"on_below_m": -0.004, "off_above_m": -0.001}},
+  "look": [
+    {"state": "lit", "levels": [0.5], "shapes": "lamp/*/bulb",
+     "materials": [{"base_color": [0.85, 0.85, 0.8], "roughness": 0.3},
+                   {"base_color": [1, 0.95, 0.8], "emission_color": [1, 0.8, 0.5], "emission_strength": 0.01}]},
+    {"state": "lit", "levels": [0.5], "light": {"type": "point", "position": [0.04, 0, 0.232], "range": 2,
+                                                  "color": [1, 0.85, 0.6], "intensity_cd": 0.3},
+     "intensity": [0, 1]}
+  ]
+}

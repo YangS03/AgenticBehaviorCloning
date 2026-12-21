@@ -1,0 +1,68 @@
+{
+  "rated_payload_kg": {
+    "value": 6.0,
+    "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): rated payload 6 kg per arm"
+  },
+  "grasp_objects": [
+    {
+      "shape": "cylinder",
+      "size_m": {
+        "value": [
+          0.033,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    },
+    {
+      "shape": "box",
+      "size_m": {
+        "value": [
+          0.066,
+          0.066,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    }
+  ],
+  "grasp_position_m": {
+    "value": [
+      0.4,
+      -0.0,
+      0.1
+    ],
+    "source": "Inferred test fixture: bounded IK on the compiled pack (default TCP from home, joint limits, 1 mm / 0.01 rad) reaches the grasp point, 0.12 m above it and 0.1 m above it; 20 deg tool tilt, 0.4 m in front of the arm base [0.0, 0.0, 0.186]; table top 0.0 m"
+  },
+  "grasp_quaternion_xyzw": {
+    "value": [
+      0.000589,
+      0.984808,
+      0.000104,
+      0.173648
+    ],
+    "source": "Inferred test fixture: bounded IK on the compiled pack (default TCP from home, joint limits, 1 mm / 0.01 rad) reaches the grasp point, 0.12 m above it and 0.1 m above it; 20 deg tool tilt, 0.4 m in front of the arm base [0.0, 0.0, 0.186]; table top 0.0 m (straight top-down unless tilted)"
+  },
+  "gripper": {
+    "stroke_m": {
+      "value": 0.08,
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Pro_V3_URDF/Marvin_pro_V3.0_M6_696_D405GA_TJgripper.tar.gz (Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: two finger slides, range 0..0.04 m each)"
+    },
+    "open": {
+      "value": 0.0,
+      "source": "Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: finger slide 0 = open"
+    },
+    "closed": {
+      "value": 0.043,
+      "source": "closed stop 0.04 m plus actuator forcerange/kp (60/20000) so the servo reaches the full squeeze force"
+    }
+  }
+}

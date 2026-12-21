@@ -1,0 +1,242 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/assemblies/tianji-marvin-m6s-single",
+  "roles": [
+    "whole_robot",
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): base bolt pattern not published",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "M6 CCS/Marvin M6-S-L-CCS-696-V4.0 urdf/MJCF/Marvin_M6_S_L_CCS_696_V4_0.xml: Base_L at z 0.012; base bottom face at the model origin",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 6.0,
+      "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): rated payload 6 kg",
+      "level": "datasheet"
+    },
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): joint torque sensors on all axes (impedance/force control); gravity compensation assumed as for torque-controlled cobots",
+      "level": "inferred"
+    },
+    "stroke_m": {
+      "value": 0.08,
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Pro_V3_URDF/Marvin_pro_V3.0_M6_696_D405GA_TJgripper.tar.gz (Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: two finger slides, range 0..0.04 m each)",
+      "level": "model"
+    },
+    "grip_force_N": {
+      "value": 30.0,
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Pro_V3_URDF/Marvin_pro_V3.0_M6_696_D405GA_TJgripper.tar.gz (Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: 30 N per finger joint); squeeze force per finger",
+      "level": "model"
+    },
+    "open_ctrl": {
+      "value": 0.0,
+      "source": "Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: finger slide 0 = open",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 0.043,
+      "source": "closed stop 0.04 m plus actuator forcerange/kp (60/20000) so the servo reaches the full squeeze force",
+      "level": "designed"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    },
+    "mass_kg": {
+      "value": 13.02956618,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 9,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.0562621834166546,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "tianji",
+    "ars:morphology": "serial-7r",
+    "ars:reach_m": {
+      "value": 0.696,
+      "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): reach 696 mm",
+      "level": "datasheet"
+    },
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/assemblies/tianji-marvin-m6s-single/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "tianji.marvin.m6s-ccs-696",
+      "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications); https://github.com/tianjizn/robot-assets/releases/download/Marvin_Dual-arm_URDF/M6_CCS.tar.gz",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot",
+    "force-controlled",
+    "built-in gripper"
+  ],
+  "actuator_limits": {
+    "joint1": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): all joints 180 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 108,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Dual-arm_URDF/M6_CCS.tar.gz (M6 CCS/Marvin M6-S-L-CCS-696-V4.0 urdf/urdf/Marvin M6-S-L-CCS-696-V4.0 urdf.urdf joint effort limit; same in the Marvin Pro V3.0 URDF)",
+        "level": "model"
+      }
+    },
+    "joint2": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): all joints 180 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 108,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Dual-arm_URDF/M6_CCS.tar.gz (M6 CCS/Marvin M6-S-L-CCS-696-V4.0 urdf/urdf/Marvin M6-S-L-CCS-696-V4.0 urdf.urdf joint effort limit; same in the Marvin Pro V3.0 URDF)",
+        "level": "model"
+      }
+    },
+    "joint3": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): all joints 180 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 66,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Dual-arm_URDF/M6_CCS.tar.gz (M6 CCS/Marvin M6-S-L-CCS-696-V4.0 urdf/urdf/Marvin M6-S-L-CCS-696-V4.0 urdf.urdf joint effort limit; same in the Marvin Pro V3.0 URDF)",
+        "level": "model"
+      }
+    },
+    "joint4": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): all joints 180 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 66,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Dual-arm_URDF/M6_CCS.tar.gz (M6 CCS/Marvin M6-S-L-CCS-696-V4.0 urdf/urdf/Marvin M6-S-L-CCS-696-V4.0 urdf.urdf joint effort limit; same in the Marvin Pro V3.0 URDF)",
+        "level": "model"
+      }
+    },
+    "joint5": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): all joints 180 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Dual-arm_URDF/M6_CCS.tar.gz (M6 CCS/Marvin M6-S-L-CCS-696-V4.0 urdf/urdf/Marvin M6-S-L-CCS-696-V4.0 urdf.urdf joint effort limit; same in the Marvin Pro V3.0 URDF)",
+        "level": "model"
+      }
+    },
+    "joint6": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): all joints 180 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Dual-arm_URDF/M6_CCS.tar.gz (M6 CCS/Marvin M6-S-L-CCS-696-V4.0 urdf/urdf/Marvin M6-S-L-CCS-696-V4.0 urdf.urdf joint effort limit; same in the Marvin Pro V3.0 URDF)",
+        "level": "model"
+      }
+    },
+    "joint7": {
+      "joint": "joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): all joints 180 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Dual-arm_URDF/M6_CCS.tar.gz (M6 CCS/Marvin M6-S-L-CCS-696-V4.0 urdf/urdf/Marvin M6-S-L-CCS-696-V4.0 urdf.urdf joint effort limit; same in the Marvin Pro V3.0 URDF)",
+        "level": "model"
+      }
+    },
+    "gripper": {
+      "joint": "finger_a_joint",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.2,
+        "source": "Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: unloaded finger speed bound = servo force / kv (60 N / 300 N s/m); Tianji publishes no gripper speed",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Pro_V3_URDF/Marvin_pro_V3.0_M6_696_D405GA_TJgripper.tar.gz (Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: actuatorfrcrange -30 30 on each finger joint)",
+        "level": "model"
+      },
+      "coordinate": "per-finger slide (0 open .. 0.04 m closed, official range); effort is the squeeze force (one finger's normal force)"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "area": "RUL",
+ "title": "Rules",
+ "items": [
+  {
+   "id": "RUL-01",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.task:run",
+   "text": "The scene declares its rule list (empty when none), and every rule has a finite trigger threshold, releases one scene constraint on the joint it watches and cites a non-empty reason.",
+   "domain": "scene.json rules",
+   "measure": "static: rule shape, finite threshold, constraint on the watched joint, reason",
+   "threshold_source": "finite threshold; non-empty reason (no number)",
+   "impact": "evaluation",
+   "rework_cost": "retrial",
+   "evidence": "S:rules,constraints;T:rule_reasons",
+   "fix": "Declare rules with `ars_scene_set_rules` (an empty list if none): each exactly {id, when: {joint, gte: finite}, then: {release}}, where release names a scene constraint on that joint, and a non-empty rule_reasons[<rule id>].",
+   "doc": "refs/scene.md#collision-joints-and-deformables"
+  }
+ ]
+}

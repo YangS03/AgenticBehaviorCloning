@@ -1,0 +1,180 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "references": [
+    {
+      "path": "../../../../third_party/mujoco_menagerie",
+      "files": {
+        "leap_hand/CHANGELOG.md": "da7f76c22a5207b7017129cdd94b44ec0c502fbd3448879ad07ee0b1e6ed6a39",
+        "leap_hand/LICENSE": "5a91c3d709c2ee3a71f166b46e3208cebd83c0c7a870746c729b31a01f156984",
+        "leap_hand/README.md": "ca21a2f308c24a66aff628441359dc405af069add20c604ce4341f9281b5d99a",
+        "leap_hand/assets/base.obj": "3d7194a6a33626ffcdfce78a0ca854e67b6b49f2e09a3bd62656f94515fdfbec",
+        "leap_hand/assets/distal.obj": "6bfa2afb2a06557ce0c54b03baec13522bfe561aabb576bd4701d4704f93ec0f",
+        "leap_hand/assets/medial.obj": "472e054348c5a0e987829e721d5ba8486ddd47d867e416bb45d8d2a2ff917acf",
+        "leap_hand/assets/palm_right.obj": "839b2e58e69ce57e0feaa2f565f8124101a2ed81d99fb2c5d00372b245634ab8",
+        "leap_hand/assets/proximal.obj": "3fff19dc1f0100bb5f34eaf8a40fcf3db40f96fd7179bb7336e538b21ff8e067",
+        "leap_hand/assets/thumb_base.obj": "d28876cc3b674323aa7d8a628a4240cda2757c61263b05e86a66280035a2689d",
+        "leap_hand/assets/thumb_distal.obj": "4695d72a70285e8a0132ed4de49876cf99c813182e3a24b172b53631224890de",
+        "leap_hand/assets/thumb_proximal.obj": "5b402876601f2b0b36631e6a54ad20588f88e74f52320b6c902a8bc694578689",
+        "leap_hand/assets/thumb_tip.obj": "7987f2599efaa73a6d7ccf0dd26d9f9e06949c7c66c268c9f8989aac345822e0",
+        "leap_hand/assets/tip.obj": "eb2f5157e29ace1e45c4bf2bd0cacb03cc276458b1c4a21c217e73d0bc4e95c7",
+        "leap_hand/right_hand.xml": "9d8f25c38bdb60617f378c07b7e71f97306471353c81bf281eb9943f3f2340d8"
+      }
+    }
+  ],
+  "license": "MIT (model chain) / CC-BY-NC-SA (CAD) (leap-hand/LEAP_Hand_API (CAD) via LEAP_Hand_Sim, dex-urdf, Menagerie)",
+  "import": {
+    "tool": "tools/robots/import_menagerie_hand.py",
+    "spec": "hand.json",
+    "derived": {
+      "mount_face": "face of palm weld-group geometry farthest against the wrist axis [1, 0, 0] (body frame), centred on the bounding box of the geometry within 2 mm of it; contact radius 58.3 mm",
+      "palm": "halfway from the proximal face centre of the palm weld group to the mean non-thumb finger base, on the palm surface (geometry farthest along the palm normal within 15 mm of that point); +Z palm normal, +X wrist axis",
+      "palm_normal": "mean non-thumb fingertip displacement from the open synergy (home) to the held closed synergy (gravity off, 1.5 s), perpendicular to the wrist axis; fingertip travel (m) {'index': 0.1818140256202432, 'middle': 0.18508912307348604, 'ring': 0.1861482340638608, 'thumb': 0.2138503381853926}",
+      "fingertips_in_mount_frame_m": {
+        "index": [
+          0.03288065179050319,
+          0.027643834092548964,
+          0.23189046677958158
+        ],
+        "middle": [
+          0.021084953586593114,
+          -0.016197031590991916,
+          0.2317904667795816
+        ],
+        "ring": [
+          0.00928925532474307,
+          -0.0600378972589442,
+          0.23179046677958176
+        ],
+        "thumb": [
+          0.06109626826084419,
+          0.1569748449684112,
+          0.027193165067654013
+        ]
+      },
+      "mount_contact_radius_m": 0.058335273944475075
+    }
+  },
+  "conversion": "Menagerie 6da8b971 leap_hand/right_hand.xml unchanged except: meshes referenced in the submodule, home key (qpos0 clamped into range, ctrl = joint angle), mount/palm/fingertip sites. Distal visuals keep the first OBJ object; the separate tip meshes supply the white pads; torque limits from controller.json.",
+  "files": {
+    "leap-hand-right/distal.obj": "287454541f6cc894d33ac14c6a811dfef4b2eef92ff2edbbc6f63f4a8518417f",
+    "leap-hand-right/model.xml": "95d9f4d58b0004d6b06c434c793bc9c3df0f38118bffbc77776c960b3d94c08e",
+    "leap-hand-right/thumb_distal.obj": "1ee8b46dc961fd47f912d1728df7b9cf01b1814091dc076085d838ec0547a77c"
+  },
+  "controller": {
+    "source": "controller.json, which cites the source of every value; applied by tools/robots/apply_controller.py",
+    "model_values_before": {
+      "if_mcp": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "if_rot": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "if_pip": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "if_dip": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "mf_mcp": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "mf_rot": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "mf_pip": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "mf_dip": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "rf_mcp": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "rf_rot": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "rf_pip": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "rf_dip": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "th_cmc": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "th_axl": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "th_mcp": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      },
+      "th_ipl": {
+        "kp": 2.5,
+        "kd": 0.05,
+        "torque_limit": 0.95,
+        "damping": 0.03,
+        "armature": 0.002
+      }
+    }
+  }
+}

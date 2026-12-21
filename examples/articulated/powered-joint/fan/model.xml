@@ -1,0 +1,17 @@
+<mujoco model="fan">
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="base">
+      <geom type="box" size=".12 .06 .01"/>
+      <body name="blades" pos="0 0 .08">
+        <joint name="shaft" type="hinge" axis="0 0 1"/>
+        <geom type="box" size=".09 .012 .004" mass=".1"/>
+        <geom type="box" size=".012 .09 .004" mass=".1"/>
+      </body>
+      <body name="switch" pos=".10 0 .025">
+        <joint name="toggle" type="hinge" axis="0 1 0" range="0 .8" frictionloss=".05"/>
+        <geom type="box" pos="0 0 .012" size=".005 .012 .015" mass=".01"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

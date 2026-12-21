@@ -1,0 +1,151 @@
+{
+  "home": "home",
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 655.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: traction-limited planar force mu*m*g = 0.7 * 95.41 kg * 9.81 m/s^2 (4 wheels * 120 N*m / 0.1062 m exceeds adhesion)",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 160.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: yaw torque from 4 omni wheels at radial distance 0.2496 m bounded by traction (0.2496 * 655 N ~ 163 N*m)",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 7.0,
+        "source": "Inferred planar base velocity tracking bandwidth (7 Hz, matching toyota-hsr-base)",
+        "level": "inferred"
+      }
+    }
+  },
+  "joint_groups": {
+    "torso": [
+      "leg_joint1",
+      "leg_joint2",
+      "leg_joint3",
+      "leg_joint4",
+      "leg_joint5"
+    ],
+    "head": [
+      "head_joint1",
+      "head_joint2"
+    ],
+    "left_arm": [
+      "left_arm_joint1",
+      "left_arm_joint2",
+      "left_arm_joint3",
+      "left_arm_joint4",
+      "left_arm_joint5",
+      "left_arm_joint6",
+      "left_arm_joint7"
+    ],
+    "right_arm": [
+      "right_arm_joint1",
+      "right_arm_joint2",
+      "right_arm_joint3",
+      "right_arm_joint4",
+      "right_arm_joint5",
+      "right_arm_joint6",
+      "right_arm_joint7"
+    ]
+  },
+  "channels": {
+    "torso": {
+      "kind": "torso",
+      "actuators": [
+        "leg_joint1",
+        "leg_joint2",
+        "leg_joint3",
+        "leg_joint4",
+        "leg_joint5"
+      ],
+      "meaning": "5-DoF folding leg and waist position targets (rad)"
+    },
+    "head": {
+      "actuators": [
+        "head_joint1",
+        "head_joint2"
+      ],
+      "meaning": "2-DoF head yaw and pitch position targets (rad)"
+    },
+    "left_arm": {
+      "actuators": [
+        "left_arm_joint1",
+        "left_arm_joint2",
+        "left_arm_joint3",
+        "left_arm_joint4",
+        "left_arm_joint5",
+        "left_arm_joint6",
+        "left_arm_joint7"
+      ],
+      "meaning": "left 7-DoF arm joint position targets (rad)"
+    },
+    "right_arm": {
+      "actuators": [
+        "right_arm_joint1",
+        "right_arm_joint2",
+        "right_arm_joint3",
+        "right_arm_joint4",
+        "right_arm_joint5",
+        "right_arm_joint6",
+        "right_arm_joint7"
+      ],
+      "meaning": "right 7-DoF arm joint position targets (rad)"
+    }
+  },
+  "tcp_frames": {
+    "left": {
+      "site": "tcp_left",
+      "joints": [
+        "left_arm_joint1",
+        "left_arm_joint2",
+        "left_arm_joint3",
+        "left_arm_joint4",
+        "left_arm_joint5",
+        "left_arm_joint6",
+        "left_arm_joint7"
+      ],
+      "actuators": [
+        "left_arm_joint1",
+        "left_arm_joint2",
+        "left_arm_joint3",
+        "left_arm_joint4",
+        "left_arm_joint5",
+        "left_arm_joint6",
+        "left_arm_joint7"
+      ],
+      "gripper": []
+    },
+    "right": {
+      "site": "tcp_right",
+      "joints": [
+        "right_arm_joint1",
+        "right_arm_joint2",
+        "right_arm_joint3",
+        "right_arm_joint4",
+        "right_arm_joint5",
+        "right_arm_joint6",
+        "right_arm_joint7"
+      ],
+      "actuators": [
+        "right_arm_joint1",
+        "right_arm_joint2",
+        "right_arm_joint3",
+        "right_arm_joint4",
+        "right_arm_joint5",
+        "right_arm_joint6",
+        "right_arm_joint7"
+      ],
+      "gripper": []
+    }
+  }
+}

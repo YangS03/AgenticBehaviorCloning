@@ -1,0 +1,50 @@
+<mujoco model="agilex-tracer-mini">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="frame" file="frame.obj" />
+    <mesh name="tyre0" file="tyre0.obj" />
+    <mesh name="tyre1" file="tyre1.obj" />
+    <mesh name="tyre2" file="tyre2.obj" />
+    <mesh name="tyre3" file="tyre3.obj" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <geom type="mesh" mesh="frame" rgba=".52 .54 .55 1" contype="0" conaffinity="0" group="2" />
+      <inertial mass="17.749143290264605" pos="0.0159871268556 1.58872275333e-05 0.157057762275" fullinertia="0.240334891354 0.238278101318 0.447048213778 -6.49855407248e-06 0.00767745787299 1.02901314781e-06" />
+      <geom name="enclosure" type="box" size=".202 .2 .047" pos="0 0 .15" rgba="0 0 0 0" group="3" />
+      <body name="hub0" pos="0.12914 0.1312 0.0605">
+        <joint name="wheel0" axis="0 1 0" />
+        <inertial pos="0 0 0" mass="0.6324457980666123" diaginertia="0.000710486974357 0.00115745486619 0.000710486974357" />
+        <geom type="mesh" mesh="tyre0" rgba=".18 .18 .18 1" contype="0" conaffinity="0" group="2" />
+        <geom name="contact0" type="sphere" size="0.0605" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" />
+      </body>
+      <body name="hub1" pos="0.12914 -0.1312 0.0605">
+        <joint name="wheel1" axis="0 1 0" />
+        <inertial pos="0 0 0" mass="0.6324457980666123" diaginertia="0.000710486974357 0.00115745486619 0.000710486974357" />
+        <geom type="mesh" mesh="tyre1" rgba=".18 .18 .18 1" contype="0" conaffinity="0" group="2" />
+        <geom name="contact1" type="sphere" size="0.0605" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" />
+      </body>
+      <body name="hub2" pos="-0.12386 0.125 0.0375">
+        <joint name="passive2" type="ball" damping=".0001" />
+        <inertial pos="0 0 0" mass="0.2429825568010856" diaginertia="0.000136044921126 0.000170847110251 0.000136044921126" />
+        <geom type="mesh" mesh="tyre2" rgba=".18 .18 .18 1" contype="0" conaffinity="0" group="2" />
+        <geom name="contact2" type="sphere" size="0.0375" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" />
+      </body>
+      <body name="hub3" pos="-0.12386 -0.125 0.0375">
+        <joint name="passive3" type="ball" damping=".0001" />
+        <inertial pos="0 0 0" mass="0.2429825568010856" diaginertia="0.000136044921126 0.000170847110251 0.000136044921126" />
+        <geom type="mesh" mesh="tyre3" rgba=".18 .18 .18 1" contype="0" conaffinity="0" group="2" />
+        <geom name="contact3" type="sphere" size="0.0375" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="35.687437499999994" ctrlrange="-7.66758494031 7.66758494031" forcerange="-0.805349330032 0.805349330032" />
+    <velocity name="motor1" joint="wheel1" kv="35.687437499999994" ctrlrange="-7.66758494031 7.66758494031" forcerange="-0.805349330032 0.805349330032" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

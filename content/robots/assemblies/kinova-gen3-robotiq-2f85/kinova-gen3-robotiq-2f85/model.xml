@@ -1,0 +1,241 @@
+<mujoco model="gen3">
+  <compiler angle="radian" />
+  <option integrator="implicitfast" cone="elliptic" impratio="10" />
+  <default>
+    <default class="ars_parent__main">
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.75294 0.75294 0.75294 1" />
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" />
+      </default>
+      <joint armature="0.1" />
+      <default class="large_actuator">
+        <position kp="2000" kv="100" forcerange="-105 105" />
+      </default>
+      <default class="small_actuator">
+        <position kp="500" kv="50" forcerange="-52 52" />
+      </default>
+      <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4" />
+    </default>
+    <default class="gripper__main">
+      <default class="gripper__2f85">
+        <mesh scale="0.001 0.001 0.001" />
+        <general biastype="affine" />
+        <joint axis="1 0 0" />
+        <default class="gripper__driver">
+          <joint range="0 0.8" armature="0.005" damping="3.505" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+        </default>
+        <default class="gripper__follower">
+          <joint range="-0.872664 0.872664" armature="0.001" pos="0 -0.018 0.0065" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+        </default>
+        <default class="gripper__spring_link">
+          <joint range="-0.29670597283 0.8" armature="0.001" stiffness="0.05" springref="2.62" damping="0.00125" />
+        </default>
+        <default class="gripper__coupler">
+          <joint range="-1.57 0" armature="0.001" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+        </default>
+        <default class="gripper__visual">
+          <geom type="mesh" contype="0" conaffinity="0" group="2" />
+        </default>
+        <default class="gripper__collision">
+          <geom type="mesh" group="3" />
+          <default class="gripper__pad_box1">
+            <geom condim="4" mass="0" type="box" pos="0 -0.0026 0.028125" size="0.011 0.004 0.009375" friction="0.7" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.55 0.55 0.55 1" />
+          </default>
+          <default class="gripper__pad_box2">
+            <geom condim="4" mass="0" type="box" pos="0 -0.0026 0.009375" size="0.011 0.004 0.009375" friction="0.6" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.45 0.45 0.45 1" />
+          </default>
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <mesh name="base_link" file="../../../../../third_party/mujoco_menagerie/kinova_gen3/assets/base_link.stl" class="ars_parent__main" />
+    <mesh name="shoulder_link" file="../../../../../third_party/mujoco_menagerie/kinova_gen3/assets/shoulder_link.stl" class="ars_parent__main" />
+    <mesh name="half_arm_1_link" file="../../../../../third_party/mujoco_menagerie/kinova_gen3/assets/half_arm_1_link.stl" class="ars_parent__main" />
+    <mesh name="half_arm_2_link" file="../../../../../third_party/mujoco_menagerie/kinova_gen3/assets/half_arm_2_link.stl" class="ars_parent__main" />
+    <mesh name="forearm_link" file="../../../../../third_party/mujoco_menagerie/kinova_gen3/assets/forearm_link.stl" class="ars_parent__main" />
+    <mesh name="spherical_wrist_1_link" file="../../../../../third_party/mujoco_menagerie/kinova_gen3/assets/spherical_wrist_1_link.stl" class="ars_parent__main" />
+    <mesh name="spherical_wrist_2_link" file="../../../../../third_party/mujoco_menagerie/kinova_gen3/assets/spherical_wrist_2_link.stl" class="ars_parent__main" />
+    <mesh name="bracelet_with_vision_link" file="../../../../../third_party/mujoco_menagerie/kinova_gen3/assets/bracelet_with_vision_link.stl" class="ars_parent__main" />
+    <material name="gripper__metal" rgba="0.58 0.58 0.58 1" />
+    <material name="gripper__silicone" rgba="0.1882 0.1882 0.1882 1" />
+    <material name="gripper__gray" rgba="0.4627 0.4627 0.4627 1" />
+    <material name="gripper__black" rgba="0.149 0.149 0.149 1" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/base_mount.stl" name="gripper__base_mount" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/base.stl" name="gripper__base" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/driver.stl" name="gripper__driver" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/coupler.stl" name="gripper__coupler" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/follower.stl" name="gripper__follower" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/pad.stl" name="gripper__pad" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/silicone_pad.stl" name="gripper__silicone_pad" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/spring_link.stl" name="gripper__spring_link" />
+  </asset>
+  <worldbody>
+    <body name="base_link" childclass="ars_parent__main">
+      <inertial pos="-0.000648 -0.000166 0.084487" quat="0.999294 0.00139618 -0.0118387 0.035636" mass="1.697" diaginertia="0.00462407 0.00449437 0.00207755" />
+      <geom class="visual" mesh="base_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_0" />
+      <geom class="collision" mesh="base_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_1" />
+      <body gravcomp="1" name="shoulder_link" pos="0 0 0.15643" quat="0 1 0 0">
+        <inertial pos="-2.3e-05 -0.010364 -0.07336" quat="0.707051 0.0451246 -0.0453544 0.704263" mass="1.3773" diaginertia="0.00488868 0.00457 0.00135132" />
+        <joint name="joint_1" />
+        <geom class="visual" mesh="shoulder_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_2" />
+        <geom class="collision" mesh="shoulder_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_3" />
+        <body gravcomp="1" name="half_arm_1_link" pos="0 0.005375 -0.12838" quat="1 1 0 0">
+          <inertial pos="-4.4e-05 -0.09958 -0.013278" quat="0.482348 0.516286 -0.516862 0.483366" mass="1.1636" diaginertia="0.0113017 0.011088 0.00102532" />
+          <joint name="joint_2" range="-2.24 2.24" />
+          <geom class="visual" mesh="half_arm_1_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_4" />
+          <geom class="collision" mesh="half_arm_1_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_5" />
+          <body gravcomp="1" name="half_arm_2_link" pos="0 -0.21038 -0.006375" quat="1 -1 0 0">
+            <inertial pos="-4.4e-05 -0.006641 -0.117892" quat="0.706144 0.0213722 -0.0209128 0.707437" mass="1.1636" diaginertia="0.0111633 0.010932 0.00100671" />
+            <joint name="joint_3" />
+            <geom class="visual" mesh="half_arm_2_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_6" />
+            <geom class="collision" mesh="half_arm_2_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_7" />
+            <body gravcomp="1" name="forearm_link" pos="0 0.006375 -0.21038" quat="1 1 0 0">
+              <inertial pos="-1.8e-05 -0.075478 -0.015006" quat="0.483678 0.515961 -0.515859 0.483455" mass="0.9302" diaginertia="0.00834839 0.008147 0.000598606" />
+              <joint name="joint_4" range="-2.57 2.57" />
+              <geom class="visual" mesh="forearm_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_8" />
+              <geom class="collision" mesh="forearm_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_9" />
+              <body gravcomp="1" name="spherical_wrist_1_link" pos="0 -0.20843 -0.006375" quat="1 -1 0 0">
+                <inertial pos="1e-06 -0.009432 -0.063883" quat="0.703558 0.0707492 -0.0707492 0.703558" mass="0.6781" diaginertia="0.00165901 0.001596 0.000346988" />
+                <joint name="joint_5" />
+                <geom class="visual" mesh="spherical_wrist_1_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_10" />
+                <geom class="collision" mesh="spherical_wrist_1_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_11" />
+                <body gravcomp="1" name="spherical_wrist_2_link" pos="0 0.00017505 -0.10593" quat="1 1 0 0">
+                  <inertial pos="1e-06 -0.045483 -0.00965" quat="0.44426 0.550121 -0.550121 0.44426" mass="0.6781" diaginertia="0.00170087 0.001641 0.00035013" />
+                  <joint name="joint_6" range="-2.09 2.09" />
+                  <geom class="visual" mesh="spherical_wrist_2_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_12" />
+                  <geom class="collision" mesh="spherical_wrist_2_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_13" />
+                  <body gravcomp="1" name="bracelet_link" pos="0 -0.10593 -0.00017505" quat="1 -1 0 0">
+                    <inertial pos="0.000281 0.011402 -0.029798" quat="0.394358 0.596779 -0.577293 0.393789" mass="0.5" diaginertia="0.000657336 0.000587019 0.000320645" />
+                    <joint name="joint_7" />
+                    <geom class="visual" mesh="bracelet_with_vision_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_14" />
+                    <geom class="collision" mesh="bracelet_with_vision_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="ars_material_geom_15" />
+                    <camera name="wrist" pos="0 -0.05639 -0.058475" quat="0 0 0 1" fovy="41.83792730009236" resolution="640 480" />
+                    <site name="pinch_site" pos="0 0 -0.061525" quat="0 1 0 0" />
+                    <site name="wrist__optical_color" pos="0.0 -0.05639 -0.058475" quat="0.0 0.0 1.0 0.0" size=".001" />
+                    <body name="assembly_flange" pos="0 0 -0.061525000000000003" quat="0 1 0 0">
+                      <body gravcomp="1.0" name="assembly_adapter" pos="0 0 -0.010800000000000001" quat="6.123233995736766e-17 0 0 1" childclass="main">
+                        <body gravcomp="1.0" name="gripper__base_mount" pos="0 0 0.007" childclass="gripper__2f85">
+                          <body gravcomp="1.0" name="gripper__base" pos="0 0 0.0038" quat="1 0 0 -1">
+                            <inertial mass="0.777441" pos="0 -2.70394e-05 0.0354675" quat="1 -0.00152849 0 0" diaginertia="0.000260285 0.000225381 0.000152708" />
+                            <geom class="gripper__visual" mesh="gripper__base" material="gripper__black" name="gripper__ars_material_geom_2" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                            <geom class="gripper__collision" mesh="gripper__base" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_3" />
+                            <site name="gripper__pinch" pos="0 0 0.145" type="sphere" group="5" rgba="0.9 0.9 0.9 1" size="0.005" />
+                            <body gravcomp="1.0" name="gripper__right_driver" pos="0 0.0306011 0.054904">
+                              <inertial mass="0.00899563" pos="2.96931e-12 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                              <joint name="gripper__right_driver_joint" class="gripper__driver" />
+                              <geom class="gripper__visual" mesh="gripper__driver" material="gripper__gray" name="gripper__ars_material_geom_4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <geom class="gripper__collision" mesh="gripper__driver" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_5" />
+                              <body gravcomp="1.0" name="gripper__right_coupler" pos="0 0.0315 -0.0041">
+                                <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                                <joint name="gripper__right_coupler_joint" class="gripper__coupler" />
+                                <geom class="gripper__visual" mesh="gripper__coupler" material="gripper__black" name="gripper__ars_material_geom_6" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <geom class="gripper__collision" mesh="gripper__coupler" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_7" />
+                              </body>
+                            </body>
+                            <body gravcomp="1.0" name="gripper__right_spring_link" pos="0 0.0132 0.0609">
+                              <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                              <joint name="gripper__right_spring_link_joint" class="gripper__spring_link" />
+                              <geom class="gripper__visual" mesh="gripper__spring_link" material="gripper__black" name="gripper__ars_material_geom_8" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <geom class="gripper__collision" mesh="gripper__spring_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_9" />
+                              <body gravcomp="1.0" name="gripper__right_follower" pos="0 0.055 0.0375">
+                                <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                                <joint name="gripper__right_follower_joint" class="gripper__follower" />
+                                <geom class="gripper__visual" mesh="gripper__follower" material="gripper__black" name="gripper__ars_material_geom_10" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <geom class="gripper__collision" mesh="gripper__follower" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_11" />
+                                <body gravcomp="1.0" name="gripper__right_pad" pos="0 -0.0189 0.01352">
+                                  <geom class="gripper__pad_box1" name="gripper__right_pad1" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001 0.5 2" />
+                                  <geom class="gripper__pad_box2" name="gripper__right_pad2" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001 0.5 2" />
+                                  <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                                  <geom class="gripper__visual" mesh="gripper__pad" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_14" />
+                                  <body gravcomp="1.0" name="gripper__right_silicone_pad">
+                                    <geom class="gripper__visual" mesh="gripper__silicone_pad" material="gripper__black" name="gripper__ars_material_geom_15" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                  </body>
+                                  <site name="gripper__ars_gripper_right_tip" pos="0.0005 -0.0066 0.020493" quat="0.508063 0.493547 -0.491855 0.506322" size="0.001" group="4" />
+                                </body>
+                              </body>
+                            </body>
+                            <body gravcomp="1.0" name="gripper__left_driver" pos="0 -0.0306011 0.054904" quat="0 0 0 1">
+                              <inertial mass="0.00899563" pos="0 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                              <joint name="gripper__left_driver_joint" class="gripper__driver" />
+                              <geom class="gripper__visual" mesh="gripper__driver" material="gripper__gray" name="gripper__ars_material_geom_16" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <geom class="gripper__collision" mesh="gripper__driver" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_17" />
+                              <body gravcomp="1.0" name="gripper__left_coupler" pos="0 0.0315 -0.0041">
+                                <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                                <joint name="gripper__left_coupler_joint" class="gripper__coupler" />
+                                <geom class="gripper__visual" mesh="gripper__coupler" material="gripper__black" name="gripper__ars_material_geom_18" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <geom class="gripper__collision" mesh="gripper__coupler" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_19" />
+                              </body>
+                            </body>
+                            <body gravcomp="1.0" name="gripper__left_spring_link" pos="0 -0.0132 0.0609" quat="0 0 0 1">
+                              <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                              <joint name="gripper__left_spring_link_joint" class="gripper__spring_link" />
+                              <geom class="gripper__visual" mesh="gripper__spring_link" material="gripper__black" name="gripper__ars_material_geom_20" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <geom class="gripper__collision" mesh="gripper__spring_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_21" />
+                              <body gravcomp="1.0" name="gripper__left_follower" pos="0 0.055 0.0375">
+                                <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                                <joint name="gripper__left_follower_joint" class="gripper__follower" />
+                                <geom class="gripper__visual" mesh="gripper__follower" material="gripper__black" name="gripper__ars_material_geom_22" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <geom class="gripper__collision" mesh="gripper__follower" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_23" />
+                                <body gravcomp="1.0" name="gripper__left_pad" pos="0 -0.0189 0.01352">
+                                  <geom class="gripper__pad_box1" name="gripper__left_pad1" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001 0.5 2" />
+                                  <geom class="gripper__pad_box2" name="gripper__left_pad2" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001 0.5 2" />
+                                  <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="1 0 0 1" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                                  <geom class="gripper__visual" mesh="gripper__pad" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_26" />
+                                  <body gravcomp="1.0" name="gripper__left_silicone_pad">
+                                    <geom class="gripper__visual" mesh="gripper__silicone_pad" material="gripper__black" name="gripper__ars_material_geom_27" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                  </body>
+                                  <site name="gripper__ars_gripper_left_tip" pos="-0.0005 -0.0066 0.020493" quat="0.506322 0.491855 -0.493547 0.508063" size="0.001" group="4" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <site name="assembly_tcp" pos="0 0 0.13447000000000001" size="0.003" group="4" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position class="large_actuator" name="joint_1" joint="joint_1" forcerange="-39 39" />
+    <position class="large_actuator" name="joint_2" joint="joint_2" ctrlrange="-2.2497294058206907 2.2497294058206907" forcerange="-39 39" />
+    <position class="large_actuator" name="joint_3" joint="joint_3" forcerange="-39 39" />
+    <position class="large_actuator" name="joint_4" joint="joint_4" ctrlrange="-2.5795966344476193 2.5795966344476193" forcerange="-39 39" />
+    <position class="small_actuator" name="joint_5" joint="joint_5" forcerange="-9 9" />
+    <position class="small_actuator" name="joint_6" joint="joint_6" ctrlrange="-2.0996310901491784 2.0996310901491784" forcerange="-9 9" />
+    <position class="small_actuator" name="joint_7" joint="joint_7" forcerange="-9 9" />
+    <general name="gripper__fingers_actuator" class="gripper__2f85" tendon="gripper__split" ctrlrange="0 255" ctrllimited="true" forcelimited="true" actlimited="false" forcerange="-9.1758128477643375 9.1758128477643375" dyntype="filterexact" dynprm="0.14999999999999999 0 0 0 0 0 0 0 0 0" gainprm="0.47519926606966406 0 0 0 0 0 0 0 0 0" biasprm="0 -140 -7 0 0 0 0 0 0 0" gaintype="fixed" biastype="affine" gear="1 0 0 0 0 0" actrange="0 0" lengthrange="0 0" />
+  </actuator>
+  <contact>
+    <exclude body1="base_link" body2="shoulder_link" />
+    <exclude body1="gripper__base" body2="gripper__left_driver" />
+    <exclude body1="gripper__base" body2="gripper__right_driver" />
+    <exclude body1="gripper__base" body2="gripper__left_spring_link" />
+    <exclude body1="gripper__base" body2="gripper__right_spring_link" />
+    <exclude body1="gripper__right_coupler" body2="gripper__right_follower" />
+    <exclude body1="gripper__left_coupler" body2="gripper__left_follower" />
+  </contact>
+  <equality>
+    <connect anchor="0 0 0" body1="gripper__right_follower" body2="gripper__right_coupler" solimp=".99 .999 .0001" solref="0.005 1" />
+    <connect anchor="0 0 0" body1="gripper__left_follower" body2="gripper__left_coupler" solimp=".99 .999 .0001" solref="0.005 1" />
+    <joint joint1="gripper__right_driver_joint" joint2="gripper__left_driver_joint" polycoef="0 1 0 0 0" solimp=".99 .999 .0001" solref="0.005 1" />
+  </equality>
+  <tendon>
+    <fixed name="gripper__split">
+      <joint joint="gripper__right_driver_joint" coef="0.5" />
+      <joint joint="gripper__left_driver_joint" coef="0.5" />
+    </fixed>
+  </tendon>
+  <keyframe>
+    <key name="assembly_home" qpos="0 0.26179939000000002 3.1415926500000002 -2.2689280300000001 0 0.95993108999999999 1.5707963300000001 0 0 0 0 0 0 0 0" qvel="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0.26179939000000002 3.1415926500000002 -2.2689280300000001 0 0.95993108999999999 1.5707963300000001 0" />
+  </keyframe>
+</mujoco>

@@ -1,0 +1,64 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/sensors/hikrobot-mv-cs050-10uc",
+  "roles": [
+    "camera",
+    "sensor"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.sensor_mount",
+      "standard": {
+        "value": null,
+        "source": "https://cdn.shopify.com/s/files/1/1018/5434/7546/files/MV-CS050-10UMUC_USB3.0_Area_Scan_Camera_datasheet_20250826.pdf?v=1792619474",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root = bottom face centre (ars.world.robots.parts.sensors.procedural)",
+        "level": "designed"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.08,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "hikrobot",
+    "ars:class": {
+      "value": "sensor.camera.rgb.pinhole",
+      "source": "https://www2.baslerweb.cn/media/downloads/documents/accessories_datasheets/lenses/Computar_Lens_M1214-MP2_F1.4_f12mm_data_sheet.pdf (basis: Rectilinear estimate at infinity: 2 * atan((2448 * 3.45 / 1000) / (2 * 12)) * 180 / pi. Uses full declared horizontal resolution. Distortion and focus breathing excluded.)",
+      "level": "inferred"
+    },
+    "ars:product": {
+      "value": "hikrobot.cs.mv_cs050_10uc",
+      "source": "https://cdn.shopify.com/s/files/1/1018/5434/7546/files/MV-CS050-10UMUC_USB3.0_Area_Scan_Camera_datasheet_20250826.pdf?v=1792619474 (basis: width, height, depth)",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "sensor part: bind with ars_robot_bind_sensor",
+    "procedural geometry: parameters in procedural.json"
+  ]
+}

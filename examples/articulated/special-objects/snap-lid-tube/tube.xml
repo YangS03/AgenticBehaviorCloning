@@ -1,0 +1,19 @@
+<mujoco model="tube">
+  <!-- 1.5 ml microcentrifuge tube at real size (10 mm body, 40 mm tall) held 7 cm above the table by a clamp stand. The lid sits on a springy
+       living hinge that opens it to about 60 degrees; behavior.json's snap weld holds it shut until the tab is pushed. -->
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="tube">
+      <geom name="clamp" type="box" pos="0 -0.025 0.02" size="0.004 0.02 0.006" rgba="0.2 0.35 0.7 1"/>
+      <geom name="post" type="box" pos="0 -0.049 -0.023" size="0.004 0.004 0.049" rgba="0.2 0.35 0.7 1"/>
+      <geom name="foot" type="box" pos="0 -0.049 -0.068" size="0.02 0.02 0.002" rgba="0.2 0.35 0.7 1"/>
+      <geom name="body" type="cylinder" pos="0 0 0.022" size="0.0055 0.018" rgba="0.92 0.92 0.95 1"/>
+      <geom name="tip" type="sphere" pos="0 0 0.004" size="0.004" rgba="0.92 0.92 0.95 1"/>
+    </body>
+    <body name="lid" pos="0 -0.006 0.0402">
+      <joint name="hinge" type="hinge" axis="1 0 0" range="0 1.6" stiffness="0.0002" springref="1.05" damping="0.000005" armature="1e-7"/>
+      <geom name="cap" type="cylinder" pos="0 0.006 0.001" size="0.0058 0.001" mass="0.0003" rgba="0.95 0.95 0.97 1"/>
+      <geom name="tab" type="box" pos="0 0.0155 0.0012" size="0.003 0.0045 0.0006" mass="0.00005" rgba="0.95 0.95 0.97 1"/>
+    </body>
+  </worldbody>
+</mujoco>

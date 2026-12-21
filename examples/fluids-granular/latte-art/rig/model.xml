@@ -1,0 +1,68 @@
+<mujoco model="latte_barista">
+  <compiler angle="radian" fusestatic="false" meshdir="meshes"/>
+  <option gravity="0 0 -9.81"/>
+  <default>
+    <geom density="950"/>
+  </default>
+  <asset>
+    <mesh name="cup_mesh" file="cup_visual.obj"/>
+    <mesh name="saucer_mesh" file="saucer_visual.obj"/>
+    <mesh name="pitcher_mesh" file="pitcher_visual.obj"/>
+    <mesh name="pitcher_col_mesh" file="pitcher_col.obj"/>
+    <mesh name="counter_mesh" file="counter_visual.obj"/>
+    <mesh name="backdrop_mesh" file="backdrop_visual.obj"/>
+    <material name="porcelain" rgba="0.93 0.91 0.87 1"/>
+    <material name="steel" rgba="0.78 0.80 0.82 1"/>
+    <material name="wood_bar" rgba="0.34 0.22 0.14 1"/>
+    <material name="cafe_tile" rgba="0.88 0.85 0.79 1"/>
+  </asset>
+  <worldbody>
+    <body name="counter" pos="0 0 0">
+      <geom name="counter_vis" type="mesh" mesh="counter_mesh" material="wood_bar" contype="0" conaffinity="0"/>
+      <geom name="backdrop_vis" type="mesh" mesh="backdrop_mesh" material="cafe_tile" contype="0" conaffinity="0"/>
+      <geom name="saucer_vis" type="mesh" mesh="saucer_mesh" material="porcelain" contype="0" conaffinity="0"/>
+      <geom name="counter_col" type="box" pos="0 0.04 -0.027" size="0.45 0.325 0.02" group="3" rgba="0 0 0 0"/>
+    </body>
+    <body name="cup" pos="0 0 0.0045">
+      <geom name="cup_vis" type="mesh" mesh="cup_mesh" material="porcelain" contype="0" conaffinity="0"/>
+      <geom name="cup_col_floor" type="cylinder" pos="0 0 -0.00100" size="0.04000 0.00550" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w00" type="box" pos="0.04433 0.00000 0.02875" quat="0.994029 0.000000 0.109117 0.000000" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w01" type="box" pos="0.03839 0.02217 0.02875" quat="0.960158 -0.028241 0.105399 0.257274" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w02" type="box" pos="0.02217 0.03839 0.02875" quat="0.860854 -0.054558 0.094498 0.497014" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w03" type="box" pos="0.00000 0.04433 0.02875" quat="0.702885 -0.077157 0.077157 0.702885" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w04" type="box" pos="-0.02217 0.03839 0.02875" quat="0.497014 -0.094498 0.054558 0.860854" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w05" type="box" pos="-0.03839 0.02217 0.02875" quat="0.257274 -0.105399 0.028241 0.960158" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w06" type="box" pos="-0.04433 0.00000 0.02875" quat="0.000000 -0.109117 0.000000 0.994029" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w07" type="box" pos="-0.03839 -0.02217 0.02875" quat="-0.257274 -0.105399 -0.028241 0.960158" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w08" type="box" pos="-0.02217 -0.03839 0.02875" quat="-0.497014 -0.094498 -0.054558 0.860854" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w09" type="box" pos="-0.00000 -0.04433 0.02875" quat="-0.702885 -0.077157 -0.077157 0.702885" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w10" type="box" pos="0.02217 -0.03839 0.02875" quat="-0.860854 -0.054558 -0.094498 0.497014" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+      <geom name="cup_col_w11" type="box" pos="0.03839 -0.02217 0.02875" quat="-0.960158 -0.028241 -0.105399 0.257274" size="0.00550 0.01550 0.02635" group="3" rgba="0 0 0 0"/>
+    </body>
+    <body name="carrier_x" pos="-0.060 0 0.125">
+      <inertial pos="0 0 0" mass="0.05" diaginertia="1e-4 1e-4 1e-4"/>
+      <joint name="slide_x" type="slide" axis="1 0 0" damping="1.5"/>
+      <body name="carrier_y" pos="0 0 0">
+        <inertial pos="0 0 0" mass="0.05" diaginertia="1e-4 1e-4 1e-4"/>
+        <joint name="slide_y" type="slide" axis="0 1 0" damping="1.5"/>
+        <body name="carrier_z" pos="0 0 0">
+          <inertial pos="0 0 0" mass="0.05" diaginertia="1e-4 1e-4 1e-4"/>
+          <joint name="slide_z" type="slide" axis="0 0 1" damping="1.5"/>
+          <body name="pitcher" pos="0 0 0">
+            <inertial pos="0.002 0 0.048" mass="0.22" diaginertia="2.8e-4 2.8e-4 2.2e-4"/>
+            <joint name="pitch_y" type="hinge" pos="0.047 0 0.099" axis="0 1 0" damping="0.4"/>
+            <geom name="pitcher_vis" type="mesh" mesh="pitcher_mesh" material="steel" contype="0" conaffinity="0"/>
+            <geom name="pitcher_col" type="mesh" mesh="pitcher_col_mesh" group="3" rgba="0 0 0 0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="move_x" joint="slide_x" kp="600" kv="45" ctrlrange="-0.15 0.20"/>
+    <position name="move_y" joint="slide_y" kp="600" kv="45" ctrlrange="-0.15 0.15"/>
+    <position name="move_z" joint="slide_z" kp="800" kv="55" ctrlrange="-0.22 0.25"/>
+    <position name="tilt" joint="pitch_y" kp="40" kv="3.5" ctrlrange="-0.2 1.98"/>
+  </actuator>
+  <keyframe><key name="home" qpos="0 0 0 0"/></keyframe>
+</mujoco>

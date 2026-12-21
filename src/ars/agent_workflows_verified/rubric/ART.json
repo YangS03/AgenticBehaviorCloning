@@ -1,0 +1,366 @@
+{
+ "area": "ART",
+ "title": "Articulation",
+ "items": [
+  {
+   "id": "ART-01",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [],
+   "checker": "checks.mj:run",
+   "text": "Every part the sidecar `openings` lists as observed moving has a hinge or slide joint; every part the sidecar `parts` tags `fixed` has no joint.",
+   "domain": "parts the sidecar `openings` lists and parts the sidecar `parts` tags fixed",
+   "measure": "static: joint lookup per part body in the object MJCF",
+   "threshold_source": "every listed opening part has a hinge or slide joint; every fixed-tagged part has none",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": null
+  },
+  {
+   "id": "ART-03a",
+   "level": "hint",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-03"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Every hinge axis lies within ART-03.axis_to_edge_max_m of a parallel edge of its moving part; on a part with a handle, the axis is farther from the handle box than from the opposite edge.",
+   "domain": "hinge joints of tagged parts",
+   "measure": "distance from the hinge axis to the nearest parallel edge of the moving part; for a part with a handle-role geom, axis distance to the handle box vs to the opposite edge",
+   "threshold_source": "ART-03.axis_to_edge_max_m 0.01 m (existing value, no recorded measurement)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:body,geom,joint;O:parts"
+  },
+  {
+   "id": "ART-04",
+   "level": "hint",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-04"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Every slide axis is within ART-04.angle_max_deg of the normal of its part front.",
+   "domain": "slide joints of parts with a front-role geom",
+   "measure": "angle between slide axis and the front face normal",
+   "threshold_source": "ART-04.angle_max_deg 2° (existing value)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:body,geom,joint;O:parts"
+  },
+  {
+   "id": "ART-05a",
+   "level": "hint",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-05"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Every closed part front sits within ART-05.flush_max_m of flush with its opening, with a gap of at most ART-05.gap_max_m.",
+   "domain": "closed parts with front and carcass geoms",
+   "measure": "flush offset and gap of the closed front against the carcass opening",
+   "threshold_source": "ART-05.flush_max_m 0.01 m, gap_max_m 0.006 m (existing values)",
+   "impact": "appearance",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:body,geom,joint;O:parts"
+  },
+  {
+   "id": "ART-06",
+   "level": "warning",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-06"
+   ],
+   "checker": "checks.mj:run",
+   "text": "At ART-06.poses poses over its full range, a moving part penetrates other links of its object by at most ART-06.penetration_max_m.",
+   "domain": "hinge and slide joints, ART-06.poses poses over the full range",
+   "measure": "MuJoCo contact depth between the moving part and other links of the same object",
+   "threshold_source": "ART-06.penetration_max_m 0.001 m (1 mm, physics acceptance)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "S:objects;MJCF:body,geom,joint.range"
+  },
+  {
+   "id": "ART-07",
+   "level": "hint",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-07"
+   ],
+   "checker": "checks.mj:run",
+   "text": "At ART-07.poses poses over its full range, a moving part penetrates walls and other objects by at most ART-07.penetration_max_m.",
+   "domain": "hinge and slide joints, ART-07.poses poses over the full range",
+   "measure": "MuJoCo contact depth between the moving part and walls or other objects (scan vertices when present)",
+   "threshold_source": "ART-07.penetration_max_m 0.001 m",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "W:inputs.scan;S:objects;MJCF:geom,joint.range"
+  },
+  {
+   "id": "ART-08",
+   "level": "hint",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-08"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Every door hinge range is within ART-08.hinge_range_deg, and every drawer slide travel is within ART-08.slide_travel_frac of the part depth.",
+   "domain": "joints of parts whose sidecar role is door or drawer",
+   "measure": "hinge range in degrees; slide travel as a fraction of the part depth",
+   "threshold_source": "ART-08.hinge_range_deg [90,180], slide_travel_frac [0.6,0.9] (existing values)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:body,geom,joint.range;O:parts"
+  },
+  {
+   "id": "ART-08b",
+   "level": "warning",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-08"
+   ],
+   "checker": "checks.mj:run",
+   "text": "At maximum travel every slide part overlaps its carcass by at least ART-08.min_overlap_frac of its depth.",
+   "domain": "slide joints",
+   "measure": "overlap fraction of the slide part with its carcass at maximum travel",
+   "threshold_source": "ART-08.min_overlap_frac 0.1",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:body,geom,joint.range;O:parts"
+  },
+  {
+   "id": "ART-10a",
+   "level": "warning",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-10"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Over ART-10.rest_s at rest, every model joint without a declared spring drifts at most ART-10.slide_drift_max_m or ART-10.hinge_drift_max_deg.",
+   "domain": "joints without a declared spring, MuJoCo model",
+   "measure": "joint-coordinate drift over ART-10.rest_s at rest",
+   "threshold_source": "ART-10 slide_drift_max_m 0.001 m, hinge_drift_max_deg 0.5° over 2 s",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:joint,geom;thresholds.json:ART-10"
+  },
+  {
+   "id": "ART-10b",
+   "level": "warning",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-10"
+   ],
+   "checker": "checks.ars:run",
+   "text": "In ARS, started at its open limit with the object base fixed, every joint without a declared spring drifts at most ART-10.slide_drift_max_m or ART-10.hinge_drift_max_deg over ART-10.rest_s.",
+   "domain": "joints without a declared spring, ARS, started at the open limit with the base fixed",
+   "measure": "ARS joint-coordinate drift over ART-10.rest_s",
+   "threshold_source": "ART-10 slide_drift_max_m 0.001 m, hinge_drift_max_deg 0.5°",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "ARS initial/state.json:body_names,body_q",
+   "fix": "Rest drift is the change in the named hinge or slide coordinate over the rest time with the base fixed. Give a hinge or slide that should hold any position joint damping or frictionloss; check the open pose does not hit its own object. Joints with a declared spring or return are ART-10c (a reported number). `ars run failed:` without a scene error is infra: report it.",
+   "doc": "refs/scene.md#collision-joints-and-deformables"
+  },
+  {
+   "id": "ART-10c",
+   "level": "report",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-10"
+   ],
+   "checker": "checks.ars:run",
+   "text": "Joints with a declared spring or return (MJCF stiffness, behaviour drive or detent): their ARS rest drift from the open limit is reported.",
+   "domain": "joints with a declared spring or return",
+   "measure": "ARS rest drift from the open limit",
+   "threshold_source": "none (reported number)",
+   "impact": "physics",
+   "rework_cost": "record",
+   "evidence": "ARS initial/state.json:body_names,body_q"
+  },
+  {
+   "id": "ART-11",
+   "level": "hint",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [],
+   "checker": "checks.static:run",
+   "text": "Every hinge and slide joint has params keys `<joint>.pos`, `<joint>.axis` and `<joint>.range` with an evidence level; each inferred one names a cue.",
+   "domain": "every hinge and slide joint",
+   "measure": "presence of params keys <joint>.pos, .axis, .range with a level; inferred ones with a cue",
+   "threshold_source": "all three keys present (no number)",
+   "impact": "record",
+   "rework_cost": "record",
+   "evidence": "O:params;MJCF:joint.{pos,axis,range}",
+   "fix": "For every hinge and slide joint write the exact keys `<joint>.pos`, `<joint>.axis` and `<joint>.range` in evidence/<object>.json params (`ars_scene_write_evidence`, kind params), each with a level; an inferred one needs a `cue`. Wildcard keys do not count here.",
+   "doc": "refs/scene.md#object-sidecars"
+  },
+  {
+   "id": "ART-12",
+   "level": "hint",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [],
+   "checker": "checks.static:run",
+   "text": "Every hinge and slide joint sets damping and frictionloss explicitly, each tagged `prior` in params.",
+   "domain": "every hinge and slide joint",
+   "measure": "explicit damping and frictionloss attributes tagged prior in params",
+   "threshold_source": "attribute present and tagged (no number)",
+   "impact": "physics",
+   "rework_cost": "record",
+   "evidence": "MJCF:joint.{damping,frictionloss};O:params",
+   "fix": "Set `damping` and `frictionloss` explicitly on every hinge and slide joint (`ars_scene_set_params`) and tag the exact keys `<joint>.damping` and `<joint>.frictionloss` with level `prior` in evidence/<object>.json params. Wildcard keys do not count.",
+   "doc": "refs/scene.md#object-sidecars"
+  },
+  {
+   "id": "ART-13",
+   "level": "warning",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "observed_motion",
+   "task_relevant_only": true,
+   "thresholds": [
+    "SIL"
+   ],
+   "checker": "checks.video:run",
+   "text": "At every opening the sidecar `openings` records (the closed state included), the rendered part silhouette meets SIL.iou_min IoU with its keyframe mask.",
+   "domain": "every opening (closed state included) the sidecar `openings` records",
+   "measure": "silhouette IoU of the rendered part against the source keyframe mask",
+   "threshold_source": "SIL.iou_min (null, in unmeasured: reported, not judged, until measured)",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "O:openings;V:comparisons,cameras,indexes,frames"
+  },
+  {
+   "id": "ART-14",
+   "level": "warning",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "observed_motion",
+   "task_relevant_only": true,
+   "thresholds": [],
+   "checker": "checks.video:run",
+   "text": "Every opening the sidecar `openings` records lies within its joint range, and its recorded motion `kind` (rotate or translate) matches the joint type (hinge or slide).",
+   "domain": "every opening the sidecar `openings` records",
+   "measure": "opening value within the joint range; when the opening records `kind` (rotate|translate), it matches the joint type (hinge|slide)",
+   "threshold_source": "joint range from the MJCF (no separate number)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "O:openings;MJCF:joint.{type,limited,range};V:frames,indexes"
+  },
+  {
+   "id": "ART-15",
+   "level": "warning",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-15"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Under a ART-15.push_n push for ART-15.push_s, every driven slide (not declared back-drivable) moves at most ART-15.travel_max_m; back-drivable ones are n/a.",
+   "domain": "slides driven by a handwheel, crank or screw constraint",
+   "measure": "slide travel under ART-15.push_n for ART-15.push_s",
+   "threshold_source": "ART-15 push_n 20 N, push_s 1 s, travel_max_m 0.001 m",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "S:behavior.constraints;MJCF:joint.{type,axis,frictionloss};thresholds.json:ART-15"
+  },
+  {
+   "id": "ART-15b",
+   "level": "hint",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-15"
+   ],
+   "checker": "checks.mj:run",
+   "text": "A driver torque of ART-15.drive_torque_nm moves every driven slide at least ART-15.drive_travel_min_m.",
+   "domain": "slides driven by a handwheel, crank or screw constraint",
+   "measure": "slide travel under ART-15.drive_torque_nm on the driver",
+   "threshold_source": "ART-15 drive_torque_nm 1 N·m, drive_travel_min_m 0.002 m",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "S:behavior.constraints;MJCF:joint.frictionloss;thresholds.json:ART-15"
+  },
+  {
+   "id": "ART-16",
+   "level": "warning",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-16"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Every declared gear, detent, ratchet, lock and friction hold meets its declared behaviour under the ART-16 load tests, and is modelled by its mechanism, not a plain linear joint coupling.",
+   "domain": "declared gears, detents, ratchets, locks and friction holds",
+   "measure": "load tests per declared mechanism (ratio, hold, travel)",
+   "threshold_source": "ART-16 thresholds (existing values)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "S:behavior.{constraints,mechanisms};MJCF:joint.{type,range,frictionloss,stiffness};thresholds.json:ART-16"
+  },
+  {
+   "id": "ART-17",
+   "level": "report",
+   "unit": "per joint",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "ART-17"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Over its full range (one turn for an unlimited hinge), a moving part keeps at least ART-17.clearance_min_m from other objects; the closest pairs are reported.",
+   "domain": "hinge and slide joints, ART-17.poses poses over the full range (one turn for unlimited hinges)",
+   "measure": "kinematic minimum distance (mj_geomDistance) of the moving part to other objects",
+   "threshold_source": "ART-17.clearance_min_m 0.001 m (contact clearance limit)",
+   "impact": "physics",
+   "rework_cost": "record",
+   "evidence": "S:objects;MJCF:body,geom,joint.range",
+   "fix": "Reported: the listed pairs come closer than ART-17.clearance_min_m while the joint moves, kinematically with the object's other joints closed. A trial that drives this joint can jam there: touching faces that slide or turn against each other, or parts that overlap. Give the pairs real clearance, or decide that the contact is intended."
+  }
+ ]
+}

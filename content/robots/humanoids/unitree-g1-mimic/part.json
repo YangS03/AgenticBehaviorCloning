@@ -1,0 +1,58 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/humanoids/unitree-g1-mimic",
+  "roles": [
+    "whole_robot"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [],
+  "properties": {
+    "mass_kg": {
+      "value": 33.341142,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 29,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "left_leg",
+      "right_leg",
+      "waist",
+      "left_arm",
+      "right_arm"
+    ]
+  },
+  "tags": {
+    "ars:vendor": "unitree",
+    "ars:morphology": "humanoid-29dof",
+    "ars:base.type": "legged",
+    "ars:class": {
+      "value": "support.humanoid",
+      "source": "https://github.com/HybridRobotics/mjlab_research/tree/379c55e88b1dec73f93943e524a879b2ebbf45c5/src/mjlab/asset_zoo/robots/unitree_g1: the G1 as mjlab trains whole-body motion tracking on it",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "floating base",
+    "capsule collision",
+    "motion tracking"
+  ]
+}

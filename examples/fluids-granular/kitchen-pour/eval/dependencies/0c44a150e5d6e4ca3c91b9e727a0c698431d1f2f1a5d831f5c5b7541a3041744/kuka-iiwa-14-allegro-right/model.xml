@@ -1,0 +1,409 @@
+<mujoco model="iiwa14">
+  <compiler angle="radian" autolimits="true" />
+
+  <option integrator="implicitfast" cone="elliptic" impratio="10.0" solver="Newton" iterations="100" noslip_iterations="0" tolerance="1e-08" ls_tolerance="0.01" ls_iterations="50" timestep="0.005" />
+
+  <default>
+    <default class="iiwa">
+      <material specular="0.5" shininess="0.25" />
+      <joint axis="0 0 1" />
+      <general gaintype="fixed" biastype="affine" gainprm="2000" biasprm="0 -2000 -200" />
+      <default class="joint1">
+        <joint range="-2.96706 2.96706" />
+        <general ctrlrange="-2.96706 2.96706" />
+        <default class="joint2">
+          <joint range="-2.0944 2.0944" />
+          <general ctrlrange="-2.0944 2.0944" />
+        </default>
+      </default>
+      <default class="joint3">
+        <joint range="-3.05433 3.05433" />
+        <general ctrlrange="-3.05433 3.05433" />
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" material="gray" />
+      </default>
+      <default class="collision">
+        <geom group="3" />
+      </default>
+      <site size="0.001" rgba="1 0 0 1" group="4" />
+    </default>
+  <default class="hand__main">
+    <default class="hand__allegro_right">
+      <joint axis="0 1 0" damping="0.1" armature="0.001" />
+      <position kp="1" forcerange="-0.7 0.7" />
+      <geom density="800" />
+      <default class="hand__visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" material="hand__black" />
+        <default class="hand__palm_visual">
+          <geom mesh="hand__base_link" />
+        </default>
+        <default class="hand__base_visual">
+          <geom mesh="hand__link_0.0" />
+        </default>
+        <default class="hand__proximal_visual">
+          <geom mesh="hand__link_1.0" />
+        </default>
+        <default class="hand__medial_visual">
+          <geom mesh="hand__link_2.0" />
+        </default>
+        <default class="hand__distal_visual">
+          <geom mesh="hand__link_3.0" />
+        </default>
+        <default class="hand__fingertip_visual">
+          <geom pos="0 0 0.0267" material="hand__white" mesh="hand__link_3.0_tip" />
+        </default>
+        <default class="hand__thumbtip_visual">
+          <geom pos="0 0 0.0423" material="hand__white" mesh="hand__link_15.0_tip" />
+        </default>
+      </default>
+      <default class="hand__collision">
+        <geom group="3" type="box" mass="0" condim="4" solref="0.008 1" friction="1.0 0.01 0.001" />
+        <default class="hand__palm_collision">
+          <geom size="0.0204 0.0565 0.0475" pos="-0.0093 0 -0.0475" />
+        </default>
+        <default class="hand__base_collision">
+          <geom size="0.0098 0.01375 0.0082" pos="0 0 0.0082" />
+          <default class="hand__thumb_base_collision">
+            <geom size="0.0179 0.017 0.02275" pos="-0.0179 0.009 0.0145" />
+          </default>
+        </default>
+        <default class="hand__proximal_collision">
+          <geom size="0.0098 0.01375 0.027" pos="0 0 0.027" />
+          <default class="hand__thumb_proximal_collision">
+            <geom size="0.0098 0.01375 0.00885" pos="0 0 0.00885" />
+          </default>
+        </default>
+        <default class="hand__medial_collision">
+          <geom size="0.0098 0.01375 0.0192" pos="0 0 0.0192" />
+          <default class="hand__thumb_medial_collision">
+            <geom size="0.0098 0.01375 0.0257" pos="0 0 0.0257" />
+          </default>
+        </default>
+        <default class="hand__distal_collision">
+          <geom size="0.0098 0.01375 0.008" pos="0 0 0.008" />
+          <default class="hand__thumb_distal_collision">
+            <geom size="0.0098 0.01375 0.0157" pos="0 0 0.0157" />
+          </default>
+        </default>
+        <default class="hand__fingertip_collision">
+          <geom type="capsule" size="0.012 0.01" pos="0 0 0.019" />
+          <default class="hand__thumbtip_collision">
+            <geom type="capsule" size="0.012 0.008" pos="0 0 0.035" />
+          </default>
+        </default>
+      </default>
+      <default class="hand__base">
+        <joint axis="0 0 1" range="-0.47 0.47" />
+        <position ctrlrange="-0.47 0.47" />
+      </default>
+      <default class="hand__proximal">
+        <joint range="-0.196 1.61" />
+        <position ctrlrange="-0.196 1.61" />
+      </default>
+      <default class="hand__medial">
+        <joint range="-0.174 1.709" />
+        <position ctrlrange="-0.174 1.709" />
+      </default>
+      <default class="hand__distal">
+        <joint range="-0.227 1.618" />
+        <position ctrlrange="-0.227 1.618" />
+      </default>
+      <default class="hand__thumb_base">
+        <joint axis="-1 0 0" range="0.263 1.396" />
+        <position ctrlrange="0.263 1.396" />
+      </default>
+      <default class="hand__thumb_proximal">
+        <joint axis="0 0 1" range="-0.105 1.163" />
+        <position ctrlrange="-0.105 1.163" />
+      </default>
+      <default class="hand__thumb_medial">
+        <joint range="-0.189 1.644" />
+        <position ctrlrange="-0.189 1.644" />
+      </default>
+      <default class="hand__thumb_distal">
+        <joint range="-0.162 1.719" />
+        <position ctrlrange="-0.162 1.719" />
+      </default>
+    </default>
+  </default>
+  </default>
+
+  <asset>
+    <material class="iiwa" name="gray" rgba="0.4 0.4 0.4 1" />
+    <material class="iiwa" name="light_gray" rgba="0.6 0.6 0.6 1" />
+    <material class="iiwa" name="black" rgba="0 0 0 1" />
+    <material class="iiwa" name="orange" rgba="1 0.423529 0.0392157 1" />
+
+    <mesh file="sealed-assets/link_0.obj" name="link_0" />
+    <mesh file="sealed-assets/link_1.obj" name="link_1" />
+    <mesh file="sealed-assets/link_2_orange.obj" name="link_2_orange" />
+    <mesh file="sealed-assets/link_2_grey.obj" name="link_2_grey" />
+    <mesh file="sealed-assets/link_3.obj" name="link_3" />
+    <mesh file="sealed-assets/band.obj" name="band" />
+    <mesh file="sealed-assets/kuka.obj" name="kuka" />
+    <mesh file="sealed-assets/link_4_orange.obj" name="link_4_orange" />
+    <mesh file="sealed-assets/link_4_grey.obj" name="link_4_grey" />
+    <mesh file="sealed-assets/link_5.obj" name="link_5" />
+    <mesh file="sealed-assets/link_6_orange.obj" name="link_6_orange" />
+    <mesh file="sealed-assets/link_6_grey.obj" name="link_6_grey" />
+    <mesh file="sealed-assets/link_7.obj" name="link_7" />
+  <material name="hand__black" rgba="0.2 0.2 0.2 1" />
+    <material name="hand__white" rgba="0.9 0.9 0.9 1" />
+    <mesh file="sealed-assets/base_link.stl" name="hand__base_link" />
+    <mesh file="sealed-assets/link_0.0.stl" name="hand__link_0.0" />
+    <mesh file="sealed-assets/link_1.0.stl" name="hand__link_1.0" />
+    <mesh file="sealed-assets/link_2.0.stl" name="hand__link_2.0" />
+    <mesh file="sealed-assets/link_3.0.stl" name="hand__link_3.0" />
+    <mesh file="sealed-assets/link_3.0_tip.stl" name="hand__link_3.0_tip" />
+    <mesh file="sealed-assets/link_12.0_right.stl" name="hand__link_12.0_right" />
+    <mesh file="sealed-assets/link_13.0.stl" name="hand__link_13.0" />
+    <mesh file="sealed-assets/link_14.0.stl" name="hand__link_14.0" />
+    <mesh file="sealed-assets/link_15.0.stl" name="hand__link_15.0" />
+    <mesh file="sealed-assets/link_15.0_tip.stl" name="hand__link_15.0_tip" />
+  </asset>
+
+  <worldbody>
+    <body name="base" childclass="iiwa">
+      <inertial mass="5" pos="-0.1 0 0.07" diaginertia="0.05 0.06 0.03" />
+      <geom class="visual" mesh="link_0" name="ars_material_geom_0" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom class="collision" size="0.12" pos="0 0 0.03" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom class="collision" size="0.08" pos="-0.08 0 0.103" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom class="collision" size="0.08" pos="-0.08 0 0.04" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom class="collision" size="0.1" pos="0 0 0.14" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <body name="link1" pos="0 0 0.1575">
+        <inertial mass="5.76" pos="0 -0.03 0.12" diaginertia="0.0333 0.033 0.0123" />
+        <joint name="joint1" class="joint1" armature="3.3817599999999999" />
+        <geom class="visual" mesh="link_1" name="ars_material_geom_5" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="collision" size="0.08" pos="0 0 -0.0005" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="collision" size="0.075" pos="0.01 -0.025 0.0425" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="collision" size="0.075" pos="-0.01 -0.025 0.0425" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="collision" size="0.07" pos="0.01 -0.045 0.1025" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="collision" size="0.07" pos="-0.01 -0.045 0.1025" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="link2" pos="0 0 0.2025" quat="0 0 1 1">
+          <inertial mass="6.35" pos="0.0003 0.059 0.042" diaginertia="0.0305 0.0304 0.011" quat="0 0 1 1" />
+          <joint name="joint2" class="joint2" armature="3.3817599999999999" />
+          <geom class="visual" material="orange" mesh="link_2_orange" name="ars_material_geom_11" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="visual" mesh="link_2_grey" name="ars_material_geom_12" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.095" pos="0 0 -0.01" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.09" pos="0 0 0.045" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.07" pos="-0.01 0.04 0.054" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.065" pos="-0.01 0.09 0.04" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.065" pos="-0.01 0.13 0.02" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.07" pos="0.01 0.04 0.054" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.065" pos="0.01 0.09 0.04" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.065" pos="0.01 0.13 0.02" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.075" pos="0 0.18 0" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="link3" pos="0 0.2045 0" quat="0 0 1 1">
+            <inertial mass="3.5" pos="0 0.03 0.13" diaginertia="0.025 0.0238 0.0076" />
+            <joint name="joint3" class="joint1" armature="3.3817599999999999" />
+            <geom class="visual" mesh="link_3" name="ars_material_geom_22" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="visual" material="light_gray" mesh="band" name="ars_material_geom_23" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="visual" material="black" mesh="kuka" name="ars_material_geom_24" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.075" pos="0 0 0.0355" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.06" pos="0.01 0.023 0.0855" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.055" pos="0.01 0.048 0.1255" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.06" pos="0.01 0.056 0.1755" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.06" pos="-0.01 0.023 0.0855" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.055" pos="-0.01 0.048 0.1255" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.06" pos="-0.01 0.056 0.1755" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.075" pos="0 0.045 0.2155" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.075" pos="0 0 0.2155" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="link4" pos="0 0 0.2155" quat="1 1 0 0">
+              <inertial mass="3.5" pos="0 0.067 0.034" diaginertia="0.017 0.0164 0.006" quat="1 1 0 0" />
+              <joint name="joint4" class="joint2" armature="3.3817599999999999" />
+              <geom class="visual" material="orange" mesh="link_4_orange" name="ars_material_geom_34" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="visual" mesh="link_4_grey" name="ars_material_geom_35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="collision" size="0.078" pos="0 0.01 0.046" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="collision" size="0.06" pos="0.01 0.06 0.052" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="collision" size="0.065" pos="0.01 0.12 0.034" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="collision" size="0.06" pos="-0.01 0.06 0.052" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="collision" size="0.065" pos="-0.01 0.12 0.034" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="collision" size="0.075" pos="0 0.184 0" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <body name="link5" pos="0 0.1845 0" quat="0 0 1 1">
+                <inertial mass="3.5" pos="0.0001 0.021 0.076" diaginertia="0.01 0.0087 0.00449" />
+                <joint name="joint5" class="joint1" armature="1.321" />
+                <geom class="visual" mesh="link_5" name="ars_material_geom_42" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="visual" material="light_gray" mesh="band" name="ars_material_geom_43" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="visual" material="black" mesh="kuka" name="ars_material_geom_44" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.075" pos="0 0 0.0335" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.05" pos="-0.012 0.031 0.0755" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.05" pos="0.012 0.031 0.0755" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.04" pos="-0.012 0.06 0.1155" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.04" pos="0.012 0.06 0.1155" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.04" pos="-0.01 0.065 0.1655" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.04" pos="0.01 0.065 0.1655" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.035" pos="-0.012 0.065 0.1855" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.035" pos="0.012 0.065 0.1855" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <body name="link6" pos="0 0 0.2155" quat="1 1 0 0">
+                  <inertial mass="1.8" pos="0 0.0006 0.0004" diaginertia="0.0049 0.0047 0.0036" quat="1 1 0 0" />
+                  <joint name="joint6" class="joint2" armature="1.1622399999999999" />
+                  <geom class="visual" material="orange" mesh="link_6_orange" name="ars_material_geom_54" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom class="visual" mesh="link_6_grey" name="ars_material_geom_55" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom class="collision" size="0.055" pos="0 0 -0.059" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom class="collision" size="0.065" pos="0 -0.03 0.011" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom class="collision" size="0.08" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <body name="link7" pos="0 0.081 0" quat="0 0 1 1">
+                    <inertial mass="1.2" pos="0 0 0.02" diaginertia="0.001 0.001 0.001" />
+                    <joint name="joint7" class="joint3" armature="1.1622399999999999" />
+                    <geom class="visual" mesh="link_7" name="ars_material_geom_59" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <geom class="collision" size="0.06" pos="0 0 0.001" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <site pos="0 0 0.045" name="attachment_site" />
+                  <body name="assembly_flange" pos="0 0 0.044999999999999998" quat="1 0 0 0"><body name="assembly_adapter" pos="0.0092906217772763342 0.00041754878948306953 0.12300000000000005" quat="0.015877744216006701 -0.70692849513837763 -0.015877744216006701 -0.70692849513837763" childclass="main"><geom name="flange_plate" type="box" size="0.028000000000000001 0.028000000000000001 0.0050000000000000001" pos="-0.11800000000000008 -5.4210108624275222e-20 -0.0093000000000000062" mass="0.08467200000000003" rgba="0.62 0.64000000000000001 0.68000000000000005 1" quat="0.015877744216006701 0.70692849513837763 0.015877744216006701 0.70692849513837763" /><geom name="hub" type="box" size="0.025000000000000001 0.025000000000000001 0.0050000000000000001" pos="-0.10800000000000008 -5.4210108624275222e-20 -0.0093000000000000062" mass="0.0675" rgba="0.62 0.64000000000000001 0.68000000000000005 1" quat="0.015877744216006701 0.70692849513837763 0.015877744216006701 0.70692849513837763" /><geom name="hand_plate" type="box" size="0.025000000000000001 0.029999999999999999 0.0040000000000000001" pos="-0.099000000000000088 -5.4210108624275222e-20 -0.0093000000000000062" mass="0.0648" rgba="0.62 0.64000000000000001 0.68000000000000005 1" quat="0.015877744216006701 0.70692849513837763 0.015877744216006701 0.70692849513837763" /><body name="hand__palm" quat="0 1 0 1" childclass="hand__allegro_right">
+      <geom class="hand__palm_visual" mesh="hand__base_link" name="hand__ars_material_geom_0" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom class="hand__palm_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <body name="hand__ff_base" pos="0 0.0435 -0.001542" quat="0.999048 -0.0436194 0 0">
+        <joint name="hand__ffj0" class="hand__base" damping="0" />
+        <geom class="hand__base_visual" name="hand__ars_material_geom_2" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="hand__base_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="hand__ff_proximal" pos="0 0 0.0164">
+          <joint name="hand__ffj1" class="hand__proximal" damping="0" />
+          <geom class="hand__proximal_visual" name="hand__ars_material_geom_4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="hand__proximal_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="hand__ff_medial" pos="0 0 0.054">
+            <joint name="hand__ffj2" class="hand__medial" damping="0" />
+            <geom class="hand__medial_visual" name="hand__ars_material_geom_6" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="hand__medial_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="hand__ff_distal" pos="0 0 0.0384">
+              <joint name="hand__ffj3" class="hand__distal" damping="0" />
+              <geom class="hand__distal_visual" name="hand__ars_material_geom_8" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="hand__distal_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <body name="hand__ff_tip">
+                <geom class="hand__fingertip_visual" name="hand__ars_material_geom_10" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="hand__fingertip_collision" condim="6" priority="1" margin="0" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.002 0.5 2" friction="1 0.00333333333 0.0005" />
+                <site name="hand__index_tip" pos="-1.65744089e-14 2.7197671e-14 0.0387000004" size="0.004" group="4" rgba="1 0.5 0 0.5" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hand__mf_base" pos="0 0 0.0007">
+        <joint name="hand__mfj0" class="hand__base" damping="0" />
+        <geom class="hand__base_visual" name="hand__ars_material_geom_12" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="hand__base_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="hand__mf_proximal" pos="0 0 0.0164">
+          <joint name="hand__mfj1" class="hand__proximal" damping="0" />
+          <geom class="hand__proximal_visual" name="hand__ars_material_geom_14" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="hand__proximal_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="hand__mf_medial" pos="0 0 0.054">
+            <joint name="hand__mfj2" class="hand__medial" damping="0" />
+            <geom class="hand__medial_visual" name="hand__ars_material_geom_16" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="hand__medial_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="hand__mf_distal" pos="0 0 0.0384">
+              <joint name="hand__mfj3" class="hand__distal" damping="0" />
+              <geom class="hand__distal_visual" name="hand__ars_material_geom_18" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="hand__distal_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <body name="hand__mf_tip">
+                <geom class="hand__fingertip_visual" name="hand__ars_material_geom_20" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="hand__fingertip_collision" condim="6" priority="1" margin="0" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.002 0.5 2" friction="1 0.00333333333 0.0005" />
+                <site name="hand__middle_tip" pos="-1.65744089e-14 2.72016343e-14 0.0387000004" size="0.004" group="4" rgba="1 0.5 0 0.5" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hand__rf_base" pos="0 -0.0435 -0.001542" quat="0.999048 0.0436194 0 0">
+        <joint name="hand__rfj0" class="hand__base" damping="0" />
+        <geom class="hand__base_visual" name="hand__ars_material_geom_22" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="hand__base_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="hand__rf_proximal" pos="0 0 0.0164">
+          <joint name="hand__rfj1" class="hand__proximal" damping="0" />
+          <geom class="hand__proximal_visual" name="hand__ars_material_geom_24" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="hand__proximal_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="hand__rf_medial" pos="0 0 0.054">
+            <joint name="hand__rfj2" class="hand__medial" damping="0" />
+            <geom class="hand__medial_visual" name="hand__ars_material_geom_26" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="hand__medial_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="hand__rf_distal" pos="0 0 0.0384">
+              <joint name="hand__rfj3" class="hand__distal" damping="0" />
+              <geom class="hand__distal_visual" name="hand__ars_material_geom_28" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="hand__distal_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <body name="hand__rf_tip">
+                <geom class="hand__fingertip_visual" name="hand__ars_material_geom_30" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="hand__fingertip_collision" condim="6" priority="1" margin="0" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.002 0.5 2" friction="1 0.00333333333 0.0005" />
+                <site name="hand__ring_tip" pos="-1.65744089e-14 2.72026019e-14 0.0387000004" size="0.004" group="4" rgba="1 0.5 0 0.5" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hand__th_base" pos="-0.0182 0.019333 -0.045987" quat="0.477714 -0.521334 -0.521334 -0.477714">
+        <joint name="hand__thj0" class="hand__thumb_base" damping="0" />
+        <geom class="hand__visual" mesh="hand__link_12.0_right" name="hand__ars_material_geom_32" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="hand__thumb_base_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="hand__th_proximal" pos="-0.027 0.005 0.0399">
+          <joint name="hand__thj1" class="hand__thumb_proximal" damping="0" />
+          <geom class="hand__visual" mesh="hand__link_13.0" name="hand__ars_material_geom_34" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="hand__thumb_proximal_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="hand__th_medial" pos="0 0 0.0177">
+            <joint name="hand__thj2" class="hand__thumb_medial" damping="0" />
+            <geom class="hand__visual" mesh="hand__link_14.0" name="hand__ars_material_geom_36" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="hand__thumb_medial_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="hand__th_distal" pos="0 0 0.0514">
+              <joint name="hand__thj3" class="hand__thumb_distal" damping="0" />
+              <geom class="hand__visual" mesh="hand__link_15.0" name="hand__ars_material_geom_38" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="hand__thumb_distal_collision" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <body name="hand__th_tip">
+                <geom class="hand__thumbtip_visual" name="hand__ars_material_geom_40" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="hand__thumbtip_collision" condim="6" priority="1" margin="0" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.002 0.5 2" friction="1 0.00333333333 0.0005" />
+                <site name="hand__thumb_tip" pos="-3.63587627e-14 2.72055798e-14 0.0543000004" size="0.004" group="4" rgba="1 0.5 0 0.5" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <site name="hand__mount" pos="-0.0093 3.2090328e-20 -0.095" size="0.004" group="4" rgba="1 0.5 0 0.5" quat="0.999747865 0 0 -0.0224545212" />
+      <site name="hand__palm" pos="0.0111925998 -0.000712014602 -0.0478973333" size="0.004" group="4" rgba="1 0.5 0 0.5" quat="0.0158777442 0.706928495 -0.0158777442 0.706928495" />
+    </body>
+  </body></body></body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base" body2="link1" />
+    <exclude body1="base" body2="link2" />
+    <exclude body1="base" body2="link3" />
+    <exclude body1="link1" body2="link3" />
+    <exclude body1="link3" body2="link5" />
+    <exclude body1="link4" body2="link7" />
+    <exclude body1="link5" body2="link7" />
+  <exclude body1="hand__palm" body2="hand__ff_base" />
+    <exclude body1="hand__palm" body2="hand__mf_base" />
+    <exclude body1="hand__palm" body2="hand__rf_base" />
+    <exclude body1="hand__palm" body2="hand__th_base" />
+    <exclude body1="hand__palm" body2="hand__th_proximal" />
+  </contact>
+
+  <actuator>
+    <general name="actuator1" joint="joint1" class="joint1" forcerange="-320 320" />
+    <general name="actuator2" joint="joint2" class="joint2" forcerange="-320 320" />
+    <general name="actuator3" joint="joint3" class="joint1" forcerange="-176 176" />
+    <general name="actuator4" joint="joint4" class="joint2" forcerange="-176 176" />
+    <general name="actuator5" joint="joint5" class="joint1" forcerange="-110 110" />
+    <general name="actuator6" joint="joint6" class="joint2" forcerange="-40 40" />
+    <general name="actuator7" joint="joint7" class="joint3" forcerange="-40 40" />
+  <position name="hand__ffa0" joint="hand__ffj0" class="hand__base" kp="3.333333" kv="0.125" forcerange="-0.3125 0.3125" />
+    <position name="hand__ffa1" joint="hand__ffj1" class="hand__proximal" kp="3.333333" kv="0.166667" forcerange="-0.5625 0.5625" />
+    <position name="hand__ffa2" joint="hand__ffj2" class="hand__medial" kp="3.333333" kv="0.125" forcerange="-0.375 0.375" />
+    <position name="hand__ffa3" joint="hand__ffj3" class="hand__distal" kp="3.333333" kv="0.125" forcerange="-0.2375 0.2375" />
+    <position name="hand__mfa0" joint="hand__mfj0" class="hand__base" kp="3.333333" kv="0.125" forcerange="-0.3125 0.3125" />
+    <position name="hand__mfa1" joint="hand__mfj1" class="hand__proximal" kp="3.333333" kv="0.166667" forcerange="-0.5625 0.5625" />
+    <position name="hand__mfa2" joint="hand__mfj2" class="hand__medial" kp="3.333333" kv="0.125" forcerange="-0.375 0.375" />
+    <position name="hand__mfa3" joint="hand__mfj3" class="hand__distal" kp="3.333333" kv="0.125" forcerange="-0.2375 0.2375" />
+    <position name="hand__rfa0" joint="hand__rfj0" class="hand__base" kp="3.333333" kv="0.125" forcerange="-0.3125 0.3125" />
+    <position name="hand__rfa1" joint="hand__rfj1" class="hand__proximal" kp="3.333333" kv="0.166667" forcerange="-0.5625 0.5625" />
+    <position name="hand__rfa2" joint="hand__rfj2" class="hand__medial" kp="3.333333" kv="0.125" forcerange="-0.375 0.375" />
+    <position name="hand__rfa3" joint="hand__rfj3" class="hand__distal" kp="3.333333" kv="0.125" forcerange="-0.2375 0.2375" />
+    <position name="hand__tha0" joint="hand__thj0" class="hand__thumb_base" kp="3.333333" kv="0.25" forcerange="-0.4375 0.4375" />
+    <position name="hand__tha1" joint="hand__thj1" class="hand__thumb_proximal" kp="3.333333" kv="0.166667" forcerange="-0.3375 0.3375" />
+    <position name="hand__tha2" joint="hand__thj2" class="hand__thumb_medial" kp="3.333333" kv="0.166667" forcerange="-0.225 0.225" />
+    <position name="hand__tha3" joint="hand__thj3" class="hand__thumb_distal" kp="3.333333" kv="0.125" forcerange="-0.225 0.225" />
+  </actuator>
+
+  <keyframe><key name="assembly_home" qpos="0 0.78539800000000004 0 -1.5708 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.26300000000000001 0 0 0" qvel="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0.78539800000000004 0 -1.5708 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.26300000000000001 0 0 0" /></keyframe></mujoco>

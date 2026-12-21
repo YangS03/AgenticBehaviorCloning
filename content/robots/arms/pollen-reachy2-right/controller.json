@@ -1,0 +1,254 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Pollen Reachy 2, right arm",
+    "hardware": "2 x Orbita2D (shoulder, elbow), 1 x Orbita3D (wrist), gripper with XM430-W210",
+    "firmware": "not stated by the maker"
+  },
+  "sources": {
+    "actuators": {
+      "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/motors-actuators/",
+      "note": "torque, speed, gear and motor of Orbita2D and Orbita3D"
+    },
+    "grippers": {
+      "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/grippers/",
+      "note": "force and stroke"
+    },
+    "ec45": {
+      "url": "https://www.maxongroup.com/medias/sys_master/root/8882563055646/EN-21-297.pdf",
+      "note": "EC 45 flat 60 W: rotor inertia 135 g*cm^2"
+    },
+    "ecx22": {
+      "url": "https://www.maxongroup.com/maxon/view/product/motor/ecmotor/ECX/ECX22/ECXZ22L1VF35N1IL1D491A",
+      "note": "ECX SPEED 22 L: rotor inertia 3.89 g*cm^2; which ECX 22 L the wrist has is not stated"
+    },
+    "model": {
+      "url": "https://github.com/pollen-robotics/reachy2_mujoco",
+      "note": "MuJoCo model of the maker"
+    }
+  },
+  "groups": {
+    "orbita2d": [
+      "r_shoulder_pitch",
+      "r_shoulder_roll",
+      "r_elbow_yaw",
+      "r_elbow_pitch"
+    ],
+    "orbita3d": [
+      "r_wrist_roll",
+      "r_wrist_pitch",
+      "r_wrist_yaw"
+    ],
+    "finger": [
+      "r_hand_finger"
+    ]
+  },
+  "default_mode": {
+    "orbita2d": "position",
+    "orbita3d": "position",
+    "finger": "gripper position"
+  },
+  "recommended_mode": {
+    "name": {
+      "orbita2d": "position",
+      "orbita3d": "position",
+      "finger": "gripper position"
+    },
+    "reason": "the position control of the robot with the gains of the model of the maker"
+  },
+  "simulated_as": "MuJoCo position actuators with the stiffness of the maker's MuJoCo model, cut to the peak torque of the actuators; full gravity compensation. The maker does not publish the gains of the real arm.",
+  "modes": {
+    "position": {
+      "kind": "position_servo",
+      "law": "field-oriented motor control over EtherCAT with an outer position loop; its gains are not published",
+      "kp": {
+        "value": {
+          "orbita2d": 500,
+          "orbita3d": 500
+        },
+        "unit": "N*m/rad",
+        "source": "model",
+        "level": "estimated",
+        "range": [
+          50,
+          2000
+        ],
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "orbita2d": 20,
+          "orbita3d": 20
+        },
+        "unit": "N*m*s/rad",
+        "source": "model: 10 of its servo and 10 of its joint damping, which as friction would stop the arm at 1.6 rad/s",
+        "level": "estimated",
+        "range": [
+          2,
+          80
+        ],
+        "note": "arm only"
+      }
+    },
+    "gripper position": {
+      "kind": "position_servo",
+      "law": "position mode of a Dynamixel XM430-W210",
+      "stroke": {
+        "value": 0.1,
+        "unit": "m",
+        "source": "grippers",
+        "level": "datasheet"
+      }
+    }
+  },
+  "simulation": {
+    "kp": {
+      "value": {
+        "finger": 200
+      },
+      "unit": "N*m/rad",
+      "source": "model",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "kd": {
+      "value": {
+        "finger": 0
+      },
+      "unit": "N*m*s/rad",
+      "source": "model",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "torque": {
+      "value": {
+        "finger": 0.9968531873590393
+      },
+      "unit": "N*m",
+      "source": "pack model: force of the gripper at its finger joint",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "viscous_friction": {
+      "value": {
+        "orbita2d": 0,
+        "orbita3d": 0
+      },
+      "unit": "N*m*s/rad",
+      "source": "no source for more: kd holds the damping",
+      "level": "chosen",
+      "note": "arm only"
+    },
+    "joint_friction": {
+      "value": {
+        "orbita2d": 2,
+        "orbita3d": 2
+      },
+      "unit": "N*m",
+      "source": "model",
+      "level": "chosen",
+      "note": "arm only"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "orbita2d": 7.33,
+        "orbita3d": 7.33
+      },
+      "unit": "rad/s",
+      "source": "actuators",
+      "level": "datasheet",
+      "note": "70 rpm, arm only; nominal 50 rpm"
+    },
+    "torque": {
+      "value": {
+        "orbita2d": 16.5,
+        "orbita3d": 15
+      },
+      "unit": "N*m",
+      "source": "actuators",
+      "level": "datasheet",
+      "note": "peak torque, arm only; 15 N*m of the Orbita3D is stated for its yaw axis"
+    },
+    "torque_continuous": {
+      "value": {
+        "orbita2d": 12,
+        "orbita3d": 3
+      },
+      "unit": "N*m",
+      "source": "actuators",
+      "level": "datasheet",
+      "note": "arm only"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "not published; the pack compensates the full weight",
+      "unit": "",
+      "source": "model",
+      "level": "firmware"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": {
+        "orbita2d": "maxon EC 45 flat 60 W",
+        "orbita3d": "maxon ECX 22 L 40 W",
+        "finger": "Dynamixel XM430-W210"
+      },
+      "unit": "",
+      "source": "actuators",
+      "level": "datasheet"
+    },
+    "gear_ratio": {
+      "value": {
+        "orbita2d": 66.557,
+        "orbita3d": 149.24
+      },
+      "unit": "1",
+      "source": "actuators: 35.03 x 1.9 and 28 x 5.33",
+      "level": "datasheet",
+      "note": "arm only"
+    },
+    "supply_voltage": {
+      "value": 24,
+      "unit": "V",
+      "source": "actuators",
+      "level": "datasheet"
+    },
+    "rotor_inertia": {
+      "value": {
+        "orbita2d": 0.0598,
+        "orbita3d": 0.0087
+      },
+      "unit": "kg*m^2",
+      "source": "ec45 and ecx22: rotor inertia x gear ratio squared",
+      "level": "estimated",
+      "range": [
+        0.003,
+        0.12
+      ],
+      "note": "arm only; without the gears"
+    }
+  },
+  "not_modelled": [
+    "the limit of the continuous torque",
+    "the coupling of the two or three motors of an Orbita",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "position gains and gravity compensation of the arm",
+      "instead": "stiffness of the maker's MuJoCo model, full gravity compensation"
+    },
+    {
+      "what": "joint friction",
+      "instead": "2 N*m of the maker's MuJoCo model"
+    },
+    {
+      "what": "temperature thresholds",
+      "instead": "motor heat is not simulated"
+    }
+  ]
+}

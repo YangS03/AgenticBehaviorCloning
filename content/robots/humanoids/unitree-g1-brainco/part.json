@@ -1,0 +1,561 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/humanoids/unitree-g1-brainco",
+  "roles": [
+    "whole_robot",
+    "arm",
+    "hand"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 2.0,
+      "source": "Unitree G1 specifications: maximum load of arm about 2 kg: https://www.unitree.com/g1",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 33.80475472,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 51,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.8318822059276477,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "left_arm",
+      "left_hand",
+      "left_leg",
+      "right_arm",
+      "right_hand",
+      "right_leg",
+      "waist"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "unitree",
+    "ars:morphology": "humanoid-29dof",
+    "ars:base.type": "fixed",
+    "ars:gripper.type": "hand.dexterous",
+    "ars:finger_count": 5,
+    "ars:class": {
+      "value": "arm.bimanual",
+      "source": "content/robots/humanoids/unitree-g1-brainco/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "unitree.g1",
+      "source": "https://www.unitree.com/g1",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "fixed pelvis",
+    "BrainCo Revo hands"
+  ],
+  "actuator_limits": {
+    "left_hip_pitch_joint_motor": {
+      "joint": "left_hip_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 32.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 88.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_hip_roll_joint_motor": {
+      "joint": "left_hip_roll_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type (the hip roll motor is the knee motor)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 139.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_hip_yaw_joint_motor": {
+      "joint": "left_hip_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 32.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 88.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_knee_joint_motor": {
+      "joint": "left_knee_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type (the hip roll motor is the knee motor)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 139.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_hip_pitch_joint_motor": {
+      "joint": "right_hip_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 32.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 88.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_hip_roll_joint_motor": {
+      "joint": "right_hip_roll_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type (the hip roll motor is the knee motor)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 139.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_hip_yaw_joint_motor": {
+      "joint": "right_hip_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 32.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 88.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_knee_joint_motor": {
+      "joint": "right_knee_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type (the hip roll motor is the knee motor)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 139.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "waist_yaw_joint_motor": {
+      "joint": "waist_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 32.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 88.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "waist_roll_joint_motor": {
+      "joint": "waist_roll_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 30.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 35.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "waist_pitch_joint_motor": {
+      "joint": "waist_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 30.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 35.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_elbow_joint_motor": {
+      "joint": "left_elbow_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 37.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 25.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_wrist_roll_joint_motor": {
+      "joint": "left_wrist_roll_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 37.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 25.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_wrist_pitch_joint_motor": {
+      "joint": "left_wrist_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 22.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 5.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_wrist_yaw_joint_motor": {
+      "joint": "left_wrist_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 22.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 5.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_elbow_joint_motor": {
+      "joint": "right_elbow_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 37.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 25.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_wrist_roll_joint_motor": {
+      "joint": "right_wrist_roll_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 37.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 25.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_wrist_pitch_joint_motor": {
+      "joint": "right_wrist_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 22.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 5.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_wrist_yaw_joint_motor": {
+      "joint": "right_wrist_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 22.0,
+        "source": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf: joint limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 5.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_thumb_metacarpal_joint_motor": {
+      "joint": "left_thumb_metacarpal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.5307,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 145 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.38,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "left_thumb_proximal_joint_motor": {
+      "joint": "left_thumb_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.618,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 150 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.18,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "left_index_proximal_joint_motor": {
+      "joint": "left_index_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.2689,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 130 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.03,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "left_middle_proximal_joint_motor": {
+      "joint": "left_middle_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.2689,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 130 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.18,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "left_ring_proximal_joint_motor": {
+      "joint": "left_ring_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.2689,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 130 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.14,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "left_pinky_proximal_joint_motor": {
+      "joint": "left_pinky_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.2689,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 130 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.945,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "right_thumb_metacarpal_joint_motor": {
+      "joint": "right_thumb_metacarpal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.5307,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 145 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.38,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "right_thumb_proximal_joint_motor": {
+      "joint": "right_thumb_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.618,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 150 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.18,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "right_index_proximal_joint_motor": {
+      "joint": "right_index_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.2689,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 130 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.03,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "right_middle_proximal_joint_motor": {
+      "joint": "right_middle_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.2689,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 130 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.18,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "right_ring_proximal_joint_motor": {
+      "joint": "right_ring_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.2689,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 130 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.14,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "right_pinky_proximal_joint_motor": {
+      "joint": "right_pinky_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.2689,
+        "source": "https://github.com/BrainCoTech/brainco-hand-sdk/tree/c1fde3a: stark-sdk.h, default largest joint speeds, 130 deg/s (default of the vendor SDK)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.945,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    }
+  }
+}

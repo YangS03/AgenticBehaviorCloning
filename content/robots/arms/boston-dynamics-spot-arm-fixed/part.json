@@ -1,0 +1,87 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/boston-dynamics-spot-arm-fixed",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    },
+    "mass_kg": {
+      "value": 40.5,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 7,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.751571069057647,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "boston-dynamics",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.984,
+      "source": "Spot Arm datasheet (984 mm reach): https://bostondynamics.com/wp-content/uploads/2020/10/spot-arm.pdf",
+      "level": "datasheet"
+    },
+    "ars:gripper.type": "parallel",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/boston-dynamics-spot-arm-fixed/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "boston-dynamics.spot.arm",
+      "source": "https://bostondynamics.com/wp-content/uploads/2020/10/spot-arm.pdf",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper",
+    "fixed body"
+  ]
+}

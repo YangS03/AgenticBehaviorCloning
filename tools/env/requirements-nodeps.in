@@ -1,0 +1,16 @@
+# Packages pinned and installed WITHOUT their declared dependencies (provision_env.py lock adds them to
+# main.lock.txt with hashes but does not resolve their requirements).
+# superdex-physics declares imageio, polyscope, pycollada, pyre-extensions, scikit-image, tabulate and unrealcv
+# for its own tools; the ARS SuperDex backend imports none of them.
+superdex-physics==1.0.0
+# rsl-rl-lib 2.3.3 declares torchvision but imports none of it, including OnPolicyRunner, PPO and ActorCritic.
+# Resolve its used dependencies and the runner's undeclared tensorboard dependency in requirements.in.
+rsl-rl-lib==2.3.3
+# pyuipc (libuipc, the cloth_uipc Effect) declares numpy, matplotlib, polyscope<3 and huggingface_hub; `import uipc`
+# and the Effect need numpy only (polyscope/matplotlib are its GUI and plotting helpers, huggingface_hub its asset download).
+pyuipc==0.0.30
+# newton-neural (NeDO, vbd_backend "nedo"): the PR #8 commit, which has SolverNeDO (no release contains it yet; 0.1.0rc1
+# does not). A GitHub source archive pinned by its SHA-256, built by uv at install time. It declares torch>=2.11; ARS runs
+# it on the torch above through the shim in src/ars/world/physics/solvers/nedo.py. Its other dependencies (newton[sim],
+# warp-lang, numpy) are in the lock. Linux only: PR #8 predates newton-neural's cross-platform support.
+newton-neural @ https://github.com/newton-physics/newton-neural/archive/64911417bcb9b3fcd5105087c52ba47da4ac3733.tar.gz ; sys_platform == "linux"

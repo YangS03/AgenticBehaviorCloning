@@ -1,0 +1,189 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/enactic-openarm-v1-left",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 6.084182158044847,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 9,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.560571149746984,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "enactic",
+    "ars:morphology": "serial-7r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/arms/enactic-openarm-v1-left/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "enactic.openarm",
+      "source": "https://github.com/enactic/openarm_mujoco",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper",
+    "left arm of a pair"
+  ],
+  "actuator_limits": {
+    "left_joint1_ctrl": {
+      "joint": "openarm_left_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.755,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (no-load speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_joint2_ctrl": {
+      "joint": "openarm_left_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.755,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (no-load speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_joint3_ctrl": {
+      "joint": "openarm_left_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.445,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (no-load speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_joint4_ctrl": {
+      "joint": "openarm_left_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.445,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (no-load speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_joint5_ctrl": {
+      "joint": "openarm_left_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.944,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (no-load speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_joint6_ctrl": {
+      "joint": "openarm_left_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.944,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (no-load speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_joint7_ctrl": {
+      "joint": "openarm_left_joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.944,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (no-load speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

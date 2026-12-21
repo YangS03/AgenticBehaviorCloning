@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "franka-hand",
+  "source": "local_robot",
+  "entry": "franka-hand/model.xml",
+  "semantics": "semantics.json",
+  "semantics_sha256": "ce42f93ce0bdc121ac4ac777008a05f4fef06bdc5838b275cf30cebd5fe6351d",
+  "overrides": [
+    {
+      "kind": "actuator",
+      "name": "actuator8",
+      "field": "force_limited_grasp",
+      "value": {
+        "force_limit": 140,
+        "saturation_error": 0.00035,
+        "target_range": [
+          0,
+          0.04
+        ],
+        "damping": 400
+      },
+      "reason": "Franka Hand 70 N continuous per opposing contact. Each finger receives half the split tendon force. The servo saturates within 0.35 mm of tendon travel."
+    }
+  ]
+}

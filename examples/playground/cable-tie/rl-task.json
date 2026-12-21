@@ -1,0 +1,59 @@
+{
+ "schema": "ars.rl-task.v3",
+ "task": {
+  "definition": {
+   "schema": "ars.task.v1",
+   "name": "cable-tie-handheld-flex",
+   "scene": "examples/playground/cable-tie/scene.py",
+   "goal": {"kind": "object_state", "subject": "cable_tie.locked_released", "lower": 0.5, "upper": 1.5},
+   "max_steps": 155000,
+   "terminate_on_success": true,
+   "instructions": ["Hold the cable tie by the neck with the left gripper, thread the tail through the head with the right gripper and pull it tight (>= 5 teeth latched, holds 10 N), then open the right gripper and move it away"]
+  },
+  "horizon_steps": 155000,
+  "decimation": 50,
+  "action": {
+   "schema": "ars.agent-policy.v1",
+   "robot": "robot",
+   "action_space": "joint",
+   "joint": {"mode": "delta", "speed_fraction": 0.2, "max_delta_rad": 0.11}
+  },
+  "observation": {
+   "actor": {"tags": ["proprio"], "privileged": ["world"],
+             "fields": ["joints.q", "joints.qd", "tie.grasp_sites", "prev_action", "tie.state"]},
+   "critic": {"tags": ["proprio", "world"],
+              "fields": ["joints.q", "joints.qd", "tie.grasp_sites", "prev_action", "tie.state"]}
+  },
+  "reward": {
+   "kind": "terms",
+   "terms": {"success": 100.0, "progress": 1.0, "time": 0.01, "reach": 0.0, "action_rate": 0.0, "action_l2": 0.0,
+             "dist_to_goal": 0.0, "joint_vel": 0.0, "abnormal": 100.0},
+   "fault": "truncate"
+  }
+ },
+ "init_state": {"sampler": {"kind": "sgs"}},
+ "method": {
+  "kind": "ppo",
+  "budget": {"iterations": null, "gpu_hours": 12.0, "worlds": 1024},
+  "config": {
+   "policy": {"noise_std_type": "heteroscedastic", "init_noise_std": 0.2},
+   "algorithm": {"gamma": 0.9975, "learning_rate": 0.0003},
+   "save_interval": 50
+  }
+ },
+ "backend": {
+  "solver_iterations": 50,
+  "nconmax": 1024,
+  "njmax": 1200,
+  "check_every": 20,
+  "success_teeth": 5,
+  "success_more_teeth": false,
+  "success_force_n": 10.0,
+  "hold_s": 1.0,
+  "hold_ramp_s": 0.1,
+  "release_open": 0.25,
+  "release_clear_m": 0.015,
+  "advance_cap_m": 0.05,
+  "hold_worlds": null
+ }
+}

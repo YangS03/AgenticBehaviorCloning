@@ -1,0 +1,54 @@
+<mujoco model="robotnik-rb1-base">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="rb1_base_v3" file="rb1_base_v3.stl" />
+    <mesh name="rb1_front_cover_v3" file="rb1_front_cover_v3.stl" />
+    <mesh name="rb1_top_cover_v3" file="rb1_top_cover_v3.stl" />
+    <mesh name="rb1_base_v3_hull" file="rb1_base_v3_hull.stl" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <inertial mass="27.1" pos="0 0 0.1255" diaginertia="0.565714758333 0.565714758333 0.846875" />
+      <geom type="mesh" mesh="rb1_base_v3" pos="0 0 0.025" rgba=".35 .38 .40 1" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="rb1_front_cover_v3" pos="0.22 0 0.029" rgba=".25 .26 .27 1" contype="0" conaffinity="0" group="2" />
+      <geom type="mesh" mesh="rb1_top_cover_v3" pos="0 0 0.248" rgba=".45 .47 .49 1" contype="0" conaffinity="0" group="2" />
+      <body name="drive0" pos="0 0.218 0.0762">
+        <joint name="wheel0" axis="0 1 0" />
+        <inertial mass="1.0" pos="0 0 0" diaginertia="0.00150369333333 0.00290322 0.00150369333333" />
+        <geom type="cylinder" size="0.0762 0.0125" euler="1.570796327 0 0" rgba=".15 .15 .15 1" contype="0" conaffinity="0" />
+        <geom name="contact0" type="sphere" size="0.0762" friction=".7 .001 .0001" rgba="0 0 0 0" group="3" />
+      </body>
+      <body name="drive1" pos="0 -0.218 0.0762">
+        <joint name="wheel1" axis="0 1 0" />
+        <inertial mass="1.0" pos="0 0 0" diaginertia="0.00150369333333 0.00290322 0.00150369333333" />
+        <geom type="cylinder" size="0.0762 0.0125" euler="1.570796327 0 0" rgba=".15 .15 .15 1" contype="0" conaffinity="0" />
+        <geom name="contact1" type="sphere" size="0.0762" friction=".7 .001 .0001" rgba="0 0 0 0" group="3" />
+      </body>
+      <body name="omni2" pos="-0.195 0 0.051">
+        <inertial pos="0 0 0" mass=".3" diaginertia=".000224 .00039 .000224" />
+        <geom type="cylinder" size=".051 .015" euler="1.5707963 0 0" contype="0" conaffinity="0" rgba=".18 .18 .18 1" />
+        <geom name="contact2" type="sphere" size=".051" condim="1" priority="1" group="3" rgba="0 0 0 0" />
+      </body>
+      <body name="omni3" pos="0.132 0.1535 0.051">
+        <inertial pos="0 0 0" mass=".3" diaginertia=".000224 .00039 .000224" />
+        <geom type="cylinder" size=".051 .015" euler="1.5707963 0 0" contype="0" conaffinity="0" rgba=".18 .18 .18 1" />
+        <geom name="contact3" type="sphere" size=".051" condim="1" priority="1" group="3" rgba="0 0 0 0" />
+      </body>
+      <body name="omni4" pos="0.132 -0.1535 0.051">
+        <inertial pos="0 0 0" mass=".3" diaginertia=".000224 .00039 .000224" />
+        <geom type="cylinder" size=".051 .015" euler="1.5707963 0 0" contype="0" conaffinity="0" rgba=".18 .18 .18 1" />
+        <geom name="contact4" type="sphere" size=".051" condim="1" priority="1" group="3" rgba="0 0 0 0" />
+      </body>
+      <geom type="mesh" mesh="rb1_base_v3_hull" pos="0 0 0.025" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" mass="0" />
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="87.09660000000001" ctrlrange="-20.3412073491 20.3412073491" forcerange="-0.89416962077 0.89416962077" />
+    <velocity name="motor1" joint="wheel1" kv="87.09660000000001" ctrlrange="-20.3412073491 20.3412073491" forcerange="-0.89416962077 0.89416962077" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

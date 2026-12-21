@@ -1,0 +1,272 @@
+{
+  "camera_renderer": "nyx_fast",
+  "schema_version": 1,
+  "bodies": [],
+  "objects": [
+    {
+      "name": "desk",
+      "pack": "room/manifest.json",
+      "pack_sha256": "46766ff9aa3730ebc7dc95a4d2ebecfbd3ddfc152d71cfbfe4950cf5235f06c5",
+      "source_root": "room",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "pen",
+      "pack": "../../../soft-goods/pen-letter/packs/pen/manifest.json",
+      "pack_sha256": "4addea85dc89d6ed7ffaeb976b713101f63345250a927a44e4f1cf3d2b9fe6b4",
+      "source_root": "../../../soft-goods/pen-letter/packs/pen",
+      "position": [
+        0.355,
+        -0.095,
+        0.824
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "waste_bin",
+      "pack": "../../../soft-goods/pen-letter/packs/waste_bin/manifest.json",
+      "pack_sha256": "80ee38e75fb014face44f1f0082a5b7bc6ee19f27caa23456aeb586c20f2ac50",
+      "source_root": "../../../soft-goods/pen-letter/packs/waste_bin",
+      "position": [
+        0.26,
+        -0.32,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "socket",
+      "source_root": "lamp_socket",
+      "pack": "lamp_socket/manifest.json",
+      "pack_sha256": "0f781762d8567731404551f4eb361cf8a50ee868b8d92c9102a0a2edc76c7c97",
+      "position": [
+        -0.2048,
+        0.2393,
+        1.095
+      ],
+      "quaternion": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bulb",
+      "source_root": "light_bulb",
+      "pack": "light_bulb/manifest.json",
+      "pack_sha256": "83184f02b33aca02bf19cd332b9e1fa2a60ac1d656f49ec3d891c026ded7217e",
+      "position": [
+        -0.24,
+        0.12,
+        0.7635
+      ],
+      "quaternion": [
+        0.0,
+        0.7071067811865475,
+        0.0,
+        0.7071067811865476
+      ]
+    }
+  ],
+  "robots": [
+    {
+      "name": "left_arm",
+      "pack": "../wuji-mounted/manifest.json",
+      "source_root": "../wuji-mounted",
+      "position": [
+        -0.6,
+        -0.04,
+        0.66
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "speed_fraction": 1.0,
+      "sensors": [
+        {
+          "id": "d405",
+          "schema": "ars.sensor-binding.v1",
+          "pack": "../../../../content/robots/sensors/intel-realsense-d405/manifest.json",
+          "source_root": "../../../../content/robots/sensors/intel-realsense-d405",
+          "pack_sha256": "75f60c4ec0525dc6359ccad49b8069bb65248a7fd5e1957c0f98fdfd63895aa7",
+          "sensor_sha256": "b402ace45f63bad5fd02617500529664014b1da4705d47e14a6a6d1c2a4cd0c5",
+          "body": "hand__r_wrist",
+          "mode": "end_effector",
+          "position": [
+            -0.0016460583582761374,
+            0.09243344726768885,
+            0.04517478280428662
+          ],
+          "quaternion": [
+            0.7449435971963045,
+            -0.4985636026192037,
+            -0.296948846183036,
+            -0.32911206889166883
+          ],
+          "provenance": {
+            "source": "Centred on the palm side of the rigid Wuji flange at 17 mm surface clearance, looking along the palm.",
+            "level": "designed"
+          }
+        }
+      ]
+    }
+  ],
+  "solver": "mujoco",
+  "control_hz": 120,
+  "substeps": 4,
+  "solver_iterations": 100,
+  "ground_height": 0.0,
+  "lighting": {
+    "key_light": false,
+    "lights": [
+      {
+        "type": "point",
+        "position": [
+          -1.05,
+          0.25,
+          1.48
+        ],
+        "range": 6.5,
+        "color": [
+          0.9,
+          0.96,
+          1.0
+        ],
+        "intensity_cd": 28.0
+      },
+      {
+        "type": "point",
+        "position": [
+          0.24,
+          -0.5,
+          2.25
+        ],
+        "range": 7.0,
+        "color": [
+          1.0,
+          0.94,
+          0.86
+        ],
+        "intensity_cd": 24.0
+      },
+      {
+        "type": "point",
+        "position": [
+          0.18,
+          0.72,
+          1.55
+        ],
+        "range": 4.0,
+        "color": [
+          1.0,
+          0.9,
+          0.75
+        ],
+        "intensity_cd": 12.0
+      }
+    ],
+    "environment": {
+      "hdr": "../../../../content/environments/small_empty_room_1_2k.hdr",
+      "multiplier": 0.28,
+      "rotation_deg": 25.0
+    },
+    "view": {
+      "tone_mapper": "ACES_1_3",
+      "exposure_ev": -0.65
+    }
+  },
+  "camera_rig": {
+    "schema": "ars.camera-rig.v1",
+    "cameras": [
+      {
+        "id": "wide",
+        "model": "pinhole",
+        "width": 960,
+        "height": 720,
+        "intrinsics": {
+          "fx": 800,
+          "fy": 800,
+          "cx": 479.5,
+          "cy": 359.5
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            -0.30239313567633486,
+            0.5955298225761153,
+            0.78666
+          ],
+          "quaternion": [
+            0.04737955837107967,
+            -0.60007569918367,
+            0.7960613875409034,
+            -0.06285379832788822
+          ]
+        }
+      },
+      {
+        "id": "wrist",
+        "model": "pinhole",
+        "width": 848,
+        "height": 480,
+        "intrinsics": {
+          "fx": 446.80277311912806,
+          "fy": 432.97146126514167,
+          "cx": 423.5,
+          "cy": 239.5
+        },
+        "mount": {
+          "kind": "robot_site",
+          "instance": "left_arm",
+          "site": "d405__optical_depth",
+          "position": [
+            0,
+            0,
+            0.005
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "sensor": {
+          "pack": "content/robots/sensors/intel-realsense-d405",
+          "stream": "depth",
+          "mode": [
+            848,
+            480
+          ],
+          "level": "inferred"
+        },
+        "depth_model": "sensor"
+      }
+    ]
+  },
+  "behavior": "behavior.json"
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/ur7e",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "UR7e tool flange EN ISO 9409-1-50-4-M6: https://www.universal-robots.com/products/ur7e-920/",
+        "level": "datasheet"
+      },
+      "frame": {
+        "site": "attachment_site"
+      },
+      "provenance": {
+        "source": "content/robots/arms/ur7e model site attachment_site on the ROS-Industrial tool0 frame of the official description (flange face, +Z out)",
+        "level": "model"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 7.5,
+          "source": "UR7e product page: https://www.universal-robots.com/products/ur7e/",
+          "level": "datasheet"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 7.5,
+      "source": "UR7e product page (7.5 kg payload, 850 mm reach): https://www.universal-robots.com/products/ur7e/",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 21.7,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.201033907351873,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "universal-robots",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.85,
+      "source": "UR7e product page: https://www.universal-robots.com/products/ur7e/",
+      "level": "datasheet"
+    },
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/ur7e/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "universal-robots.e-series.ur7e",
+      "source": "https://www.universal-robots.com/products/ur7e/",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot",
+    "e-series"
+  ],
+  "actuator_limits": {
+    "shoulder_pan_joint_motor": {
+      "joint": "shoulder_pan_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur7e/ (UR7e datasheet, Axis movement) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "shoulder_lift_joint_motor": {
+      "joint": "shoulder_lift_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur7e/ (UR7e datasheet, Axis movement) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "elbow_joint_motor": {
+      "joint": "elbow_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur7e/ (UR7e datasheet, Axis movement) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_1_joint_motor": {
+      "joint": "wrist_1_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur7e/ (UR7e datasheet, Axis movement) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_2_joint_motor": {
+      "joint": "wrist_2_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur7e/ (UR7e datasheet, Axis movement) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_3_joint_motor": {
+      "joint": "wrist_3_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur7e/ (UR7e datasheet, Axis movement) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

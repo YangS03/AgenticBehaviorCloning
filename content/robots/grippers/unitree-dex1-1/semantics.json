@@ -1,0 +1,110 @@
+{
+  "home": "home",
+  "channels": {
+    "gripper": {
+      "actuators": [
+        "fingers_actuator"
+      ],
+      "meaning": "normalized opening: 0 closed, 1 open (90 mm); same as the Unitree Z1/G1 Dex1 dataset gripper channel"
+    }
+  },
+  "embedded_sensors": {
+    "dex1_camera": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "Camera",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "fov_deg": {
+            "value": [
+              118,
+              87,
+              140
+            ],
+            "source": "https://www.unitree.com/Dex1-1/",
+            "level": "datasheet"
+          },
+          "modes": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "fps": [
+                30,
+                60
+              ],
+              "source": "https://www.unitree.com/Dex1-1/",
+              "level": "datasheet"
+            },
+            {
+              "width": 640,
+              "height": 480,
+              "fps": [
+                30
+              ],
+              "level": "inferred",
+              "source": "https://github.com/unitreerobotics/unifolm-world-model-action/blob/main/unitree_deploy/docs/build_robot.md; https://www.unitree.com/Dex1-1/",
+              "formula": "VGA raster from the dual-Z1 Dex1 wrist configuration; assume centred 4:3 crop of 1080p followed by uniform scaling.",
+              "intrinsics": {
+                "fx": 256.367197451759,
+                "fy": 252.90723006743096,
+                "cx": 319.5,
+                "cy": 239.5
+              }
+            }
+          ],
+          "site": "dex1_camera__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.00243772,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.7071067811865475,
+                0.0,
+                0.7071067811865475,
+                0.0
+              ]
+            },
+            "level": "inferred",
+            "source": "Camera.STL concentric lens vertex at +X maximum, optical right along mesh +Z"
+          }
+        }
+      }
+    }
+  },
+  "gripper_tips": {
+    "gripper": {
+      "left_tip": {
+        "body": "Dex1_finger_link_2",
+        "position": [
+          0.053721,
+          0.024378,
+          0.01089
+        ],
+        "quaternion": [
+          0.707107,
+          -5.6e-05,
+          5.6e-05,
+          0.707107
+        ]
+      },
+      "right_tip": {
+        "body": "Dex1_finger_link_1",
+        "position": [
+          0.053876,
+          -0.024375,
+          -0.010852
+        ],
+        "quaternion": [
+          -0.707107,
+          -5.6e-05,
+          -5.6e-05,
+          0.707107
+        ]
+      }
+    }
+  }
+}

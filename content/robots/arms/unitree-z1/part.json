@@ -1,0 +1,196 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/unitree-z1",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "Unitree Z1: no tool flange pattern published (only the J6 end-plane coordinate): https://dev-z1.unitree.com/brief/parameter.html",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "link06"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 2.0,
+          "source": "Unitree Z1 specifications (2 kg rated): https://www.unitree.com/z1",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "Menagerie 6da8b971844845de6ab27315aacc3a3fea4ddb8e unitree_z1 link06 mesh distal face x=0.051 m along joint6 +X; faces.resolve derives the flange frame",
+        "level": "derived"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "Unitree Z1 SDK controller includes gravity compensation (arm holds pose in passive/joint modes): https://www.unitree.com/z1",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    },
+    "mass_kg": {
+      "value": 4.418719,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.7980286488664946,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "unitree",
+    "ars:morphology": "serial-6r",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/unitree-z1/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "unitree.z1",
+      "source": "https://www.unitree.com/z1",
+      "level": "datasheet"
+    }
+  },
+  "labels": [],
+  "actuator_limits": {
+    "motor1": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 33,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m) (one value stated, not per joint)",
+        "level": "datasheet"
+      }
+    },
+    "motor2": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 33,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m) (one value stated, not per joint)",
+        "level": "datasheet"
+      }
+    },
+    "motor3": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 33,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m) (one value stated, not per joint)",
+        "level": "datasheet"
+      }
+    },
+    "motor4": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 33,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m) (one value stated, not per joint)",
+        "level": "datasheet"
+      }
+    },
+    "motor5": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 33,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m) (one value stated, not per joint)",
+        "level": "datasheet"
+      }
+    },
+    "motor6": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 33,
+        "source": "https://www.unitree.com/z1 (Z1 specifications: J1-J6 max speed 180 deg/s; maximum torque 33 N*m) (one value stated, not per joint)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

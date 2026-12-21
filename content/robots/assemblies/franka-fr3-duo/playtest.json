@@ -1,0 +1,68 @@
+{
+  "rated_payload_kg": {
+    "value": 3.0,
+    "source": "Franka Research 3 datasheet: payload 3 kg (https://franka.de/franka-research-3)"
+  },
+  "grasp_objects": [
+    {
+      "shape": "cylinder",
+      "size_m": {
+        "value": [
+          0.033,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    },
+    {
+      "shape": "box",
+      "size_m": {
+        "value": [
+          0.066,
+          0.066,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    }
+  ],
+  "grasp_position_m": {
+    "value": [
+      0.512,
+      -0.217,
+      0.1
+    ],
+    "source": "Inferred test fixture: bounded IK on the compiled pack (default TCP from home, joint limits, 1 mm / 0.01 rad) reaches the grasp point, 0.12 m above it and 0.1 m above it; 0 deg tool tilt, 0.4 m in front of the arm base [0.121, -0.298, 0.286]; table top 0.0 m"
+  },
+  "grasp_quaternion_xyzw": {
+    "value": [
+      -0.405623,
+      0.91404,
+      0.0,
+      0.0
+    ],
+    "source": "Inferred test fixture: bounded IK on the compiled pack (default TCP from home, joint limits, 1 mm / 0.01 rad) reaches the grasp point, 0.12 m above it and 0.1 m above it; 0 deg tool tilt, 0.4 m in front of the arm base [0.121, -0.298, 0.286]; table top 0.0 m (straight top-down unless tilted)"
+  },
+  "gripper": {
+    "stroke_m": {
+      "value": 0.08,
+      "source": "Franka Hand product manual 1.0, technical data (grasping force 30-70 N continuous, travel 80 mm, travel speed 50 mm/s per finger): https://download.franka.de/documents/220010_Product%20Manual%20Franka%20Hand_1.0_EN.pdf"
+    },
+    "open": {
+      "value": 255.0,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e250ba36b0c131b8886bdce64eb77bb22a/franka_emika_panda/hand.xml actuator8 ctrlrange 0..255 maps 0..0.04 m per finger; 255 open"
+    },
+    "closed": {
+      "value": 0.0,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e250ba36b0c131b8886bdce64eb77bb22a/franka_emika_panda/hand.xml actuator8 ctrlrange 0..255; 0 closed"
+    }
+  }
+}

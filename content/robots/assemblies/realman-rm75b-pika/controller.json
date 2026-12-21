@@ -1,0 +1,284 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "parts": [
+    {
+      "prefix": "",
+      "controller": {
+        "schema": "ars.motor-controller.v2",
+        "device": {
+          "name": "RealMan RM75-B",
+          "hardware": "WHJ60, WHJ30 and WHJ10 joints",
+          "firmware": "API2"
+        },
+        "sources": {
+          "api": {
+            "url": "https://develop.realman-robotics.com/en/robot/apic/classes/movePlan/",
+            "note": "movej and CANFD pass-through"
+          },
+          "registers": {
+            "url": "https://develop.realman-robotics.com/en/joints/CANFD/memoryControlTable/",
+            "note": "registers of the joint modules"
+          },
+          "parameters": {
+            "url": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/",
+            "note": "joint speeds"
+          },
+          "description": {
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf",
+            "note": "torque limits"
+          }
+        },
+        "default_mode": "model_pd",
+        "recommended_mode": {
+          "name": "CANFD pass-through",
+          "reason": "the position mode of the real controller: its integral part holds the arm at the target under load"
+        },
+        "simulated_as": "One MuJoCo actuator per joint. Without `controller_mode` it is the servo of the pack model (model_pd); a scene that chooses another mode with kp and kd gets the gains of that mode. Gravity is compensated in every mode; the control stack keeps the target below the joint speed.",
+        "simulation": {
+          "kp": {
+            "value": {
+              "joint1": 1500.0,
+              "joint2": 1500.0,
+              "joint3": 1000.0,
+              "joint4": 1000.0,
+              "joint5": 800.0,
+              "joint6": 800.0,
+              "joint7": 800.0
+            },
+            "unit": "N*m/rad",
+            "source": "gain of the pack model; not published by the maker",
+            "level": "chosen"
+          },
+          "kd": {
+            "value": {
+              "joint1": 150.0,
+              "joint2": 150.0,
+              "joint3": 100.0,
+              "joint4": 100.0,
+              "joint5": 80.0,
+              "joint6": 80.0,
+              "joint7": 80.0
+            },
+            "unit": "N*m*s/rad",
+            "source": "gain of the pack model; not published by the maker",
+            "level": "chosen"
+          },
+          "rotor_inertia": {
+            "value": 0.1,
+            "unit": "kg*m^2",
+            "source": "value of the pack model",
+            "level": "chosen"
+          },
+          "joint_friction": {
+            "value": 0.0,
+            "unit": "N*m",
+            "source": "value of the pack model",
+            "level": "chosen"
+          },
+          "viscous_friction": {
+            "value": {
+              "joint1": 10.0,
+              "joint2": 10.0,
+              "joint3": 5.0,
+              "joint4": 5.0,
+              "joint5": 2.0,
+              "joint6": 2.0,
+              "joint7": 2.0
+            },
+            "unit": "N*m*s/rad",
+            "source": "value of the pack model",
+            "level": "chosen"
+          }
+        },
+        "modes": {
+          "model_pd": {
+            "kind": "mit_pd",
+            "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+            "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it."
+          },
+          "CANFD pass-through": {
+            "kind": "position_servo",
+            "law": "torque = kp (target - q) + ki integral(target - q) - kd speed, cut at the torque limit; the integral part at integral_limit",
+            "kp": {
+              "value": {
+                "joint1": 973.0,
+                "joint2": 980.0,
+                "joint3": 314.0,
+                "joint4": 313.0,
+                "joint5": 684.0,
+                "joint6": 681.0,
+                "joint7": 640.0
+              },
+              "unit": "N*m/rad",
+              "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+              "level": "estimated",
+              "range": [
+                78.0,
+                2700.0
+              ],
+              "note": "the maker publishes no gains; the range is a delay of 0.03 to 0.1 s"
+            },
+            "kd": {
+              "value": {
+                "joint1": 38.6,
+                "joint2": 39.0,
+                "joint3": 10.7,
+                "joint4": 10.6,
+                "joint5": 32.2,
+                "joint6": 32.1,
+                "joint7": 30.0
+              },
+              "unit": "N*m*s/rad",
+              "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+              "level": "estimated",
+              "range": [
+                5.3,
+                65.0
+              ]
+            },
+            "ki": {
+              "value": {
+                "joint1": 1950.0,
+                "joint2": 1960.0,
+                "joint3": 629.0,
+                "joint4": 626.0,
+                "joint5": 1370.0,
+                "joint6": 1360.0,
+                "joint7": 1280.0
+              },
+              "unit": "N*m/(rad*s)",
+              "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2), kp / ki = 0.5 s",
+              "level": "estimated",
+              "range": [
+                160.0,
+                5400.0
+              ]
+            },
+            "integral_limit": {
+              "value": {
+                "joint1": 7.48,
+                "joint2": 7.48,
+                "joint3": 7.48,
+                "joint4": 7.48,
+                "joint5": 2.45,
+                "joint6": 2.45,
+                "joint7": 2.45
+              },
+              "unit": "N*m",
+              "source": "torque of a quarter of the rated payload (5 kg) at full reach (0.61 m), last three joints at 0.2 m",
+              "level": "estimated",
+              "range": [
+                0,
+                29.9
+              ],
+              "note": "bounded because the protective stop of the arm is not simulated: it limits what the integral part adds when the arm is blocked"
+            },
+            "integral": {
+              "value": true,
+              "unit": "",
+              "source": "registers",
+              "level": "datasheet",
+              "note": "the registers exist; the values set in the arm are not published"
+            },
+            "holds_weight": {
+              "value": true,
+              "unit": "",
+              "source": "teaching by hand or the collision stop of the maker needs a load model of the arm",
+              "level": "derived"
+            },
+            "tracking_delay_s": {
+              "value": 0.05,
+              "unit": "s",
+              "source": "usual for a streamed position servo of this class of arm; not published",
+              "level": "estimated",
+              "range": [
+                0.03,
+                0.1
+              ]
+            },
+            "note": "on the arm: streamed joint targets; cascaded position, speed and current loops in each joint, each with P, I and D registers"
+          },
+          "movej": {
+            "kind": "position_servo",
+            "law": "the controller plans to the target; the same loops follow"
+          }
+        },
+        "timing": {
+          "command_hz": {
+            "value": 200,
+            "unit": "Hz",
+            "source": "api",
+            "level": "datasheet"
+          },
+          "command_min_hz": {
+            "value": 100,
+            "unit": "Hz",
+            "source": "api",
+            "level": "datasheet",
+            "note": "for high following"
+          },
+          "interpolation": {
+            "value": "none, curve fitting or a filter, chosen per call",
+            "unit": "",
+            "source": "api",
+            "level": "datasheet"
+          }
+        },
+        "limits": {
+          "speed": {
+            "value": {
+              "joint1": 3.1416,
+              "joint2": 3.1416,
+              "*": 3.927
+            },
+            "unit": "rad/s",
+            "source": "parameters",
+            "level": "datasheet"
+          },
+          "torque": {
+            "value": {
+              "joint1": 60,
+              "joint2": 60,
+              "joint3": 30,
+              "joint4": 30,
+              "*": 10
+            },
+            "unit": "N*m",
+            "source": "description",
+            "level": "firmware",
+            "note": "equal to the rated torques in the names of the joint modules"
+          }
+        },
+        "protection": {
+          "overcurrent": {
+            "value": "a joint reports a fault on overcurrent, on too high temperature and on a position step above 10 deg",
+            "unit": "",
+            "source": "registers",
+            "level": "datasheet"
+          }
+        },
+        "not_modelled": [
+          "the protective stop: the real arm stops and holds still when the joint torque leaves the expected value; the simulated arm keeps pushing up to its torque limit"
+        ],
+        "not_published": [
+          {
+            "what": "gains, integral part and tracking delay of the joint position loop",
+            "instead": "estimated gains that give a delay of 0.05 s; an integral part bounded at integral_limit"
+          },
+          {
+            "what": "temperature limits",
+            "instead": "nothing: it is not simulated"
+          },
+          {
+            "what": "rotor inertia and joint friction",
+            "instead": "chosen values, see simulation"
+          }
+        ]
+      }
+    },
+    {
+      "prefix": "gripper__",
+      "controller": null
+    }
+  ]
+}

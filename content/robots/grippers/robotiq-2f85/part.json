@@ -1,0 +1,146 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/robotiq-2f85",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "Robotiq 2F-85 coupling GRP-CPL-062 mates ISO 9409-1-50-4-M6: https://blog.robotiq.com/knowledge/new-vs-old-gripper-coupling-5-1736280782857 , Robotiq 2F-85 specifications (85 mm stroke, 20-235 N grip force, 5 kg form-fit payload, 0.9 kg): https://assets.robotiq.com/website-assets/support_documents/document/online/2F-85_2F-140_TM_InstructionManual_HTML5_20190503.zip/2F-85_2F-140_TM_InstructionManual_HTML5/Content/6.%20Specifications.htm",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "pin": {
+        "angle_deg": {
+          "value": 0,
+          "source": "coupling pin hole assumed at +X of the Menagerie model frame (https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml); not published",
+          "level": "inferred"
+        }
+      },
+      "provenance": {
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml: base_mount (coupling mesh) is the root body at z 0.007; the model origin is taken as the mating face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 0.9,
+      "source": "Robotiq 2F-85 specifications (85 mm stroke, 20-235 N grip force, 5 kg form-fit payload, 0.9 kg): https://assets.robotiq.com/website-assets/support_documents/document/online/2F-85_2F-140_TM_InstructionManual_HTML5_20190503.zip/2F-85_2F-140_TM_InstructionManual_HTML5/Content/6.%20Specifications.htm",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 5.0,
+      "source": "Robotiq 2F-85 specifications (85 mm stroke, 20-235 N grip force, 5 kg form-fit payload, 0.9 kg): https://assets.robotiq.com/website-assets/support_documents/document/online/2F-85_2F-140_TM_InstructionManual_HTML5_20190503.zip/2F-85_2F-140_TM_InstructionManual_HTML5/Content/6.%20Specifications.htm",
+      "level": "datasheet"
+    },
+    "stroke_m": {
+      "value": 0.085,
+      "source": "Robotiq 2F-85 specifications (85 mm stroke, 20-235 N grip force, 5 kg form-fit payload, 0.9 kg): https://assets.robotiq.com/website-assets/support_documents/document/online/2F-85_2F-140_TM_InstructionManual_HTML5_20190503.zip/2F-85_2F-140_TM_InstructionManual_HTML5/Content/6.%20Specifications.htm",
+      "level": "datasheet"
+    },
+    "grip_force_N": {
+      "value": 235,
+      "source": "Robotiq 2F-85 specifications (85 mm stroke, 20-235 N grip force, 5 kg form-fit payload, 0.9 kg): https://assets.robotiq.com/website-assets/support_documents/document/online/2F-85_2F-140_TM_InstructionManual_HTML5_20190503.zip/2F-85_2F-140_TM_InstructionManual_HTML5/Content/6.%20Specifications.htm",
+      "level": "datasheet"
+    },
+    "open_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml fingers_actuator ctrlrange 0..255; content/robots/grippers/robotiq-2f85/semantics.json: 0 open",
+      "level": "datasheet"
+    },
+    "closed_ctrl": {
+      "value": 255.0,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml fingers_actuator ctrlrange 0..255; content/robots/grippers/robotiq-2f85/semantics.json: 255 closed",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 1.0526083388427392,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 8,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "tendon"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tool",
+        "body": "base_mount",
+        "position": [
+          0,
+          0,
+          0.13447
+        ],
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml#L47-L52 (pad_box2 distal faces at q=0)",
+        "level": "datasheet"
+      }
+    ],
+    "home": "default"
+  },
+  "tags": {
+    "ars:vendor": "robotiq",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/robotiq-2f85/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "robotiq.2f.2f-85",
+      "source": "https://robotiq.com/products/adaptive-grippers",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "coupling included"
+  ],
+  "actuator_limits": {
+    "fingers_actuator": {
+      "tendon": "split",
+      "speed_unit": "mm/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 150,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 235,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      },
+      "coordinate": "total finger opening width; effort is the sum of both finger normal forces",
+      "stroke": {
+        "value": 85,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schema_version": 2,
+  "id": "franka-panda",
+  "source": "mujoco_menagerie",
+  "entry": "franka_emika_panda/panda.xml",
+  "semantics": "semantics.json",
+  "semantics_sha256": "7ad5be88a1498dbe5fc7f343cf1e7e7e1f2cdcc74c7a5ef672ac7f432e443a61",
+  "overrides": [
+    {
+      "kind": "actuator",
+      "name": "actuator8",
+      "field": "force_limited_grasp",
+      "value": {
+        "force_limit": 140,
+        "saturation_error": 0.00035,
+        "target_range": [
+          0,
+          0.04
+        ],
+        "damping": 400
+      },
+      "reason": "Franka Hand 70 N continuous per opposing contact. Each finger receives half the split tendon force. The servo saturates within 0.35 mm of tendon travel."
+    },
+    {
+      "kind": "joint",
+      "name": "joint1",
+      "field": "damping",
+      "value": 40.0,
+      "reason": "Total motor damping 87/2.175; add tau_max/dq_max - 1 to original damping 1. https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER)"
+    },
+    {
+      "kind": "joint",
+      "name": "joint2",
+      "field": "damping",
+      "value": 40.0,
+      "reason": "Total motor damping 87/2.175; add tau_max/dq_max - 1 to original damping 1. https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER)"
+    },
+    {
+      "kind": "joint",
+      "name": "joint3",
+      "field": "damping",
+      "value": 40.0,
+      "reason": "Total motor damping 87/2.175; add tau_max/dq_max - 1 to original damping 1. https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER)"
+    },
+    {
+      "kind": "joint",
+      "name": "joint4",
+      "field": "damping",
+      "value": 40.0,
+      "reason": "Total motor damping 87/2.175; add tau_max/dq_max - 1 to original damping 1. https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER)"
+    },
+    {
+      "kind": "joint",
+      "name": "joint5",
+      "field": "damping",
+      "value": 4.597701149425288,
+      "reason": "Total motor damping 12/2.61; add tau_max/dq_max - 1 to original damping 1. https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER)"
+    },
+    {
+      "kind": "joint",
+      "name": "joint6",
+      "field": "damping",
+      "value": 4.597701149425288,
+      "reason": "Total motor damping 12/2.61; add tau_max/dq_max - 1 to original damping 1. https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER)"
+    },
+    {
+      "kind": "joint",
+      "name": "joint7",
+      "field": "damping",
+      "value": 4.597701149425288,
+      "reason": "Total motor damping 12/2.61; add tau_max/dq_max - 1 to original damping 1. https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER)"
+    },
+    {
+      "kind": "body",
+      "name": "link1",
+      "field": "gravcomp",
+      "value": 1.0,
+      "reason": "Franka controller gravity compensation (part.json controller.gravity_compensation; libfranka Model gravity), as in franka-panda-robotiq-2f85. Upstream Menagerie has none, so the 4.5-3.5 kN/rad servos sagged 6.8 mm / 0.74 deg at home in 200 steps."
+    },
+    {
+      "kind": "body",
+      "name": "link2",
+      "field": "gravcomp",
+      "value": 1.0,
+      "reason": "Franka controller gravity compensation (part.json controller.gravity_compensation; libfranka Model gravity), as in franka-panda-robotiq-2f85. Upstream Menagerie has none, so the 4.5-3.5 kN/rad servos sagged 6.8 mm / 0.74 deg at home in 200 steps."
+    },
+    {
+      "kind": "body",
+      "name": "link3",
+      "field": "gravcomp",
+      "value": 1.0,
+      "reason": "Franka controller gravity compensation (part.json controller.gravity_compensation; libfranka Model gravity), as in franka-panda-robotiq-2f85. Upstream Menagerie has none, so the 4.5-3.5 kN/rad servos sagged 6.8 mm / 0.74 deg at home in 200 steps."
+    },
+    {
+      "kind": "body",
+      "name": "link4",
+      "field": "gravcomp",
+      "value": 1.0,
+      "reason": "Franka controller gravity compensation (part.json controller.gravity_compensation; libfranka Model gravity), as in franka-panda-robotiq-2f85. Upstream Menagerie has none, so the 4.5-3.5 kN/rad servos sagged 6.8 mm / 0.74 deg at home in 200 steps."
+    },
+    {
+      "kind": "body",
+      "name": "link5",
+      "field": "gravcomp",
+      "value": 1.0,
+      "reason": "Franka controller gravity compensation (part.json controller.gravity_compensation; libfranka Model gravity), as in franka-panda-robotiq-2f85. Upstream Menagerie has none, so the 4.5-3.5 kN/rad servos sagged 6.8 mm / 0.74 deg at home in 200 steps."
+    },
+    {
+      "kind": "body",
+      "name": "link6",
+      "field": "gravcomp",
+      "value": 1.0,
+      "reason": "Franka controller gravity compensation (part.json controller.gravity_compensation; libfranka Model gravity), as in franka-panda-robotiq-2f85. Upstream Menagerie has none, so the 4.5-3.5 kN/rad servos sagged 6.8 mm / 0.74 deg at home in 200 steps."
+    },
+    {
+      "kind": "body",
+      "name": "link7",
+      "field": "gravcomp",
+      "value": 1.0,
+      "reason": "Franka controller gravity compensation (part.json controller.gravity_compensation; libfranka Model gravity), as in franka-panda-robotiq-2f85. Upstream Menagerie has none, so the 4.5-3.5 kN/rad servos sagged 6.8 mm / 0.74 deg at home in 200 steps."
+    },
+    {
+      "kind": "body",
+      "name": "hand",
+      "field": "gravcomp",
+      "value": 1.0,
+      "reason": "Franka Hand mass in the controller gravity model (Desk configures the end effector; libfranka Model gravity includes it); without it the arm still sagged 1.02 mm at link7 in 200 steps."
+    },
+    {
+      "kind": "body",
+      "name": "left_finger",
+      "field": "gravcomp",
+      "value": 1.0,
+      "reason": "Franka Hand mass in the controller gravity model (Desk configures the end effector; libfranka Model gravity includes it); without it the arm still sagged 1.02 mm at link7 in 200 steps."
+    },
+    {
+      "kind": "body",
+      "name": "right_finger",
+      "field": "gravcomp",
+      "value": 1.0,
+      "reason": "Franka Hand mass in the controller gravity model (Desk configures the end effector; libfranka Model gravity includes it); without it the arm still sagged 1.02 mm at link7 in 200 steps."
+    },
+    {
+      "kind": "joint",
+      "name": "finger_joint1",
+      "field": "damping",
+      "value": 1400.0,
+      "reason": "Finger speed 50 mm/s per finger at the 70 N continuous grasp force (Franka Hand product manual, technical data: grasping force 30-70 N, travel 80 mm, travel speed 50 mm/s per finger, https://download.franka.de/documents/220010_Product%20Manual%20Franka%20Hand_1.0_EN.pdf): passive damping 70 N / 0.05 m/s = 1400 N s/m per finger (the non-backdrivable drive). Upstream damping 1 let the 140 N tendon servo close 30 mm in one 10 ms control step and drive the pads 6-20 mm into a 66 mm cylinder."
+    },
+    {
+      "kind": "joint",
+      "name": "finger_joint1",
+      "field": "armature",
+      "value": 5.0,
+      "reason": "Effective drive inertia per slide (kg), numerical calibration at 1.667 ms. With 0.1 kg, finger velocity oscillates and both pads intermittently unload under a 1.05 kg load. Keep the speed-limiting damping and force cap. See examples/mechanics/grasp-creep."
+    },
+    {
+      "kind": "joint",
+      "name": "finger_joint2",
+      "field": "damping",
+      "value": 1400.0,
+      "reason": "Finger speed 50 mm/s per finger at the 70 N continuous grasp force (Franka Hand product manual, technical data: grasping force 30-70 N, travel 80 mm, travel speed 50 mm/s per finger, https://download.franka.de/documents/220010_Product%20Manual%20Franka%20Hand_1.0_EN.pdf): passive damping 70 N / 0.05 m/s = 1400 N s/m per finger (the non-backdrivable drive). Upstream damping 1 let the 140 N tendon servo close 30 mm in one 10 ms control step and drive the pads 6-20 mm into a 66 mm cylinder."
+    },
+    {
+      "kind": "joint",
+      "name": "finger_joint2",
+      "field": "armature",
+      "value": 5.0,
+      "reason": "Effective drive inertia per slide (kg), numerical calibration at 1.667 ms. With 0.1 kg, finger velocity oscillates and both pads intermittently unload under a 1.05 kg load. Keep the speed-limiting damping and force cap. See examples/mechanics/grasp-creep."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_left_finger_3",
+      "field": "solref",
+      "value": [
+        0.004,
+        1.0
+      ],
+      "reason": "Fingertip pad contact time constant 4 ms as the Menagerie robotiq_2f85 pads (solimp stays the ARS default 0.95 0.99 0.001). With the ARS default 2 x substep (3.3 ms at 1.667 ms) the 0.35 kg can lifted 87.2 mm of 100 on CUDA (acceptance needs 95); with 4 ms 99.5 mm CPU and CUDA."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_left_finger_4",
+      "field": "solref",
+      "value": [
+        0.004,
+        1.0
+      ],
+      "reason": "Fingertip pad contact time constant 4 ms as the Menagerie robotiq_2f85 pads (solimp stays the ARS default 0.95 0.99 0.001). With the ARS default 2 x substep (3.3 ms at 1.667 ms) the 0.35 kg can lifted 87.2 mm of 100 on CUDA (acceptance needs 95); with 4 ms 99.5 mm CPU and CUDA."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_left_finger_5",
+      "field": "solref",
+      "value": [
+        0.004,
+        1.0
+      ],
+      "reason": "Fingertip pad contact time constant 4 ms as the Menagerie robotiq_2f85 pads (solimp stays the ARS default 0.95 0.99 0.001). With the ARS default 2 x substep (3.3 ms at 1.667 ms) the 0.35 kg can lifted 87.2 mm of 100 on CUDA (acceptance needs 95); with 4 ms 99.5 mm CPU and CUDA."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_left_finger_6",
+      "field": "solref",
+      "value": [
+        0.004,
+        1.0
+      ],
+      "reason": "Fingertip pad contact time constant 4 ms as the Menagerie robotiq_2f85 pads (solimp stays the ARS default 0.95 0.99 0.001). With the ARS default 2 x substep (3.3 ms at 1.667 ms) the 0.35 kg can lifted 87.2 mm of 100 on CUDA (acceptance needs 95); with 4 ms 99.5 mm CPU and CUDA."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_left_finger_7",
+      "field": "solref",
+      "value": [
+        0.004,
+        1.0
+      ],
+      "reason": "Fingertip pad contact time constant 4 ms as the Menagerie robotiq_2f85 pads (solimp stays the ARS default 0.95 0.99 0.001). With the ARS default 2 x substep (3.3 ms at 1.667 ms) the 0.35 kg can lifted 87.2 mm of 100 on CUDA (acceptance needs 95); with 4 ms 99.5 mm CPU and CUDA."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_right_finger_3",
+      "field": "solref",
+      "value": [
+        0.004,
+        1.0
+      ],
+      "reason": "Fingertip pad contact time constant 4 ms as the Menagerie robotiq_2f85 pads (solimp stays the ARS default 0.95 0.99 0.001). With the ARS default 2 x substep (3.3 ms at 1.667 ms) the 0.35 kg can lifted 87.2 mm of 100 on CUDA (acceptance needs 95); with 4 ms 99.5 mm CPU and CUDA."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_right_finger_4",
+      "field": "solref",
+      "value": [
+        0.004,
+        1.0
+      ],
+      "reason": "Fingertip pad contact time constant 4 ms as the Menagerie robotiq_2f85 pads (solimp stays the ARS default 0.95 0.99 0.001). With the ARS default 2 x substep (3.3 ms at 1.667 ms) the 0.35 kg can lifted 87.2 mm of 100 on CUDA (acceptance needs 95); with 4 ms 99.5 mm CPU and CUDA."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_right_finger_5",
+      "field": "solref",
+      "value": [
+        0.004,
+        1.0
+      ],
+      "reason": "Fingertip pad contact time constant 4 ms as the Menagerie robotiq_2f85 pads (solimp stays the ARS default 0.95 0.99 0.001). With the ARS default 2 x substep (3.3 ms at 1.667 ms) the 0.35 kg can lifted 87.2 mm of 100 on CUDA (acceptance needs 95); with 4 ms 99.5 mm CPU and CUDA."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_right_finger_6",
+      "field": "solref",
+      "value": [
+        0.004,
+        1.0
+      ],
+      "reason": "Fingertip pad contact time constant 4 ms as the Menagerie robotiq_2f85 pads (solimp stays the ARS default 0.95 0.99 0.001). With the ARS default 2 x substep (3.3 ms at 1.667 ms) the 0.35 kg can lifted 87.2 mm of 100 on CUDA (acceptance needs 95); with 4 ms 99.5 mm CPU and CUDA."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_right_finger_7",
+      "field": "solref",
+      "value": [
+        0.004,
+        1.0
+      ],
+      "reason": "Fingertip pad contact time constant 4 ms as the Menagerie robotiq_2f85 pads (solimp stays the ARS default 0.95 0.99 0.001). With the ARS default 2 x substep (3.3 ms at 1.667 ms) the 0.35 kg can lifted 87.2 mm of 100 on CUDA (acceptance needs 95); with 4 ms 99.5 mm CPU and CUDA."
+    }
+  ]
+}

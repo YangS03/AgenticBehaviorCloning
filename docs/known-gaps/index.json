@@ -1,0 +1,1316 @@
+{
+ "schema": "ars.known-gaps.v1",
+ "purpose": "Machine-readable index of docs/known-gaps.md: one entry per known gap with its measured number, unit, workaround and status. Validated by tests/unit/test_known_gaps.py. Numbers are measurements, never targets; a gap a test proves fixed moves to status fixed-in and is removed from the list.",
+ "statuses": [
+  "open",
+  "workaround",
+  "fix-in-progress",
+  "fixed-in"
+ ],
+ "gaps": [
+  {
+   "id": "KG-PHY-001",
+   "title": "MuJoCo-Warp loses contacts on the convex box-box path",
+   "slug": "mjwarp-boxbox-contact-drop",
+   "area": "physics-rigid",
+   "owner": "physics",
+   "status": "workaround",
+   "line": "The convex box-box path of MuJoCo-Warp returns 0 contacts (MuJoCo C: 4) when two faces are nearly parallel (about 1e-9 rad) and rest at 20 µm penetration. Before the fix 14 of 29 CUDA runs bounced; with NATIVECCD off, 0 of 217. Mesh-box and mesh-mesh still use the convex path.",
+   "number": 0,
+   "unit": "contacts (of 4)",
+   "workaround": "`world/physics/core/assembly.py` : `MJWARP_DEFAULT_DISABLE = (\"nativeccd\",)` makes box-box use the box collision function of MuJoCo;`solver_options.boxbox_ccd=true` declares it back on; the`Hops` bounce check reports a recurrence.",
+   "source": "docs/testing/physics-acceptance.md, box-box contact loss; tests/integration/test_mjwarp_boxbox_contact.py",
+   "checks": [
+    "rest.bounce_events",
+    "sweep.bounce_events"
+   ]
+  },
+  {
+   "id": "KG-PHY-002",
+   "title": "The CUDA lane is not bit-reproducible; the press row has a spread",
+   "slug": "cuda-lane-nondeterministic-spread",
+   "area": "physics-rigid",
+   "owner": "physics",
+   "status": "workaround",
+   "line": "CUDA runs differ bit by bit (contact order): press book-book penetration is at worst 2.175 mm against 0.978 mm on CPU (median 1.19, p95 1.53), hand jitter 177.6 µm against 3.34 µm.",
+   "number": 2.175,
+   "unit": "mm (worst of 217 runs)",
+   "workaround": "Acceptance thresholds use the worst of at least 24 CUDA runs; use the CPU lane when a result must be reproducible (bit-identical on both hosts).",
+   "source": "docs/testing/physics-acceptance.md, thresholds and measurement conditions",
+   "checks": [
+    "press.book_book_penetration_mm",
+    "press.hand_jitter_um"
+   ]
+  },
+  {
+   "id": "KG-PHY-003",
+   "title": "Coulomb sliding acceleration is 1.28 % below the analytic value",
+   "slug": "coulomb-slide-accel-low",
+   "area": "physics-rigid",
+   "owner": "physics",
+   "status": "open",
+   "line": "A 5 cm cube sliding on a plane of μ=0.5 at atan(μ)+5° accelerates 1.28 % less than the analytic g(sinθ−μcosθ), the same in MuJoCo C and MuJoCo-Warp (ARS defaults, dt 5 ms); this misses the 1 % tolerance of Alloy.",
+   "number": 1.28,
+   "unit": "% (relative)",
+   "workaround": "None; the tolerance must not be widened. First find the root cause: the effect of the elliptic-cone regularisation (impratio 10, solimp 0.95/0.99) on the tangential force; Alloy measured 2.8e-3 at impratio 300 + flat solimp 0.99.",
+   "source": "comparison experiment with analytic Coulomb sliding",
+   "checks": [
+    "analytic.coulomb.slide_accel_rel_err"
+   ]
+  },
+  {
+   "id": "KG-PHY-004",
+   "title": "Micro-hops of a sliding cube (11.6 mm/s upward)",
+   "slug": "sliding-box-hops",
+   "area": "physics-rigid",
+   "owner": "physics",
+   "status": "open",
+   "line": "A cube sliding at 0.5 m/s shows upward speeds of 11.6 mm/s (micro-hops while sliding); at rest the bounce check reads only 0.08–0.70 mm/s.",
+   "number": 11.6,
+   "unit": "mm/s (upward velocity while sliding)",
+   "workaround": "The bounce rule judges only after the settling window; do not let objects slide fast in acceptance scenes; read the sliding position, not the height (Alloy gives the same advice).",
+   "source": "Alloy known gap rigid-sliding-box-hops",
+   "checks": [
+    "rest.bounce_events"
+   ]
+  },
+  {
+   "id": "KG-PHY-005",
+   "title": "Creep at rest: 0.195 mm/2 s on a slope, a ball rolls on an uneven hull",
+   "slug": "rest-creep-on-slopes-and-uneven-hulls",
+   "area": "physics-rigid",
+   "owner": "physics",
+   "status": "workaround",
+   "line": "A resting object on a slope 1° below its slip angle still moves 0.195 mm in 2 s (0.06 mm in the last 1.5 s); a ball rolls 0.45 mm in 2 s on a CoACD tray floor uneven by 30 µm (no rolling friction).",
+   "number": 0.195,
+   "unit": "mm (2 s, atan(mu)-1 deg)",
+   "workaround": "Declare rolling friction for balls (condim 6, priority 1, friction `0.3 0.0001 0.001`, hard solimp); drift is judged only after the settling window.",
+   "source": "docs/testing/physics-acceptance.md, rolling friction of balls",
+   "checks": [
+    "rest.drift_mm",
+    "regressions.sphere_on_mesh_tray"
+   ]
+  },
+  {
+   "id": "KG-PHY-006",
+   "title": "False penetration of thin box-box contacts on CUDA (gripper pads, 29–80 mm)",
+   "slug": "mjwarp-thin-box-fake-penetration",
+   "area": "physics-rigid",
+   "owner": "physics/robots",
+   "status": "workaround",
+   "line": "Only on CUDA, the box-box collision of mujoco_warp sometimes adds a false contact for thin boxes (gripper pads 4–10 mm thick) with the same normal, 29–80 mm deep, and a force peak of 1.6–2.9 kN (ALOHA, ARX L5 playtest; CPU is correct); smallest reproduction tests/fixtures/mjwarp_boxbox_spurious.xml.",
+   "number": 80,
+   "unit": "mm (fake penetration, CUDA only; force spikes 1.6-2.9 kN)",
+   "workaround": "The ALOHA pads collide as capsules; ARX L5 keeps its upstream geometry and its grasp acceptance uses the CPU; neither NATIVECCD nor MULTICCD avoids it.",
+   "source": "local playtest log (Windows laptop, ALOHA review); ARX L5 CUDA playtest and two-box reproduction on an RTX 5090 D",
+   "checks": [
+    "playtest.grasp.penetration",
+    "integration.test_mjwarp_boxbox_contact.BoxBoxContact.test_boxbox_collider_spurious_depth"
+   ]
+  },
+  {
+   "id": "KG-CLOTH-001",
+   "title": "VBD body-particle friction creeps (0.46 mm/s at 0.5 of the limit)",
+   "slug": "vbd-friction-creep",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "line": "Body-particle friction of Newton 1.7 VBD creeps at 0.15/0.46/1.27/2.43 mm/s under 0.25/0.5/0.75/0.9 of the Coulomb limit (ε=1e-2, 10 iterations; 40 iterations are worse); ε=1e-3 only lowers it to 1/10–1/40, still 0.43 mm/s at 0.9; not measured again on Newton 1.9.",
+   "number": 0.46,
+   "unit": "mm/s at 0.5 of the Coulomb limit",
+   "workaround": "For held cloth use `friction_epsilon=1e-3`for now and short holds; the real fix is stick friction: with anchored pre-sliding, particles do not move at all below the limit (measured 0.000 mm/s).",
+   "source": "comparison experiment of cloth friction on a slope",
+   "checks": [
+    "incline.slip_mm_s@0.5",
+    "incline.slip_mm_s@0.9"
+   ]
+  },
+  {
+   "id": "KG-CLOTH-002",
+   "title": "A VBD pinch between two soft pads needs enough contact stiffness",
+   "slug": "soft-two-pad-pinch-needs-stiffness",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "line": "A VBD pinch between two pads holds only when the normal force K·δ of each contact exceeds the elastic pull of the hanging cloth per step: at K=20 N/m (N=0.02 N) a 6×12 cm strip falls at g under a load of 10 % of the limit, K=200 N/m holds it; with 10 iterations K=200 does not hold either.",
+   "number": 20,
+   "unit": "N/m (pad contact stiffness that fails)",
+   "workaround": "Pinch scenes use a contact stiffness of at least 200 N/m per particle and at least 40 iterations; the FBA path uses a normal compliance law with declared stiffness (CLOTH-GRASP fix 1).",
+   "source": "comparison experiment of the two-pad pinch",
+   "checks": [
+    "pinch.hold_slip_mm_s@0.5"
+   ]
+  },
+  {
+   "id": "KG-ROB-001",
+   "title": "Static sag of purely proportional servo arms differs from the real arm",
+   "slug": "p-servo-static-sag",
+   "area": "robots",
+   "owner": "robots",
+   "status": "workaround",
+   "line": "The static sag of purely proportional servo arms (ALOHA/ViperX, OMX, Koch, Stretch wrist) differs from the real arm: ViperX 300s wrist −0.039 rad in simulation against −0.009 rad, elbow about 2 times; worst |sim−real| 0.030–0.038 rad, tolerance 0.003–0.007 rad (elbow 0.018 against 0.0066 with the lane gains).",
+   "number": 0.038,
+   "unit": "rad (worst |sim-real| static sag)",
+   "workaround": "`ars robots playtest … --scenarios rollout` From a real rollout, generate `static_sag.json` and write it to `playtest.json`; compare the command-state difference only after hold is stable.",
+   "source": "src/ars/world/robots/parts/playtest/scenarios.py `static_sag`",
+   "checks": [
+    "playtest.hold.sag_match"
+   ]
+  },
+  {
+   "id": "KG-ROB-002",
+   "title": "EE-space IK replay rejects the whole recording when one frame is out of tolerance",
+   "slug": "ee-ik-replay-refusals",
+   "area": "robots",
+   "owner": "robots",
+   "status": "workaround",
+   "line": "EE-space IK replay rejects everything when one pose has a residual of >1 mm or >0.01 rad (`TrackingError`); it needs one-to-one native position servos, runs no Python targets of the scene, limits each joint step to 0.05 m / 0.5 rad by default, and needs an explicit `ik.frame`.",
+   "number": 1,
+   "unit": "mm (position residual that refuses the replay; 0.01 rad rotation)",
+   "workaround": "Record joint-space actions when possible; for EE recordings set `ik.frame`, `ik.state_stream`, `max_joint_delta`explicitly; with several EE state streams name `state_stream`.",
+   "source": "src/ars/world/robots/ik/track.py (`IK replay refused (1 mm / 0.01 rad)`); src/ars/world/robots/ik/problem.py `POSITION_SUCCESS_M`/`ORIENTATION_SUCCESS_RAD`",
+   "checks": [
+    "TSK-03"
+   ]
+  },
+  {
+   "id": "KG-ROB-003",
+   "title": "TCP/IK: a mobile base works only through a support root",
+   "slug": "tcp-fixed-base-only",
+   "area": "robots",
+   "owner": "robots",
+   "status": "workaround",
+   "line": "`tcp.py` TCP frames are listed for fixed-base instances and for assemblies mounted on a moving support root; 2 of 3 base kinds work. Free-floating instances without a support root, multi-finger hands and channels that are not one-to-one native position servos stay out of scope; Fleet frames are listed only on request.",
+   "number": 2,
+   "unit": "supported base kinds (fixed; arm on a mobile support root) of 3 (also free-floating without a root)",
+   "workaround": "For a mobile robot use `ars_robot_compose` to mount the arm on a moving support root (example: examples/mobile-robots/mobile-manipulator-assembly); whole-robot index rows (`{entry,names,gripper,arm_count,pack}`) cover the 13 packs with an integrated gripper.",
+   "source": "src/ars/world/robots/tcp.py:98-107 (`mounted` branch); ; related records",
+   "checks": [
+    "ROB-01",
+    "ROB-02",
+    "ROB-03"
+   ]
+  },
+  {
+   "id": "KG-ROB-004",
+   "title": "Suction cup collision approximation and geometry limits of real packs",
+   "slug": "adhesion-suction-blocked",
+   "area": "robots",
+   "owner": "robots",
+   "status": "workaround",
+   "line": "Suction import, body transmission and the CPU/CUDA channels work; a spherical pad holds for 3 s with 0.269 mm between CUDA and native. An unconverted box-box pair loses contact at a gap of 2.456 mm (margin+gap=4 mm); a real pack needs its own acceptance.",
+   "number": 0.269,
+   "unit": "mm (CUDA/native hold position)",
+   "workaround": "Declare a suction channel, contact_radius_m and a TCP; Newton converts only the box/cylinder collisions at the front of the active body along TCP +Z (within 1e-6 m) to a sphere that keeps the TCP contact face. The original box-box gap band is still unusable; real pack geometry has to be corrected in the special-ee lane.",
+   "source": "tests/integration/test_robot_adhesion.py; Windows laptop round pad playtest; installed mujoco_warp/_src/collision_primitive.py:1294",
+   "checks": [
+    "tests.integration.test_robot_adhesion"
+   ]
+  },
+  {
+   "id": "KG-ROB-008",
+   "title": "Hold error of the uncalibrated A1 controller",
+   "slug": "a1-uncalibrated-controller-hold",
+   "area": "robots",
+   "owner": "robot pack lane (hf-desk-arms)",
+   "status": "open",
+   "line": "With its uncalibrated controller the A1 fixed-gripper pack drifts 3.126152/3.126260 mm on CPU/CUDA while holding, more than 1 mm; it stays partial and is not used for tasks that need a qualified hold.",
+   "number": 3.12626,
+   "unit": "mm (CUDA hold drift)",
+   "workaround": "The pack stays partial; the test is an expectedFailure and still runs the 1 mm assertion; add no gain or gravity compensation without a measured calibration.",
+   "source": "docs/reviews/physics-robots/-robot-pack-integration-fixes.json; robots-integration-x2b",
+   "checks": [
+    "test_hf_desk_arms_acceptance.HfDeskArmsAcceptance.test_a1_uncalibrated_controller_hold"
+   ]
+  },
+  {
+   "id": "KG-ROB-007",
+   "title": "The Piper wrist servo does not converge within the 5 s hold at the stretched pose",
+   "slug": "piper-wrist-servo-stretched-hold",
+   "area": "robots",
+   "owner": "robot pack lane",
+   "status": "open",
+   "line": "The joint5/6 position servos of AgileX Piper (kp 10, kv 1.5, frictionloss 0.3) still converge 1 s after the move to the stretched pose: hold drift over 5 s is 3.18 mm / 1.10° for UR10e+Piper (same on CPU and CUDA) and 0.83 mm / 0.70° for Piper alone, limits 1 mm / 0.5°; the UR10e joints do not move.",
+   "number": 3.18,
+   "unit": "mm (stretched hold drift, UR10e + Piper, CPU and CUDA)",
+   "workaround": "None (the thresholds stay):`tests.integration.test_robot_composition_extreme.ArmOnArm.test_playtest_stretched_hold` records it as an expectedFailure and turns red by an unexpected pass once the pack is fixed; the hold at home still passes.",
+   "source": "diagnosis: with joint5/6 at kp 40 / kv 3 the combination holds the stretched pose within 0.347 mm / 0.078° (diagnosis only, the pack is unchanged)",
+   "checks": [
+    "playtest.hold.stretched"
+   ]
+  },
+  {
+   "id": "KG-RECON-001",
+   "title": "A successful replay leaves 22 must entries unknown; replay stops at success",
+   "slug": "rubric-unknowns-and-replay-truncation",
+   "area": "recon",
+   "owner": "reconstruction",
+   "status": "open",
+   "line": "One successful DROID replay (PANDA-01) leaves 22 must entries unknown (VIS-01/02 without `iou_min`, PHY-07 without a sidecar, ROB-01..03 missing robots, GEN-01 without a replay report, ART-* without a checker), and replay stops at success: the last simulated frame is at 9.39 s, the source video lasts 11.805 s, so release and retreat are not verified.",
+   "number": 22,
+   "unit": "unknown must-items on one accepted replay",
+   "workaround": "seal blocks only on an unknown TSK-01; a review replay can set `terminate_on_success=false`; the run health grade PHY-09 covers whether the simulation blew up on the way.",
+   "source": "local playtest log and replay-0000-review.json (Windows laptop); src/ars/agent_workflows_verified/checks/seal.py",
+   "checks": [
+    "GEN-01",
+    "VIS-01",
+    "VIS-02",
+    "PHY-07",
+    "ROB-01",
+    "TSK-02"
+   ]
+  },
+  {
+   "id": "KG-TEST-001",
+   "title": "Unit test results differ between Windows and Linux (9 tests)",
+   "slug": "windows-vs-linux-unit-deltas",
+   "area": "tests",
+   "owner": "tests",
+   "status": "workaround",
+   "line": "At the same commit 9 unit tests differ between the Windows laptop and Linux:`test_r2s_rubric` : CRLF size/fingerprint checks ×6,`test_pipeline` : 3 timing subtests; the start, MAX_PATH and file lock modules behave alike.",
+   "number": 9,
+   "unit": "unit tests differing on Windows at the same sha",
+   "workaround": "Compare with main on the same host and commit, or with the baseline of the same commit; known differences between Windows and Linux are recorded in the test notes.",
+   "source": "related records",
+   "checks": [
+    "windows_gate"
+   ]
+  },
+  {
+   "id": "KG-PHY-007",
+   "title": "CUDA contact deviation of the Robotiq 3F can grasp",
+   "slug": "robotiq-3f-warp-contact",
+   "area": "physics-rigid",
+   "owner": "physics/robots",
+   "status": "open",
+   "line": "Can grasp with synchronised fingers at 1 ms: slip 0.26 mm on CPU, 7.3 mm on CUDA; CUDA only, partial.",
+   "number": 7.3,
+   "unit": "mm (CUDA slip at 1 ms; CPU 0.26 mm)",
+   "workaround": "Use the validated CPU configuration and fine substeps; CUDA stays partial.",
+   "source": "robot-pack contact review",
+   "checks": [
+    "playtest.grasp.slip"
+   ]
+  },
+  {
+   "id": "KG-PHY-008",
+   "title": "False penetration depth of xArm multiCCD",
+   "slug": "xarm-multiccd-false-depth",
+   "area": "physics-rigid",
+   "owner": "physics/robots",
+   "status": "workaround",
+   "line": "With multiCCD, MuJoCo 3.15 reports 136.86 mm for xArm; geomDistance and no multiCCD give 0.372 mm; not measured again on MuJoCo 4.1.",
+   "number": 136.86,
+   "unit": "mm (multiCCD reported depth; geomDistance 0.372 mm)",
+   "workaround": "Turn multiCCD off and compare with geomDistance; do not widen the penetration threshold.",
+   "source": "robot-pack contact review",
+   "checks": [
+    "playtest.sweep.penetration"
+   ]
+  },
+  {
+   "id": "KG-PHY-009",
+   "title": "No VBD checkpoints on Newton 1.9",
+   "slug": "vbd-checkpoints-newton19",
+   "area": "physics-checkpoints",
+   "owner": "physics/deformables",
+   "status": "open",
+   "line": "VBD checkpoints (particles and bodies) are always refused on Newton 1.9: the request raises ValueError VBD particle and rigid checkpoints unsupported on Newton 1.9.x and no partial checkpoint is made; 56 VBD checkpoint integration tests are retired.",
+   "number": 56,
+   "unit": "VBD checkpoint integration tests retired (24 in C3, 19 from test_one_way_checkpoints, 12 in r2: particle boundary 8, mesh policy 4; 1 in test_soft_behaviour: sponge compression)",
+   "workaround": "Run VBD and one-way scenes (VBD soft side) without checkpoints; to go back, compile again from the scene file and replay the actions.",
+   "source": "src/ars/world/physics/backends/vbd/history_patch.py (require_supported_versions); C3/C4",
+   "checks": []
+  },
+  {
+   "id": "KG-CLOTH-004",
+   "title": "Grasping flat cloth from a table is not verified",
+   "slug": "flat-cloth-table-pick-unverified",
+   "line": "Grasping flat cloth from a table has 0 end-to-end physics acceptances; the dual-Panda hanging grasp and release does not carry over to a table pick.",
+   "number": 0,
+   "unit": "verified flat-cloth table-pick tests",
+   "workaround": "Do not claim that flat grasps are qualified.",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "source": "test_fba_physical_grasp",
+   "checks": []
+  },
+  {
+   "id": "KG-CLOTH-005",
+   "title": "The contact thickness of cloth vertices is too large",
+   "slug": "cloth-contact-thickness",
+   "line": "A 5 mm mesh needs r=2–4 mm, so the contact thickness is 2r=4–8 mm; real thin cloth has about 1–3 mm, so stacks come out too high.",
+   "number": 8,
+   "unit": "mm contact thickness at 5 mm spacing (upper end)",
+   "workaround": "Record the numerical thickness; do not judge a Goal by the absolute stack height.",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "source": "test_fba_physical_grasp",
+   "checks": []
+  },
+  {
+   "id": "KG-ROB-010",
+   "title": "Actuator speed and torque data are incomplete",
+   "slug": "actuator-limit-declarations",
+   "area": "robots",
+   "owner": "robots",
+   "status": "open",
+   "line": "None of 22 packs declared a speed per actuator; Panda/2F-85 and 2F-140 are complete now, 19 packs still have gaps (UR10e+2F-140 lacks only the six arm axes). Rizon4+2F-85 and iiwa-14+2F-85 have torque limits; Rizon4+AG95 still has 7 axes without one (the source is in the arm manifest, to be composed again); speeds and dynamic acceptance are still missing.",
+   "number": 19,
+   "unit": "packs with undeclared actuators",
+   "workaround": "Stay unverified: do not use them in experiments that need verified dynamic limits of the actuators; do not guess data.",
+   "source": "gripper-2f85-calibration report, packsurvey.json",
+   "checks": [
+    "integration.test_actuator_dynamics"
+   ],
+   "packs": [
+    {
+     "pack": "agilex-pika",
+     "actuators": [
+      "gripper_left_joint_position"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "aubo-i5-ctag2f90d",
+     "actuators": [
+      "shoulder_joint_position",
+      "upperArm_joint_position",
+      "foreArm_joint_position",
+      "wrist1_joint_position",
+      "wrist2_joint_position",
+      "wrist3_joint_position",
+      "gripper__Left_1_Joint_position"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "changingtek-ctag2f90d",
+     "actuators": [
+      "Left_1_Joint_position"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "dh-ag95",
+     "actuators": [
+      "gripper_finger1_joint_position"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "dobot-cr5a-dh-ag95",
+     "actuators": [
+      "joint1_position",
+      "joint2_position",
+      "joint3_position",
+      "joint4_position",
+      "joint5_position",
+      "joint6_position",
+      "gripper__gripper_finger1_joint_position"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "flexiv-rizon4-dh-ag95",
+     "actuators": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6",
+      "joint7",
+      "gripper__gripper_finger1_joint_position"
+     ],
+     "status": "known-gap",
+     "source_needed": "Torque source is in content/robots/arms/flexiv-rizon4/manifest.json ; recompose AG95 pack. Joint speed declarations and step-response calibration remain missing.",
+     "missing_forcerange": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6",
+      "joint7"
+     ]
+    },
+    {
+     "pack": "flexiv-rizon4-robotiq-2f85",
+     "actuators": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6",
+      "joint7"
+     ],
+     "status": "known-gap",
+     "source_needed": "Joint speed declarations and step-response calibration; arm torque limits supplied by arm manifest",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "kinova-gen3-6dof-robotiq-2f85",
+     "actuators": [
+      "joint_1_motor",
+      "joint_2_motor",
+      "joint_3_motor",
+      "joint_4_motor",
+      "joint_5_motor",
+      "joint_6_motor"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "kinova-gen3-robotiq-2f85",
+     "actuators": [
+      "joint_1",
+      "joint_2",
+      "joint_3",
+      "joint_4",
+      "joint_5",
+      "joint_6",
+      "joint_7"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "kuka-iiwa-14-robotiq-2f85",
+     "actuators": [
+      "actuator1",
+      "actuator2",
+      "actuator3",
+      "actuator4",
+      "actuator5",
+      "actuator6",
+      "actuator7"
+     ],
+     "status": "known-gap",
+     "source_needed": "Joint speed declarations and step-response calibration; arm torque limits supplied by arm manifest",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "realman-rm75b-pika",
+     "actuators": [
+      "joint1_position",
+      "joint2_position",
+      "joint3_position",
+      "joint4_position",
+      "joint5_position",
+      "joint6_position",
+      "joint7_position",
+      "gripper__gripper_left_joint_position"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "rethink-electric-gripper",
+     "actuators": [
+      "fingers"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "sawyer-rethink-electric",
+     "actuators": [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "gripper__fingers"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "ufactory-xarm-gripper",
+     "actuators": [
+      "drive_joint_motor"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "ufactory-xarm6-gripper",
+     "actuators": [
+      "joint1_motor",
+      "joint2_motor",
+      "joint3_motor",
+      "joint4_motor",
+      "joint5_motor",
+      "joint6_motor",
+      "gripper__drive_joint_motor"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "unitree-dex1-1",
+     "actuators": [
+      "fingers_actuator"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "unitree-z1-dex1",
+     "actuators": [
+      "motor1",
+      "motor2",
+      "motor3",
+      "motor4",
+      "motor5",
+      "motor6",
+      "gripper__fingers_actuator"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "universal-robots-ur10e-robotiq-2f140",
+     "actuators": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow",
+      "wrist_1",
+      "wrist_2",
+      "wrist_3"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    },
+    {
+     "pack": "universal-robots-ur5-robotiq-2f85",
+     "actuators": [
+      "shoulder_pan_joint_motor",
+      "shoulder_lift_joint_motor",
+      "elbow_joint_motor",
+      "wrist_1_joint_motor",
+      "wrist_2_joint_motor",
+      "wrist_3_joint_motor"
+     ],
+     "status": "known-gap",
+     "source_needed": "Manufacturer joint/motor speed and peak effort datasheet; transmission mapping and step-response calibration",
+     "missing_forcerange": []
+    }
+   ]
+  },
+  {
+   "id": "KG-ROB-011",
+   "title": "Six packs drift more than 0.5 mm at rest in home",
+   "slug": "home-rest-drift-packs",
+   "area": "robots",
+   "owner": "robots",
+   "status": "open",
+   "line": "6 packs still drift more than 0.5 mm at rest in the home keyframe: aloha 24.5, h1-inspire 16.4, g1-inspire 12.3, trossen-wxai-biarm 8.5, g1-brainco 6.7, hello-robot 0.9 mm; the servo gains of gripper or fingers do not match the keyframe; recorded only, not fixed.",
+   "number": 24.5,
+   "unit": "mm (worst home rest drift, aloha)",
+   "workaround": "Do not use these packs for hold or PHY-02b verdicts that need at most 0.5 mm drift in home; settle first, then take the start state; the threshold stays.",
+   "source": "gripper/hand pack sweep",
+   "checks": [
+    "rest.drift_mm"
+   ],
+   "packs": [
+    {
+     "pack": "aloha",
+     "rest_drift_mm": 24.5,
+     "status": "known-gap"
+    },
+    {
+     "pack": "unitree-h1-inspire",
+     "rest_drift_mm": 16.4,
+     "status": "known-gap"
+    },
+    {
+     "pack": "unitree-g1-inspire-ftp",
+     "rest_drift_mm": 12.3,
+     "status": "known-gap"
+    },
+    {
+     "pack": "trossen-wxai-biarm",
+     "rest_drift_mm": 8.5,
+     "status": "known-gap"
+    },
+    {
+     "pack": "unitree-g1-brainco",
+     "rest_drift_mm": 6.7,
+     "status": "known-gap"
+    },
+    {
+     "pack": "hello-robot-stretch-3-fixed",
+     "rest_drift_mm": 0.9,
+     "status": "known-gap"
+    }
+   ]
+  },
+  {
+   "id": "KG-ROB-013",
+   "title": "I2RT YAM: pick and place, and the stretched hold",
+   "slug": "yam-acceptance",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "The I2RT YAM is modelled with the gains, force limits and motor speeds of the SDK. At 2.5 ms, placing an object after a grasp is off by 17.9–19.8 mm (limit 10) and holding the stretched pose by 1.10 mm (limit 1). Causes: the load bends down the PD servo, which has no integral term (TCP 10.3 mm), and the friction loss of the source model gives a dead zone.",
+   "number": 17.9,
+   "unit": "mm place error (threshold 10 mm)",
+   "workaround": "The pack can be used (index row I2RT YAM); README and catalogue mention the sag. Grasp scenes declare a step of 2.5 ms. The limits are not lowered, and no integral term or gains without a source are added.",
+   "source": "content/robots/arms/yam/README.md",
+   "checks": [
+    "integration.test_actuator_dynamics.ActuatorDynamics.test_yam_steps_and_stall"
+   ]
+  },
+  {
+   "id": "KG-ROB-014",
+   "title": "Collision geometry coverage of dlr-edan-surrogate",
+   "slug": "collision-dlr-edan-surrogate",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "8 links deviate more than 5 mm or lack collision geometry.",
+   "number": 88.927,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/arms/dlr-edan-surrogate; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-015",
+   "title": "Collision geometry coverage of fanuc-crx5ia",
+   "slug": "collision-fanuc-crx5ia",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "7 links deviate more than 5 mm or lack collision geometry.",
+   "number": 86.227,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/arms/fanuc-crx5ia; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-016",
+   "title": "Collision geometry coverage of pollen-reachy2-left",
+   "slug": "collision-pollen-reachy2-left",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "9 links deviate more than 5 mm or lack collision geometry.",
+   "number": 38.647,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/arms/pollen-reachy2-left; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-017",
+   "title": "Collision geometry coverage of pollen-reachy2-right",
+   "slug": "collision-pollen-reachy2-right",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "9 links deviate more than 5 mm or lack collision geometry.",
+   "number": 38.647,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/arms/pollen-reachy2-right; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-018",
+   "title": "Collision geometry coverage of rethink-baxter-left",
+   "slug": "collision-rethink-baxter-left",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "15 links deviate more than 5 mm or lack collision geometry.",
+   "number": 326.061,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/arms/rethink-baxter-left; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-019",
+   "title": "Collision geometry coverage of rethink-baxter-right",
+   "slug": "collision-rethink-baxter-right",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "17 links deviate more than 5 mm or lack collision geometry.",
+   "number": 326.061,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/arms/rethink-baxter-right; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-020",
+   "title": "Collision geometry coverage of trlc-dk1-follower",
+   "slug": "collision-trlc-dk1-follower",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "9 links deviate more than 5 mm or lack collision geometry.",
+   "number": 52.176,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/arms/trlc-dk1-follower; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-021",
+   "title": "Collision geometry coverage of unitree-g1-brainco",
+   "slug": "collision-unitree-g1-brainco",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "9 links deviate more than 5 mm or lack collision geometry.",
+   "number": 97.129,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/humanoids/unitree-g1-brainco; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-022",
+   "title": "Collision geometry coverage of unitree-g1-dex3",
+   "slug": "collision-unitree-g1-dex3",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "11 links deviate more than 5 mm or lack collision geometry.",
+   "number": 97.589,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/humanoids/unitree-g1-dex3; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-023",
+   "title": "Collision geometry coverage of unitree-g1-inspire-ftp",
+   "slug": "collision-unitree-g1-inspire-ftp",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "9 links deviate more than 5 mm or lack collision geometry.",
+   "number": 97.589,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/humanoids/unitree-g1-inspire-ftp; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-024",
+   "title": "Collision geometry coverage of unitree-h1-inspire",
+   "slug": "collision-unitree-h1-inspire",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "21 links deviate more than 5 mm or lack collision geometry.",
+   "number": 561.691,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/humanoids/unitree-h1-inspire; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-025",
+   "title": "Collision geometry coverage of dobot-cr5a-dh-ag95",
+   "slug": "collision-dobot-cr5a-dh-ag95",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "5 links deviate more than 5 mm or lack collision geometry.",
+   "number": 32.548,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/assemblies/dobot-cr5a-dh-ag95; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-026",
+   "title": "Collision geometry coverage of flexiv-rizon4-robotiq-2f85",
+   "slug": "collision-flexiv-rizon4-robotiq-2f85",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "2 links deviate more than 5 mm or lack collision geometry.",
+   "number": 2,
+   "unit": "bodies missing collision",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/assemblies/flexiv-rizon4-robotiq-2f85; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-027",
+   "title": "Collision geometry coverage of franka-panda-robotiq-2f85",
+   "slug": "collision-franka-panda-robotiq-2f85",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "10 links deviate more than 5 mm or lack collision geometry.",
+   "number": 43.666,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/assemblies/franka-panda-robotiq-2f85; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-028",
+   "title": "Collision geometry coverage of kinova-gen3-6dof-robotiq-2f85",
+   "slug": "collision-kinova-gen3-6dof-robotiq-2f85",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "2 links deviate more than 5 mm or lack collision geometry.",
+   "number": 2,
+   "unit": "bodies missing collision",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/assemblies/kinova-gen3-6dof-robotiq-2f85; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-029",
+   "title": "Collision geometry coverage of kinova-gen3-robotiq-2f85",
+   "slug": "collision-kinova-gen3-robotiq-2f85",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "2 links deviate more than 5 mm or lack collision geometry.",
+   "number": 2,
+   "unit": "bodies missing collision",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/assemblies/kinova-gen3-robotiq-2f85; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-030",
+   "title": "Collision geometry coverage of kuka-iiwa-14-robotiq-2f85",
+   "slug": "collision-kuka-iiwa-14-robotiq-2f85",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "10 links deviate more than 5 mm or lack collision geometry.",
+   "number": 121.273,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/assemblies/kuka-iiwa-14-robotiq-2f85; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-031",
+   "title": "Collision geometry coverage of robotiq-2f85",
+   "slug": "collision-robotiq-2f85",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "2 links deviate more than 5 mm or lack collision geometry.",
+   "number": 2,
+   "unit": "bodies missing collision",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/grippers/robotiq-2f85; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-032",
+   "title": "Collision geometry coverage of sawyer-rethink-electric",
+   "slug": "collision-sawyer-rethink-electric",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "13 links deviate more than 5 mm or lack collision geometry.",
+   "number": 205.947,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/assemblies/sawyer-rethink-electric; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-033",
+   "title": "Collision geometry coverage of ufactory-xarm6-gripper",
+   "slug": "collision-ufactory-xarm6-gripper",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "1 link deviates more than 5 mm or lacks collision geometry.",
+   "number": 5.433,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/assemblies/ufactory-xarm6-gripper; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-034",
+   "title": "Collision geometry coverage of unitree-dex1-1",
+   "slug": "collision-unitree-dex1-1",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "2 links deviate more than 5 mm or lack collision geometry.",
+   "number": 5.719,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/grippers/unitree-dex1-1; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-035",
+   "title": "Collision geometry coverage of universal-robots-ur10e-robotiq-2f140",
+   "slug": "collision-universal-robots-ur10e-robotiq-2f140",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "16 links deviate more than 5 mm or lack collision geometry.",
+   "number": 154.591,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/assemblies/universal-robots-ur10e-robotiq-2f140; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-ROB-036",
+   "title": "Collision geometry coverage of universal-robots-ur5-robotiq-2f85",
+   "slug": "collision-universal-robots-ur5-robotiq-2f85",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "3 links deviate more than 5 mm or lack collision geometry.",
+   "number": 11.108,
+   "unit": "mm maximum COL-02 deviation",
+   "workaround": "For a trajectory that involves these links, check the distance on the visual meshes.",
+   "source": "content/robots/assemblies/universal-robots-ur5-robotiq-2f85; docs/known-gaps/robot-collision-coverage.json",
+   "checks": [
+    "integration.test_pack_collision_coverage.PackCollisionCoverage.test_pack_collision_coverage"
+   ]
+  },
+  {
+   "id": "KG-CLOTH-006",
+   "title": "Folded cloth keeps hanging on a fingertip after Z1+Dex1 releases it",
+   "slug": "z1-dex1-folded-cloth-lift",
+   "area": "cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "line": "Z1+Dex1 lifts folded cloth and moves it to the box opening; after opening, 4 cloth faces still penetrate the same fingertip, at most 1.574 mm deep.",
+   "source": "src/ars/world/physics/backends/fba/solver.py:3333",
+   "number": 1.574,
+   "unit": "mm",
+   "workaround": "A grasp of folded cloth from a table still has to be verified by the measured lift and drop into the box.",
+   "checks": []
+  },
+  {
+   "id": "KG-CLOTH-007",
+   "title": "Under two-way FBA coupling, dynamic loads push the finger-cloth force above the gripper limit",
+   "slug": "fba-cloth-pinch-dynamic-overload",
+   "area": "cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "line": "When Z1+Dex1 pinches a crumpled towel, the force per finger exceeds the 120 N limit of the gripper in dynamic phases: 428 N and 17 vertices inside the finger while lifting (s4), 796 N and 19 while swinging (s0), 1556 N and 53 at 30 Hz; the static hold has 120–127 N and 0. With nearly still fingers the reaction of the cloth still jumps between 15 and 344 N per substep; an implicit exchange does not fix it; recorded, not fixed for now.",
+   "source": "src/ars/world/physics/backends/fba/integration/assembly.py:69",
+   "number": 1556.0,
+   "unit": "N",
+   "workaround": "Acceptance uses only the static hold (pass-through 0, vertices inside the finger 0), the threshold stays; keep 60 Hz × 4 substeps, close and lift slowly, do not pinch several thick layers at once.",
+   "checks": []
+  },
+  {
+   "id": "KG-ROB-037",
+   "title": "VX300s gripping thin parts on a table",
+   "slug": "vx300s-tabletop-thin-plate",
+   "area": "robot-packs",
+   "owner": "robot-packs",
+   "line": "When VX300s grips a 6 mm thin part, its TCP is 34.749 mm above the center of the part.",
+   "number": 34.749,
+   "unit": "mm",
+   "workaround": "For thin parts on a table use a fingertip TCP that reaches the part and a gripper with a matching opening.",
+   "status": "open",
+   "source": "content/robots/arms/trossen-vx300s/model/model.xml:105",
+   "checks": []
+  },
+  {
+   "id": "KG-ROB-038",
+   "title": "The mink IK backend does not move assembled mobile arms",
+   "slug": "mink-ik-composed-mobile-noop",
+   "area": "robots",
+   "owner": "robots",
+   "status": "workaround",
+   "line": "On the assembled pack AgileX Ranger + Gen3 + 2F-85 with `ik.backend: mink` , `tcp_target` does not move: the residual is 0.243 m, exactly the distance from start to target; the default backend (local_lm) has a residual of <0.1 mm.",
+   "number": 0.243,
+   "unit": "m (IK residual, mink backend, Ranger+Gen3+2F-85)",
+   "workaround": "Use the default IK backend for assembled mobile arms (do not set `ik.backend`).",
+   "source": "examples/mobile-robots/mobile-manipulator-assembly/README.md, known gaps; src/ars/world/robots/ik/mink_backend.py:63-66 (SceneLimit collision pairs)",
+   "checks": []
+  },
+  {
+   "id": "KG-ROB-039",
+   "title": "robots playtest does not take over the verified physics options of an assembled pack",
+   "slug": "playtest-composed-substeps",
+   "area": "robots",
+   "owner": "robots",
+   "status": "workaround",
+   "line": "`ars robots playtest` uses a scene fixed at `substeps=2`, while the verified physics options of the assembled pack have 20 substeps; the scene compiler refuses the conflict.",
+   "number": 2,
+   "unit": "substeps in the playtest scene (composed pack verified at 20)",
+   "workaround": "Grasp and hold of an assembled pack are covered by the gripper check of the composer (`physics_verification`).",
+   "source": "src/ars/app/evaluation/robots/playtest.py:41; src/ars/world/robots/adapters/newton.py:442-443 (conflict check)",
+   "checks": [
+    "playtest.hold"
+   ]
+  },
+  {
+   "id": "KG-ROB-041",
+   "title": "The library grasp of the Tetheria hand depends on a wrong contact normal of MuJoCo 3.15",
+   "slug": "tetheria-grasp-mujoco41",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "Tetheria Aero Hand (right) passes the grasp case of the hand library only on MuJoCo 3.15: its box-cylinder contact normal is off by 8–31.6° (one flips at 2.8 s); on 4.1 the normal error is at most 0.4° and the grasp fails (lift −11.5 to −20.6 m); a scan of the position in the palm by ±6 mm gives 0/125 (3.15: 41/125), a scan of cylinder radius and offset 0/100.",
+   "number": 0,
+   "unit": "passing grasps of 125 in-palm position trials on MuJoCo 4.1 (3.15: 41/125)",
+   "workaround": "test_hand_library skips only the grasp case of this hand (GRASP_RETIRED); loading, hold, drive and curl checks stay; do not use this hand for accepted grasp tasks.",
+   "source": "probe and scan record local sweep log",
+   "checks": [
+    "test_hand_library.HandLibraryChecklist.test_checklist"
+   ]
+  },
+  {
+   "id": "KG-CLOTH-008",
+   "title": "False static friction of libuipc cloth (cogging)",
+   "slug": "cloth-uipc-cogging",
+   "line": "In libuipc, fingers with μ=0 still hold a 0.1177 N towel at a clamp force of 5.71 N (μ_eff 0.010–0.020, 1 cm mesh; stage 2 measured 0.03–0.06); a hold with μ<0.1 cannot be trusted.",
+   "number": 0.02,
+   "unit": "effective static friction coefficient at μ=0 (upper bound, 1 cm mesh)",
+   "workaround": "Do not use μ≈0 to show that a grasp fails; for low-friction comparisons clamp lightly and report the clamp force.",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "source": "LIBUIPC-STAGE2 §10; test_cloth_uipc.test_franka_side_pinch",
+   "checks": [
+    "tests.integration.test_cloth_uipc"
+   ]
+  },
+  {
+   "id": "KG-PHY-010",
+   "title": "False net force of the float32 flex bending force in MuJoCo-Warp",
+   "slug": "mjwarp-flex-bending-float32",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "workaround",
+   "line": "The 2D flex bending force of MuJoCo-Warp 4.1 multiplies absolute world coordinates by stencil coefficients; in float32 a 0.475 g cable tie 0.4 m from the origin gets a false net force of 3.7 mN (weight 4.7 mN) and slides 250 mm in 0.5 s at rest (MuJoCo C: 0.07 mm). With the patch momentum drift is 700 times smaller and the displacement at rest equals the CPU (1.86 / 1.85 mm).",
+   "number": 3.7,
+   "unit": "mN net spurious force on a 0.475 g strap (upstream kernel, 0.4 m from the origin)",
+   "workaround": "before the first mujoco_warp step call `ars.world.physics.backends.mujoco.mjwarp_flex_bending.install`: it rebuilds the same kernel, checked by source fingerprint, with coordinates relative to the first vertex of the stencil; the installed package is not changed.",
+   "source": "src/ars/world/physics/backends/mujoco/mjwarp_flex_bending.py; tests/integration/test_mjwarp_flex_bending.py",
+   "checks": [
+    "tests.integration.test_mjwarp_flex_bending"
+   ]
+  },
+  {
+   "id": "KG-CLOTH-009",
+   "title": "NeDO cloth contact residuals",
+   "slug": "nedo-contact-residuals",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "line": "Experimental NeDO cloth (vbd_backend \"nedo\"): rest penetration 1.269e-5 m against 1e-5 (trained cubic contact law; VBD 2.9e-7), and in a one-way towel pinch 1-3 vertices up to 40 um inside a closing finger for one frame (VBD 0); landing settle not repeatable (0.017-1.38 s against 0.25).",
+   "number": 1.269e-05,
+   "unit": "m rest penetration of the acceptance rest cloth (threshold 1e-5 m)",
+   "workaround": "Use vbd_backend \"vbd\" (default) where these rows matter; for NeDO pinches close slower (more substeps per closing distance).",
+   "source": "src/ars/world/physics/backends/nedo/solver.py; tests/integration/test_physics_cloth_backends.py",
+   "checks": [
+    "tests.integration.test_physics_cloth_backends"
+   ]
+  },
+  {
+   "id": "KG-CLOTH-010",
+   "title": "Cloth net-force coupling limits",
+   "slug": "cloth-net-force-limits",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "line": "cloth_coupling \"net_force\" feeds only the cloth's net contact force, one substep late: a light free body (8 g box on a cloth over a 6 cm gap) falls through (1.735 m to the floor), pinch fingers feel no squeeze, and on NeDO the servo-grasp load std 0.088-0.137 N and tilt 0.069-0.073 rad sit at or over the 0.09 N / 0.07 rad thresholds.",
+   "number": 1.735,
+   "unit": "m fall of an 8 g box through the cloth (net_force cannot carry light free bodies)",
+   "workaround": "Use net_force for position-controlled grippers and arms; prefer vbd_backend \"vbd\"; keep light free bodies on cloth out of net_force scenes.",
+   "source": "src/ars/world/physics/coupling/one_way/net_force.py; tests/integration/test_physics_cloth_backends.py",
+   "checks": [
+    "tests.integration.test_physics_cloth_backends"
+   ]
+  },
+  {
+   "id": "KG-CLOTH-011",
+   "title": "Host contact feedback throws a plate resting on the tet sponge",
+   "slug": "host-feedback-plate-unstable",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "line": "Host contact_points feedback on examples/soft-goods/deformables/host/tet.json: a scene-body plate set 2 mm above the sponge sinks 43 mm into it, rebounds to 103 mm and is thrown 0.48 m (contact_impulse 0.47 m); robot feedback and shell contact_impulse stay refused until this reference settles.",
+   "number": 0.48,
+   "unit": "m the plate is thrown sideways (contact_points, scene body)",
+   "workaround": "Keep Host feedback to position-controlled or damped rigid sides; imported robots use feedback auto or off.",
+   "source": "src/ars/world/physics/backends/superdex/; tests/integration/test_solver_scope.py host_feedback",
+   "checks": []
+  },
+  {
+   "id": "KG-CLOTH-012",
+   "title": "VBD self_contact between tet volumes squeezes them",
+   "slug": "tet-self-contact-squeeze",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "line": "VBD self_contact between two stacked sponges stops the pass-through (19 of 75 particles below the lower top, off: 75) but squeezes them: volume -7.0 %, min tet ratio 0.696; self_contact stays cloth-only.",
+   "number": 0.07,
+   "unit": "fraction of tet volume lost in contact (min tet ratio 0.696)",
+   "workaround": "Keep tet volumes apart, or stack them on rigid bodies or static obstacles.",
+   "source": "src/ars/world/physics/backends/vbd/self_contact.py; tests/integration/test_solver_scope.py tet_stack",
+   "checks": []
+  },
+  {
+   "id": "KG-CLOTH-013",
+   "title": "A VBD rod cuts through tet volumes",
+   "slug": "rod-cuts-tet-volume",
+   "area": "physics-cloth",
+   "owner": "physics/deformables",
+   "status": "open",
+   "line": "A VBD rod collides with particle centres only: a 6 x 6 x 2 cm sponge dropped on the 8 mm span rod loads it (peak sag 16.8-24.4 mm, rod alone 11.0) and then passes between its particles onto the ground (lowest 2.0 mm); rods stay cloth-only.",
+   "number": 2.0,
+   "unit": "mm, lowest sponge particle after passing through a rod 30 cm up (4 x 4 x 2 cells)",
+   "workaround": "Model the bar as a static cylinder or a free box; use rods only with cloths.",
+   "source": "src/ars/world/physics/backends/vbd/; tests/integration/test_solver_scope.py rod_tet",
+   "checks": []
+  },
+  {
+   "id": "KG-PHY-011",
+   "title": "Polishing friction is averaged over the whole shape",
+   "slug": "polish-friction-whole-shape",
+   "area": "physics-rigid",
+   "owner": "physics/rigid bodies",
+   "status": "workaround",
+   "line": "A polished surface has one friction value per geom (the mean polish of the marked regions): when Panda polishes to 0.9991, the friction of the whole panel goes 0.545 → 0.302, so the part that was not polished gets as slippery.",
+   "number": 0.302,
+   "unit": "sliding friction of the whole panel at 0.9991 polished (unpolished 0.545)",
+   "workaround": "Split the surface into pieces with the regions of surface_materials and declare polish only on the piece to be polished.",
+   "source": "src/ars/world/physics/effects/common/wiping/wiping.py (_sync_polish); examples/cleaning/panda-polish",
+   "checks": [
+    "tests.integration.test_surface_physics"
+   ]
+  },
+  {
+   "id": "KG-ROB-042",
+   "title": "The wrist covers link5/link7 of Tianji M6S penetrate each other",
+   "slug": "tianji-m6s-wrist-shell-overlap",
+   "area": "robots",
+   "owner": "robot packs",
+   "status": "open",
+   "line": "joint6/joint7 in the official MJCF of Tianji M6S have independent box limits; at joint6≈±60° and |joint7|>1.1 rad the official link5/link7 covers penetrate each other (at most 8.6 mm); the best stretched pose of the playtest lies at that angle, and hold reports no collision-free stretched pose found (single and dual arm); the home hold and the sweep pass.",
+   "number": 8.6,
+   "unit": "mm, official link7 visual inside link5 visual at the stretched optimum (joint6 1.047, joint7 1.571 rad)",
+   "workaround": "Plan tasks around wrist combinations with |joint6|>0.9 rad and |joint7|>1.1 rad; do not change the official limits or loosen the zero self-collision rule.",
+   "source": "content/robots/assemblies/tianji-marvin-m6s-single/README.md",
+   "checks": []
+  },
+  {
+   "id": "KG-ROB-043",
+   "title": "robots playtest does not use the verified physics step of a part",
+   "slug": "playtest-ignores-verified-step",
+   "area": "robots",
+   "owner": "robots",
+   "status": "workaround",
+   "line": "`ars robots playtest` uses a fixed `substeps=2`(5 ms) for a single part pack and does not read `verified_timestep_s`; the Tianji single arm, verified at 2.5 ms, fails the sweep at 5 ms with 3.0 mm self-collision of its two fingers and passes at 2.5 ms.",
+   "number": 3.0,
+   "unit": "mm, finger self-collision in the playtest sweep at 5 ms (tianji-marvin-m6s-single, verified 2.5 ms)",
+   "workaround": "For packs whose verified step is not 5 ms, run the CPU/CUDA trial at the verified step with the check list of verify-timestep.",
+   "source": "src/ars/app/evaluation/robots/playtest.py (Rig.__init__ substeps=2)",
+   "checks": [
+    "playtest.sweep",
+    "playtest.grasp"
+   ]
+  },
+  {
+   "id": "KG-RND-001",
+   "title": "newton_warp darkens textured OBJ meshes twice",
+   "slug": "newton-warp-textured-mesh-dark",
+   "area": "render",
+   "owner": "rendering",
+   "status": "open",
+   "line": "newton_warp multiplies the shape color of a textured OBJ mesh (already the mean color of the texture) by the texture again: the thigh texture of ANYmal D has a mean brightness of 0.127 and is drawn at 0.017. This affects the RGB of newton_warp; the depth camera and the lidar reflectivity are not affected.",
+   "number": 0.017,
+   "unit": "linear luminance drawn for the ANYmal D thigh mesh (texture mean 0.127, which Nyx and OVRTX draw)",
+   "workaround": "For pictures with correct colors render with Nyx or OVRTX (`camera_renderer`).",
+   "source": "src/ars/world/render/newton_warp/tiled.py (_render_model)",
+   "checks": []
+  }
+ ]
+}

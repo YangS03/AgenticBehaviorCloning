@@ -1,0 +1,575 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_manipulators/galbot-one-golf",
+  "roles": [
+    "whole_robot",
+    "support",
+    "arm",
+    "gripper"
+  ],
+  "ports": [],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 655.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: traction-limited planar force mu*m*g = 0.7 * 95.41 kg * 9.81 m/s^2 (4 wheels * 120 N*m / 0.1062 m exceeds adhesion)",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 160.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: yaw torque from 4 omni wheels at radial distance 0.2496 m bounded by traction (0.2496 * 655 N ~ 163 N*m)",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 7.0,
+        "source": "Inferred planar base velocity tracking bandwidth (7 Hz, matching toyota-hsr-base)",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "drive": {
+      "value": "omni",
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: 4-wheel 45-deg X-omni chassis",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "omni",
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.1062,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: wheel mesh z=[0.0000, 0.2124] m",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.1765,
+          -0.1765
+        ],
+        [
+          -0.1765,
+          -0.1765
+        ],
+        [
+          -0.1765,
+          0.1765
+        ],
+        [
+          0.1765,
+          0.1765
+        ]
+      ],
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: four omni wheel centres (+-0.1765, +-0.1765) m",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.58,
+        0.58
+      ],
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: omni chassis outer envelope",
+      "level": "model"
+    },
+    "height_m": {
+      "value": 1.73,
+      "source": "https://www.galbot.com/ (Galbot G1 max height 1730 mm)",
+      "level": "datasheet"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "Indoor rubber omni rollers on dry concrete",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.2496,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: radial distance hypot(0.1765, 0.1765) = 0.2496 m from chassis centre to omni wheels",
+      "level": "model"
+    },
+    "wheel_torque_Nm": {
+      "value": 120.0,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: wheel1..4_joint forcerange +-120 N*m",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "https://www.galbot.com/ (Galbot G1 max base speed 1.5 m/s)",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 1.5,
+      "source": "Inferred indoor omni base acceleration cap",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.5,
+      "source": "Inferred indoor omni base yaw rate cap",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 2.5,
+      "source": "Inferred indoor omni base yaw acceleration cap",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 5.0,
+      "source": "https://www.galbot.com/ (Galbot G1 rated payload 5 kg per arm / 10 kg dual)",
+      "level": "datasheet"
+    },
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "https://www.galbot.com/: Galbot G1 closed-loop manipulator controller with active gravity compensation",
+      "level": "inferred"
+    },
+    "stroke_m": {
+      "value": 0.123,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: measured inner pad gap 124.9 mm (q=0) to 1.9 mm (q=1.703)",
+      "level": "model"
+    },
+    "grip_force_N": {
+      "value": 50.0,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf: gripper actuator effort 50 N*m URDF / 5 N*m MJCF (inferred jaw force)",
+      "level": "inferred"
+    },
+    "open_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: left/right_gripper_joint ctrl=0 open (125 mm)",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 1.703,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: left/right_gripper_joint ctrl=1.703 closed",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 95.41489818549135,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 36,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "effort",
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 2.5227681450600703,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "actuator_limits": {
+    "leg_joint1": {
+      "joint": "leg_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 420.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "leg_joint2": {
+      "joint": "leg_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 420.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "leg_joint3": {
+      "joint": "leg_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 280.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "leg_joint4": {
+      "joint": "leg_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "leg_joint5": {
+      "joint": "leg_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "head_joint1": {
+      "joint": "head_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 10.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "head_joint2": {
+      "joint": "head_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 10.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "left_arm_joint1": {
+      "joint": "left_arm_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 180.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "left_arm_joint2": {
+      "joint": "left_arm_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 180.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "left_arm_joint3": {
+      "joint": "left_arm_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 60.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "left_arm_joint4": {
+      "joint": "left_arm_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 60.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "left_arm_joint5": {
+      "joint": "left_arm_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "left_arm_joint6": {
+      "joint": "left_arm_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "left_arm_joint7": {
+      "joint": "left_arm_joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "left_gripper_joint": {
+      "joint": "left_gripper_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 5.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "right_arm_joint1": {
+      "joint": "right_arm_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 180.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "right_arm_joint2": {
+      "joint": "right_arm_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 180.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "right_arm_joint3": {
+      "joint": "right_arm_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 60.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "right_arm_joint4": {
+      "joint": "right_arm_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 60.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "right_arm_joint5": {
+      "joint": "right_arm_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "right_arm_joint6": {
+      "joint": "right_arm_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "right_arm_joint7": {
+      "joint": "right_arm_joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    },
+    "right_gripper_joint": {
+      "joint": "right_gripper_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 5.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "torso",
+      "head",
+      "left_arm",
+      "right_arm",
+      "left_gripper",
+      "right_gripper",
+      "base"
+    ],
+    "tcp_frames": [
+      {
+        "id": "left",
+        "site": "tcp_left",
+        "level": "model",
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: left_gripper_tcp_link rotated to +Z along fingers, +Y closing"
+      },
+      {
+        "id": "right",
+        "site": "tcp_right",
+        "level": "model",
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: right_gripper_tcp_link rotated to +Z along fingers, +Y closing"
+      }
+    ]
+  },
+  "tags": {
+    "ars:vendor": "galbot",
+    "ars:morphology": "bimanual-2x7r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: Galbot One (Golf) 4-wheel omni mobile half-humanoid with 5-DoF folding leg/waist, dual 7-DoF arms and parallel grippers",
+      "level": "model"
+    },
+    "ars:base.type": "wheeled"
+  },
+  "labels": [
+    "mobile manipulator",
+    "bimanual",
+    "built-in gripper",
+    "omni drive",
+    "folding torso"
+  ]
+}

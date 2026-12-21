@@ -1,0 +1,69 @@
+<mujoco model="rainbow-rby1m-gripper">
+  <compiler angle="radian" autolimits="true" eulerseq="xyz" meshdir="../../../../../third_party/mujoco_menagerie/rainbow_robotics_rby1/assets" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <default>
+    <joint armature="0.01" damping="5" range="-3.14 3.14" />
+    <material specular="0.5" shininess="0.25" />
+    <motor ctrllimited="true" ctrlrange="-100 100" />
+    <velocity ctrllimited="true" />
+    <position ctrllimited="true" kp="4000" kv="400" />
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" type="mesh" />
+    </default>
+    <default class="in-model-collision">
+      <geom group="2" contype="1" conaffinity="1" rgba="0.3 0 0 0.0" />
+    </default>
+  </default>
+  <asset>
+    <material name="10,10,10" specular="0.039216" shininess="1.0" rgba="0.039216 0.039216 0.039216 1.000000" />
+    <material name="191,191,191" specular="0.0" shininess="0.3" rgba="0.749020 0.749020 0.749020 1.000000" />
+    <material name="70,70,70_FINGER" specular="0.27451" shininess="1.0" rgba="0.274510 0.274510 0.274510 1.000000" />
+    <mesh name="EE_GR_TF" file="EE_GR_TF.obj" />
+    <mesh name="EE_FINGER_0" file="EE_FINGER_0.obj" />
+    <mesh name="EE_FINGER_1" file="EE_FINGER_1.obj" />
+  </asset>
+  <worldbody>
+    <body name="ee_base" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.0001" diaginertia="1e-7 1e-7 1e-7" />
+      <site name="mount" pos="0 0 0" quat="1 0 0 0" size="0.004" rgba="0 0 1 0.4" />
+      <body name="EE_GR_TF_L" pos="0 0 0" quat="1 -4.48966e-11 0 0" gravcomp="1">
+        <inertial pos="0 0 0" mass="0" />
+        <geom material="10,10,10" mesh="EE_GR_TF" class="visual" />
+        <geom mesh="EE_GR_TF" class="in-model-collision" rgba="0 0 0 0" />
+      </body>
+      <body name="ee_finger_l1" pos="0 0.01647 0" quat="6.349338e-11 0.70710678 0.70710678 0" gravcomp="1">
+        <site name="left_gripper_left_tip" pos="-0.0164695158 6.05252286e-13 -0.0280026757" zaxis="-1 4.04323051e-11 4.74902662e-17" size="0.001" rgba="0 0 0 0" />
+        <inertial pos="0.00278346 -3.29e-06 -0.0257011" quat="0.999784 0 0.0208044 0" mass="0.03327" diaginertia="1.23275e-05 1.066e-05 2.22251e-06" />
+        <joint name="gripper_finger_l1" pos="0 0 0" axis="-1 0 0" type="slide" limited="true" range="-0.05 0" solreflimit="0.004 1" />
+        <geom mesh="EE_FINGER_0" material="191,191,191" class="visual" />
+        <geom mesh="EE_FINGER_1" material="70,70,70_FINGER" class="visual" />
+        <geom mesh="EE_FINGER_0" class="in-model-collision" condim="4" friction="1.2 0.01 0.001" priority="1" rgba="0 0 0 0" />
+        <geom mesh="EE_FINGER_1" class="in-model-collision" condim="4" friction="1.2 0.01 0.001" priority="1" rgba="0 0 0 0" />
+      </body>
+      <body name="ee_finger_l2" pos="0 -0.01647 0" quat="6.349338e-11 0.70710678 -0.70710678 0" gravcomp="1">
+        <site name="left_gripper_right_tip" pos="-0.0164695158 6.05252286e-13 -0.0280026757" zaxis="-1 4.04323051e-11 -4.74830051e-17" size="0.001" rgba="0 0 0 0" />
+        <inertial pos="0.00278346 -3.29e-06 -0.0257011" quat="0.999784 0 0.0208044 0" mass="0.03327" diaginertia="1.23275e-05 1.066e-05 2.22251e-06" />
+        <joint name="gripper_finger_l2" pos="0 0 0" axis="-1 0 0" type="slide" limited="true" range="-0.05 0" solreflimit="0.004 1" />
+        <geom mesh="EE_FINGER_0" material="191,191,191" class="visual" />
+        <geom mesh="EE_FINGER_1" material="70,70,70_FINGER" class="visual" />
+        <geom mesh="EE_FINGER_0" class="in-model-collision" condim="4" friction="1.2 0.01 0.001" priority="1" rgba="0 0 0 0" />
+        <geom mesh="EE_FINGER_1" class="in-model-collision" condim="4" friction="1.2 0.01 0.001" priority="1" rgba="0 0 0 0" />
+      </body>
+      <site name="tcp" pos="-5.1608023e-17 4.510281e-17 0.115" quat="1 -1.3010426e-17 -2.1684043e-19 -8.6736174e-18" size="0.005" rgba="0 0.8 0 0.6" />
+    </body>
+  </worldbody>
+  <contact>
+  </contact>
+  <equality>
+    <joint name="left_finger" joint1="gripper_finger_l1" joint2="gripper_finger_l2" polycoef="0 1 0 0 0" />
+  </equality>
+  <actuator>
+    <position name="left_finger_act" joint="gripper_finger_l1" ctrllimited="true" ctrlrange="-0.11 0.06" kp="1500" kv="120" forcelimited="true" forcerange="-80 80" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="-0.04 -0.04" ctrl="-0.04" />
+  </keyframe>
+</mujoco>

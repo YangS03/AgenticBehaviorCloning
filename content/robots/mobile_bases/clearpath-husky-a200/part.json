@@ -1,0 +1,263 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/clearpath-husky-a200",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 343.35,
+        "source": "Sum of the four bounded tractive efforts.",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 95.27962500000001,
+        "source": "Opposed drive forces at half-gauge.",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 0.15915494309189535,
+        "source": "Full-speed acceleration time converted to a servo pole.",
+        "level": "inferred"
+      }
+    }
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea Default deck or top-plate mount on the chassis. Accessory pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.07987,
+          0,
+          0.38367000000000007
+        ]
+      },
+      "provenance": {
+        "source": "Clearpath a200 attachments/top_plate.urdf.xacro. Default plate mounting frame and calibrated rail/plate visual origins.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "drive": {
+      "value": "skid",
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "conventional",
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 50,
+      "source": "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a200/user_manual_husky/",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 75,
+      "source": "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a200/user_manual_husky/",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.99,
+        0.67
+      ],
+      "source": "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a200/user_manual_husky/",
+      "level": "datasheet"
+    },
+    "wheelbase_m": {
+      "value": 0.512,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea",
+      "level": "model"
+    },
+    "track_gauge_m": {
+      "value": 0.555,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.1651,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea",
+      "level": "model"
+    },
+    "traction_mu": {
+      "value": 1.0,
+      "source": "OpenStax University Physics I Table 6.1, dry rubber on concrete, static friction.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 14.17177125,
+      "source": "https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/husky/a200/user_manual_husky/ System specifications: 30 degree climb with all-terrain operating mass 70 kg. Divide grade force times rolling radius among four wheels.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea/clearpath_control/config/a200/control/diff_4wd.yaml",
+      "level": "model"
+    },
+    "max_accel_m_s2": {
+      "value": 1,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea/clearpath_control/config/a200/control/diff_4wd.yaml",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea/clearpath_control/config/a200/control/diff_4wd.yaml",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 1,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea/clearpath_control/config/a200/control/diff_4wd.yaml",
+      "level": "inferred"
+    },
+    "velocity_time_constant_s": {
+      "value": 0.02,
+      "source": "50 Hz body velocity feedback interval in the framework skid bench.",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.256,
+          0.2775
+        ],
+        [
+          -0.256,
+          0.2775
+        ],
+        [
+          -0.256,
+          -0.2775
+        ],
+        [
+          0.256,
+          -0.2775
+        ]
+      ],
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea Convex hull of nominal support contacts.",
+      "level": "model"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.256,
+          0.2775
+        ],
+        [
+          0.256,
+          -0.2775
+        ],
+        [
+          -0.256,
+          0.2775
+        ],
+        [
+          -0.256,
+          -0.2775
+        ]
+      ],
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea Four hub centers.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        1.4789404758357718,
+        2.3321353742242112,
+        3.3864396193824446
+      ],
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea Corrected link inertias about the assembly COM.",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.2775,
+      "source": "Half the driven wheel contact gauge.",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          6.0569351907934585,
+          0,
+          -1.680799515445185
+        ],
+        [
+          6.0569351907934585,
+          0,
+          1.680799515445185
+        ],
+        [
+          6.0569351907934585,
+          0,
+          -1.680799515445185
+        ],
+        [
+          6.0569351907934585,
+          0,
+          1.680799515445185
+        ]
+      ],
+      "source": "Left and right rolling-speed bounds at the four hub centres.",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 6.0569351907934585,
+      "source": "Rated translation speed divided by rolling radius.",
+      "level": "inferred"
+    },
+    "wheel_mode": {
+      "value": "pending",
+      "source": "turn unloads a wheel; turn misses measured twist; turn misses odometry; stop unloads a wheel",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416ea",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0.07987,
+          0,
+          0.38367000000000007
+        ],
+        "source": "Clearpath a200 attachments/top_plate.urdf.xacro. Default plate mounting frame and calibrated rail/plate visual origins.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

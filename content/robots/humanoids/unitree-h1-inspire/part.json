@@ -1,0 +1,556 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/humanoids/unitree-h1-inspire",
+  "roles": [
+    "whole_robot",
+    "arm",
+    "hand"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 55.4125873,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 45,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.1136605092700054,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "waist",
+      "left_leg",
+      "left_arm",
+      "left_hand",
+      "right_leg",
+      "right_arm",
+      "right_hand"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "unitree",
+    "ars:morphology": "humanoid-h1",
+    "ars:base.type": "fixed",
+    "ars:gripper.type": "hand.dexterous",
+    "ars:finger_count": 5,
+    "ars:class": {
+      "value": "arm.bimanual",
+      "source": "content/robots/humanoids/unitree-h1-inspire/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "unitree.h1",
+      "source": "https://www.unitree.com/h1",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "fixed pelvis",
+    "Inspire hands"
+  ],
+  "actuator_limits": {
+    "left_hip_yaw_joint_motor": {
+      "joint": "left_hip_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 23.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_hip_roll_joint_motor": {
+      "joint": "left_hip_roll_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 23.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_hip_pitch_joint_motor": {
+      "joint": "left_hip_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 23.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_knee_joint_motor": {
+      "joint": "left_knee_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 14.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 300.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_ankle_joint_motor": {
+      "joint": "left_ankle_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_hip_yaw_joint_motor": {
+      "joint": "right_hip_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 23.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_hip_roll_joint_motor": {
+      "joint": "right_hip_roll_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 23.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_hip_pitch_joint_motor": {
+      "joint": "right_hip_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 23.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_knee_joint_motor": {
+      "joint": "right_knee_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 14.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 300.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_ankle_joint_motor": {
+      "joint": "right_ankle_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "torso_joint_motor": {
+      "joint": "torso_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 23.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_shoulder_pitch_joint_motor": {
+      "joint": "left_shoulder_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_shoulder_roll_joint_motor": {
+      "joint": "left_shoulder_roll_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_shoulder_yaw_joint_motor": {
+      "joint": "left_shoulder_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "left_elbow_joint_motor": {
+      "joint": "left_elbow_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_shoulder_pitch_joint_motor": {
+      "joint": "right_shoulder_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_shoulder_roll_joint_motor": {
+      "joint": "right_shoulder_roll_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_shoulder_yaw_joint_motor": {
+      "joint": "right_shoulder_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "right_elbow_joint_motor": {
+      "joint": "right_elbow_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py: velocity limit per motor type",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "forcerange of the model; the vendor URDF effort limit",
+        "level": "model"
+      }
+    },
+    "L_thumb_proximal_yaw_joint_motor": {
+      "joint": "L_thumb_proximal_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.8675,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 107 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 1.44,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "L_thumb_proximal_pitch_joint_motor": {
+      "joint": "L_thumb_proximal_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.2217,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 70 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 1.52,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "L_index_proximal_joint_motor": {
+      "joint": "L_index_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.5379,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 260 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 0.758,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "L_middle_proximal_joint_motor": {
+      "joint": "L_middle_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.5379,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 260 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 0.792,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "L_ring_proximal_joint_motor": {
+      "joint": "L_ring_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.5379,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 260 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 0.758,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "L_pinky_proximal_joint_motor": {
+      "joint": "L_pinky_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.5379,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 260 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 0.682,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "R_thumb_proximal_yaw_joint_motor": {
+      "joint": "R_thumb_proximal_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.8675,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 107 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 1.44,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "R_thumb_proximal_pitch_joint_motor": {
+      "joint": "R_thumb_proximal_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.2217,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 70 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 1.52,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "R_index_proximal_joint_motor": {
+      "joint": "R_index_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.5379,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 260 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 0.758,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "R_middle_proximal_joint_motor": {
+      "joint": "R_middle_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.5379,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 260 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 0.792,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "R_ring_proximal_joint_motor": {
+      "joint": "R_ring_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.5379,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 260 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 0.758,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    },
+    "R_pinky_proximal_joint_motor": {
+      "joint": "R_pinky_proximal_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.5379,
+        "source": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html, 260 deg/s (specification table of a reseller)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 0.682,
+        "source": "forcerange of the model",
+        "level": "model"
+      }
+    }
+  }
+}

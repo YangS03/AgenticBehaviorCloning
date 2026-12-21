@@ -1,0 +1,354 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "luxonis-oak-d-pro",
+  "pack": "content/robots/sensors/luxonis-oak-d-pro",
+  "kind": "sensor.camera.rgbd.active_ir_stereo",
+  "product": "luxonis.oak.d_pro",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        97,
+        29.5,
+        23.1
+      ],
+      "source": "https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D-PRO_Spec_Sheet.pdf (dimension drawing: 97 x 29.5 x 23.1 mm)",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.091,
+      "source": "https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D-PRO_Spec_Sheet.pdf (Weight: 91g)",
+      "level": "datasheet"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          -0.000166952,
+          0.000119409,
+          0.012017422
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            7.077189116490857e-05,
+            1.508745545612894e-07,
+            -1.0304147878565385e-07
+          ],
+          [
+            1.508745545612894e-07,
+            9.710783980718396e-06,
+            9.358336859407972e-08
+          ],
+          [
+            -1.0304147878565385e-07,
+            9.358336859407972e-08,
+            7.303066765536538e-05
+          ]
+        ]
+      },
+      "source": "cited mass over the collision-hull volume (59.935 cm^3) at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "face": "back",
+        "position_m": [
+          -0.0227,
+          0.0,
+          -0.00475
+        ]
+      },
+      "source": "https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D-PRO_Spec_Sheet.pdf (back face at the midpoint of the 2x M4 VESA holes (75 mm apart), body mid-height)",
+      "level": "inferred"
+    },
+    "standard": null,
+    "interface": {
+      "value": "2x M4 (VESA 75) on the back; 1/4\"-20 thread on the bottom",
+      "source": "https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D-PRO_Spec_Sheet.pdf",
+      "level": "datasheet"
+    }
+  },
+  "default_stream": "color",
+  "streams": {
+    "color": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.00475,
+            0.0,
+            0.0227
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.707106781187,
+            0.707106781187
+          ]
+        },
+        "source": "https://github.com/luxonis/depthai-ros/blob/887248d72cc6b9515793f828645346408b9cad47/depthai_descriptions/urdf/include/depthai_macro.urdf.xacro (rgb_camera_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "fov_deg": {
+        "value": [
+          66,
+          54,
+          78
+        ],
+        "source": "https://docs.luxonis.com/hardware/products/OAK-D%20Pro (auto-focus IMX378 variant) (horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "modes": [
+        {
+          "width": 4056,
+          "height": 3040,
+          "fps": [],
+          "intrinsics": {
+            "fx": 3122.846146615974,
+            "fy": 3122.846146615974,
+            "cx": 2027.5,
+            "cy": 1519.5
+          },
+          "level": "inferred",
+          "source": "https://docs.luxonis.com/hardware/products/OAK-D%20Pro (auto-focus IMX378 variant) (HFOV, datasheet); https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D-PRO_Spec_Sheet.pdf (12MP 4056x3040 colour; 1MP 1280x800 stereo pair) (resolution, datasheet)",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 66 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the stated horizontal field of view; lens distortion and crop change the delivered value"
+        }
+      ]
+    },
+    "mono_left": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_mono_left",
+      "frame": {
+        "value": {
+          "position": [
+            0.00475,
+            -0.0375,
+            0.0227
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.707106781187,
+            0.707106781187
+          ]
+        },
+        "source": "https://github.com/luxonis/depthai-ros/blob/887248d72cc6b9515793f828645346408b9cad47/depthai_descriptions/urdf/include/depthai_macro.urdf.xacro (left_camera_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "fov_deg": {
+        "value": [
+          80,
+          55,
+          89.5
+        ],
+        "source": "https://docs.luxonis.com/hardware/products/OAK-D%20Pro (auto-focus IMX378 variant) (horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "modes": [
+        {
+          "width": 1280,
+          "height": 800,
+          "fps": [],
+          "intrinsics": {
+            "fx": 762.7222992602944,
+            "fy": 762.7222992602944,
+            "cx": 639.5,
+            "cy": 399.5
+          },
+          "level": "inferred",
+          "source": "https://docs.luxonis.com/hardware/products/OAK-D%20Pro (auto-focus IMX378 variant) (HFOV, datasheet); https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D-PRO_Spec_Sheet.pdf (12MP 4056x3040 colour; 1MP 1280x800 stereo pair) (resolution, datasheet)",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 80 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the stated horizontal field of view; lens distortion and crop change the delivered value"
+        }
+      ]
+    },
+    "mono_right": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_mono_right",
+      "frame": {
+        "value": {
+          "position": [
+            0.00475,
+            0.0375,
+            0.0227
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.707106781187,
+            0.707106781187
+          ]
+        },
+        "source": "https://github.com/luxonis/depthai-ros/blob/887248d72cc6b9515793f828645346408b9cad47/depthai_descriptions/urdf/include/depthai_macro.urdf.xacro (right_camera_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "fov_deg": {
+        "value": [
+          80,
+          55,
+          89.5
+        ],
+        "source": "https://docs.luxonis.com/hardware/products/OAK-D%20Pro (auto-focus IMX378 variant) (horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "modes": [
+        {
+          "width": 1280,
+          "height": 800,
+          "fps": [],
+          "intrinsics": {
+            "fx": 762.7222992602944,
+            "fy": 762.7222992602944,
+            "cx": 639.5,
+            "cy": 399.5
+          },
+          "level": "inferred",
+          "source": "https://docs.luxonis.com/hardware/products/OAK-D%20Pro (auto-focus IMX378 variant) (HFOV, datasheet); https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D-PRO_Spec_Sheet.pdf (12MP 4056x3040 colour; 1MP 1280x800 stereo pair) (resolution, datasheet)",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 80 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the stated horizontal field of view; lens distortion and crop change the delivered value"
+        }
+      ]
+    },
+    "depth": {
+      "kind": "depth",
+      "projection": "pinhole",
+      "site": "optical_depth",
+      "frame": {
+        "value": {
+          "position": [
+            0.00475,
+            0.0375,
+            0.0227
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.707106781187,
+            0.707106781187
+          ]
+        },
+        "source": "https://github.com/luxonis/depthai-ros/blob/887248d72cc6b9515793f828645346408b9cad47/depthai_descriptions/urdf/include/depthai_macro.urdf.xacro (right_camera_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "fov_deg": {
+        "value": [
+          80,
+          55,
+          89.5
+        ],
+        "source": "https://docs.luxonis.com/hardware/products/OAK-D%20Pro (auto-focus IMX378 variant) (horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "modes": [
+        {
+          "width": 1280,
+          "height": 800,
+          "fps": [],
+          "intrinsics": {
+            "fx": 762.7222992602944,
+            "fy": 762.7222992602944,
+            "cx": 639.5,
+            "cy": 399.5
+          },
+          "level": "inferred",
+          "source": "https://docs.luxonis.com/hardware/products/OAK-D%20Pro (auto-focus IMX378 variant) (HFOV, datasheet); https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D-PRO_Spec_Sheet.pdf (12MP 4056x3040 colour; 1MP 1280x800 stereo pair) (resolution, datasheet)",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 80 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the stated horizontal field of view; lens distortion and crop change the delivered value"
+        }
+      ],
+      "model": {
+        "kind": "active_stereo",
+        "pair": [
+          "mono_left",
+          "mono_right"
+        ],
+        "subpixel_px": {
+          "value": 0.15,
+          "source": "https://docs.luxonis.com/hardware/products/OAK-D (disparity RMS estimated from <2% error at 4 m)",
+          "level": "inferred"
+        },
+        "disparity_step_px": {
+          "value": 0.125,
+          "source": "https://docs.luxonis.com/hardware/products/OAK-D (three fractional bits with subpixel enabled)",
+          "level": "inferred"
+        },
+        "iid_fraction": {
+          "value": 0.1,
+          "source": "S1: matching-window correlations dominate disparity noise",
+          "level": "inferred"
+        },
+        "noise_window_px": {
+          "value": 9,
+          "source": "S1: 9x9 stereo matching support",
+          "level": "inferred"
+        },
+        "depth_unit_m": {
+          "value": 0.001,
+          "source": "https://docs.luxonis.com/hardware/products/OAK-D (millimetre depth output)",
+          "level": "inferred"
+        },
+        "pixel_jitter_px": {
+          "value": 0.5,
+          "source": "Handa et al., ICRA 2014 (ICL-NUIM), Sec. V.A: 0.5 px lateral sampling jitter",
+          "level": "inferred"
+        },
+        "min_z_m": {
+          "value": {
+            "1280x800": 0.6021491836265482
+          },
+          "source": "https://docs.luxonis.com/hardware/products/OAK-D (native fx times 75 mm baseline divided by 95 px maximum disparity)",
+          "level": "inferred"
+        },
+        "max_z_m": {
+          "value": 12.0,
+          "source": "https://docs.luxonis.com/hardware/products/OAK-D (ideal range to 12 m)",
+          "level": "inferred"
+        },
+        "min_signal": {
+          "value": 0.01,
+          "source": "S1: weak IR return cutoff at 1% of white at 1 m",
+          "level": "inferred"
+        },
+        "noise_signal": {
+          "value": 0.05,
+          "source": "S1: increase disparity noise below 5% relative IR return",
+          "level": "inferred"
+        },
+        "max_incidence_deg": {
+          "value": 80,
+          "source": "S1: grazing return cutoff at 80 degrees",
+          "level": "inferred"
+        },
+        "edge": {
+          "value": {
+            "jump_rel": 0.05,
+            "width_px": 2,
+            "hole_p": 0.3,
+            "flying_p": 0.5
+          },
+          "source": "S1 SGBM prototype: 5-10% edge flying pixels, 12-37% holes on thin parts",
+          "level": "inferred"
+        }
+      }
+    }
+  },
+  "collision": {
+    "hulls": 1,
+    "inward_violation_mm": 0.0,
+    "outward_gap_upper_mm": null,
+    "method": "convex hulls of the clustered visual cut at None (visual surface inside by construction)"
+  },
+  "properties": {
+    "geometry": {
+      "value": "vendor mesh",
+      "source": "https://raw.githubusercontent.com/luxonis/depthai-ros/887248d72cc6b9515793f828645346408b9cad47/depthai_descriptions/urdf/models/OAK-D-PRO.stl",
+      "level": "model"
+    }
+  }
+}

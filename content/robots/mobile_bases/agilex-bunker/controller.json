@@ -1,0 +1,56 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "AgileX Bunker",
+    "hardware": "agilex-bunker",
+    "firmware": "not stated"
+  },
+  "sources": {
+    "maker": {
+      "url": "https://github.com/agilexrobotics/ugv_sdk/blob/HEAD/include/ugv_sdk/details/protocol_v1/robot_limits.hpp",
+      "note": "protocol v1"
+    }
+  },
+  "default_mode": "velocity command",
+  "recommended_mode": {
+    "name": "velocity command",
+    "reason": "The real base takes speed commands, and the default model already does."
+  },
+  "simulated_as": "The wanted speed runs through the speed and acceleration limits of the base and becomes wheel speeds; velocity actuators drive the wheels up to their torque limit.",
+  "modes": {
+    "velocity command": {
+      "kind": "base_velocity",
+      "law": "the base takes forward and turning speed and controls its wheel speeds itself"
+    }
+  },
+  "base": {
+    "forward_speed": {
+      "value": 3.0,
+      "unit": "m/s",
+      "source": "maker",
+      "level": "firmware",
+      "note": "the pack uses 1.5: the lower limit of the Bunker manual"
+    },
+    "turn_speed": {
+      "value": 2.5235,
+      "unit": "rad/s",
+      "source": "maker",
+      "level": "firmware",
+      "note": "the pack uses 3.1415: the Bunker manual allows it, the later limit of the software is lower"
+    }
+  },
+  "not_published": [
+    {
+      "what": "forward acceleration limit, turning acceleration limit",
+      "instead": "the values and sources in part.json"
+    },
+    {
+      "what": "gains of the wheel speed loop, delay",
+      "instead": "the chosen stiffness of the wheel actuators, no delay"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

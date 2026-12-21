@@ -1,0 +1,531 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_manipulators/astribot-s1-nohand",
+  "roles": [
+    "whole_robot",
+    "support",
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "left_flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "astribot:s1-wrist",
+        "source": "content/robots/mobile_manipulators/astribot-s1: left wrist mount interface",
+        "level": "model"
+      },
+      "frame": {
+        "site": "left_flange"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "Astribot S1 specifications (5 kg per arm)",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/astribot-s1: left_flange site on astribot_arm_left_link_7, +Z outward toward end-effector",
+        "level": "model"
+      }
+    },
+    {
+      "id": "right_flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "astribot:s1-wrist",
+        "source": "content/robots/mobile_manipulators/astribot-s1: right wrist mount interface",
+        "level": "model"
+      },
+      "frame": {
+        "site": "right_flange"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "Astribot S1 specifications (5 kg per arm)",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/astribot-s1: right_flange site on astribot_arm_right_link_7, +Z outward toward end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 420.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: traction-limited planar force mu*m*g = 0.8 * 53.73 kg * 9.81 m/s^2",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 125.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: yaw torque from 4 omni wheels at radius 0.306 m bounded by traction",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 7.0,
+        "source": "Inferred planar base velocity tracking bandwidth (7 Hz, matching toyota-hsr-base)",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "drive": {
+      "value": "omni",
+      "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: 4-wheel omnidirectional chassis",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "omni",
+      "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: 4-wheel omnidirectional rollers",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.082,
+      "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: chassis_base z=0.097, wheel z=-0.015",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.2163,
+          -0.2163
+        ],
+        [
+          -0.2163,
+          -0.2113
+        ],
+        [
+          -0.2163,
+          0.2113
+        ],
+        [
+          0.2163,
+          0.2163
+        ]
+      ],
+      "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: 4 omni wheel hub positions",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.6,
+        0.6
+      ],
+      "source": "Astribot S1 specifications",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 1.7,
+      "source": "Astribot S1 specifications",
+      "level": "datasheet"
+    },
+    "traction_mu": {
+      "value": 0.8,
+      "source": "Omni rubber rollers on floor",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.306,
+      "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: radial distance to 4 omni hubs sqrt(0.2163^2+0.2163^2)",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 1.67,
+      "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "source": "Astribot S1 specifications",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.0,
+      "source": "Astribot S1 specifications",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 2.0,
+      "source": "Astribot S1 specifications",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 5.0,
+      "source": "Astribot S1 specifications (5 kg per arm)",
+      "level": "datasheet"
+    },
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "Astribot S1 torque/impedance arm control",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 52.42153176,
+      "source": "Exact sum of pinned Astribot-Dev/astribot_descriptions@43ae343941 mjcf/kinematic_visual.xml (53.732 kg; vendor operating weight ~80 kg per https://www.astribot.com/product/ — upstream chassis_base is 6.712 kg (outer chassis shell only), omitting the ~26.3 kg onboard 4-6 h battery pack, drive motors, and compute electronics)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 23,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "effort",
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 2.0990488637895828,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the drive checklist passes with every finer one"
+    }
+  },
+  "actuator_limits": {
+    "astribot_torso_joint_1": {
+      "joint": "astribot_torso_joint_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred conservative collaborative-joint velocity cap 3.14 rad/s (180 deg/s; upstream Astribot actuator_base.xml defines effort limits only and omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 465.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+        "level": "model"
+      }
+    },
+    "astribot_torso_joint_2": {
+      "joint": "astribot_torso_joint_2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred conservative collaborative-joint velocity cap 3.14 rad/s (180 deg/s; upstream Astribot actuator_base.xml defines effort limits only and omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 465.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+        "level": "model"
+      }
+    },
+    "astribot_torso_joint_3": {
+      "joint": "astribot_torso_joint_3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred conservative collaborative-joint velocity cap 3.14 rad/s (180 deg/s; upstream Astribot actuator_base.xml defines effort limits only and omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 465.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+        "level": "model"
+      }
+    },
+    "astribot_torso_joint_4": {
+      "joint": "astribot_torso_joint_4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred conservative collaborative-joint velocity cap 3.14 rad/s (180 deg/s; upstream Astribot actuator_base.xml defines effort limits only and omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 465.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+        "level": "model"
+      }
+    },
+    "astribot_head_joint_1": {
+      "joint": "astribot_head_joint_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred conservative collaborative-joint velocity cap 3.14 rad/s (180 deg/s; upstream Astribot actuator_base.xml defines effort limits only and omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 15.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+        "level": "model"
+      }
+    },
+    "astribot_head_joint_2": {
+      "joint": "astribot_head_joint_2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred conservative collaborative-joint velocity cap 3.14 rad/s (180 deg/s; upstream Astribot actuator_base.xml defines effort limits only and omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 15.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+        "level": "model"
+      }
+    },
+    "astribot_arm_left_joint_1": {
+      "joint": "astribot_arm_left_joint_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 8.7266,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 500 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_left_joint_2": {
+      "joint": "astribot_arm_left_joint_2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 8.7266,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 500 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_left_joint_3": {
+      "joint": "astribot_arm_left_joint_3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 8.7266,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 500 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_left_joint_4": {
+      "joint": "astribot_arm_left_joint_4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 13.963,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 800 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_left_joint_5": {
+      "joint": "astribot_arm_left_joint_5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 13.963,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 800 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_left_joint_6": {
+      "joint": "astribot_arm_left_joint_6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.944,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 1200 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_left_joint_7": {
+      "joint": "astribot_arm_left_joint_7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.944,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 1200 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_right_joint_1": {
+      "joint": "astribot_arm_right_joint_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 8.7266,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 500 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_right_joint_2": {
+      "joint": "astribot_arm_right_joint_2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 8.7266,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 500 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_right_joint_3": {
+      "joint": "astribot_arm_right_joint_3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 8.7266,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 500 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 200.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_right_joint_4": {
+      "joint": "astribot_arm_right_joint_4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 13.963,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 800 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_right_joint_5": {
+      "joint": "astribot_arm_right_joint_5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 13.963,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 800 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_right_joint_6": {
+      "joint": "astribot_arm_right_joint_6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.944,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 1200 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    },
+    "astribot_arm_right_joint_7": {
+      "joint": "astribot_arm_right_joint_7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.944,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: 1200 deg/s",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf: peak joint torque",
+        "level": "datasheet"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+      "level": "model"
+    },
+    "ars:vendor": "astribot",
+    "ars:morphology": "bimanual-2x7r",
+    "ars:base.type": "wheeled"
+  },
+  "exposes": {
+    "channels": [
+      "torso",
+      "head",
+      "left_arm",
+      "right_arm",
+      "base"
+    ],
+    "home": "home"
+  },
+  "labels": [
+    "bare-flange"
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/arx-l5",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 3.595660380050074,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 8,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "arx",
+    "ars:morphology": "serial-6r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/arx-l5/part.json: morphology and roles",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "built-in gripper"
+  ],
+  "actuator_limits": {
+    "joint1": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "L5 SDK RobotConfig joint_vel_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "L5 SDK RobotConfig joint_torque_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      }
+    },
+    "joint2": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "L5 SDK RobotConfig joint_vel_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "L5 SDK RobotConfig joint_torque_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      }
+    },
+    "joint3": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.5,
+        "source": "L5 SDK RobotConfig joint_vel_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "L5 SDK RobotConfig joint_torque_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      }
+    },
+    "joint4": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.5,
+        "source": "L5 SDK RobotConfig joint_vel_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 15.0,
+        "source": "L5 SDK RobotConfig joint_torque_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      }
+    },
+    "joint5": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "L5 SDK RobotConfig joint_vel_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 10.0,
+        "source": "L5 SDK RobotConfig joint_torque_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      }
+    },
+    "joint6": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "L5 SDK RobotConfig joint_vel_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 10.0,
+        "source": "L5 SDK RobotConfig joint_torque_max (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      }
+    },
+    "gripper": {
+      "joint": "joint7",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.15,
+        "source": "L5 SDK gripper_vel_max 0.3 m/s of gripper width, half per finger (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 171.477,
+        "source": "L5 SDK gripper_torque_max 1.5 N*m / r, r = 0.044 m / 5.03 rad (gripper_width, gripper_open_readout; https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h); transmission assumed linear",
+        "level": "inferred"
+      },
+      "coordinate": "joint7 slide (one finger's travel; joint8 mirrored by the equality); effort is the sum of both pad normal forces"
+    }
+  }
+}

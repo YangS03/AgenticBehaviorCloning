@@ -1,0 +1,192 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/trossen-wx250s",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 0.25,
+      "source": "Trossen WidowX 250 S specifications: https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html",
+      "level": "datasheet"
+    },
+    "controller.gravity_compensation": {
+      "value": false,
+      "source": "position-only hobby servos (Dynamixel/Feetech) without a gravity model; judged against recorded static sag",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 2.134879,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 8,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "trossen",
+    "ars:morphology": "serial-6r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/trossen-wx250s/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "trossen.widowx.wx250s",
+      "source": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper"
+  ],
+  "actuator_limits": {
+    "waist": {
+      "joint": "waist",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.142,
+        "source": "https://github.com/Interbotix/interbotix_ros_manipulators/blob/0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9/interbotix_ros_xsarms/interbotix_xsarm_control/config/wx250s.yaml (Velocity Limit 131 x 0.229 rpm; the gripper in m/s: 6.388 rad/s without load x horn radius 14 mm x PWM 350 / 885, an upper estimate)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 4.1,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/, https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque of both motors where two drive a joint; the gripper in N on both fingers, from the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      }
+    },
+    "shoulder": {
+      "joint": "shoulder",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.142,
+        "source": "https://github.com/Interbotix/interbotix_ros_manipulators/blob/0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9/interbotix_ros_xsarms/interbotix_xsarm_control/config/wx250s.yaml (Velocity Limit 131 x 0.229 rpm; the gripper in m/s: 6.388 rad/s without load x horn radius 14 mm x PWM 350 / 885, an upper estimate)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 8.2,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/, https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque of both motors where two drive a joint; the gripper in N on both fingers, from the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      }
+    },
+    "elbow": {
+      "joint": "elbow",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.142,
+        "source": "https://github.com/Interbotix/interbotix_ros_manipulators/blob/0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9/interbotix_ros_xsarms/interbotix_xsarm_control/config/wx250s.yaml (Velocity Limit 131 x 0.229 rpm; the gripper in m/s: 6.388 rad/s without load x horn radius 14 mm x PWM 350 / 885, an upper estimate)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 8.2,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/, https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque of both motors where two drive a joint; the gripper in N on both fingers, from the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      }
+    },
+    "forearm_roll": {
+      "joint": "forearm_roll",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.142,
+        "source": "https://github.com/Interbotix/interbotix_ros_manipulators/blob/0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9/interbotix_ros_xsarms/interbotix_xsarm_control/config/wx250s.yaml (Velocity Limit 131 x 0.229 rpm; the gripper in m/s: 6.388 rad/s without load x horn radius 14 mm x PWM 350 / 885, an upper estimate)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 4.1,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/, https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque of both motors where two drive a joint; the gripper in N on both fingers, from the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_angle": {
+      "joint": "wrist_angle",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.142,
+        "source": "https://github.com/Interbotix/interbotix_ros_manipulators/blob/0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9/interbotix_ros_xsarms/interbotix_xsarm_control/config/wx250s.yaml (Velocity Limit 131 x 0.229 rpm; the gripper in m/s: 6.388 rad/s without load x horn radius 14 mm x PWM 350 / 885, an upper estimate)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 4.1,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/, https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque of both motors where two drive a joint; the gripper in N on both fingers, from the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_rotate": {
+      "joint": "wrist_rotate",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.142,
+        "source": "https://github.com/Interbotix/interbotix_ros_manipulators/blob/0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9/interbotix_ros_xsarms/interbotix_xsarm_control/config/wx250s.yaml (Velocity Limit 131 x 0.229 rpm; the gripper in m/s: 6.388 rad/s without load x horn radius 14 mm x PWM 350 / 885, an upper estimate)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.5,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/, https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque of both motors where two drive a joint; the gripper in N on both fingers, from the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      }
+    },
+    "gripper": {
+      "joint": "left_finger",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.035,
+        "source": "https://github.com/Interbotix/interbotix_ros_manipulators/blob/0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9/interbotix_ros_xsarms/interbotix_xsarm_control/config/wx250s.yaml (Velocity Limit 131 x 0.229 rpm; the gripper in m/s: 6.388 rad/s without load x horn radius 14 mm x PWM 350 / 885, an upper estimate)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 35.0,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/, https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque of both motors where two drive a joint; the gripper in N on both fingers, from the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

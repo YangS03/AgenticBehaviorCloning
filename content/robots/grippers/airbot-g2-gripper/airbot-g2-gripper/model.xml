@@ -1,0 +1,85 @@
+<mujoco model="airbot-g2-gripper">
+  <compiler angle="radian" autolimits="true" meshdir="../../../mobile_manipulators/airbot-mmk2/meshes/meshes" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <default>
+    <default class="visual">
+      <geom group="2" type="mesh" contype="0" conaffinity="0" density="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" density="0" rgba="0 0 0 0" />
+    </default>
+    <default class="slide_joint">
+      <joint type="slide" axis="0 0 -1" range="-0.04 0.87" damping="10" armature="0.05" />
+    </default>
+    <default class="head_yaw_joint">
+      <joint axis="0 0 1" range="-0.5 0.5" damping="0.2" armature="0.01" />
+    </default>
+    <default class="head_pitch_joint">
+      <joint axis="0 0 -1" range="-1.18 0.16" damping="0.2" armature="0.01" />
+    </default>
+    <default class="wheel">
+      <joint axis="0 0 -1" limited="false" damping="0.05" armature="0.02" />
+    </default>
+    <default class="joint1">
+      <joint axis="0 0 1" range="-3.151 2.089" damping="0.5" armature="0.05" />
+    </default>
+    <default class="joint2">
+      <joint axis="0 0 1" range="-2.963 0.181" damping="0.5" armature="0.05" />
+    </default>
+    <default class="joint3">
+      <joint axis="0 0 1" range="-0.094 3.161" damping="0.5" armature="0.05" />
+    </default>
+    <default class="joint4">
+      <joint axis="0 0 1" range="-3.012 3.012" damping="0.2" armature="0.02" />
+    </default>
+    <default class="joint5">
+      <joint axis="0 0 1" range="-1.859 1.859" damping="0.2" armature="0.02" />
+    </default>
+    <default class="joint6">
+      <joint axis="0 0 1" range="-3.017 3.017" damping="0.2" armature="0.02" />
+    </default>
+    <default class="finger1">
+      <joint type="slide" axis="0 1 0" range="-0.04 0" damping="1.0" armature="0.01" />
+    </default>
+    <default class="finger2">
+      <joint type="slide" axis="0 1 0" range="0 0.04" damping="1.0" armature="0.01" />
+    </default>
+  </default>
+  <asset>
+    <mesh name="left" file="../../../../mobile_manipulators/airbot-mmk2/meshes/meshes/airbot_play/left.obj" />
+    <mesh name="right" file="../../../../mobile_manipulators/airbot-mmk2/meshes/meshes/airbot_play/right.obj" />
+  </asset>
+  <worldbody>
+    <body name="ee_base" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.0001" diaginertia="1e-7 1e-7 1e-7" />
+      <site name="mount" pos="0 0 0" quat="1 0 0 0" size="0.004" rgba="0 0 1 0.4" />
+      <body name="lft_finger_right_link" pos="0 0 0" gravcomp="1" quat="0.70710678 0 0.70710678 0">
+        <site name="left_gripper_right_tip" pos="0.028847704 -2.79498458e-05 -0.0501835901" zaxis="3.48809171e-06 -0.999999938 0.000350934519" size="0.001" rgba="0 0 0 0" />
+        <inertial pos="-0.048742 0.0096369 0.00044322" quat="0.757393 0.0415116 0.0313705 0.650883" mass="0.0626" diaginertia="2.79281e-05 1.90181e-05 1.21737e-05" />
+        <joint name="lft_finger_right_joint" class="finger2" />
+        <geom condim="4" friction="1.2 0.01 0.001" type="mesh" mesh="right" rgba="0 0 0 0" density="0" group="3" priority="1" />
+        <geom type="mesh" mesh="right" rgba="0.14 0.14 0.16 1" class="visual" />
+      </body>
+      <body name="lft_finger_left_link" pos="0 0 0" gravcomp="1" quat="0.70710678 0 0.70710678 0">
+        <site name="left_gripper_left_tip" pos="0.0288480217 -6.99964763e-06 -0.0501516235" zaxis="-3.48809171e-06 0.999999938 -0.000350934519" size="0.001" rgba="0 0 0 0" />
+        <inertial pos="-0.049039 -0.0096764 0.00038868" quat="0.650491 0.0296695 0.0398251 0.757889" mass="0.061803" diaginertia="2.74809e-05 1.88104e-05 1.19127e-05" />
+        <joint name="lft_finger_left_joint" class="finger1" />
+        <geom condim="4" friction="1.2 0.01 0.001" type="mesh" mesh="left" rgba="0 0 0 0" density="0" group="3" priority="1" />
+        <geom type="mesh" mesh="left" rgba="0.14 0.14 0.16 1" class="visual" />
+      </body>
+      <site name="tcp" pos="5.2909066e-17 -3.512815e-17 0.075" quat="1 -9.7144515e-17 -1.8366026e-06 0" size="0.005" rgba="0 0.8 0 0.6" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="lft_finger_left_link" body2="lft_finger_right_link" />
+  </contact>
+  <equality>
+    <joint joint1="lft_finger_left_joint" joint2="lft_finger_right_joint" polycoef="0 -1 0 0 0" />
+  </equality>
+  <actuator>
+    <position name="lft_gripper" joint="lft_finger_left_joint" kp="600" kv="30" ctrlrange="-0.12 0.08" forcerange="-40 40" forcelimited="true" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0.03 -0.03" ctrl="-0.03" />
+  </keyframe>
+</mujoco>

@@ -1,0 +1,63 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/sensors/orbbec-femto-bolt",
+  "roles": [
+    "camera",
+    "sensor"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.sensor_mount",
+      "standard": {
+        "value": "unc-1/4-20",
+        "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf (Bottom 1/4-20 UNC; Femto Bolt also has 4x M2.5 side threads)",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root = vendor mount frame mount (https://github.com/orbbec/OrbbecSDK_ROS2/tree/main/orbbec_description)",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.348,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "orbbec",
+    "ars:class": {
+      "value": "sensor.camera.rgbd.tof",
+      "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+      "level": "datasheet"
+    },
+    "ars:product": {
+      "value": "orbbec.femto.bolt",
+      "source": "https://doc.orbbec.com/documentation/Orbbec%20Femto%20Bolt%20Documentation/Femto%20Bolt%20Hardware%20Specifications",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "sensor part: bind with ars_robot_bind_sensor"
+  ]
+}

@@ -1,0 +1,262 @@
+<mujoco model="ur10e">
+  <compiler angle="radian" autolimits="true" />
+  <option integrator="implicitfast" />
+  <default>
+    <default class="ur10e">
+      <material specular="0.5" shininess="0.25" />
+      <joint axis="0 1 0" range="-6.28319 6.28319" armature="0.1" />
+      <position ctrlrange="-6.2831 6.2831" />
+      <general biastype="affine" ctrlrange="-6.2831 6.2831" gainprm="5000" biasprm="0 -5000 -500" />
+      <default class="size4">
+        <joint damping="10" />
+        <general forcerange="-330 330" />
+      </default>
+      <default class="size3">
+        <joint damping="5" />
+        <general forcerange="-150 150" />
+        <default class="size3_limited">
+          <joint range="-3.1415 3.1415" />
+          <general ctrlrange="-3.1415 3.1415" />
+        </default>
+      </default>
+      <default class="size2">
+        <joint damping="2" />
+        <general forcerange="-56 56" />
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom type="capsule" group="3" />
+        <default class="eef_collision">
+          <geom type="cylinder" />
+        </default>
+      </default>
+      <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4" />
+    </default>
+    <default class="gripper__main" />
+  </default>
+  <asset>
+    <material class="ur10e" name="black" rgba="0.033 0.033 0.033 1" />
+    <material class="ur10e" name="jointgray" rgba="0.278 0.278 0.278 1" />
+    <material class="ur10e" name="linkgray" rgba="0.82 0.82 0.82 1" />
+    <material class="ur10e" name="urblue" rgba="0.49 0.678 0.8 1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/base_0.obj" name="base_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/base_1.obj" name="base_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/shoulder_0.obj" name="shoulder_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/shoulder_1.obj" name="shoulder_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/shoulder_2.obj" name="shoulder_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/upperarm_0.obj" name="upperarm_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/upperarm_1.obj" name="upperarm_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/upperarm_2.obj" name="upperarm_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/upperarm_3.obj" name="upperarm_3" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/forearm_0.obj" name="forearm_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/forearm_1.obj" name="forearm_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/forearm_2.obj" name="forearm_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/forearm_3.obj" name="forearm_3" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist1_0.obj" name="wrist1_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist1_1.obj" name="wrist1_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist1_2.obj" name="wrist1_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist2_0.obj" name="wrist2_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist2_1.obj" name="wrist2_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist2_2.obj" name="wrist2_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist3.obj" name="wrist3" />
+    <material name="gripper__robotiq_black" rgba="0.07 0.07 0.08 1" metallic="0.3" roughness="0.45" />
+    <material name="gripper__robotiq_pad" rgba="0.15 0.15 0.15 1" metallic="0" roughness="0.85" />
+    <mesh name="gripper__robotiq_140_base_link_visual_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_74a62de75ae10cf77c60f2c49749b5d11f4c265f8624bbe7697a941fa86f6b3b.stl" scale="1 1 1" />
+    <mesh name="gripper__robotiq_140_base_link_collision_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_111e37f13a664989dd54226f80f521b32ea0b71c975282a16696b14be7cc9249.stl" scale="1 1 1" />
+    <mesh name="gripper__left_outer_knuckle_visual_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_f042edc44ede9773e7cad00f7d7354d0b7c1c6a6353fe897b2ca2e6ac71107fc.stl" scale="1 1 1" />
+    <mesh name="gripper__left_outer_knuckle_collision_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_37c1779f71fb5504a5898048a36f9f4bfce0f5e7039ff1dce53808b95c229777.stl" scale="1 1 1" />
+    <mesh name="gripper__left_outer_finger_visual_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_666a92ee075f6f320ffb13b39995a5b374657cee90ded4c52c23ede20a812f34.stl" scale="1 1 1" />
+    <mesh name="gripper__left_outer_finger_collision_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_bd7da1b31b73f1aa1d61b26a582cea10f16f17396d54b8937890fa51547d26b0.stl" scale="1 1 1" />
+    <mesh name="gripper__left_inner_finger_visual_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_be21c5e18c901d4747cbc8fa1a2af15dad7173ff701482a8517e33278432bb21.stl" scale="1 1 1" />
+    <mesh name="gripper__left_inner_finger_collision_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_043901d9c22b38d09b30d11326108ab3ef1445b4bd655ef313f94199f25f57ed.stl" scale="1 1 1" />
+    <mesh name="gripper__left_inner_knuckle_visual_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_d61e9c5304d8015333856e4a26d99e32b695b6ada993253986b1afe8e396ab11.stl" scale="1 1 1" />
+    <mesh name="gripper__left_inner_knuckle_collision_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_d341d986aa8aca7262565c039c04fb6b4c0f2f5c93443519eb7ca9bfc67ba17c.stl" scale="1 1 1" />
+    <mesh name="gripper__right_outer_knuckle_visual_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_f042edc44ede9773e7cad00f7d7354d0b7c1c6a6353fe897b2ca2e6ac71107fc.stl" scale="1 1 1" />
+    <mesh name="gripper__right_outer_knuckle_collision_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_37c1779f71fb5504a5898048a36f9f4bfce0f5e7039ff1dce53808b95c229777.stl" scale="1 1 1" />
+    <mesh name="gripper__right_outer_finger_visual_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_666a92ee075f6f320ffb13b39995a5b374657cee90ded4c52c23ede20a812f34.stl" scale="1 1 1" />
+    <mesh name="gripper__right_outer_finger_collision_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_bd7da1b31b73f1aa1d61b26a582cea10f16f17396d54b8937890fa51547d26b0.stl" scale="1 1 1" />
+    <mesh name="gripper__right_inner_finger_visual_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_be21c5e18c901d4747cbc8fa1a2af15dad7173ff701482a8517e33278432bb21.stl" scale="1 1 1" />
+    <mesh name="gripper__right_inner_finger_collision_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_043901d9c22b38d09b30d11326108ab3ef1445b4bd655ef313f94199f25f57ed.stl" scale="1 1 1" />
+    <mesh name="gripper__right_inner_knuckle_visual_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_d61e9c5304d8015333856e4a26d99e32b695b6ada993253986b1afe8e396ab11.stl" scale="1 1 1" />
+    <mesh name="gripper__right_inner_knuckle_collision_0_mesh" file="../../../grippers/robotiq-2f140/meshes/meshes/mesh_d341d986aa8aca7262565c039c04fb6b4c0f2f5c93443519eb7ca9bfc67ba17c.stl" scale="1 1 1" />
+  </asset>
+  <worldbody>
+    <body name="base" quat="0 0 0 -1" childclass="ur10e">
+      <inertial mass="4.0" pos="0 0 0" diaginertia="0.0061063308908 0.0061063308908 0.01125" />
+      <geom mesh="base_0" material="black" class="visual" name="ars_material_geom_0" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="base_1" material="jointgray" class="visual" name="ars_material_geom_1" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <body name="shoulder_link" pos="0 0 0.181" gravcomp="1">
+        <inertial pos="0 0 0" mass="7.778" diaginertia="0.0314743 0.0314743 0.0218756" />
+        <joint name="shoulder_pan_joint" class="size4" axis="0 0 1" />
+        <geom mesh="shoulder_0" material="urblue" class="visual" name="ars_material_geom_2" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom mesh="shoulder_1" material="black" class="visual" name="ars_material_geom_3" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom mesh="shoulder_2" material="jointgray" class="visual" name="ars_material_geom_4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="collision" size="0.078 0.05" pos="0 0 -0.02" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="upper_arm_link" pos="0 0.176 0" quat="1 0 1 0" gravcomp="1">
+          <inertial pos="0 0 0.3065" mass="12.93" diaginertia="0.423074 0.423074 0.0363656" />
+          <joint name="shoulder_lift_joint" class="size4" />
+          <geom mesh="upperarm_0" material="black" class="visual" name="ars_material_geom_6" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom mesh="upperarm_1" material="jointgray" class="visual" name="ars_material_geom_7" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom mesh="upperarm_2" material="urblue" class="visual" name="ars_material_geom_8" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom mesh="upperarm_3" material="linkgray" class="visual" name="ars_material_geom_9" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" pos="0 -0.05 0" quat="1 1 0 0" size="0.078 0.08" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.06 0.3" pos="0 0 0.3" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="forearm_link" pos="0 -0.137 0.613" gravcomp="1">
+            <inertial pos="0 0 0.2855" mass="3.87" diaginertia="0.11059 0.11059 0.0108844" />
+            <joint name="elbow_joint" class="size3_limited" />
+            <geom mesh="forearm_0" material="urblue" class="visual" name="ars_material_geom_12" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom mesh="forearm_1" material="black" class="visual" name="ars_material_geom_13" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom mesh="forearm_2" material="jointgray" class="visual" name="ars_material_geom_14" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom mesh="forearm_3" material="linkgray" class="visual" name="ars_material_geom_15" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" pos="0 0.08 0" quat="1 1 0 0" size="0.058 0.065" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.043 0.28" pos="0 0 0.29" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="wrist_1_link" pos="0 0 0.571" quat="1 0 1 0" gravcomp="1">
+              <inertial pos="0 0.135 0" quat="0.5 0.5 -0.5 0.5" mass="1.96" diaginertia="0.0055125 0.00510825 0.00510825" />
+              <joint name="wrist_1_joint" class="size2" />
+              <geom mesh="wrist1_0" material="black" class="visual" name="ars_material_geom_18" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom mesh="wrist1_1" material="urblue" class="visual" name="ars_material_geom_19" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom mesh="wrist1_2" material="jointgray" class="visual" name="ars_material_geom_20" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="collision" pos="0 0.06 0" quat="1 1 0 0" size="0.05 0.07" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <body name="wrist_2_link" pos="0 0.135 0" gravcomp="1">
+                <inertial pos="0 0 0.12" quat="0.5 0.5 -0.5 0.5" mass="1.96" diaginertia="0.0055125 0.00510825 0.00510825" />
+                <joint name="wrist_2_joint" axis="0 0 1" class="size2" />
+                <geom mesh="wrist2_0" material="black" class="visual" name="ars_material_geom_22" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom mesh="wrist2_1" material="urblue" class="visual" name="ars_material_geom_23" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom mesh="wrist2_2" material="jointgray" class="visual" name="ars_material_geom_24" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.046 0.065" pos="0 0 0.05" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" pos="0 0.028 0.12" quat="1 1 0 0" size="0.046 0.043" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <body name="wrist_3_link" pos="0 0 0.12" gravcomp="1">
+                  <inertial pos="0 0.092 0" quat="0 1 -1 0" mass="0.202" diaginertia="0.000204525 0.000144346 0.000144346" />
+                  <joint name="wrist_3_joint" class="size2" />
+                  <geom material="linkgray" mesh="wrist3" class="visual" name="ars_material_geom_27" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom class="eef_collision" pos="0 0.097 0" quat="1 1 0 0" size="0.046 0.02" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <site name="attachment_site" pos="0 0.1 0" quat="-1 1 0 0" />
+                  <body name="assembly_flange" pos="0 0.11669510489809856 0" quat="-0.70710678118654746 0.70710678118654768 0 0">
+                    <body name="assembly_adapter" pos="0 0 0" quat="0.70710678118654757 0 0 -0.70710678118654757" childclass="main" gravcomp="1.0">
+                      <body name="gripper__mount" childclass="gripper__main" gravcomp="1.0">
+                        <body name="gripper__robotiq_base_link" pos="0 0 0" quat="0.70710678118654757 0 0 0.70710678118654746" gravcomp="1.0">
+                          <body name="gripper__robotiq_140_base_link" pos="0 0 0" quat="1 0 0 0" gravcomp="1.0">
+                            <inertial mass="0.5931552621340789" fullinertia="0.0005238420898371997 0.000466940872080827 0.00035292895210326306 -1.1113674569792765e-09 -7.611879884767588e-10 -9.00835569836508e-08" pos="8.625E-08 -4.6583E-06 0.03145" />
+                            <geom name="gripper__robotiq_140_base_link_visual_0" pos="0 0 0" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0" type="mesh" mesh="gripper__robotiq_140_base_link_visual_0_mesh" material="gripper__robotiq_black" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                            <geom name="gripper__robotiq_140_base_link_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="gripper__robotiq_140_base_link_collision_0_mesh" friction="1 .005 .0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                            <body name="gripper__left_outer_knuckle" pos="0 -0.030601 0.054905" quat="0.4104050178400907 0.91190335087205099 0 0" gravcomp="1.0">
+                              <joint name="gripper__finger_joint" type="hinge" axis="-1 0 0" range="0 0.7564720922907161" armature=".05" damping="4.35" />
+                              <inertial mass="0.02234147305450003" fullinertia="7.576217995672774e-06 4.889360871006544e-06 3.192156716384777e-06 -4.1356173558297873e-19 -5.079484474366502e-19 -3.190934871123994e-06" pos="-0.000200000000003065 0.0199435877845359 0.0292245259211331" />
+                              <geom name="gripper__left_outer_knuckle_visual_0" pos="0 0 0" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0" type="mesh" mesh="gripper__left_outer_knuckle_visual_0_mesh" material="gripper__robotiq_black" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <geom name="gripper__left_outer_knuckle_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="gripper__left_outer_knuckle_collision_0_mesh" friction="1 .005 .0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <body name="gripper__left_outer_finger" pos="0 0.01821998610742 0.0260018192872234" quat="1 0 0 0" gravcomp="1.0">
+                                <inertial mass="0.05921665087401929" fullinertia="3.9937771325435076e-05 1.6174668512277163e-05 3.0504844414861593e-05 2.5572381989734585e-09 -1.4240716656915839e-09 1.7770465831841645e-05" pos="0.00030115855001899 0.0373907951953854 -0.0208027427000385" />
+                                <geom name="gripper__left_outer_finger_visual_0" pos="0 0 0" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0" type="mesh" mesh="gripper__left_outer_finger_visual_0_mesh" material="gripper__robotiq_black" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <geom name="gripper__left_outer_finger_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="gripper__left_outer_finger_collision_0_mesh" friction="1 .005 .0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <body name="gripper__left_inner_finger" pos="0 0.0817554015893473 -0.0282203446692936" quat="0.93501321433607698 -0.35461287204064862 0 0" gravcomp="1.0">
+                                  <joint name="gripper__left_inner_finger_joint" type="hinge" axis="1 0 0" range="-0.8757 0.8757" armature=".001" damping=".02" />
+                                  <inertial mass="0.027233798964481446" fullinertia="7.120100801341218e-06 2.013932096154934e-06 6.030931800597599e-06 3.545589126831545e-21 -1.8805773667042323e-21 1.7667800167332575e-06" pos="0.000299999999999317 0.0160078233491243 -0.0136945669206257" />
+                                  <geom name="gripper__left_inner_finger_visual_0" pos="0 0 0" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0" type="mesh" mesh="gripper__left_inner_finger_visual_0_mesh" material="gripper__robotiq_black" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                  <geom name="gripper__left_inner_finger_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="gripper__left_inner_finger_collision_0_mesh" friction="1 .005 .0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                  <body name="gripper__left_inner_finger_pad" pos="0 0.0457554015893473 -0.0272203446692936" quat="1 0 0 0" gravcomp="1.0">
+                                    <geom name="gripper__left_inner_finger_pad_visual_0" pos="1.531173056441124e-17 -1.3104302519855954e-05 0.005882686659654621" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0.0" type="box" size=".0135 .03275 .0039" material="gripper__robotiq_pad" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                    <geom name="gripper__left_inner_finger_pad_collision_0" pos="1.531173056441124e-17 -1.3104302519855954e-05 0.005882686659654621" quat="1 0 0 0" group="3" type="box" size=".0135 .03275 .0039" friction="1 .005 .0001" condim="4" priority="1" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001 0.5 2" density="2618.5558102334403" material="gripper__robotiq_pad" />
+                                    <site name="gripper__ars_gripper_left_tip" pos="0.0 -1.3e-05 0.001983" quat="0.0 0.707107 0.707107 -0.0" size="0.001" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="gripper__left_inner_knuckle" pos="0 -0.0127 0.06142" quat="0.4104050178400907 0.91190335087205099 0 0" gravcomp="1.0">
+                              <joint name="gripper__left_inner_knuckle_joint" type="hinge" axis="1 0 0" range="-0.8757 0.8757" armature=".001" damping=".02" />
+                              <inertial mass="0.0710093016268567" fullinertia="6.858269452768806e-05 7.402721101824116e-06 7.428734640674765e-05 -6.379243414651623e-07 -1.6700884643712324e-08 -1.4066901400412768e-06" pos="0.000123011831763771 0.0507850843201817 0.00103968640075166" />
+                              <geom name="gripper__left_inner_knuckle_visual_0" pos="0 0 0" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0" type="mesh" mesh="gripper__left_inner_knuckle_visual_0_mesh" material="gripper__robotiq_black" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <geom name="gripper__left_inner_knuckle_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="gripper__left_inner_knuckle_collision_0_mesh" friction="1 .005 .0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                            </body>
+                            <body name="gripper__right_outer_knuckle" pos="0 0.030601 0.054905" quat="2.5129229624378057e-17 5.5836131877491511e-17 0.91190335087205099 0.4104050178400907" gravcomp="1.0">
+                              <joint name="gripper__right_outer_knuckle_joint" type="hinge" axis="1 0 0" range="-0.7564720922907161 0" armature=".05" damping="4.35" />
+                              <inertial mass="0.02234147305450003" fullinertia="7.576217995672774e-06 4.889360871006544e-06 3.192156716384777e-06 -4.1356173558297873e-19 -5.079484474366502e-19 -3.190934871123994e-06" pos="-0.000200000000003065 0.0199435877845359 0.0292245259211331" />
+                              <geom name="gripper__right_outer_knuckle_visual_0" pos="0 0 0" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0" type="mesh" mesh="gripper__right_outer_knuckle_visual_0_mesh" material="gripper__robotiq_black" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <geom name="gripper__right_outer_knuckle_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="gripper__right_outer_knuckle_collision_0_mesh" friction="1 .005 .0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <body name="gripper__right_outer_finger" pos="0 0.01821998610742 0.0260018192872234" quat="1 0 0 0" gravcomp="1.0">
+                                <inertial mass="0.05921665087401929" fullinertia="3.9937771325435076e-05 1.6174668512277163e-05 3.0504844414861593e-05 2.5572381989734585e-09 -1.4240716656915839e-09 1.7770465831841645e-05" pos="0.00030115855001899 0.0373907951953854 -0.0208027427000385" />
+                                <geom name="gripper__right_outer_finger_visual_0" pos="0 0 0" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0" type="mesh" mesh="gripper__right_outer_finger_visual_0_mesh" material="gripper__robotiq_black" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <geom name="gripper__right_outer_finger_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="gripper__right_outer_finger_collision_0_mesh" friction="1 .005 .0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <body name="gripper__right_inner_finger" pos="0 0.0817554015893473 -0.0282203446692936" quat="0.93501321433607698 -0.35461287204064862 0 0" gravcomp="1.0">
+                                  <joint name="gripper__right_inner_finger_joint" type="hinge" axis="1 0 0" range="-0.8757 0.8757" armature=".001" damping=".02" />
+                                  <inertial mass="0.027233798964481446" fullinertia="7.120100801341218e-06 2.013932096154934e-06 6.030931800597599e-06 3.545589126831545e-21 -1.8805773667042323e-21 1.7667800167332575e-06" pos="0.000299999999999317 0.0160078233491243 -0.0136945669206257" />
+                                  <geom name="gripper__right_inner_finger_visual_0" pos="0 0 0" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0" type="mesh" mesh="gripper__right_inner_finger_visual_0_mesh" material="gripper__robotiq_black" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                  <geom name="gripper__right_inner_finger_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="gripper__right_inner_finger_collision_0_mesh" friction="1 .005 .0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                  <body name="gripper__right_inner_finger_pad" pos="0 0.0457554015893473 -0.0272203446692936" quat="1 0 0 0" gravcomp="1.0">
+                                    <geom name="gripper__right_inner_finger_pad_visual_0" pos="1.531173056441124e-17 -1.3104302519855954e-05 0.005882686659654621" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0.0" type="box" size=".0135 .03275 .0039" material="gripper__robotiq_pad" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                    <geom name="gripper__right_inner_finger_pad_collision_0" pos="1.531173056441124e-17 -1.3104302519855954e-05 0.005882686659654621" quat="1 0 0 0" group="3" type="box" size=".0135 .03275 .0039" friction="1 .005 .0001" condim="4" priority="1" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001 0.5 2" density="2618.5558102334403" material="gripper__robotiq_pad" />
+                                    <site name="gripper__ars_gripper_right_tip" pos="-0.0 -1.3e-05 0.001983" quat="0.0 0.707107 0.707107 -0.0" size="0.001" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="gripper__right_inner_knuckle" pos="0 0.0127 0.06142" quat="2.5129229624378057e-17 5.5836131877491511e-17 -0.91190335087205099 -0.4104050178400907" gravcomp="1.0">
+                              <joint name="gripper__right_inner_knuckle_joint" type="hinge" axis="1 0 0" range="-0.8757 0.8757" armature=".001" damping=".02" />
+                              <inertial mass="0.0710093016268567" fullinertia="6.858269452768806e-05 7.402721101824116e-06 7.428734640674765e-05 -6.379243414651623e-07 -1.6700884643712324e-08 -1.4066901400412768e-06" pos="0.000123011831763771 0.0507850843201817 0.00103968640075166" />
+                              <geom name="gripper__right_inner_knuckle_visual_0" pos="0 0 0" quat="1 0 0 0" contype="0" conaffinity="0" group="1" density="0" type="mesh" mesh="gripper__right_inner_knuckle_visual_0_mesh" material="gripper__robotiq_black" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <geom name="gripper__right_inner_knuckle_collision_0" pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="gripper__right_inner_knuckle_collision_0_mesh" friction="1 .005 .0001" condim="4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                            </body>
+                            <site name="gripper__attachment_site" pos="0 0 .17695" size=".003" />
+                            <site name="assembly_tcp" pos="0 0 0.17695" size="0.003" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <general class="size4" name="shoulder_pan" joint="shoulder_pan_joint" />
+    <general class="size4" name="shoulder_lift" joint="shoulder_lift_joint" />
+    <general class="size3_limited" name="elbow" joint="elbow_joint" />
+    <general class="size2" name="wrist_1" joint="wrist_1_joint" />
+    <general class="size2" name="wrist_2" joint="wrist_2_joint" />
+    <general class="size2" name="wrist_3" joint="wrist_3_joint" />
+    <general name="gripper__finger_joint_motor" tendon="gripper__split" ctrlrange="0 0.7564720922907161" forcelimited="true" forcerange="-10.970000000000001 10.970000000000001" biastype="affine" gainprm="2200 0 0 0 0 0 0 0 0 0" biasprm="0 -2200 -20 0 0 0 0 0 0 0" dyntype="none" gaintype="fixed" ctrllimited="true" actlimited="false" dynprm="1 0 0 0 0 0 0 0 0 0" gear="1 0 0 0 0 0" actrange="0 0" lengthrange="0 0" />
+  </actuator>
+  <contact>
+    <exclude body1="gripper__right_outer_finger" body2="gripper__right_inner_knuckle" />
+    <exclude body1="gripper__left_outer_finger" body2="gripper__left_inner_knuckle" />
+    <exclude body1="gripper__mount" body2="gripper__robotiq_base_link" />
+    <exclude body1="gripper__robotiq_base_link" body2="gripper__robotiq_140_base_link" />
+    <exclude body1="gripper__robotiq_140_base_link" body2="gripper__left_outer_knuckle" />
+    <exclude body1="gripper__robotiq_140_base_link" body2="gripper__left_inner_knuckle" />
+    <exclude body1="gripper__robotiq_140_base_link" body2="gripper__right_outer_knuckle" />
+    <exclude body1="gripper__robotiq_140_base_link" body2="gripper__right_inner_knuckle" />
+    <exclude body1="gripper__left_outer_knuckle" body2="gripper__left_outer_finger" />
+    <exclude body1="gripper__left_outer_finger" body2="gripper__left_inner_finger" />
+    <exclude body1="gripper__left_inner_finger" body2="gripper__left_inner_finger_pad" />
+    <exclude body1="gripper__right_outer_knuckle" body2="gripper__right_outer_finger" />
+    <exclude body1="gripper__right_outer_finger" body2="gripper__right_inner_finger" />
+    <exclude body1="gripper__right_inner_finger" body2="gripper__right_inner_finger_pad" />
+    <exclude body1="gripper__left_outer_knuckle" body2="gripper__left_inner_knuckle" />
+    <exclude body1="gripper__left_inner_finger" body2="gripper__left_inner_knuckle" />
+    <exclude body1="gripper__right_outer_knuckle" body2="gripper__right_inner_knuckle" />
+    <exclude body1="gripper__right_inner_finger" body2="gripper__right_inner_knuckle" />
+    <exclude body1="gripper__left_inner_finger_pad" body2="gripper__left_inner_knuckle" />
+    <exclude body1="gripper__right_inner_finger_pad" body2="gripper__right_inner_knuckle" />
+  </contact>
+  <equality>
+    <joint joint1="gripper__left_inner_finger_joint" joint2="gripper__finger_joint" polycoef="0 1 0 0 0" solref=".002 1" solimp=".95 .99 .001" />
+    <joint joint1="gripper__left_inner_knuckle_joint" joint2="gripper__finger_joint" polycoef="0 -1 0 0 0" solref=".002 1" solimp=".95 .99 .001" />
+    <joint joint1="gripper__right_outer_knuckle_joint" joint2="gripper__finger_joint" polycoef="0 -1 0 0 0" solref=".002 1" solimp=".95 .99 .001" />
+    <joint joint1="gripper__right_inner_finger_joint" joint2="gripper__right_outer_knuckle_joint" polycoef="0 -1 0 0 0" solref=".002 1" solimp=".95 .99 .001" />
+    <joint joint1="gripper__right_inner_knuckle_joint" joint2="gripper__right_outer_knuckle_joint" polycoef="0 1 0 0 0" solref=".002 1" solimp=".95 .99 .001" />
+  </equality>
+  <tendon>
+    <fixed name="gripper__split">
+      <joint joint="gripper__finger_joint" coef="0.5" />
+      <joint joint="gripper__right_outer_knuckle_joint" coef="-0.5" />
+    </fixed>
+  </tendon>
+  <keyframe>
+    <key name="assembly_home" qpos="-1.5708 -1.5708 1.5708 -1.5708 -1.5708 0 0 0 -0 -0 0 -0" qvel="0 0 0 0 0 0 0 0 0 0 0 0" ctrl="-1.5708 -1.5708 1.5708 -1.5708 -1.5708 0 0" />
+  </keyframe>
+</mujoco>

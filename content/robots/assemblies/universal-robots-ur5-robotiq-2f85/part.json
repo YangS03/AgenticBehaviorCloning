@@ -1,0 +1,153 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/assemblies/universal-robots-ur5-robotiq-2f85",
+  "roles": [
+    "whole_robot"
+  ],
+  "ports": [],
+  "actuator_limits": {
+    "shoulder_pan_joint_motor": {
+      "joint": "shoulder_pan_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/media/1824876/05_2022_ur5_data_sheet_cn.pdf (UR5 CB3: every joint +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "universal-robots-ur5-robotiq-2f85/model.xml position forcerange",
+        "level": "model"
+      }
+    },
+    "shoulder_lift_joint_motor": {
+      "joint": "shoulder_lift_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/media/1824876/05_2022_ur5_data_sheet_cn.pdf (UR5 CB3: every joint +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "universal-robots-ur5-robotiq-2f85/model.xml position forcerange",
+        "level": "model"
+      }
+    },
+    "elbow_joint_motor": {
+      "joint": "elbow_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/media/1824876/05_2022_ur5_data_sheet_cn.pdf (UR5 CB3: every joint +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "universal-robots-ur5-robotiq-2f85/model.xml position forcerange",
+        "level": "model"
+      }
+    },
+    "wrist_1_joint_motor": {
+      "joint": "wrist_1_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/media/1824876/05_2022_ur5_data_sheet_cn.pdf (UR5 CB3: every joint +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "universal-robots-ur5-robotiq-2f85/model.xml position forcerange",
+        "level": "model"
+      }
+    },
+    "wrist_2_joint_motor": {
+      "joint": "wrist_2_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/media/1824876/05_2022_ur5_data_sheet_cn.pdf (UR5 CB3: every joint +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "universal-robots-ur5-robotiq-2f85/model.xml position forcerange",
+        "level": "model"
+      }
+    },
+    "wrist_3_joint_motor": {
+      "joint": "wrist_3_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/media/1824876/05_2022_ur5_data_sheet_cn.pdf (UR5 CB3: every joint +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "universal-robots-ur5-robotiq-2f85/model.xml position forcerange",
+        "level": "model"
+      }
+    },
+    "gripper__fingers_actuator": {
+      "tendon": "gripper__split",
+      "speed_unit": "mm/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 150,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 235,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      },
+      "coordinate": "total finger opening width; effort is the sum of both finger normal forces",
+      "stroke": {
+        "value": 85,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      }
+    }
+  },
+  "properties": {
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    },
+    "mass_kg": {
+      "value": 19.45260833884274,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 14,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "tendon"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "home": "assembly_home"
+  }
+}

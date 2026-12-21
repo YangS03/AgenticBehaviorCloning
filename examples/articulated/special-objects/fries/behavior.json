@@ -1,0 +1,15 @@
+{
+  "schema": "ars.object-behavior.v1",
+  "state": [{"name": "cooked", "initial": 0, "lower": 0, "upper": 1},
+            {"name": "cooking", "initial": 0, "lower": 0, "upper": 1}],
+  "drives": [{"joint": "pusher/x", "ke": 2000, "kd": 60}, {"joint": "pusher/y", "ke": 2000, "kd": 60},
+             {"joint": "pusher/z", "ke": 2000, "kd": 60}],
+  "script": {"path": "behavior.py", "params": {"in_oil_below_m": -0.06, "cook_s": 2.5}},
+  "look": [
+    {"state": "cooked", "levels": [0.3, 0.7], "shapes": "fryer/*/fry_*",
+     "materials": [{"base_color": [0.95, 0.88, 0.55], "roughness": 0.7},
+                   {"base_color": [0.9, 0.62, 0.18], "roughness": 0.5},
+                   {"base_color": [0.5, 0.27, 0.08], "roughness": 0.5}]},
+    {"state": "cooking", "levels": [0.5], "shapes": "fryer/*/bubble_*", "visible": [false, true]}
+  ]
+}

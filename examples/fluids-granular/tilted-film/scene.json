@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "bodies": [],
+  "control_hz": 60,
+  "substeps": 2,
+  "robots": [
+    {
+      "name": "rig",
+      "pack": "manifest.json",
+      "source_root": "."
+    }
+  ],
+  "particles": [
+    {
+      "name": "coffee",
+      "material": "milk",
+      "spacing_m": 0.003,
+      "fill": {
+        "volume_ml": 145,
+        "parked": true
+      },
+      "color": [
+        0.24,
+        0.12,
+        0.055
+      ]
+    }
+  ],
+  "particle_options": {
+    "min_rtf": 0.01,
+    "surface_fluids": [
+      {
+        "name": "latte",
+        "container": "rig/cup",
+        "initial_ml": 145,
+        "spill_pool": "coffee",
+        "vel_n": 32,
+        "dye_n": 96,
+        "sor_iterations": 8
+      }
+    ]
+  }
+}

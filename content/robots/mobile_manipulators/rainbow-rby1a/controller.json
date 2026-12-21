@@ -1,0 +1,396 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Rainbow Robotics RB-Y1 A",
+    "hardware": "version 1.2, differential base",
+    "firmware": "rby1-sdk"
+  },
+  "sources": {
+    "hardware": {
+      "url": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html",
+      "note": "torque, speed, current and torque constant per joint module"
+    },
+    "model_page": {
+      "url": "https://rainbowrobotics.github.io/rby1-dev/sdk/models/generated/model_a.html",
+      "note": "default limits of the commands"
+    },
+    "controllers": {
+      "url": "https://rainbowrobotics.github.io/rby1-dev/sdk/controllers/generated/parameter.html",
+      "note": "control modes and their parameters"
+    },
+    "pid": {
+      "url": "https://github.com/RainbowRobotics/rby1-sdk/blob/main/examples/python/11_factory_default_pid_gain.py",
+      "note": "factory PID registers"
+    },
+    "urdf": {
+      "url": "https://github.com/RainbowRobotics/rby1-sdk/blob/main/models/rby1a/urdf/model_v1.0.urdf",
+      "note": "the SDK reads its joint limits from this file"
+    }
+  },
+  "groups": {
+    "wheels": ["left_wheel", "right_wheel"],
+    "torso_lower": ["torso_0", "torso_1", "torso_2"],
+    "torso_upper": ["torso_3", "torso_4", "torso_5"],
+    "shoulder": ["right_arm_0", "right_arm_1", "right_arm_2", "left_arm_0", "left_arm_1", "left_arm_2"],
+    "elbow": ["right_arm_3", "left_arm_3"],
+    "wrist": ["right_arm_4", "right_arm_5", "right_arm_6", "left_arm_4", "left_arm_5", "left_arm_6"],
+    "head": ["head_0", "head_1"],
+    "gripper": ["gripper_finger_r1", "gripper_finger_l1"]
+  },
+  "default_mode": {
+    "wheels": "base velocity",
+    "gripper": "gripper",
+    "*": "model_pd"
+  },
+  "recommended_mode": {
+    "name": "joint position",
+    "reason": "the position control in the drives of the robot: it follows with a short delay and holds the target under load"
+  },
+  "simulated_as": "Arms, torso and head: MuJoCo position actuators with a chosen stiffness and damping, without the integral part of the real drive (a scene that chooses the mode joint position gets it for arms and torso), cut at the torque for repeated peaks; the model carries its own weight. Wheels: velocity actuators.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "torso_lower": 2000.0,
+        "torso_upper": 2000.0,
+        "shoulder": 450.0,
+        "elbow": 300.0,
+        "wrist": 120.0,
+        "head": 150.0
+      },
+      "unit": "N*m/rad",
+      "source": "soft position servo of the pack; the vendor gives its gains only in register units",
+      "level": "chosen",
+      "note": "wheels are velocity actuators, the gripper is in its own mode"
+    },
+    "kd": {
+      "value": {
+        "torso_lower": 250.0,
+        "torso_upper": 250.0,
+        "shoulder": 160.0,
+        "elbow": 110.0,
+        "wrist": 45.0,
+        "head": 25.0
+      },
+      "unit": "N*m*s/rad",
+      "source": "soft position servo of the pack; the vendor gives its gains only in register units",
+      "level": "chosen",
+      "note": "wheels are velocity actuators, the gripper is in its own mode"
+    }
+  },
+  "modes": {
+    "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`."
+    },
+    "joint position": {
+      "kp": {
+        "value": {
+          "torso_lower": 86500.0,
+          "torso_upper": 20700.0,
+          "shoulder": 2220.0,
+          "elbow": 532.0,
+          "wrist": 238.0
+        },
+        "unit": "N*m/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2)",
+        "level": "estimated",
+        "range": [60.0, 240000.0],
+        "note": "the maker gives its gains only in register units; the range is a delay of 0.03 to 0.1 s; arms and torso only"
+      },
+      "kd": {
+        "value": {
+          "torso_lower": 4320.0,
+          "torso_upper": 1030.0,
+          "shoulder": 106.0,
+          "elbow": 21.6,
+          "wrist": 6.89
+        },
+        "unit": "N*m*s/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2)",
+        "level": "estimated",
+        "range": [3.4, 7200.0],
+        "note": "arms and torso only"
+      },
+      "ki": {
+        "value": {
+          "torso_lower": 173000.0,
+          "torso_upper": 41400.0,
+          "shoulder": 4430.0,
+          "elbow": 1060.0,
+          "wrist": 476.0
+        },
+        "unit": "N*m/(rad*s)",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2), kp / ki = 0.5 s",
+        "level": "estimated",
+        "range": [120.0, 480000.0],
+        "note": "arms and torso only"
+      },
+      "integral_limit": {
+        "value": {
+          "torso_lower": 11.8,
+          "torso_upper": 11.8,
+          "shoulder": 5.9,
+          "elbow": 5.9,
+          "wrist": 1.5
+        },
+        "unit": "N*m",
+        "source": "torque of a quarter of the rated payload (3 kg) at full reach (0.8 m), wrists at 0.2 m, torso twice for two arms",
+        "level": "estimated",
+        "range": [0, 47.2],
+        "note": "bounded because the protective stop of the robot is not simulated: it limits what the integral part adds when the arm is blocked; arms and torso only"
+      },
+      "holds_weight": {
+        "value": true,
+        "unit": "",
+        "source": "controllers",
+        "level": "datasheet"
+      },
+      "tracking_delay_s": {
+        "value": 0.05,
+        "unit": "s",
+        "source": "chosen between 0.03 and 0.1 s, no measurement of this robot found",
+        "level": "estimated",
+        "range": [0.03, 0.1]
+      },
+      "kind": "position_servo",
+      "law": "PID with an integral part on the joint position, in the drive",
+      "integral": {
+        "value": true,
+        "unit": "",
+        "source": "pid",
+        "level": "firmware"
+      },
+      "command_low_pass_hz": {
+        "value": 15,
+        "unit": "Hz",
+        "source": "controllers",
+        "level": "datasheet",
+        "note": "default filter on joint position commands; not simulated"
+      },
+      "registers": {
+        "value": [
+          ["torso_0 P", 100],
+          ["torso_0 I", 20],
+          ["torso_0 D", 900],
+          ["torso_1 P", 1000],
+          ["torso_1 I", 38],
+          ["torso_1 D", 900],
+          ["torso_2 P", 1000],
+          ["torso_2 I", 38],
+          ["torso_2 D", 900],
+          ["torso_3 P", 220],
+          ["torso_3 I", 40],
+          ["torso_3 D", 400],
+          ["torso_4 P", 50],
+          ["torso_4 I", 20],
+          ["torso_4 D", 400],
+          ["torso_5 P", 220],
+          ["torso_5 I", 40],
+          ["torso_5 D", 400],
+          ["arm_0..2 P", 80],
+          ["arm_0..2 I", 15],
+          ["arm_0..2 D", 200],
+          ["arm_3 P", 35],
+          ["arm_3 I", 5],
+          ["arm_3 D", 80],
+          ["arm_4..5 P", 30],
+          ["arm_4..5 I", 5],
+          ["arm_4..5 D", 70],
+          ["arm_6 P", 100],
+          ["arm_6 I", 5],
+          ["arm_6 D", 120],
+          ["head P", 800],
+          ["head I", 0],
+          ["head D", 4000]
+        ],
+        "unit": "",
+        "source": "pid",
+        "level": "firmware",
+        "note": "factory gains in register units; their physical units are not published"
+      }
+    },
+    "joint impedance": {
+      "kind": "joint_impedance",
+      "law": "torque = kp (q_target - q) - kd dq + gravity, kd from the damping ratio",
+      "kp": {
+        "value": 100,
+        "unit": "N*m/rad",
+        "source": "https://github.com/RainbowRobotics/rby1-sdk/blob/main/examples/python/29_joint_impedance_control.py",
+        "level": "firmware",
+        "note": "value of the vendor example, with a torque limit of 10 N*m"
+      },
+      "damping_ratio": {
+        "value": 1,
+        "unit": "1",
+        "source": "https://github.com/RainbowRobotics/rby1-sdk/blob/main/examples/python/29_joint_impedance_control.py",
+        "level": "firmware"
+      }
+    },
+    "cartesian impedance": {
+      "kind": "cartesian_impedance",
+      "law": "spring and damper at the tool frame"
+    },
+    "gravity compensation": {
+      "kind": "torque",
+      "law": "torque = gravity: the arm can be moved by hand"
+    },
+    "base velocity": {
+      "kind": "base_velocity",
+      "law": "wheel speed control from the wanted speed of the base"
+    },
+    "gripper": {
+      "kind": "position_servo",
+      "law": "position target of the two fingers",
+      "note": "no controller data collected; gains and force limit are those of the Menagerie model"
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 500,
+      "unit": "Hz",
+      "source": "https://github.com/RainbowRobotics/rby1-sdk/blob/main/examples/python/34_real_time_control.py",
+      "level": "firmware"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "torso_lower": 2.0944,
+        "torso_upper": 3.1416,
+        "shoulder": 3.1416,
+        "elbow": 3.1416,
+        "wrist": 6.2832
+      },
+      "unit": "rad/s",
+      "source": "hardware",
+      "level": "datasheet",
+      "note": "wheels, head and gripper: no published value"
+    },
+    "torque": {
+      "value": {
+        "torso_lower": 433,
+        "torso_upper": 204,
+        "shoulder": 70,
+        "elbow": 36,
+        "wrist": 36
+      },
+      "unit": "N*m",
+      "source": "hardware",
+      "level": "datasheet",
+      "note": "torque for repeated peaks. wheels, head and gripper: no published value"
+    },
+    "acceleration": {
+      "value": {
+        "torso_lower": 5,
+        "torso_upper": 5,
+        "shoulder": 10,
+        "elbow": 10,
+        "wrist": 10
+      },
+      "unit": "rad/s^2",
+      "source": "urdf",
+      "level": "firmware",
+      "note": "wheels, head and gripper: no published value"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "device",
+      "unit": "",
+      "source": "controllers",
+      "level": "datasheet"
+    }
+  },
+  "motors": {
+    "rated_torque": {
+      "value": {
+        "torso_lower": 250,
+        "torso_upper": 125,
+        "shoulder": 65,
+        "elbow": 35,
+        "wrist": 14
+      },
+      "unit": "N*m",
+      "source": "hardware",
+      "level": "datasheet",
+      "note": "wheels, head and gripper: no published value"
+    },
+    "peak_torque": {
+      "value": {
+        "torso_lower": 841,
+        "torso_upper": 369,
+        "shoulder": 143,
+        "elbow": 70,
+        "wrist": 70
+      },
+      "unit": "N*m",
+      "source": "hardware",
+      "level": "datasheet",
+      "note": "momentary peak. wheels, head and gripper: no published value"
+    }
+  },
+  "base": {
+    "forward_speed": {
+      "value": 1.5,
+      "unit": "m/s",
+      "source": "hardware",
+      "level": "datasheet"
+    },
+    "forward_acceleration": {
+      "value": 0.31416,
+      "unit": "m/s^2",
+      "source": "urdf: wheel acceleration limit 3.1416 rad/s^2 times the wheel radius",
+      "level": "derived",
+      "note": "the command interface alone would allow 5 m/s^2"
+    },
+    "turn_acceleration": {
+      "value": 1.0,
+      "unit": "rad/s^2",
+      "source": "model_page",
+      "level": "datasheet",
+      "note": "default limit of the base command"
+    },
+    "side_speed": {
+      "value": 0,
+      "unit": "m/s",
+      "source": "hardware",
+      "level": "datasheet"
+    },
+    "wheel_radius": {
+      "value": 0.1,
+      "unit": "m",
+      "source": "urdf",
+      "level": "firmware"
+    },
+    "wheel_distance": {
+      "value": 0.53,
+      "unit": "m",
+      "source": "urdf",
+      "level": "firmware"
+    }
+  },
+  "not_modelled": [
+    "in the default mode the integral part: under load the simulated joints sag a little, the real ones do not",
+    "the filter on the position command",
+    "the acceleration limits of the joints"
+  ],
+  "not_published": [
+    {
+      "what": "physical units of the PID gains",
+      "instead": "the stiffness and damping in `simulation`"
+    },
+    {
+      "what": "gear ratio, so torque per ampere at the joint (motor side: 0.15, 0.1 and 0.05 N*m/A), temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    },
+    {
+      "what": "reflected inertia, joint friction",
+      "instead": "the armature and damping of the Menagerie model"
+    },
+    {
+      "what": "limits of the head and gripper",
+      "instead": "inferred values in part.json"
+    }
+  ]
+}

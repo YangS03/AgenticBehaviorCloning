@@ -1,0 +1,184 @@
+{
+ "schema": "ars.hand-import.v2",
+ "id": "shadow-hand-e-right",
+ "source": {
+  "xml": "shadow_hand/right_hand.xml",
+  "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/shadow_hand"
+ },
+ "vendor": "shadow",
+ "product": {
+  "value": "shadow.dexterous_hand_e",
+  "source": "https://www.shadowrobot.com/dexterous-hand/",
+  "level": "datasheet"
+ },
+ "license": "Apache-2.0 (Menagerie model, third_party/mujoco_menagerie/shadow_hand/LICENSE)",
+ "mount": {
+  "body": "rh_forearm",
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "standard": {
+   "value": "shadow:elbow-8xM6",
+   "source": "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/2.1.4/user_guide/2_mounting_to_arm.html: elbow adaptor plate, 8 x M6 on a 100 mm circle, plate 135 mm",
+   "level": "datasheet"
+  },
+  "source": "elbow end of the forearm (Shadow elbow adaptor plate); forearm geometry starts at z=0 along +Z",
+  "level": "model"
+ },
+ "palm_body": "rh_palm",
+ "contact_pads": {
+  "radius_m": 0.005,
+  "rolling_length_m": 0.0005,
+  "regions": [
+   {
+    "geoms": [
+     ".//geom[@mesh='f_distal_pst']",
+     ".//geom[@mesh='th_distal_pst']"
+    ],
+    "thickness_m": 0.002,
+    "shore_a": 50,
+    "level": "estimated",
+    "source": "No published hardness or thickness for the skin of the legacy PST tips. Estimate: a thin layer of ordinary rubber, Shore A 50, so the simpler and stiffer contact."
+   }
+  ],
+  "source": "Legacy PST distal meshes approximate fingertip coverage; (coverage provisional). https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf"
+ },
+ "fingers": {
+  "thumb": {
+   "joints": "_THJ",
+   "tip_body": "rh_thdistal",
+   "thumb": true
+  },
+  "index": {
+   "joints": "_FFJ",
+   "tip_body": "rh_ffdistal"
+  },
+  "middle": {
+   "joints": "_MFJ",
+   "tip_body": "rh_mfdistal"
+  },
+  "ring": {
+   "joints": "_RFJ",
+   "tip_body": "rh_rfdistal"
+  },
+  "little": {
+   "joints": "_LFJ",
+   "tip_body": "rh_lfdistal"
+  }
+ },
+ "other_joints": {
+  "wrist": "_WRJ"
+ },
+ "exclude": [
+  {
+   "bodies": [
+    "rh_palm",
+    "rh_ffproximal"
+   ],
+   "source": "Menagerie shadow_hand capsule/box collision geometry stops MCP (J3) flexion 10-12 % short of the joint range on the palm; the real hand flexes the MCP through its full range. Same treatment as Menagerie leap_hand/right_hand.xml, which excludes palm vs every proximal finger link"
+  },
+  {
+   "bodies": [
+    "rh_palm",
+    "rh_mfproximal"
+   ],
+   "source": "Menagerie shadow_hand capsule/box collision geometry stops MCP (J3) flexion 10-12 % short of the joint range on the palm; the real hand flexes the MCP through its full range. Same treatment as Menagerie leap_hand/right_hand.xml, which excludes palm vs every proximal finger link"
+  },
+  {
+   "bodies": [
+    "rh_palm",
+    "rh_rfproximal"
+   ],
+   "source": "Menagerie shadow_hand capsule/box collision geometry stops MCP (J3) flexion 10-12 % short of the joint range on the palm; the real hand flexes the MCP through its full range. Same treatment as Menagerie leap_hand/right_hand.xml, which excludes palm vs every proximal finger link"
+  },
+  {
+   "bodies": [
+    "rh_lfmetacarpal",
+    "rh_lfproximal"
+   ],
+   "source": "Menagerie shadow_hand capsule/box collision geometry stops MCP (J3) flexion 10-12 % short of the joint range on the palm; the real hand flexes the MCP through its full range. Same treatment as Menagerie leap_hand/right_hand.xml, which excludes palm vs every proximal finger link"
+  }
+ ],
+ "grasp": {
+  "open": {
+   "patterns": []
+  },
+  "closed": {
+   "patterns": [
+    [
+     "_WRJ",
+     "home"
+    ],
+    [
+     "FJ4$",
+     "home"
+    ],
+    [
+     "LFJ5$",
+     "home"
+    ],
+    [
+     "THJ5$",
+     0.8
+    ],
+    [
+     "THJ4$",
+     1.0
+    ],
+    [
+     "THJ3$",
+     0.5
+    ],
+    [
+     "THJ2$",
+     0.5
+    ],
+    [
+     "THJ1$",
+     0.8
+    ],
+    [
+     "FJ3$",
+     0.8
+    ],
+    [
+     "FJ0$",
+     0.8
+    ]
+   ]
+  },
+  "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+  "object": {
+   "value": {
+    "shape": "cylinder",
+    "radius_m": 0.015,
+    "half_height_m": 0.05,
+    "mass_kg": 0.1,
+    "friction": 1.0,
+    "contact": {
+     "priority": 1,
+     "solref": "0.004 1",
+     "solimp": "0.95 0.99 0.0005"
+    },
+    "in_palm_m": [
+     0.0641,
+     -0.0073,
+     0.0245
+    ]
+   },
+   "source": "designed rigid test cylinder standing on a pedestal of its own footprint; its contact takes precedence over the hand's (priority 1) with solref 0.004 s (two 2 ms steps) and solimp 0.95 0.99 0.5 mm, so the measured depth is the geometry, not solver softness; in_palm_m (palm frame) is a point of a sweep of in_palm_m (+-15 mm, then +-6 mm in 3 mm steps), radius and approach axis around the closed-grasp centre (midpoint of the closed thumb tip and the mean closed finger tip) that met the shared playtest lift/slip/depth bounds",
+   "level": "designed"
+  }
+ },
+ "properties": {
+  "rated_mass_kg": {
+   "value": 4.3,
+   "source": "https://www.shadowrobot.com/wp-content/uploads/2022/03/shadow_dexterous_hand_e_technical_specification.pdf: hand and forearm 4.3 kg",
+   "level": "datasheet"
+  }
+ },
+ "channel_meaning": "Shadow Hand position targets in rad; rh_A_*J0 drive the coupled distal pair (J1+J2 tendon); channel order as the Menagerie actuators (wrist, thumb, index, middle, ring, little)",
+ "conversion": "Menagerie 6da8b971 shadow_hand/right_hand.xml unchanged except: meshes referenced in the submodule, home key, palm/metacarpal-proximal contact excludes (exclude), mount/palm/fingertip sites"
+}

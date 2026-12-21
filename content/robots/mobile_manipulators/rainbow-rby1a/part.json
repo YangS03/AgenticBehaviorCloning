@@ -1,0 +1,580 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_manipulators/rainbow-rby1a",
+  "roles": [
+    "whole_robot",
+    "support",
+    "arm",
+    "gripper"
+  ],
+  "ports": [],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "fixed",
+      "physics",
+      "planar3"
+    ]
+  },
+  "properties": {
+    "drive": {
+      "value": "differential",
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml: 2-wheel differential base",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "fixed_rubber",
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml: rubber drive tyres + passive casters",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.1,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml: wheel_l/wheel_r radius 0.10 m",
+      "level": "model"
+    },
+    "track_width_m": {
+      "value": 0.53,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml: wheel_l y=+0.265, wheel_r y=-0.265",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.228,
+          -0.265
+        ],
+        [
+          -0.3,
+          -0.265
+        ],
+        [
+          -0.3,
+          0.265
+        ],
+        [
+          0.228,
+          0.265
+        ]
+      ],
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml: drive wheels + rear casters",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.76,
+        0.64
+      ],
+      "source": "Rainbow Robotics RB-Y1 datasheet",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 1.4,
+      "source": "Rainbow Robotics RB-Y1 datasheet",
+      "level": "datasheet"
+    },
+    "traction_mu": {
+      "value": 0.8,
+      "source": "Rubber tyre on floor",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 30.0,
+      "source": "Inferred whole-body drive wheel torque limit",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "Rainbow Robotics RB-Y1 datasheet",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 0.31416,
+      "source": "https://github.com/RainbowRobotics/rby1-sdk/blob/main/models/rby1a/urdf/model_v1.0.urdf: wheel acceleration limit 3.1416 rad/s^2 times 0.1 m wheel radius",
+      "level": "derived"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.0,
+      "source": "Rainbow Robotics RB-Y1 datasheet",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 1.0,
+      "source": "https://rainbowrobotics.github.io/rby1-dev/sdk/models/generated/model_a.html: default yaw acceleration limit of the base command",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 3.0,
+      "source": "Rainbow Robotics RB-Y1 datasheet (3 kg per arm)",
+      "level": "datasheet"
+    },
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "RB-Y1 torque-controlled joints with gravity compensation",
+      "level": "datasheet"
+    },
+    "stroke_m": {
+      "value": 0.1,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml: dual fingers 50 mm each = 100 mm stroke",
+      "level": "model"
+    },
+    "grip_force_N": {
+      "value": 80.0,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml: left/right_finger_act forcerange 80 N",
+      "level": "model"
+    },
+    "open_ctrl": {
+      "value": -0.05,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 128.72478185,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 28,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "velocity"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 2.299651734537302,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the drive checklist passes with every finer one"
+    }
+  },
+  "actuator_limits": {
+    "left_wheel_act": {
+      "joint": "left_wheel",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 15.0,
+        "source": "Derived from Rainbow Robotics RB-Y1A max speed 1.5 m/s / 0.10 m wheel radius = 15.0 rad/s (https://www.rainbow-robotics.com/en/products/rb-y1/)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "Inferred for 128.7 kg diff-drive base (r=0.10 m): 30 N*m/wheel yields 600 N total thrust (>=4.6 m/s^2, below mu=0.8 slip limit ~50 N*m/wheel) for Menagerie rby1a_1.2.xml",
+        "level": "inferred"
+      }
+    },
+    "right_wheel_act": {
+      "joint": "right_wheel",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 15.0,
+        "source": "Derived from Rainbow Robotics RB-Y1A max speed 1.5 m/s / 0.10 m wheel radius = 15.0 rad/s (https://www.rainbow-robotics.com/en/products/rb-y1/)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "Inferred for 128.7 kg diff-drive base (r=0.10 m): 30 N*m/wheel yields 600 N total thrust (>=4.6 m/s^2, below mu=0.8 slip limit ~50 N*m/wheel) for Menagerie rby1a_1.2.xml",
+        "level": "inferred"
+      }
+    },
+    "link1_act": {
+      "joint": "torso_0",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0944,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 433.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "link2_act": {
+      "joint": "torso_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0944,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 433.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "link3_act": {
+      "joint": "torso_2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0944,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 433.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "link4_act": {
+      "joint": "torso_3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 204.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "link5_act": {
+      "joint": "torso_4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 204.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "link6_act": {
+      "joint": "torso_5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 204.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "right_arm_1_act": {
+      "joint": "right_arm_0",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 70.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "right_arm_2_act": {
+      "joint": "right_arm_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 70.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "right_arm_3_act": {
+      "joint": "right_arm_2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 70.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "right_arm_4_act": {
+      "joint": "right_arm_3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "right_arm_5_act": {
+      "joint": "right_arm_4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2832,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "right_arm_6_act": {
+      "joint": "right_arm_5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2832,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "right_arm_7_act": {
+      "joint": "right_arm_6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2832,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "left_arm_1_act": {
+      "joint": "left_arm_0",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 70.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "left_arm_2_act": {
+      "joint": "left_arm_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 70.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "left_arm_3_act": {
+      "joint": "left_arm_2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 70.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "left_arm_4_act": {
+      "joint": "left_arm_3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "left_arm_5_act": {
+      "joint": "left_arm_4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2832,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "left_arm_6_act": {
+      "joint": "left_arm_5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2832,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "left_arm_7_act": {
+      "joint": "left_arm_6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2832,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: joint speed limit",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html: torque for repeated peaks",
+        "level": "datasheet"
+      }
+    },
+    "head_0_act": {
+      "joint": "head_0",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Rainbow Robotics RB-Y1 SDK default joint velocity cap 3.14 rad/s (https://rainbowrobotics.github.io/rby1-dev/sdk/models/generated/model_a.html; Menagerie rby1a_1.2.xml omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 7.3,
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+        "level": "model"
+      }
+    },
+    "head_1_act": {
+      "joint": "head_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Rainbow Robotics RB-Y1 SDK default joint velocity cap 3.14 rad/s (https://rainbowrobotics.github.io/rby1-dev/sdk/models/generated/model_a.html; Menagerie rby1a_1.2.xml omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 7.3,
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+        "level": "model"
+      }
+    },
+    "right_finger_act": {
+      "joint": "gripper_finger_r1",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.15,
+        "source": "Inferred parallel-jaw speed 0.15 m/s (100 mm stroke in ~0.67 s; Menagerie rby1a_1.2.xml omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 80.0,
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+        "level": "model"
+      }
+    },
+    "left_finger_act": {
+      "joint": "gripper_finger_l1",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.15,
+        "source": "Inferred parallel-jaw speed 0.15 m/s (100 mm stroke in ~0.67 s; Menagerie rby1a_1.2.xml omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 80.0,
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+        "level": "model"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+      "level": "model"
+    },
+    "ars:vendor": "rainbow-robotics",
+    "ars:morphology": "bimanual-2x7r",
+    "ars:base.type": "wheeled",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2
+  },
+  "exposes": {
+    "channels": [
+      "base",
+      "torso",
+      "head",
+      "left_arm",
+      "right_arm",
+      "left_gripper",
+      "right_gripper"
+    ],
+    "home": "home"
+  }
+}

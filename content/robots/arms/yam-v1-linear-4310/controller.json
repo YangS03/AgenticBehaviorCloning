@@ -1,0 +1,278 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "i2rt YAM with linear_4310 gripper",
+    "hardware": "yam_v1: Damiao DM4340 (joints 1-3) and DM4310 (joints 4-6, gripper)",
+    "firmware": "i2rt SDK efd1e431"
+  },
+  "sources": {
+    "arm_config": {
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+      "note": "gains, gravity factors and friction table of the arm"
+    },
+    "gripper_config": {
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/linear_4310.yml#L46-L61",
+      "note": "gains, stroke and force limiter of the gripper"
+    },
+    "sdk_robot": {
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/get_robot.py",
+      "note": "L323: friction feed-forward off by default; L610: limit_gripper_force 50"
+    },
+    "sdk_limiter": {
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/utils.py#L881-L960",
+      "note": "force limiter of the gripper"
+    },
+    "sdk_chain": {
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/motor_chain_robot.py",
+      "note": "L134: no torque clip in the SDK; L409-L418: warning below 100 Hz"
+    },
+    "sdk_can": {
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/motor_drivers/dm_driver.py",
+      "note": "L33: 250 Hz loop; L379: 1 Mbit/s"
+    },
+    "sdk_frames": {
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/motor_drivers/utils.py",
+      "note": "L39-L42 gain ranges; L52-L70 bits; L193-L252 ranges of the frames"
+    },
+    "sdk_readme": {
+      "url": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/README.md",
+      "note": "motor timeout 400 ms"
+    },
+    "motor_table": {
+      "url": "https://docs.openarm.dev/1.0/hardware/specifications/motor/",
+      "note": "peak torque and no-load speed of the Damiao motors"
+    }
+  },
+  "groups": {
+    "arm": ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6"],
+    "large": ["joint1", "joint2", "joint3"],
+    "small": ["joint4", "joint5", "joint6"],
+    "gripper": ["left_finger"]
+  },
+  "default_mode": {
+    "arm": "MIT",
+    "gripper": "MIT gripper"
+  },
+  "recommended_mode": {
+    "name": {
+      "arm": "MIT",
+      "gripper": "MIT gripper"
+    },
+    "reason": "the command of the drives with the gains of the SDK"
+  },
+  "simulated_as": "MuJoCo position actuators with these kp and kd, cut to the torque limit; full gravity compensation of the bodies in the gravity model of the SDK (the camera is not in it). The control stack adds the gravity factor.",
+  "simulation": {
+    "joint_friction": {
+      "value": {
+        "gripper": 0.1
+      },
+      "unit": "N*m",
+      "source": "model of MuJoCo Menagerie",
+      "level": "chosen",
+      "note": "gripper only; not published"
+    },
+    "viscous_friction": {
+      "value": {
+        "gripper": 326.8,
+        "arm": 0
+      },
+      "unit": "N*m*s/rad",
+      "source": "gives the closing speed of the gripper: the no-load speed of the motor times 7.306 mm per motor radian, 0.153 m/s",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "MIT": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "large": 80,
+          "small": 10
+        },
+        "unit": "N*m/rad",
+        "source": "arm_config",
+        "level": "firmware",
+        "note": "the gripper has its own mode"
+      },
+      "kd": {
+        "value": {
+          "large": 5,
+          "small": 1.5
+        },
+        "unit": "N*m*s/rad",
+        "source": "arm_config",
+        "level": "firmware",
+        "note": "the gripper has its own mode"
+      },
+      "kp_range": {
+        "value": [0, 500],
+        "unit": "N*m/rad",
+        "source": "sdk_frames",
+        "level": "firmware"
+      },
+      "kd_range": {
+        "value": [0, 5],
+        "unit": "N*m*s/rad",
+        "source": "sdk_frames",
+        "level": "firmware"
+      },
+      "target_speed": {
+        "value": "zero: command_joint_pos of the SDK sends no speed",
+        "unit": "",
+        "source": "sdk_chain",
+        "level": "firmware"
+      },
+      "torque_feedforward": {
+        "value": "gravity factor times the gravity torque",
+        "unit": "",
+        "source": "arm_config",
+        "level": "firmware"
+      }
+    },
+    "MIT gripper": {
+      "kind": "mit_pd",
+      "law": "as MIT on the motor; a rack turns one motor radian into 7.306 mm of each finger",
+      "kp": {
+        "value": 374695.3,
+        "unit": "N/m",
+        "source": "gripper_config: 20 N*m/rad at the motor, divided by (0.096 m / 2 / 6.57 rad)^2",
+        "level": "derived"
+      },
+      "kd": {
+        "value": 9367.4,
+        "unit": "N*s/m",
+        "source": "gripper_config: 0.5 N*m*s/rad at the motor, divided by (0.096 m / 2 / 6.57 rad)^2",
+        "level": "derived"
+      },
+      "stroke": {
+        "value": 0.096,
+        "unit": "m",
+        "source": "gripper_config",
+        "level": "firmware",
+        "note": "both fingers together, 6.57 rad of the motor"
+      },
+      "stops_on_contact": {
+        "value": false,
+        "unit": "",
+        "source": "sdk_limiter",
+        "level": "firmware"
+      },
+      "holds_force_after_stop": {
+        "value": true,
+        "unit": "",
+        "source": "sdk_limiter",
+        "level": "firmware"
+      },
+      "note": "The SDK limits the force in software: when the mean torque of 0.1 s passes 0.5 and the speed is below 0.3 it holds a torque instead of a position. In the first 0.1 to 0.3 s of a grasp a real gripper can press harder than 50 N per pad."
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 250,
+      "unit": "Hz",
+      "source": "sdk_can",
+      "level": "firmware"
+    },
+    "command_min_hz": {
+      "value": 100,
+      "unit": "Hz",
+      "source": "sdk_chain",
+      "level": "firmware",
+      "note": "the SDK warns below"
+    },
+    "command_resolution": {
+      "value": "position 16 bit over +-12.5 rad (0.38 mrad); speed 12 bit over +-10 rad/s (DM4340) or +-30 rad/s (DM4310); torque 12 bit over +-28 N*m or +-10 N*m; kp and kd 12 bit",
+      "unit": "",
+      "source": "sdk_frames",
+      "level": "firmware"
+    },
+    "feedback_resolution": {
+      "value": "position 0.38 mrad; speed 0.00488 rad/s (DM4340) or 0.01465 rad/s (DM4310)",
+      "unit": "",
+      "source": "sdk_frames",
+      "level": "firmware"
+    },
+    "watchdog_s": {
+      "value": 0.4,
+      "unit": "s",
+      "source": "sdk_readme",
+      "level": "firmware"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "large": 5.445,
+        "small": 20.944,
+        "gripper": 0.153
+      },
+      "unit": "rad/s",
+      "source": "motor_table",
+      "level": "datasheet",
+      "note": "no-load speed; the gripper in m/s through its rack"
+    },
+    "torque": {
+      "value": {
+        "large": 27,
+        "small": 7,
+        "gripper": 100
+      },
+      "unit": "N*m",
+      "source": "motor_table (peak torque of the arm motors) and sdk_robot (gripper: 50 N per pad, 100 N at the driven finger)",
+      "level": "datasheet",
+      "note": "the SDK does not cut the torque of the arm"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "host: the SDK sends the gravity torque as feed-forward",
+      "unit": "",
+      "source": "arm_config",
+      "level": "firmware"
+    },
+    "gravity_factor": {
+      "value": {
+        "joint1": 1,
+        "joint2": 1.1,
+        "joint3": 1.1,
+        "joint4": 1.2,
+        "joint5": 1,
+        "joint6": 1
+      },
+      "unit": "1",
+      "source": "arm_config",
+      "level": "firmware",
+      "note": "arm only"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": {
+        "large": "Damiao DM4340",
+        "small": "Damiao DM4310",
+        "gripper": "Damiao DM4310"
+      },
+      "unit": "",
+      "source": "arm_config",
+      "level": "firmware"
+    },
+    "joint_friction": {
+      "value": {
+        "large": 0.3,
+        "small": 0.06
+      },
+      "unit": "N*m",
+      "source": "arm_config",
+      "level": "firmware",
+      "note": "friction table of the SDK, whose feed-forward is off by default (sdk_robot); the gripper is not in it"
+    }
+  },
+  "not_modelled": ["the 250 Hz command loop", "command and feedback resolution (an option of the RL environments)", "the software force limiter of the gripper: the simulated force is cut at once"],
+  "not_published": [
+    {
+      "what": "heat, thermal limits and torque per ampere as built into the arm",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

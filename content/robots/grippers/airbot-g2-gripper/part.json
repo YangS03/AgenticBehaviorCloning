@@ -1,0 +1,109 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/airbot-g2-gripper",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "airbot:play-wrist",
+        "source": "content/robots/mobile_manipulators/airbot-mmk2: stock wrist interface",
+        "level": "model"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/airbot-mmk2: root origin sits on lft_arm_link6 flange face, +Z into end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "stroke_m": {
+      "value": 0.08,
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2: dual fingers 40 mm each = 80 mm stroke",
+      "level": "model"
+    },
+    "grip_force_N": {
+      "value": 20.0,
+      "source": "AIRBOT MMK2, AIRBOT G2 maximum grip force: https://www.discover-robotics.com/en/products/mmk2",
+      "level": "datasheet"
+    },
+    "open_ctrl": {
+      "value": -0.04,
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 0.124503,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 2,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tcp",
+        "site": "tcp",
+        "source": "content/robots/mobile_manipulators/airbot-mmk2: tcp_left",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "actuator_limits": {
+    "lft_gripper": {
+      "joint": "lft_finger_left_joint",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.15,
+        "source": "https://airbots.online/ AIRBOT Play & MMK2 specifications (<=77 kg, 1.5 kg/arm payload, 1.2 m/s, 0.91 m lift)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "https://airbots.online/ AIRBOT Play & MMK2 specifications (<=77 kg, 1.5 kg/arm payload, 1.2 m/s, 0.91 m lift)",
+        "level": "inferred"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/airbot-g2-gripper/part.json",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "parallel-jaw"
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "AgileX PiPER",
+    "hardware": "PiPER with its parallel gripper",
+    "firmware": "up to S-V1.8-7"
+  },
+  "sources": {
+    "sdk": {
+      "url": "https://github.com/agilexrobotics/piper_sdk/blob/b847e5393a7ce6ff8508d713eca7bdd3a42421b4/piper_sdk/interface/piper_interface_v2.py",
+      "note": "MIT command: ranges and reference gains; gripper effort range"
+    },
+    "firmware_doc": {
+      "url": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md",
+      "note": "modes and torque ranges per firmware"
+    },
+    "constants": {
+      "url": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/pyAgxArm/api/constants.py",
+      "note": "factors from motor current to joint torque"
+    },
+    "speeds": {
+      "url": "https://indrorobotics.notion.site/Technical-Specifications-2961bb7999b280a384d4d3a3d5fe4afe",
+      "note": "table of a distributor, read as a search excerpt; the page of the maker confirms 225 deg/s for joint 5"
+    },
+    "changelog": {
+      "url": "https://github.com/agilexrobotics/piper_sdk/blob/b847e5393a7ce6ff8508d713eca7bdd3a42421b4/CHANGELOG.MD",
+      "note": "range of the speed parameter"
+    },
+    "feedback": {
+      "url": "https://github.com/agilexrobotics/piper_sdk/blob/b847e5393a7ce6ff8508d713eca7bdd3a42421b4/piper_sdk/piper_msgs/msg_v2/feedback/arm_feedback_low_spd.py",
+      "note": "low-speed feedback frame"
+    },
+    "menagerie": {
+      "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/agilex_piper",
+      "note": "model of the pack"
+    }
+  },
+  "groups": {
+    "arm": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "large": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "small": [
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "gripper_finger": [
+      "joint7"
+    ]
+  },
+  "default_mode": {
+    "arm": "position (move_j, move_js)",
+    "gripper_finger": "gripper effort"
+  },
+  "simulated_as": "MuJoCo position actuators with the gains of the MuJoCo Menagerie model, cut to the torque range of the SDK; full gravity compensation. AgileX does not publish the gains of its own position loop.",
+  "recommended_mode": {
+    "name": {
+      "arm": "position (move_j, move_js)",
+      "gripper_finger": "gripper effort"
+    },
+    "reason": "the position control of the robot; its gains are not published, so ours are estimates"
+  },
+  "modes": {
+    "position (move_j, move_js)": {
+      "kind": "position_servo",
+      "law": "position and speed loop inside the arm; move_j smooths the target, move_js does not. The gains are not published",
+      "kp": {
+        "value": {
+          "large": 80,
+          "joint4": 40,
+          "joint5": 10,
+          "joint6": 10
+        },
+        "unit": "N*m/rad",
+        "source": "menagerie",
+        "level": "estimated",
+        "range": [
+          5,
+          500
+        ],
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "large": 5,
+          "joint4": 5,
+          "joint5": 1.5,
+          "joint6": 1.5
+        },
+        "unit": "N*m*s/rad",
+        "source": "menagerie",
+        "level": "estimated",
+        "range": [
+          0.5,
+          10
+        ],
+        "note": "arm only"
+      }
+    },
+    "MIT (move_mit)": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "arm": 10
+        },
+        "unit": "N*m/rad",
+        "source": "sdk",
+        "level": "firmware",
+        "note": "reference value of the SDK, arm only"
+      },
+      "kd": {
+        "value": {
+          "arm": 0.8
+        },
+        "unit": "N*m*s/rad",
+        "source": "sdk",
+        "level": "firmware",
+        "note": "reference value of the SDK, arm only"
+      },
+      "kp_range": {
+        "value": [
+          0,
+          500
+        ],
+        "unit": "N*m/rad",
+        "source": "sdk",
+        "level": "firmware"
+      },
+      "kd_range": {
+        "value": [
+          -5,
+          5
+        ],
+        "unit": "N*m*s/rad",
+        "source": "sdk",
+        "level": "firmware"
+      }
+    },
+    "gripper effort": {
+      "kind": "gripper_force_speed",
+      "law": "position target with an effort limit of 0 to 5 N*m at the motor",
+      "holds_force_after_stop": {
+        "value": true,
+        "unit": "",
+        "source": "sdk",
+        "level": "firmware"
+      }
+    }
+  },
+  "simulation": {
+    "kp": {
+      "value": {
+        "gripper_finger": 40
+      },
+      "unit": "N/m",
+      "source": "menagerie",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "kd": {
+      "value": {
+        "gripper_finger": 5
+      },
+      "unit": "N*s/m",
+      "source": "menagerie",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "torque": {
+      "value": {
+        "gripper_finger": 10
+      },
+      "unit": "N",
+      "source": "menagerie",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "rotor_inertia": {
+      "value": 0.005,
+      "unit": "kg*m^2",
+      "source": "menagerie",
+      "level": "chosen",
+      "note": "kg for the finger"
+    },
+    "joint_friction": {
+      "value": {
+        "arm": 0.3,
+        "gripper_finger": 0
+      },
+      "unit": "N*m",
+      "source": "menagerie",
+      "level": "chosen"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "joint1": 3.142,
+        "joint2": 3.403,
+        "joint3": 3.142,
+        "small": 3.927
+      },
+      "unit": "rad/s",
+      "source": "speeds",
+      "level": "datasheet",
+      "note": "arm only. The speed parameter of the SDK ends at 3.0 rad/s (changelog)"
+    },
+    "torque": {
+      "value": {
+        "large": 32,
+        "small": 6.5
+      },
+      "unit": "N*m",
+      "source": "firmware_doc",
+      "level": "firmware",
+      "note": "torque range of the MIT command, arm only; from firmware S-V1.8-8 joints 4 to 6 reach 13. The peak torque of the drives is not published"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "the arm in its position mode; the host in MIT mode",
+      "unit": "",
+      "source": "firmware_doc",
+      "level": "firmware"
+    }
+  },
+  "motors": {
+    "torque_per_ampere": {
+      "value": {
+        "large": 4.725,
+        "small": 0.779
+      },
+      "unit": "N*m/A",
+      "source": "constants",
+      "level": "firmware",
+      "note": "arm only"
+    }
+  },
+  "signals": {
+    "current": {
+      "value": true,
+      "unit": "",
+      "source": "feedback",
+      "level": "firmware"
+    },
+    "temperature": {
+      "value": true,
+      "unit": "",
+      "source": "feedback",
+      "level": "firmware",
+      "note": "motor and drive"
+    }
+  },
+  "not_modelled": [
+    "the smoothing of move_j",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "gains of the position mode",
+      "instead": "gains of the MuJoCo Menagerie model"
+    },
+    {
+      "what": "peak torque of the drives",
+      "instead": "torque range of the MIT command"
+    },
+    {
+      "what": "rotor inertia, joint friction, gripper force",
+      "instead": "values of the MuJoCo Menagerie model"
+    },
+    {
+      "what": "temperature thresholds",
+      "instead": "motor heat is not simulated"
+    }
+  ]
+}

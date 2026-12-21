@@ -1,0 +1,68 @@
+{
+  "rated_payload_kg": {
+    "value": 2.0,
+    "source": "Inferred from the ARX X5 sibling (same SDK limits and motors): 2 kg rated / 3 kg peak on the roboticscenter.ai ARX arm page (retailer); no L5 payload is published by ARX or arx5-sdk"
+  },
+  "grasp_objects": [
+    {
+      "shape": "cylinder",
+      "size_m": {
+        "value": [
+          0.033,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    },
+    {
+      "shape": "box",
+      "size_m": {
+        "value": [
+          0.066,
+          0.066,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    }
+  ],
+  "grasp_position_m": {
+    "value": [
+      0.35,
+      0.0,
+      0.1
+    ],
+    "source": "Inferred test fixture inside L5 reach; same grasp point as content/robots/yam/playtest.json and trossen-vx300s/playtest.json"
+  },
+  "grasp_quaternion_xyzw": {
+    "value": [
+      0.0,
+      0.965926,
+      0.0,
+      0.258819
+    ],
+    "source": "Inferred top-down tool pose tilted 30 deg forward, the YAM pose; bounded IK on the compiled pack reaches it exactly at x 0.30-0.35 m, z 0.10-0.20 m (straight top-down leaves 1.4-5.0 mm at z 0.2 m)."
+  },
+  "gripper": {
+    "stroke_m": {
+      "value": 0.088,
+      "source": "arx5-sdk L5 RobotConfig gripper_width 0.088 m (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)"
+    },
+    "open": {
+      "value": 0.044,
+      "source": "mujoco_menagerie/arx_l5/arx_l5.xml: joint7 upper limit (half of gripper_width)"
+    },
+    "closed": {
+      "value": 0.0,
+      "source": "mujoco_menagerie/arx_l5/arx_l5.xml: joint7 lower limit (pads touching)"
+    }
+  }
+}

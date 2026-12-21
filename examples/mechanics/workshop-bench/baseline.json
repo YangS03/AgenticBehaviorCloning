@@ -1,0 +1,144 @@
+{
+  "schema": "ars.showcase-baseline.v1",
+  "showcase": "examples/mechanics/workshop-bench",
+  "round": "5-fix-flicker",
+  "host": {
+    "gpu": "NVIDIA RTX PRO 5000 Blackwell",
+    "driver": "595.112.07",
+    "vram_total": "48935 MiB"
+  },
+  "sim": {
+    "device": "cuda:0",
+    "cuda_graph": true,
+    "duration_s": 11.5,
+    "control_hz": 100,
+    "substeps": 4
+  },
+  "perf": {
+    "load_s": 8.121,
+    "step_mean_ms": 5.602,
+    "step_p95_ms": 9.081,
+    "sim_realtime_factor": 1.78,
+    "peak_vram_sim_mb": 590.0,
+    "render_ref_renderer": "ovrtx_reference",
+    "render_ref_size": [
+      960,
+      540
+    ],
+    "render_ref_spp": 64,
+    "render_ref_ms_per_frame": 2585.2,
+    "render_video_main_32spp_ms_per_frame": 202.3,
+    "render_video_closeup_32spp_ms_per_frame": 197.7,
+    "render_small_renderer": "ovrtx_fast",
+    "render_small_size": [
+      640,
+      360
+    ],
+    "render_small_ms_per_frame": 59.3,
+    "peak_vram_mb": 3229.0
+  },
+  "perf_r2_previous": {
+    "load_s": 9.27,
+    "step_mean_ms": 5.33,
+    "step_p95_ms": 8.31,
+    "sim_realtime_factor": 1.88,
+    "peak_vram_sim_mb": 558.0,
+    "render_ref_ms_per_frame": 2664.1,
+    "render_video_closeup_32spp_ms_per_frame": 320.2,
+    "render_small_ms_per_frame": 85.5,
+    "peak_vram_mb": 2692.0
+  },
+  "mechanics": {
+    "sleeping": {
+      "ntree_total": 39,
+      "min_awake_before_strike": 36,
+      "max_awake_during_strike": 38,
+      "final_awake": 21
+    },
+    "slip_sensing": {
+      "stick": {
+        "friction": 0.65,
+        "peak_slip_mps": 0.0,
+        "mean_error_vs_analytic_mps": 0.0
+      },
+      "slide": {
+        "friction": 0.14,
+        "peak_slip_mps": 0.896,
+        "mean_error_vs_analytic_mps": 0.0291
+      }
+    },
+    "plasticity": {
+      "yield_deg": 5.0,
+      "plastic_tip_drop_m": 0.1352,
+      "elastic_tip_drop_m": 0.0113,
+      "plastic_rest_deg": [
+        22.95,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rest_error_max_deg": 0.0
+    },
+    "dc_motor_vs_pid": {
+      "dc_final_deg": 54.11,
+      "dc_analytic_stall_deg": 54.11,
+      "pid_final_deg": 90.0,
+      "pid_error_deg": 0.0
+    },
+    "winch": {
+      "peak_lift_m": 0.2988,
+      "lift_per_rad_m": 0.03,
+      "drum_radius_m": 0.03,
+      "final_lift_m": -0.0004,
+      "slack_max_abs_force_N": 0.0074
+    }
+  },
+  "physical_honesty": {
+    "arm_scene_or_self_collisions": 0,
+    "arm_max_link_y_m": 0.6548,
+    "back_wall_y_m": 0.72,
+    "arm_min_nonbase_z_m": 0.9811,
+    "bench_z_m": 0.86,
+    "static_geometry_audit": {
+      "assemblies_checked": 84,
+      "floating_gt_5mm": 0,
+      "sinking_gt_3mm": 0,
+      "mesh_overlaps_gt_3mm": 0,
+      "vise_base_supported_pct": 100.0,
+      "vise_base_z_gap_mm": 0.05,
+      "arm_mount_to_tray_gap_mm": 60.0,
+      "visible_collider_geoms": 0
+    },
+    "arm_block_contacts": {
+      "readings": 32,
+      "peak_normal_force_N": 12.392,
+      "unique_blocks_contacted": [
+        "blk_17",
+        "blk_18"
+      ],
+      "blocks_displaced_gt_1cm": 3,
+      "max_block_disp_m": 0.1884
+    },
+    "press_wire_contacts": {
+      "readings": 85,
+      "peak_normal_force_N": 3.413
+    },
+    "puck_ramp_contacts": {
+      "stick": 216,
+      "slide": 48
+    },
+    "arm_smoothness": {
+      "interpolation": "C2_quintic_min_jerk",
+      "max_joint_vel_rad_s": 1.454,
+      "p95_joint_vel_rad_s": 0.461,
+      "max_joint_acc_rad_s2": 30.09,
+      "p95_joint_acc_rad_s2": 2.25,
+      "video_fps": 30.0,
+      "video_frames": 346,
+      "video_dt_jitter_ms": 0.0
+    },
+    "welds_or_kinematic_scripting": false
+  }
+}

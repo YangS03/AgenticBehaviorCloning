@@ -1,0 +1,236 @@
+{
+  "schema": "ars.seam-allowlist.v2",
+  "recorded_at": "fff779d39",
+  "note": "counts per (rule, file, enclosing function/class qualname) may only go down; no line numbers",
+  "rules": {
+    "newton_reads": {
+      "description": "Newton Model/State/Control/solver data read outside the implementation paths and transport (execution.model, model.<field|count|device>, state.<field>, execution.<state_0|control|solver|...>, solver private fields)",
+      "total": 236,
+      "files": {
+        "agent_workflows_verified/checks/model.py": {
+          "ObjectModel.__init__": 2,
+          "ObjectModel.subtree": 1
+        },
+        "app/evaluation/assets/contract.py": {
+          "_ancestors": 1,
+          "check_compiled": 4
+        },
+        "app/evaluation/env.py": {
+          "Env.step": 1
+        },
+        "app/evaluation/fleet.py": {
+          "FleetEnv.step": 1
+        },
+        "app/runtime/control/articulation.py": {
+          "_owners": 2,
+          "describe_articulations": 18
+        },
+        "app/runtime/control/set_state.py": {
+          "_base_writes": 7,
+          "_free_coordinates": 2,
+          "_free_joint": 5,
+          "_subtree_bodies": 2,
+          "base_pose": 1,
+          "plan": 10,
+          "single_world": 2
+        },
+        "app/runtime/media/camera_probe.py": {
+          "measure": 6
+        },
+        "app/runtime/prewarm.py": {
+          "_mujoco_sizes": 1
+        },
+        "app/runtime/session/check_world.py": {
+          "CheckWorld._begin": 2
+        },
+        "app/runtime/session/scene_carry.py": {
+          "export": 9,
+          "joint_table": 7,
+          "plan": 2
+        },
+        "app/runtime/session/visual.py": {
+          "describe": 7
+        },
+        "world/render/cameras.py": {
+          "bind_camera_rig": 3,
+          "bind_world_cameras": 5,
+          "resolve_camera_poses": 1
+        },
+        "world/render/deformables/__init__.py": {
+          "Surfaces.write": 1,
+          "copy_particle_positions": 2,
+          "write_points": 2,
+          "write_splats": 2
+        },
+        "world/render/newton_warp/batched.py": {
+          "BatchedCamera.__init__": 3,
+          "BatchedCamera.render": 1,
+          "SceneIndex.of": 3
+        },
+        "world/render/newton_warp/lidar.py": {
+          "NewtonLidar.__init__": 2,
+          "NewtonLidar._scan": 2
+        },
+        "world/render/newton_warp/stream.py": {
+          "NewtonStreamRenderer.__init__": 1,
+          "NewtonStreamRenderer._build": 2,
+          "NewtonStreamRenderer._capture": 2,
+          "NewtonStreamRenderer._graded": 5,
+          "NewtonStreamRenderer.nearest_span": 2
+        },
+        "world/render/newton_warp/surfaces.py": {
+          "ExtraSurfaces.__init__": 3,
+          "ExtraSurfaces.extend": 2,
+          "ExtraSurfaces.texture_map": 2,
+          "ExtraSurfaces.write": 1,
+          "extra_surfaces": 2
+        },
+        "world/render/newton_warp/tiled.py": {
+          "NewtonTiledRenderer.__init__": 4,
+          "NewtonTiledRenderer._buffers": 2,
+          "NewtonTiledRenderer.update": 2,
+          "_render_mesh": 1,
+          "_render_model": 7,
+          "render_many": 1
+        },
+        "world/render/nyx/renderer.py": {
+          "NyxStreamRenderer._capture": 1,
+          "_Session.render": 3
+        },
+        "world/render/ovrtx/renderer.py": {
+          "OvrtxStreamRenderer.render_many": 1,
+          "_Session._write_shapes": 3
+        },
+        "world/render/registry.py": {
+          "_nyx_availability": 2,
+          "_ovrtx_availability": 2,
+          "newton_create": 1
+        },
+        "world/render/scene.py": {
+          "single_rigid_world": 4
+        },
+        "world/robots/ik/local.py": {
+          "LocalKinematics._live_qpos": 1
+        },
+        "world/robots/ik/mink_backend.py": {
+          "MinkBackend.__init__": 1,
+          "MinkBackend._defaults": 8,
+          "_descendant": 1,
+          "collision_pairs": 1
+        },
+        "world/robots/ik/overlap.py": {
+          "SceneOverlap.__init__": 7,
+          "SceneOverlap.sync": 1
+        },
+        "world/robots/ik/problem.py": {
+          "Kinematics.__init__": 5,
+          "Kinematics.contacts": 2,
+          "Kinematics.jacobian": 1,
+          "Kinematics.pose": 2,
+          "Kinematics.proximity": 1
+        },
+        "world/robots/parts/support_checks.py": {
+          "stand_feedforward": 1,
+          "tipping": 3
+        },
+        "world/robots/tcp.py": {
+          "_fixed_base": 2,
+          "descriptors": 4,
+          "gripper_motion": 11,
+          "pose": 1
+        },
+        "world/scene/compiler.py": {
+          "compile_scene": 4
+        },
+        "world/scene/native_scene.py": {
+          "NativeScene.__post_init__": 1,
+          "NativeScene.control_step": 1,
+          "NativeScene.sync": 1
+        }
+      }
+    },
+    "execution_private": {
+      "description": "private Execution member (execution._x / e._x) read outside the implementation paths and transport",
+      "total": 0,
+      "files": {}
+    },
+    "renderer_imports": {
+      "description": "import of a concrete renderer package (world/render/<nyx|ovrtx|newton_warp>) from outside that package",
+      "total": 6,
+      "files": {
+        "app/runtime/media/robot_thumbnail.py": {
+          "<module>": 1
+        },
+        "world/render/registry.py": {
+          "_nyx.create": 1,
+          "_ovrtx.create": 1,
+          "_ovrtx_backend": 1,
+          "batched_camera": 1,
+          "newton_create": 1
+        }
+      }
+    },
+    "scene_impl_imports": {
+      "description": "scene/ import of ars.world.physics* or ars.world.robots* (bus/arch target: one physics registry edge)",
+      "total": 26,
+      "files": {
+        "world/scene/checkpoints.py": {
+          "CheckpointProviders.providers_for": 1,
+          "CheckpointProviders.tcp_descriptors": 1,
+          "_robot_assets": 1
+        },
+        "world/scene/compiler.py": {
+          "compile_scene": 19
+        },
+        "world/scene/engine.py": {
+          "warp_initialized": 1
+        },
+        "world/scene/native_scene.py": {
+          "<module>": 1,
+          "native_scene": 2
+        }
+      }
+    },
+    "owner_render_calls": {
+      "description": "render/capture/capture_many calls inside `with <execution>.read_state()`: rendering on the physics owner thread (render.observation.capture_many is the sanctioned inline tap)",
+      "total": 3,
+      "files": {
+        "app/runtime/media/camera_probe.py": {
+          "measure": 1
+        },
+        "app/runtime/prewarm.py": {
+          "_run_target": 1
+        },
+        "world/render/stream.py": {
+          "RenderStream.service": 1
+        }
+      }
+    },
+    "device_sync_hot": {
+      "description": "wp.synchronize_device() in the Execution hot path (world/physics/core/execution/execution.py, world/physics/core/execution/worlds.py, world/physics/core/execution/controls.py)",
+      "total": 9,
+      "files": {
+        "world/physics/core/execution/controls.py": {
+          "RobotControls.apply_carry": 1,
+          "RobotControls.set_joint_positions": 1
+        },
+        "world/physics/core/execution/execution.py": {
+          "Execution._restore": 1,
+          "Execution._settle": 1,
+          "Execution.close": 1,
+          "Execution.read_state": 1,
+          "Execution.snapshot": 1,
+          "Execution.step": 1
+        },
+        "world/physics/core/execution/worlds.py": {
+          "WorldExecution.snapshots": 1
+        }
+      }
+    },
+    "bus_bypass": {
+      "description": "state read that bypasses SimBus: execution/state_0/state_1/read_state in transport or in the worker's transport Handler (app/runtime/session/worker.py)",
+      "total": 0,
+      "files": {}
+    }
+  }
+}

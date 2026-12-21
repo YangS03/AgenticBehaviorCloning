@@ -1,0 +1,203 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/fairino-fr5",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "FAIRINO FR5 tool flange pattern not published on a readable page; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "wrist3_link"
+      },
+      "provenance": {
+        "source": "content/robots/arms/fairino-fr5: the model site flange sits at the wrist3_link origin behind the link mesh, so the flange face is derived from the wrist3_link geometry (ars.world.robots.parts.faces rule d)",
+        "level": "inferred"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "FAIRINO FR5 listing: https://robodk.com/robot/FAIR-Innovation/INO-FR5",
+          "level": "listing"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 5.0,
+      "source": "FAIRINO FR5 listing (5 kg, 922 mm): https://robodk.com/robot/FAIR-Innovation/INO-FR5",
+      "level": "listing"
+    },
+    "mass_kg": {
+      "value": 22.5285,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.17611,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "fairino",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.922,
+      "source": "FAIRINO FR5 listing: https://robodk.com/robot/FAIR-Innovation/INO-FR5",
+      "level": "listing"
+    },
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/fairino-fr5/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "fairino.fr.fr5",
+      "source": "https://github.com/FAIR-INNOVATION/frcobot_ros2",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "j1_position": {
+      "joint": "j1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "FAIRINO product catalogue, FR5: maximum joint speed 180 deg/s; https://github.com/FAIR-INNOVATION/frcobot_ros2 fairino5_v6.urdf has 3.15 and 3.2 rad/s (180 deg/s)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/eb6d7ce4 fairino5_v6.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "j2_position": {
+      "joint": "j2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "FAIRINO product catalogue, FR5: maximum joint speed 180 deg/s; https://github.com/FAIR-INNOVATION/frcobot_ros2 fairino5_v6.urdf has 3.15 and 3.2 rad/s (180 deg/s)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/eb6d7ce4 fairino5_v6.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "j3_position": {
+      "joint": "j3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "FAIRINO product catalogue, FR5: maximum joint speed 180 deg/s; https://github.com/FAIR-INNOVATION/frcobot_ros2 fairino5_v6.urdf has 3.15 and 3.2 rad/s (180 deg/s)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/eb6d7ce4 fairino5_v6.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "j4_position": {
+      "joint": "j4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "FAIRINO product catalogue, FR5: maximum joint speed 180 deg/s; https://github.com/FAIR-INNOVATION/frcobot_ros2 fairino5_v6.urdf has 3.15 and 3.2 rad/s (180 deg/s)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/eb6d7ce4 fairino5_v6.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "j5_position": {
+      "joint": "j5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "FAIRINO product catalogue, FR5: maximum joint speed 180 deg/s; https://github.com/FAIR-INNOVATION/frcobot_ros2 fairino5_v6.urdf has 3.15 and 3.2 rad/s (180 deg/s)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/eb6d7ce4 fairino5_v6.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "j6_position": {
+      "joint": "j6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "FAIRINO product catalogue, FR5: maximum joint speed 180 deg/s; https://github.com/FAIR-INNOVATION/frcobot_ros2 fairino5_v6.urdf has 3.15 and 3.2 rad/s (180 deg/s)",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/eb6d7ce4 fairino5_v6.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    }
+  }
+}

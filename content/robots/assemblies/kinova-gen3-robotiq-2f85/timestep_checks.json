@@ -1,0 +1,313 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/assemblies/kinova-gen3-robotiq-2f85",
+  "control_hz": 100.0,
+  "checklist": "playtest",
+  "checklist_inputs_sha256": "aceb1734bb5999514b97bb68dc01b80a20c2fca551981ff6727f0cec5388b5fd",
+  "engines": {
+    "mujoco": "4.1.0",
+    "newton": "1.9.0rc1",
+    "warp-lang": "1.19.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.0005,
+    0.001,
+    0.00125,
+    0.0016666666666666668,
+    0.0025,
+    0.005
+  ],
+  "verified_timestep_s": 0.0005,
+  "failing_at_finest": [
+    "actuation.return"
+  ],
+  "non_monotonic": true,
+  "results": [
+    {
+      "timestep_s": 0.0005,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00013880142162980865,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.896061997458586e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.00431008336499166,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 8.896432582343491e-05,
+            "rotation_deg": 0.08891254057839457
+          },
+          "stretched": {
+            "displacement_m": 1.2643331849761337e-07,
+            "rotation_deg": 7.636383641665691e-06
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.001,
+      "substeps": 10,
+      "passed": false,
+      "regressions": [
+        "hold"
+      ],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00013875822495698224,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.904864838236632e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.004309479465027048,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 8.905271242039109e-05,
+            "rotation_deg": 0.08911469057102032
+          },
+          "failed": [
+            "no collision-free stretched pose found"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.00125,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00013877857183326105,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.909801682097404e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.004308420223361674,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 8.910212107489386e-05,
+            "rotation_deg": 0.0892151583899371
+          },
+          "stretched": {
+            "displacement_m": 1.2760877905279737e-07,
+            "rotation_deg": 7.82496472061276e-06
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0016666666666666668,
+      "substeps": 6,
+      "passed": false,
+      "regressions": [
+        "hold"
+      ],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00013875910298803253,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.91937308156111e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.004307026905053703,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 8.919784696620963e-05,
+            "rotation_deg": 0.08938369189630938
+          },
+          "failed": [
+            "no collision-free stretched pose found"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 4,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.0002056740947070084,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.947871141303253e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.004308539832811816,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 8.948285583647143e-05,
+            "rotation_deg": 0.08974048287338393
+          },
+          "stretched": {
+            "displacement_m": 9.081681507924778e-08,
+            "rotation_deg": 1.0799477313527668e-05
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 2,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.0005112025234871827,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 7.225692873264308e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.0043564438794607835,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 7.226119798789353e-05,
+            "rotation_deg": 0.0910535691257603
+          },
+          "stretched": {
+            "displacement_m": 9.015782591860659e-08,
+            "rotation_deg": 8.189109132934075e-06
+          },
+          "failed": []
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

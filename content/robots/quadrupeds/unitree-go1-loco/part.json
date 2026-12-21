@@ -1,0 +1,81 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/quadrupeds/unitree-go1-loco",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [],
+  "controllers": {
+    "locomotion": "locomotion/locomotion.json"
+  },
+  "properties": {
+    "max_speed_m_s": {
+      "value": 0.8,
+      "source": "https://github.com/google-deepmind/mujoco_playground/blob/1cd954fb9d7b9f26ed730d110787b270ac39ddef/mujoco_playground/_src/locomotion/go1/joystick.py#L86-L91 command_config.a = [1.5, 0.8, 1.2]: trained command bounds vx 1.5, vy 0.8, wz 1.2. A holonomic planner may point the planar speed anywhere, so the lateral bound caps it.",
+      "level": "model"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.0,
+      "source": "https://github.com/google-deepmind/mujoco_playground/blob/1cd954fb9d7b9f26ed730d110787b270ac39ddef/mujoco_playground/_src/locomotion/go1/joystick.py#L86-L91 trained yaw bound 1.2 rad/s; 1.0 keeps a margin (a 1.0 rad/s command measured 0.87 rad/s in plain MuJoCo).",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "source": "Chosen for the base planner: 0 to the speed cap in 0.8 s, inside the step changes the policy was trained on (commands resampled as steps).",
+      "level": "designed"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 2.0,
+      "source": "Chosen for the base planner: 0 to the yaw cap in 0.5 s, inside the step changes the policy was trained on.",
+      "level": "designed"
+    },
+    "mass_kg": {
+      "value": 12.743447999999999,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 12,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0033333333333333335,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ]
+  },
+  "tags": {
+    "ars:vendor": "unitree",
+    "ars:morphology": "quadruped-12dof",
+    "ars:base.type": "legged",
+    "ars:class": {
+      "value": "support.legged.quadruped",
+      "source": "https://github.com/google-deepmind/mujoco_playground/blob/1cd954fb9d7b9f26ed730d110787b270ac39ddef/mujoco_playground/_src/locomotion/go1/xmls/go1_mjx_feetonly.xml",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "locomotion policy",
+    "feet-only collision"
+  ]
+}

@@ -1,0 +1,29 @@
+<mujoco model="cabinet">
+  <compiler angle="radian" />
+  <asset><texture name="oak_tex" type="2d" file="oak.png" /><material name="oak" texture="oak_tex" texrepeat="1 1" texuniform="false" rgba="1 1 1 1" specular="0.15" shininess="0.15" /><material name="dark" rgba="0.055 0.065 0.06 1" specular="0.4" shininess="0.5" /></asset><worldbody>
+    <body name="carcass">
+      <geom name="bottom" type="box" pos="0 0 0.01" size="0.2 0.25 0.01" mass="1" material="oak" rgba="0.62 0.43 0.25 1" />
+      <geom name="top" type="box" pos="0 0 0.69" size="0.2 0.25 0.01" mass="1" material="oak" rgba="0.62 0.43 0.25 1" />
+      <geom name="left_side" type="box" pos="0 -0.24 0.35" size="0.2 0.01 0.35" mass="1" material="oak" rgba="0.62 0.43 0.25 1" />
+      <geom name="right_side" type="box" pos="0 0.24 0.35" size="0.2 0.01 0.35" mass="1" material="oak" rgba="0.62 0.43 0.25 1" />
+      <geom name="back" type="box" pos="-0.19 0 0.35" size="0.01 0.23 0.33" mass="1" material="oak" rgba="0.62 0.43 0.25 1" />
+      <geom name="shelf" type="box" pos="0 0 0.3" size="0.19 0.23 0.01" mass="1" material="oak" rgba="0.62 0.43 0.25 1" />
+    </body>
+    <body name="drawer" pos="0 0 0.03">
+      <joint name="drawer_slide" type="slide" axis="1 0 0" range="0 0.3" damping="2" />
+      <geom name="drawer_front" type="box" pos="0.19 0 0.12" size="0.01 0.22 0.11" mass="0.3" material="oak" rgba="0.72 0.53 0.32 1" />
+      <geom name="drawer_bottom" type="box" pos="0.01 0 0.005" size="0.17 0.21 0.005" mass="0.25" material="oak" rgba="0.62 0.43 0.25 1" />
+      <geom name="drawer_back" type="box" pos="-0.16 0 0.06" size="0.01 0.21 0.05" mass="0.1" material="oak" rgba="0.62 0.43 0.25 1" />
+      <geom name="drawer_left" type="box" pos="0.01 -0.205 0.06" size="0.17 0.005 0.05" mass="0.075" material="oak" rgba="0.62 0.43 0.25 1" />
+      <geom name="drawer_right" type="box" pos="0.01 0.205 0.06" size="0.17 0.005 0.05" mass="0.075" material="oak" rgba="0.62 0.43 0.25 1" />
+    <geom name="drawer_pull_bar" type="capsule" fromto="0.228 -0.055 0.12 0.228 0.055 0.12" size="0.005" mass="0.015" material="dark" /><geom name="drawer_pull_mount1" type="capsule" fromto="0.20500000000000002 -0.055 0.12 0.228 -0.055 0.12" size="0.004" mass="0.015" material="dark" /><geom name="drawer_pull_mount2" type="capsule" fromto="0.20500000000000002 0.055 0.12 0.228 0.055 0.12" size="0.004" mass="0.015" material="dark" /></body>
+    <body name="left_door" pos="0.213 -0.25 0.495">
+      <joint name="left_door_hinge" type="hinge" pos="0 0 0" axis="0 0 1" range="-1.6 0" damping="0.05" />
+      <geom name="left_door_panel" type="box" pos="0 0.1235 0" size="0.01 0.1225 0.175" mass="0.4" material="oak" rgba="0.72 0.53 0.32 1" />
+    <geom name="left_pull_bar" type="capsule" fromto="0.038 0.215 -0.055 0.038 0.215 0.055" size="0.005" mass="0.015" material="dark" /><geom name="left_pull_mount1" type="capsule" fromto="0.015 0.215 -0.055 0.038 0.215 -0.055" size="0.004" mass="0.015" material="dark" /><geom name="left_pull_mount2" type="capsule" fromto="0.015 0.215 0.055 0.038 0.215 0.055" size="0.004" mass="0.015" material="dark" /></body>
+    <body name="right_door" pos="0.213 0.25 0.495">
+      <joint name="right_door_hinge" type="hinge" pos="0 0 0" axis="0 0 1" range="0 1.6" damping="0.05" />
+      <geom name="right_door_panel" type="box" pos="0 -0.1235 0" size="0.01 0.1225 0.175" mass="0.4" material="oak" rgba="0.72 0.53 0.32 1" />
+    <geom name="right_pull_bar" type="capsule" fromto="0.038 -0.215 -0.055 0.038 -0.215 0.055" size="0.005" mass="0.015" material="dark" /><geom name="right_pull_mount1" type="capsule" fromto="0.015 -0.215 -0.055 0.038 -0.215 -0.055" size="0.004" mass="0.015" material="dark" /><geom name="right_pull_mount2" type="capsule" fromto="0.015 -0.215 0.055 0.038 -0.215 0.055" size="0.004" mass="0.015" material="dark" /></body>
+  </worldbody>
+</mujoco>

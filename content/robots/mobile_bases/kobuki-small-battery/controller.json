@@ -1,0 +1,54 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Yujin Kobuki",
+    "hardware": "kobuki-small-battery",
+    "firmware": "not stated"
+  },
+  "sources": {
+    "maker": {
+      "url": "https://github.com/yujinrobot/kobuki_core/blob/HEAD/kobuki_driver/include/kobuki_driver/packets/controller_info.hpp"
+    },
+    "source_2": {
+      "url": "https://yujinrobot.github.io/kobuki/enAppendixProtocolSpecification.html"
+    }
+  },
+  "default_mode": "velocity command",
+  "recommended_mode": {
+    "name": "velocity command",
+    "reason": "The real base takes speed commands, and the default model already does."
+  },
+  "simulated_as": "The wanted speed runs through the speed and acceleration limits of the base and becomes wheel speeds; velocity actuators drive the wheels up to their torque limit.",
+  "modes": {
+    "velocity command": {
+      "kind": "base_velocity",
+      "law": "wheel speed PI, the integral part is not simulated",
+      "registers": {
+        "value": [
+          ["Kp", 100],
+          ["Ki", 0.1],
+          ["Kd", 2]
+        ],
+        "unit": "",
+        "source": "maker",
+        "level": "firmware",
+        "note": "in the units of the controller"
+      }
+    }
+  },
+  "base": {},
+  "not_published": [
+    {
+      "what": "largest speed, forward acceleration limit, turning speed limit, turning acceleration limit",
+      "instead": "the values and sources in part.json"
+    },
+    {
+      "what": "delay",
+      "instead": "nothing: no delay"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

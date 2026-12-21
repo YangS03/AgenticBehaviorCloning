@@ -1,0 +1,222 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/lekiwi-base",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Adapter bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "housing",
+        "position": [
+          0.03976906,
+          0.08653333333333334,
+          0.08993999999999998
+        ]
+      },
+      "provenance": {
+        "level": "inferred",
+        "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf Native arm attachment from the full assembly; screw pattern unverified."
+      }
+    }
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 173.7398622047244,
+        "source": "Sum of three wheel effort bounds / wheel radius.",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 18.43958665279121,
+        "source": "Sum of hub efforts times their individual yaw levers.",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 4.565436798372268,
+        "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf Acceleration divided by 2 pi times speed.",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 1.7,
+      "source": "https://manuals.plus/m/e5322f4ca405b5bb33ad49d6c2df8fc093f0cb210b3aebdf41361415afc4dee0 Scale 10.7218 kg of bare-chassis CAD links to the Seeed 12 V mobile kit's 1.7 kg specification; battery and printed plate mass vary by build.",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 0.33,
+      "source": "https://manuals.plus/m/e5322f4ca405b5bb33ad49d6c2df8fc093f0cb210b3aebdf41361415afc4dee0 Native mounted arm demonstrated lower bound from six 55 g follower servos per arm, excluding all printed arm parts. https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf",
+      "level": "inferred"
+    },
+    "drive": {
+      "value": "omni",
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "radial_omni",
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.28817458665633233,
+        0.2917484488523233
+      ],
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf Combined mesh bounds.",
+      "level": "model"
+    },
+    "height_m": {
+      "value": 0.11893654667140521,
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf Combined mesh bounds.",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.0003790600000000005,
+          -0.11266666666666666
+        ],
+        [
+          0.08606660000000002,
+          0.05706161333333334
+        ],
+        [
+          -0.08644566000000002,
+          0.05560505333333333
+        ]
+      ],
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.0508,
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf",
+      "level": "model"
+    },
+    "wheel_torque_Nm": {
+      "value": 2.941995,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf 12 V stall rating of 30 kgf cm.",
+      "level": "datasheet"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.010450713809212782,
+        0.009274646885627914,
+        0.01744385839342624
+      ],
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf Aggregate corrected component tensors at neutral.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "OpenStax University Physics vol. 1 table 6.1 rubber sliding on dry concrete.",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.1026666293681667,
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf Minimum absolute rolling yaw lever.",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          -19.685039370078744,
+          2.75072761597552e-15,
+          -2.217847769028872
+        ],
+        [
+          9.842519685039372,
+          -17.047736220472448,
+          -2.0288707466863527
+        ],
+        [
+          9.842519685039376,
+          17.047736220472444,
+          -2.020996641105644
+        ]
+      ],
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf Radial axles, tangent rolling directions projected at each hub.",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 4.71238898038469,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf 12 V no-load speed 45 rpm.",
+      "level": "datasheet"
+    },
+    "wheel_mode": {
+      "value": "pending",
+      "source": "The native wheels have fused roller geometry without passive roller joints. The wheel controller requires one child roller hinge per powered hub.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 0.23938936020354223,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf Drive no-load speed times radius.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 6.867,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf Lower of dry adhesion and 1.5 hub efforts / mass / wheel radius for radial omni geometry.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.124757634942682,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf Rim speed over largest projected yaw lever.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 60.94970414201182,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf Linear acceleration over the same lever.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "housing",
+        "position": [
+          0.03976906,
+          0.08653333333333334,
+          0.08993999999999998
+        ],
+        "level": "inferred",
+        "source": "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/efa608d7ee5a495a4803b1d28cd0c955b4f1e033/URDF/LeKiwi.urdf Native arm attachment from the full assembly; screw pattern unverified."
+      }
+    ]
+  }
+}

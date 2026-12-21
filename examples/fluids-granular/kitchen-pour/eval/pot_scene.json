@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "implicit_ground": false,
+  "bodies": [],
+  "control_hz": 60,
+  "substeps": 4,
+  "solver_iterations": 24,
+  "contact_gap": 0.0,
+  "objects": [
+    {
+      "name": "kitchen_room",
+      "pack": "packs/kitchen_room/manifest.json",
+      "pack_sha256": "e6548e5c76932c159a87fc451d8263af8d5b5fa3336dab9e64740da2205e9841",
+      "source_root": "packs/kitchen_room",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "saucepan",
+      "pack": "packs/saucepan/manifest.json",
+      "pack_sha256": "e65d55a99d85762639e61ad8a1f859f990f8c2f8f43463abd1a3462b2960b7f9",
+      "source_root": "packs/saucepan",
+      "position": [
+        0.3,
+        0.37,
+        0.896
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        -0.707106781,
+        0.707106781
+      ]
+    },
+    {
+      "name": "pour_cup",
+      "pack": "packs/pour_cup/manifest.json",
+      "pack_sha256": "e1f4b032884bbdc60f1de344b329687148454b0cca268941edd6d3b50b2001ac",
+      "source_root": "packs/pour_cup",
+      "position": [
+        -0.02,
+        0.43,
+        0.896
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "dough_stamp",
+      "pack": "packs/dough_stamp/manifest.json",
+      "pack_sha256": "8fbf5a261a1fe6569ade63157501519e652f1f1a89e6b3eeedb485c5e71792e2",
+      "source_root": "packs/dough_stamp",
+      "position": [
+        0.02,
+        0.02,
+        0.896
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "catch_bowl",
+      "pack": "packs/catch_bowl/manifest.json",
+      "pack_sha256": "0cb9d5c7c23dad583121dd2e0ef2f639ff5d19e8b8ba1de811a52f4b54112c61",
+      "source_root": "packs/catch_bowl",
+      "position": [
+        0.62,
+        0.53,
+        0.88
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "camera_rig": {
+    "schema": "ars.camera-rig.v1",
+    "cameras": [
+      {
+        "id": "hero",
+        "model": "pinhole",
+        "width": 1280,
+        "height": 720,
+        "intrinsics": {
+          "fx": 860.0,
+          "fy": 860.0,
+          "cx": 639.5,
+          "cy": 359.5
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.76,
+            -0.27,
+            1.25
+          ],
+          "quaternion": [
+            0.730999437,
+            0.294428374,
+            -0.22999,
+            -0.571013447
+          ]
+        }
+      },
+      {
+        "id": "wrist_d405",
+        "model": "pinhole",
+        "width": 1280,
+        "height": 720,
+        "intrinsics": {
+          "fx": 710.7920094906834,
+          "fy": 710.7920094906834,
+          "cx": 639.5,
+          "cy": 359.5
+        },
+        "mount": {
+          "kind": "robot_site",
+          "instance": "arm_hand",
+          "site": "wrist_d405__optical_depth",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "sensor": {
+          "pack": "content/robots/sensors/intel-realsense-d405",
+          "stream": "depth",
+          "mode": [
+            1280,
+            720
+          ],
+          "level": "inferred"
+        }
+      }
+    ]
+  },
+  "lighting": {
+    "environment": {
+      "hdr": "tex/blinds_2k.hdr",
+      "multiplier": 0.9,
+      "rotation_deg": -72.0
+    },
+    "key_light": false,
+    "lights": [
+      {
+        "type": "directional",
+        "direction": [
+          0.36,
+          -0.84,
+          -0.4
+        ],
+        "color": [
+          1.0,
+          0.6,
+          0.24
+        ],
+        "intensity_lux": 14.5
+      },
+      {
+        "type": "point",
+        "position": [
+          -0.28,
+          0.34,
+          1.56
+        ],
+        "range": 5.0,
+        "color": [
+          1.0,
+          0.64,
+          0.28
+        ],
+        "intensity_cd": 8.0
+      },
+      {
+        "type": "point",
+        "position": [
+          0.55,
+          -0.75,
+          2.25
+        ],
+        "range": 6.5,
+        "color": [
+          1.0,
+          0.8,
+          0.56
+        ],
+        "intensity_cd": 2.0
+      }
+    ],
+    "view": {
+      "tone_mapper": "Neutral",
+      "exposure_ev": 0.35
+    }
+  },
+  "camera_renderer": "nyx_fast",
+  "robots": [
+    {
+      "name": "arm_hand",
+      "pack": "dependencies/0c44a150e5d6e4ca3c91b9e727a0c698431d1f2f1a5d831f5c5b7541a3041744/packs/f4ff1bc936bbb25ad0678daeca9537cf3a43ef60d7ba20f328bbacdf49ec3b85/manifest.json",
+      "source_root": "dependencies/0c44a150e5d6e4ca3c91b9e727a0c698431d1f2f1a5d831f5c5b7541a3041744",
+      "position": [
+        -0.46,
+        0.22,
+        0.96
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "speed_fraction": 1.0,
+      "initial_joints": {
+        "joint1": -0.236426,
+        "joint2": 0.730298,
+        "joint3": -0.115284,
+        "joint4": -1.709028,
+        "joint5": -0.404652,
+        "joint6": -0.931619,
+        "joint7": 0.286189,
+        "hand__ffj0": -0.05,
+        "hand__ffj1": 0.0,
+        "hand__ffj2": 0.2,
+        "hand__ffj3": 0.2,
+        "hand__mfj0": 0.0,
+        "hand__mfj1": 0.0,
+        "hand__mfj2": 0.2,
+        "hand__mfj3": 0.2,
+        "hand__rfj0": 0.05,
+        "hand__rfj1": 0.0,
+        "hand__rfj2": 0.2,
+        "hand__rfj3": 0.2,
+        "hand__thj0": 1.09044,
+        "hand__thj1": 0.0,
+        "hand__thj2": 0.1,
+        "hand__thj3": 0.1
+      },
+      "sensors": [
+        {
+          "schema": "ars.sensor-binding.v1",
+          "id": "wrist_d405",
+          "pack": "sensors/intel-realsense-d405/manifest.json",
+          "pack_sha256": "75f60c4ec0525dc6359ccad49b8069bb65248a7fd5e1957c0f98fdfd63895aa7",
+          "source_root": "sensors/intel-realsense-d405",
+          "sensor_sha256": "b402ace45f63bad5fd02617500529664014b1da4705d47e14a6a6d1c2a4cd0c5",
+          "mode": "any",
+          "body": "hand__palm",
+          "position": [
+            0.081568856,
+            -0.021,
+            -0.161979173
+          ],
+          "quaternion": [
+            0.464543588,
+            0.533103418,
+            0.533103418,
+            -0.464543588
+          ],
+          "provenance": {
+            "source": "On the wrist flange, palm side, 18 mm from its surface (short bracket not drawn); looking along the palm at the fingertips",
+            "level": "inferred"
+          }
+        }
+      ]
+    }
+  ]
+}

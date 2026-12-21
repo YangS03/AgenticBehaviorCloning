@@ -1,0 +1,63 @@
+<mujoco model="galaxea-g1z-gripper">
+  <compiler angle="radian" meshdir="../../../mobile_manipulators/galaxea-r1-pro-whole/galaxea-r1-pro-whole" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <asset>
+    <material name="r1p_dark" rgba="0.16 0.17 0.19 1" metallic="0.30" roughness="0.45" />
+    <mesh name="m_left_d405_link" file="../../../../robots/mobile_manipulators/galaxea-r1-pro-whole/meshes/meshes/left_d405_link.STL" />
+    <mesh name="m_left_gmsl_link" file="../../../../robots/mobile_manipulators/galaxea-r1-pro-whole/meshes/meshes/left_gmsl_link.STL" />
+    <mesh name="m_left_gripper_finger_link1" file="../../../../robots/mobile_manipulators/galaxea-r1-pro-whole/meshes/meshes/left_gripper_finger_link1.STL" />
+    <mesh name="m_left_gripper_finger_link2" file="../../../../robots/mobile_manipulators/galaxea-r1-pro-whole/meshes/meshes/left_gripper_finger_link2.STL" />
+    <mesh name="m_left_gripper_link" file="../../../../robots/mobile_manipulators/galaxea-r1-pro-whole/meshes/meshes/left_gripper_link.STL" />
+  </asset>
+  <worldbody>
+    <body name="ee_base" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.0001" diaginertia="1e-7 1e-7 1e-7" />
+      <site name="mount" pos="0 0 0" quat="1 0 0 0" size="0.004" rgba="0 0 1 0.4" />
+      <body name="left_gripper_link" pos="0 0 0" quat="0 -1 0 0" gravcomp="1">
+        <inertial pos="4.05353e-05 -4.03178e-05 0.025359" mass="0.093481" fullinertia="9.2421e-05 5.16704e-05 0.000122569 -8.98062e-07 8.24767e-08 -3.17272e-08" />
+        <geom type="mesh" mesh="m_left_gripper_link" pos="0 0 0" quat="1 0 0 0" material="r1p_dark" group="2" contype="0" conaffinity="0" density="0" />
+        <geom type="mesh" mesh="m_left_gripper_link" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" density="0" rgba="0 0 0 0" />
+        <body name="left_gmsl_link" pos="0.06129 0 0.0082885" quat="-2.597343467e-06 -0.7071054825 0.7071080799 2.597353008e-06" gravcomp="1">
+          <inertial pos="-3.53876e-06 0.00952645 -0.0193719" mass="0.023074" fullinertia="4.92289e-06 4.32136e-06 4.37204e-06 1.67861e-08 1.64117e-10 1.02602e-06" />
+          <geom type="mesh" mesh="m_left_gmsl_link" pos="0 0 0" quat="1 0 0 0" material="r1p_dark" group="2" contype="0" conaffinity="0" density="0" />
+          <geom type="mesh" mesh="m_left_gmsl_link" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" density="0" rgba="0 0 0 0" />
+        </body>
+        <body name="left_gripper_finger_link1" pos="0.017997 -0.057124 0.0122" quat="1 0 0 0" gravcomp="1">
+          <site name="left_gripper_left_tip" pos="-0.0179973624 0.0571240275 -0.0255463098" zaxis="1.49988014e-05 1 -1.71615744e-08" size="0.001" rgba="0 0 0 0" />
+          <inertial pos="-0.0148299 0.0333458 -0.0372998" mass="0.0640306" fullinertia="2.5567e-05 3.02434e-05 1.59485e-05 -9.30091e-07 6.96041e-08 1.11371e-06" />
+          <joint name="left_gripper_finger_joint1" type="slide" axis="0 -1 0" limited="true" range="0 0.05" solreflimit="0.004 1" damping="2.0" armature="0.01" />
+          <geom type="mesh" mesh="m_left_gripper_finger_link1" pos="0 0 0" quat="1 0 0 0" material="r1p_dark" group="2" contype="0" conaffinity="0" density="0" />
+          <geom type="mesh" mesh="m_left_gripper_finger_link1" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" density="0" rgba="0 0 0 0" condim="4" friction="1.2 0.01 0.001" priority="1" />
+        </body>
+        <body name="left_gripper_finger_link2" pos="-0.017997 0.057124 0.0122" quat="1 0 0 0" gravcomp="1">
+          <site name="left_gripper_right_tip" pos="0.0179973613 -0.0571240258 -0.0255463106" zaxis="-1.49988014e-05 -1 1.71615744e-08" size="0.001" rgba="0 0 0 0" />
+          <inertial pos="0.0148078 -0.0334046 -0.0367975" mass="0.0636076" fullinertia="2.5563e-05 3.02345e-05 1.59432e-05 -9.30109e-07 -6.95176e-08 -1.11354e-06" />
+          <joint name="left_gripper_finger_joint2" type="slide" axis="0 1 0" limited="true" range="0 0.05" solreflimit="0.004 1" damping="2.0" armature="0.01" />
+          <geom type="mesh" mesh="m_left_gripper_finger_link2" pos="0 0 0" quat="1 0 0 0" material="r1p_dark" group="2" contype="0" conaffinity="0" density="0" />
+          <geom type="mesh" mesh="m_left_gripper_finger_link2" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" density="0" rgba="0 0 0 0" condim="4" friction="1.2 0.01 0.001" priority="1" />
+        </body>
+        <body name="left_d405_link" pos="0.074676 0.009 0.022183" quat="0.2418313457 0.6644665256 -0.6644689663 -0.241832234" gravcomp="1">
+          <inertial pos="0.00904753 0.013691 -0.00853047" mass="0.0674055" fullinertia="2.44622e-05 2.02869e-05 1.88162e-05 4.16071e-10 -1.49034e-08 2.03089e-06" />
+          <geom type="mesh" mesh="m_left_d405_link" pos="0 0 0" quat="1 0 0 0" material="r1p_dark" group="2" contype="0" conaffinity="0" density="0" />
+          <geom type="mesh" mesh="m_left_d405_link" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" density="0" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <site name="tcp" pos="1.3010426e-17 6.9388939e-17 -0.08" quat="0 -1 0 0" size="0.005" rgba="0 0.8 0 0.6" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="left_gripper_link" body2="left_gmsl_link" />
+    <exclude body1="left_gripper_link" body2="left_gripper_finger_link1" />
+    <exclude body1="left_gripper_link" body2="left_gripper_finger_link2" />
+    <exclude body1="left_gripper_link" body2="left_d405_link" />
+  </contact>
+  <equality>
+    <joint joint1="left_gripper_finger_joint2" joint2="left_gripper_finger_joint1" polycoef="0 1 0 0 0" />
+  </equality>
+  <actuator>
+    <position name="left_gripper_finger_joint1" joint="left_gripper_finger_joint1" kp="1000" kv="40" ctrlrange="-0.06 0.11" forcerange="-50 50" forcelimited="true" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0.04 0.04" ctrl="0.04" />
+  </keyframe>
+</mujoco>

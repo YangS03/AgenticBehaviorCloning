@@ -1,0 +1,18 @@
+<mujoco model="pusher">
+  <!-- Scripted finger on three slides (world x, y, z); example interactions drive it through behaviour drives. -->
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="px">
+      <joint name="x" type="slide" axis="1 0 0" range="-1 1" damping="20"/>
+      <inertial pos="0 0 0" mass="0.05" diaginertia="1e-5 1e-5 1e-5"/>
+      <body name="py">
+        <joint name="y" type="slide" axis="0 1 0" range="-1 1" damping="20"/>
+        <inertial pos="0 0 0" mass="0.05" diaginertia="1e-5 1e-5 1e-5"/>
+        <body name="finger">
+          <joint name="z" type="slide" axis="0 0 1" range="-1 1" damping="20"/>
+          <geom name="tip" type="cylinder" fromto="0 0 0 0 0 0.1" size="0.007" mass="0.05" rgba="0.85 0.35 0.2 1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

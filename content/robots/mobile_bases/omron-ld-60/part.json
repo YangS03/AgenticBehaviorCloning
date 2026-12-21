@@ -1,0 +1,196 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/omron-ld-60",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "https://assets.omron.eu/downloads/latest/manual/en/i611_mobile_robot_-_ld_platform_users_manual_en.pdf Sec. 3-6-1 identifies M5 and M6 mounting nuts on two planes. Mating standard unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          -0.0024475008249282837,
+          0.0,
+          0.3810589909553528
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/OmronAPAC/Omron_LD_ROS_Package/tree/1410ce8/src/ld_visualisation Centre of upper platform CAD envelope.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "drive": {
+      "value": "differential",
+      "source": "https://www.ia.omron.com/products/family/3950/specification.html",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 62,
+      "source": "https://www.ia.omron.com/products/family/3950/specification.html",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 60,
+      "source": "https://www.ia.omron.com/products/family/3950/specification.html",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.6986150145530701,
+        0.49810001254081726
+      ],
+      "source": "https://github.com/OmronAPAC/Omron_LD_ROS_Package/tree/1410ce8/src/ld_visualisation",
+      "level": "model"
+    },
+    "height_m": {
+      "value": 0.38255898654460907,
+      "source": "https://github.com/OmronAPAC/Omron_LD_ROS_Package/tree/1410ce8/src/ld_visualisation",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.088,
+      "source": "https://github.com/OmronAPAC/Omron_LD_ROS_Package/tree/1410ce8/src/ld_visualisation",
+      "level": "model"
+    },
+    "track_gauge_m": {
+      "value": 0.39285,
+      "source": "https://github.com/OmronAPAC/Omron_LD_ROS_Package/tree/1410ce8/src/ld_visualisation",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 1.8,
+      "source": "https://www.ia.omron.com/products/family/3950/specification.html",
+      "level": "datasheet"
+    },
+    "max_yaw_rad_s": {
+      "value": 3.141592653589793,
+      "source": "https://www.ia.omron.com/products/family/3950/specification.html 180 degrees per second.",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 0.5,
+      "source": "https://www.manualslib.com/manual/1502413/Omron-Ld-60.html?page=49: default translational acceleration 500, maximum 2000; the manual prints no unit, mm/s^2 follows from its speed parameters",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 4.4064819241072,
+      "source": "https://www.ia.omron.com/products/family/3950/specification.html Rated 4.8 degree grade at 60 kg payload, shared across the hubs.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Table 6.1 rubber on dry concrete, sliding coefficient used conservatively.",
+      "level": "inferred"
+    },
+    "mount_threads": {
+      "value": "M5 and M6, lower plane 40.7 mm below upper",
+      "source": "https://assets.omron.eu/downloads/latest/manual/en/i611_mobile_robot_-_ld_platform_users_manual_en.pdf Sec. 3-6-1.",
+      "level": "datasheet"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          -0.228,
+          0.156
+        ],
+        [
+          -0.228,
+          -0.156
+        ],
+        [
+          0.0,
+          -0.196425
+        ],
+        [
+          0.209,
+          -0.108
+        ],
+        [
+          0.209,
+          0.108
+        ],
+        [
+          0.0,
+          0.196425
+        ]
+      ],
+      "source": "https://github.com/OmronAPAC/Omron_LD_ROS_Package/tree/1410ce8/src/ld_visualisation Convex hull of nominal support contacts.",
+      "level": "model"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.0,
+          0.196425
+        ],
+        [
+          0.0,
+          -0.196425
+        ]
+      ],
+      "source": "https://github.com/OmronAPAC/Omron_LD_ROS_Package/tree/1410ce8/src/ld_visualisation Compiled nominal tyre centres.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        2.0803825630538895,
+        3.206049542070932,
+        3.762600622709906
+      ],
+      "source": "https://github.com/OmronAPAC/Omron_LD_ROS_Package/tree/1410ce8/src/ld_visualisation Corrected link inertias about the assembly COM.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 5.228148987254157,
+      "source": "Opposing drive forces times half-gauge divided by corrected yaw inertia.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the drive checklist passes with every finer one"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/OmronAPAC/Omron_LD_ROS_Package/tree/1410ce8/src/ld_visualisation",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          -0.0024475008249282837,
+          0.0,
+          0.3810589909553528
+        ],
+        "source": "https://github.com/OmronAPAC/Omron_LD_ROS_Package/tree/1410ce8/src/ld_visualisation Centre of upper platform CAD envelope.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "control_hz": 60,
+  "substeps": 8,
+  "solver_iterations": 100,
+  "contact_gap": 0.0,
+  "ground_height": 0.0,
+  "bodies": [],
+  "robots": [
+    {
+      "name": "arm",
+      "pack": "../../../content/robots/assemblies/flexiv-rizon4-robotiq-2f85/manifest.json",
+      "source_root": "../../../content/robots/assemblies/flexiv-rizon4-robotiq-2f85",
+      "position": [
+        -0.56,
+        -0.02,
+        0.425
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "name": "cafe_room",
+      "pack": "packs/cafe_room/manifest.json",
+      "pack_sha256": "dca0695c56d225cb3ae7661b16cc35ec69cfb9c2e7dffc4f41036fa35935193b",
+      "source_root": ".",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "sponge",
+      "pack": "packs/cafe_sponge/manifest.json",
+      "pack_sha256": "c833fc022b2306a77232147747cf328cf187e7d1518d44fda2daecc8ada88bbc",
+      "source_root": ".",
+      "position": [
+        -0.14,
+        -0.2,
+        0.7645
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "bottle",
+      "pack": "packs/syrup_bottle/manifest.json",
+      "pack_sha256": "1cd5368e19d7c580aea5424eb96c62df987c596a833c8a0d491b3de824a2dd21",
+      "source_root": ".",
+      "position": [
+        0.12,
+        0.185,
+        0.7735
+      ],
+      "quaternion": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "statics": [
+    {
+      "name": "cafe_table",
+      "kind": "box",
+      "position": [
+        0.08,
+        0.0,
+        0.722
+      ],
+      "half_extents": [
+        0.48,
+        0.35,
+        0.018
+      ],
+      "friction": 0.55
+    }
+  ],
+  "contaminated_surfaces": [
+    {
+      "name": "espresso_rings",
+      "shape": "cafe_table",
+      "mask": {
+        "projection": "surface",
+        "side": "+",
+        "plane": "xy",
+        "anchor": [
+          -0.07,
+          -0.02
+        ],
+        "shapes": [
+          {
+            "kind": "ring",
+            "center": [
+              -0.11,
+              -0.05
+            ],
+            "radius": 0.043,
+            "width": 0.011
+          },
+          {
+            "kind": "ring",
+            "center": [
+              -0.01,
+              0.03
+            ],
+            "radius": 0.036,
+            "width": 0.01
+          },
+          {
+            "kind": "blob",
+            "center": [
+              -0.06,
+              0.0
+            ],
+            "radius": 0.034,
+            "roughness": 0.38,
+            "seed": 7
+          },
+          {
+            "kind": "scatter",
+            "bounds": [
+              [
+                -0.14,
+                -0.09
+              ],
+              [
+                0.03,
+                0.06
+              ]
+            ],
+            "count": 9,
+            "radius": 0.009,
+            "seed": 11
+          }
+        ]
+      },
+      "color": [
+        0.045,
+        0.016,
+        0.006
+      ],
+      "tools": [
+        {
+          "body": "sponge/pad",
+          "class": "sponge",
+          "source": "assumed"
+        }
+      ]
+    }
+  ],
+  "camera_rig": {
+    "schema": "ars.camera-rig.v1",
+    "cameras": [
+      {
+        "id": "hero_view",
+        "model": "pinhole",
+        "width": 1280,
+        "height": 720,
+        "intrinsics": {
+          "fx": 880.0,
+          "fy": 880.0,
+          "cx": 640.0,
+          "cy": 360.0
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            -0.36,
+            -1.26,
+            1.38
+          ],
+          "quaternion": [
+            0.797383,
+            -0.111677,
+            0.082257,
+            -0.587318
+          ]
+        }
+      },
+      {
+        "id": "room_ref_view",
+        "model": "pinhole",
+        "width": 1280,
+        "height": 720,
+        "intrinsics": {
+          "fx": 820.0,
+          "fy": 820.0,
+          "cx": 640.0,
+          "cy": 360.0
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            -0.88,
+            -1.28,
+            1.46
+          ],
+          "quaternion": [
+            0.729145,
+            -0.174025,
+            0.153651,
+            -0.643781
+          ]
+        }
+      },
+      {
+        "id": "table_closeup",
+        "model": "pinhole",
+        "width": 960,
+        "height": 540,
+        "intrinsics": {
+          "fx": 820.0,
+          "fy": 820.0,
+          "cx": 480.0,
+          "cy": 270.0
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.12,
+            -0.68,
+            1.12
+          ],
+          "quaternion": [
+            0.83336,
+            -0.138893,
+            0.087953,
+            -0.527716
+          ]
+        }
+      }
+    ]
+  },
+  "camera_renderer": "ovrtx_reference",
+  "lighting": {
+    "key_light": false,
+    "lights": [
+      {
+        "type": "area",
+        "shape": "rectangle",
+        "position": [
+          0.1,
+          0.3,
+          2.86
+        ],
+        "size": 1.7,
+        "size_y": 1.35,
+        "quaternion": [
+          0.0,
+          -0.0,
+          -0.0,
+          1.0
+        ],
+        "color": [
+          1.0,
+          0.92,
+          0.82
+        ],
+        "intensity_lm": 340.0
+      },
+      {
+        "type": "area",
+        "shape": "rectangle",
+        "position": [
+          -2.0,
+          -0.35,
+          1.65
+        ],
+        "size": 1.5,
+        "size_y": 1.4,
+        "quaternion": [
+          0.140005,
+          -0.632821,
+          0.117758,
+          0.752376
+        ],
+        "color": [
+          0.88,
+          0.94,
+          1.0
+        ],
+        "intensity_lm": 320.0
+      }
+    ],
+    "environment": {
+      "hdr": "../../../content/environments/lebombo_2k.hdr",
+      "multiplier": 0.22,
+      "rotation_deg": 45.0
+    },
+    "view": {
+      "tone_mapper": "ACES_1_3",
+      "exposure_ev": -0.98
+    }
+  }
+}

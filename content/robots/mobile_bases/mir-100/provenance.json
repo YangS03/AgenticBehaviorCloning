@@ -1,0 +1,60 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source": "https://github.com/DFKI-NI/mir_robot/tree/0f32785/mir_description/urdf/include/mir_v1.urdf.xacro",
+  "mass_before_kg": {
+    "value": 67.03901560759999,
+    "source": "https://github.com/DFKI-NI/mir_robot/tree/0f32785/mir_description/urdf/include/mir_v1.urdf.xacro Chassis, wheels and forks; sensor accessories omitted.",
+    "level": "model"
+  },
+  "mass_after_kg": {
+    "value": 62.5,
+    "source": "https://howtorobot.com/sites/default/files/2021-12/mir100-datasheet_%282%291.pdf",
+    "level": "datasheet"
+  },
+  "cause": "The model uses the 2018 67 kg assembly. The supplied manufacturer sheet gives 62.5 kg and the 900 mm footprint matching the mesh. Later 70 kg versions differ.",
+  "files": {
+    "mir-100/model.xml": "72360895b4f1838531b215d6773bea99dcc544d3814e195724c52be51ec437cc",
+    "mir-100/assets/caster_wheel_base.stl": "59d8836ee92161648630d93b9827fd8d2a8b9337026b9b93a650af185612cf03",
+    "mir-100/assets/mir_100_base.stl": "db6d2cadd10cdb1ea14e3a3e22b46a69058072c25a46b7b182dd9af2b75505a4"
+  },
+  "mesh_processing": {
+    "mir-100/assets/mir_100_base.stl": {
+      "tool": "NumPy vertex clustering, trimesh 4.12.2",
+      "target_faces": 10000,
+      "cells_on_longest_axis": 91,
+      "representative": "vertex centroid",
+      "original_sha256": "36ef0329a4f6c457b7aea2473d5131d7a1e431ab7bb5ffbb7402b2f9e629a660",
+      "original_faces": 37622,
+      "faces": 9952,
+      "orientation": {
+        "tool": "tools/robots/orient_visual_meshes.py (ars.world.assets.winding.orient_outward)",
+        "flipped_faces": 1750,
+        "before_sha256": "a22650f2a6521b6c8c7fd7beebe4b7371758b43607aad81888ae143e00a458d9",
+        "back_share_before": 0.0725,
+        "back_share_after": 0.0003
+      }
+    }
+  },
+  "look": {
+    "materials": {
+      "mir_caster": {
+        "rgba": [
+          0.25,
+          0.26,
+          0.27,
+          1
+        ],
+        "metallic": 0.8,
+        "roughness": 0.45
+      }
+    },
+    "geoms": [
+      {
+        "mesh": "^fork$",
+        "material": "mir_caster"
+      }
+    ],
+    "source": "https://mobile-industrial-robots.com/products/robots/mir100 (product photos): caster forks are dark steel"
+  },
+  "license": "BSD-3-Clause"
+}

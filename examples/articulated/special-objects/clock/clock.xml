@@ -1,0 +1,28 @@
+<mujoco model="clock">
+  <!-- Desk clock facing -y: a drive turns the minute hand (q > 0 is clockwise seen from the front), a 1:12 joint
+       coupling turns the hour hand, and the spring crown on top starts and stops it (behavior.json). -->
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="case">
+      <geom name="stand" type="box" pos="0 0.01 0.01" size="0.05 0.03 0.01" rgba="0.3 0.22 0.15 1"/>
+      <geom name="face" type="cylinder" fromto="0 0.012 0.1 0 0 0.1" size="0.08" rgba="0.95 0.94 0.9 1"/>
+      <geom name="rim" type="cylinder" fromto="0 0.02 0.1 0 0.012 0.1" size="0.085" rgba="0.3 0.22 0.15 1"/>
+      <geom name="mark12" type="box" pos="0 -0.0005 0.17" size="0.002 0.0005 0.006" rgba="0.1 0.1 0.1 1"/>
+      <geom name="mark3" type="box" pos="0.07 -0.0005 0.1" size="0.006 0.0005 0.002" rgba="0.1 0.1 0.1 1"/>
+      <geom name="mark6" type="box" pos="0 -0.0005 0.03" size="0.002 0.0005 0.006" rgba="0.1 0.1 0.1 1"/>
+      <geom name="mark9" type="box" pos="-0.07 -0.0005 0.1" size="0.006 0.0005 0.002" rgba="0.1 0.1 0.1 1"/>
+    </body>
+    <body name="hour_hand" pos="0 -0.003 0.1">
+      <joint name="hour" type="hinge" axis="0 1 0" damping="0.0005"/>
+      <geom name="hour" type="box" pos="0 0 0.02" size="0.0035 0.0015 0.025" mass="0.003" rgba="0.1 0.1 0.12 1"/>
+    </body>
+    <body name="minute_hand" pos="0 -0.0075 0.1">
+      <joint name="minute" type="hinge" axis="0 1 0" damping="0.0005"/>
+      <geom name="minute" type="box" pos="0 0 0.03" size="0.0025 0.0015 0.038" mass="0.003" rgba="0.1 0.1 0.12 1"/>
+    </body>
+    <body name="crown" pos="0 0.006 0.196">
+      <joint name="press" type="slide" axis="0 0 1" range="-0.004 0" stiffness="200" damping="1"/>
+      <geom name="crown" type="cylinder" size="0.008 0.006" mass="0.005" rgba="0.75 0.6 0.2 1"/>
+    </body>
+  </worldbody>
+</mujoco>

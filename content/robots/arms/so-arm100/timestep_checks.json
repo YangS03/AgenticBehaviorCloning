@@ -1,0 +1,291 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/arms/so-arm100",
+  "control_hz": 100.0,
+  "checklist": "playtest",
+  "checklist_inputs_sha256": "26cafc4ee8ad2ff6079b65a38f70e2f3f1bfdd974988146952939f07a01a15a7",
+  "engines": {
+    "mujoco": "4.1.0",
+    "newton": "1.9.0rc1",
+    "warp-lang": "1.19.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.0005,
+    0.001,
+    0.00125,
+    0.0016666666666666668,
+    0.0025,
+    0.005
+  ],
+  "verified_timestep_s": 0.005,
+  "failing_at_finest": [
+    "actuation.rest",
+    "hold",
+    "sweep"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.0005,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 6.104531500848655e-06,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.013619708031922298,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 8.873670777240919e-05,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '5fc1dc795793463ca139645b6d18ea48', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-3', 'sequence': 2, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-3', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 347, 'targets': {'Elbow': 1.57, 'Pitch': -1.57, 'Rotation': 0.0, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 447}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.05311 rad from its target', 'steps_advanced': 458, 'targets_written': 347, 'initial_q': {'Rotation': -1.7304275035858154, 'Pitch': -1.5207550525665283, 'Elbow': 1.6056965589523315, 'Wrist_Pitch': 1.5691795349121094, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': 0.0, 'Pitch': -1.57, 'Elbow': 1.57, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'final_q': {'Rotation': 0.0024035631213337183, 'Pitch': -1.5168910026550293, 'Elbow': 1.6097915172576904, 'Wrist_Pitch': 1.5684894323349, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -0.0024035631213337183, 'Pitch': -0.053108997344970765, 'Elbow': -0.03979151725769037, 'Wrist_Pitch': 0.0015105676651001598, 'Wrist_Roll': 5.245208734017126e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 2, 'after': {'generation': 0, 'step': 905}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000002.json', 'sha256': 'a557d07938f8d4ae2ee43150f7cc4a9f17daf1aa4c9f8285bc476c71a0528036', 'identity': {'task_id': 'robot-playtest', 'run_id': '5fc1dc795793463ca139645b6d18ea48', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 2, 'request_id': 'playtest-3', 'generation': 0, 'world_id': 0, 'step': 905, 'time_s': 9.05, 'config_sha256': '0d548fb629e24dd3002d1e072d6e7f9932d8f20ee2f60278d1eb39c068793bd6'}}"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '30b35be182414865b4f16c4365732417', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 81, 'targets': {'Elbow': 1.2007269990664975, 'Pitch': -1.2907269990665087, 'Rotation': -2.6278049142474923e-12, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.06011 rad from its target', 'steps_advanced': 192, 'targets_written': 81, 'initial_q': {'Rotation': 9.823135194153565e-09, 'Pitch': -1.5207586288452148, 'Elbow': 1.6056938171386719, 'Wrist_Pitch': 1.5692445039749146, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': -2.6278049142474923e-12, 'Pitch': -1.2907269990665087, 'Elbow': 1.2007269990664975, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'final_q': {'Rotation': 8.516182248285986e-08, 'Pitch': -1.23062002658844, 'Elbow': 1.2371169328689575, 'Wrist_Pitch': 1.6553969383239746, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -8.516445028777411e-08, 'Pitch': -0.06010697247806873, 'Elbow': -0.03638993380246003, 'Wrist_Pitch': 0.004603061676025311, 'Wrist_Roll': 5.245471701442739e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 692}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': 'fcdfe7329cf2bc58ace7fc4bacc97f449ca8103f105a10a1f1dfdce1645cca46', 'identity': {'task_id': 'robot-playtest', 'run_id': '30b35be182414865b4f16c4365732417', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 692, 'time_s': 6.92, 'config_sha256': '0d548fb629e24dd3002d1e072d6e7f9932d8f20ee2f60278d1eb39c068793bd6'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.001,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 2.3476487935396033e-05,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.01362472829499731,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.00010300645590111655,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '061df57beb934bd59c71c686351e4eb9', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-3', 'sequence': 2, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-3', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 347, 'targets': {'Elbow': 1.57, 'Pitch': -1.57, 'Rotation': 0.0, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 447}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.0531 rad from its target', 'steps_advanced': 458, 'targets_written': 347, 'initial_q': {'Rotation': -1.7304368019104004, 'Pitch': -1.520774245262146, 'Elbow': 1.6058835983276367, 'Wrist_Pitch': 1.569092035293579, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': 0.0, 'Pitch': -1.57, 'Elbow': 1.57, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'final_q': {'Rotation': 0.002408241853117943, 'Pitch': -1.5168977975845337, 'Elbow': 1.6097867488861084, 'Wrist_Pitch': 1.568403959274292, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -0.002408241853117943, 'Pitch': -0.05310220241546637, 'Elbow': -0.039786748886108336, 'Wrist_Pitch': 0.00159604072570807, 'Wrist_Roll': 5.245208734017126e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 2, 'after': {'generation': 0, 'step': 905}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000002.json', 'sha256': '391963052fed97662eee286a2dd6f687fb037f2ddcce4588446075c74804ee79', 'identity': {'task_id': 'robot-playtest', 'run_id': '061df57beb934bd59c71c686351e4eb9', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 2, 'request_id': 'playtest-3', 'generation': 0, 'world_id': 0, 'step': 905, 'time_s': 9.05, 'config_sha256': 'd3b7e74aa7e95745d981938f4f13c8d2dc766a01d1af6a561a0b65ab2df6ca5f'}}"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '765e301a404c471fba4082ed3dafa3d3', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 82, 'targets': {'Elbow': 1.2007269990664975, 'Pitch': -1.2907269990665087, 'Rotation': -2.6278049142474923e-12, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.06013 rad from its target', 'steps_advanced': 193, 'targets_written': 82, 'initial_q': {'Rotation': 1.1234542185434293e-08, 'Pitch': -1.520951271057129, 'Elbow': 1.6058857440948486, 'Wrist_Pitch': 1.569082498550415, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': -2.6278049142474923e-12, 'Pitch': -1.2907269990665087, 'Elbow': 1.2007269990664975, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'final_q': {'Rotation': 9.443035509093534e-08, 'Pitch': -1.2305988073349, 'Elbow': 1.2372080087661743, 'Wrist_Pitch': 1.6553986072540283, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -9.443298289584958e-08, 'Pitch': -0.06012819173160877, 'Elbow': -0.036481009699676825, 'Wrist_Pitch': 0.0046013927459716, 'Wrist_Roll': 5.245471701442739e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 693}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': '53a10a59ff6e52b99cd398ec2e160a4de930af692e39c591f50c3881fd6db82e', 'identity': {'task_id': 'robot-playtest', 'run_id': '765e301a404c471fba4082ed3dafa3d3', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 693, 'time_s': 6.93, 'config_sha256': 'd3b7e74aa7e95745d981938f4f13c8d2dc766a01d1af6a561a0b65ab2df6ca5f'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.00125,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 1.6029364975713045e-05,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.013641448570190442,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 9.857377327237808e-05,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '668a0add19044eebb30cb3a9e5072e91', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-3', 'sequence': 2, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-3', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 347, 'targets': {'Elbow': 1.57, 'Pitch': -1.57, 'Rotation': 0.0, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 447}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.0531 rad from its target', 'steps_advanced': 458, 'targets_written': 347, 'initial_q': {'Rotation': -1.7304518222808838, 'Pitch': -1.5207592248916626, 'Elbow': 1.6058611869812012, 'Wrist_Pitch': 1.5691019296646118, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': 0.0, 'Pitch': -1.57, 'Elbow': 1.57, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'final_q': {'Rotation': 0.002410545712336898, 'Pitch': -1.5169023275375366, 'Elbow': 1.6097838878631592, 'Wrist_Pitch': 1.5684443712234497, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -0.002410545712336898, 'Pitch': -0.05309767246246344, 'Elbow': -0.03978388786315912, 'Wrist_Pitch': 0.0015556287765503551, 'Wrist_Roll': 5.245208734017126e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 2, 'after': {'generation': 0, 'step': 905}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000002.json', 'sha256': '102e1bd4b481a3dfc1f89d136fedb3e99ad15829d0382c6f937e01df7ad2d4a7', 'identity': {'task_id': 'robot-playtest', 'run_id': '668a0add19044eebb30cb3a9e5072e91', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 2, 'request_id': 'playtest-3', 'generation': 0, 'world_id': 0, 'step': 905, 'time_s': 9.05, 'config_sha256': '636defffd179086f3dbc490353ceb6d20d74396d4eabc68f8f6492eedbe2ea3b'}}"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '41d1a56e2b2d44239a74ed3c19d5a0b2', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 82, 'targets': {'Elbow': 1.2007269990664975, 'Pitch': -1.2907269990665087, 'Rotation': -2.6278049142474923e-12, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.06013 rad from its target', 'steps_advanced': 193, 'targets_written': 82, 'initial_q': {'Rotation': 1.1972540292504164e-08, 'Pitch': -1.5209232568740845, 'Elbow': 1.6059224605560303, 'Wrist_Pitch': 1.569101095199585, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': -2.6278049142474923e-12, 'Pitch': -1.2907269990665087, 'Elbow': 1.2007269990664975, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'final_q': {'Rotation': 9.914045762116075e-08, 'Pitch': -1.2305943965911865, 'Elbow': 1.2371686697006226, 'Wrist_Pitch': 1.6553990840911865, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -9.9143085426075e-08, 'Pitch': -0.06013260247532215, 'Elbow': -0.03644167063412507, 'Wrist_Pitch': 0.004600915908813397, 'Wrist_Roll': 5.245471701442739e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 693}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': '13bb1d5215bd9eb61628500db0812bb7a5e5435feaeb140ca5565db27046564f', 'identity': {'task_id': 'robot-playtest', 'run_id': '41d1a56e2b2d44239a74ed3c19d5a0b2', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 693, 'time_s': 6.93, 'config_sha256': '636defffd179086f3dbc490353ceb6d20d74396d4eabc68f8f6492eedbe2ea3b'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0016666666666666668,
+      "substeps": 6,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 3.313068980691967e-05,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.013646309895240332,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 9.89241154657512e-05,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '68872619f5ba4d57848d909708ccefdf', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-3', 'sequence': 2, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-3', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 347, 'targets': {'Elbow': 1.57, 'Pitch': -1.57, 'Rotation': 0.0, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 447}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.0531 rad from its target', 'steps_advanced': 458, 'targets_written': 347, 'initial_q': {'Rotation': -1.7304660081863403, 'Pitch': -1.520827054977417, 'Elbow': 1.6058255434036255, 'Wrist_Pitch': 1.569113850593567, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': 0.0, 'Pitch': -1.57, 'Elbow': 1.57, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'final_q': {'Rotation': 0.0024152863770723343, 'Pitch': -1.5169023275375366, 'Elbow': 1.6097849607467651, 'Wrist_Pitch': 1.5684305429458618, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -0.0024152863770723343, 'Pitch': -0.05309767246246344, 'Elbow': -0.039784960746765075, 'Wrist_Pitch': 0.0015694570541382458, 'Wrist_Roll': 5.245208734017126e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 2, 'after': {'generation': 0, 'step': 905}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000002.json', 'sha256': '85a9018378ae30deda720563f701eb6e9339c3f4d37bc43d73bba8761f84614c', 'identity': {'task_id': 'robot-playtest', 'run_id': '68872619f5ba4d57848d909708ccefdf', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 2, 'request_id': 'playtest-3', 'generation': 0, 'world_id': 0, 'step': 905, 'time_s': 9.05, 'config_sha256': 'eecf77aa7d9a9bb90071e8f2bf1216ee5326f95119f8a9e5b641994bab54c0aa'}}"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '06696ed0dd2c4a98bf5762d5e4938940', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 82, 'targets': {'Elbow': 1.2007269990664975, 'Pitch': -1.2907269990665087, 'Rotation': -2.6278049142474923e-12, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.06015 rad from its target', 'steps_advanced': 193, 'targets_written': 82, 'initial_q': {'Rotation': 1.3197495540850923e-08, 'Pitch': -1.5209238529205322, 'Elbow': 1.6059348583221436, 'Wrist_Pitch': 1.5691121816635132, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': -2.6278049142474923e-12, 'Pitch': -1.2907269990665087, 'Elbow': 1.2007269990664975, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'final_q': {'Rotation': 1.0704297892516479e-07, 'Pitch': -1.2305794954299927, 'Elbow': 1.2371875047683716, 'Wrist_Pitch': 1.6553997993469238, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -1.0704560673007904e-07, 'Pitch': -0.060147503636516, 'Elbow': -0.03646050570187409, 'Wrist_Pitch': 0.004600200653076092, 'Wrist_Roll': 5.245471701442739e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 693}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': 'bde1515873a9891717038078c5d581eb1776ad4da05c1b0b7278e2315767dcbf', 'identity': {'task_id': 'robot-playtest', 'run_id': '06696ed0dd2c4a98bf5762d5e4938940', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 693, 'time_s': 6.93, 'config_sha256': 'eecf77aa7d9a9bb90071e8f2bf1216ee5326f95119f8a9e5b641994bab54c0aa'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 4,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.0002164528503928337,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.013671788659864523,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 9.69575432121557e-05,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': 'a6ba567ed0434da0a5afba91cbb045b3', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-3', 'sequence': 2, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-3', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 347, 'targets': {'Elbow': 1.57, 'Pitch': -1.57, 'Rotation': 0.0, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 448}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.0531 rad from its target', 'steps_advanced': 458, 'targets_written': 347, 'initial_q': {'Rotation': -1.7304673194885254, 'Pitch': -1.5208022594451904, 'Elbow': 1.6058584451675415, 'Wrist_Pitch': 1.5691015720367432, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': 0.0, 'Pitch': -1.57, 'Elbow': 1.57, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'final_q': {'Rotation': 0.0024257944896817207, 'Pitch': -1.5169044733047485, 'Elbow': 1.6097849607467651, 'Wrist_Pitch': 1.568435788154602, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -0.0024257944896817207, 'Pitch': -0.05309552669525153, 'Elbow': -0.039784960746765075, 'Wrist_Pitch': 0.0015642118453980114, 'Wrist_Roll': 5.245208734017126e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 2, 'after': {'generation': 0, 'step': 906}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000002.json', 'sha256': 'db64a88dfd30ac4cca77b2e6cb54f3530a1667046426df2f75c4bedda7209f1f', 'identity': {'task_id': 'robot-playtest', 'run_id': 'a6ba567ed0434da0a5afba91cbb045b3', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 2, 'request_id': 'playtest-3', 'generation': 0, 'world_id': 0, 'step': 906, 'time_s': 9.06, 'config_sha256': '4573b4ada1b62e60742e66e1592bfcdbd92c9a06656a5b9c3bed1abad67b5efe'}}"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '3f363ac89eaf43f7885750f89e195b45', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 82, 'targets': {'Elbow': 1.2007269990664975, 'Pitch': -1.2907269990665087, 'Rotation': -2.6278049142474923e-12, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.06022 rad from its target', 'steps_advanced': 193, 'targets_written': 82, 'initial_q': {'Rotation': 1.565114793322664e-08, 'Pitch': -1.5209407806396484, 'Elbow': 1.6059199571609497, 'Wrist_Pitch': 1.5691009759902954, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': -2.6278049142474923e-12, 'Pitch': -1.2907269990665087, 'Elbow': 1.2007269990664975, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'final_q': {'Rotation': 1.227094230671355e-07, 'Pitch': -1.2305073738098145, 'Elbow': 1.2371933460235596, 'Wrist_Pitch': 1.655401587486267, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -1.2271205087204974e-07, 'Pitch': -0.06021962525669422, 'Elbow': -0.03646634695706208, 'Wrist_Pitch': 0.00459841251373283, 'Wrist_Roll': 5.245471701442739e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 693}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': '2123e821d2bdd11d13803aea0d73038e64c14b9decf939bd7a5d060c1684cb83', 'identity': {'task_id': 'robot-playtest', 'run_id': '3f363ac89eaf43f7885750f89e195b45', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 693, 'time_s': 6.93, 'config_sha256': '4573b4ada1b62e60742e66e1592bfcdbd92c9a06656a5b9c3bed1abad67b5efe'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 2,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.001002940766690757,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.01373518555514189,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.00010037262800278876,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '7467ecb9b14149d490e27ae508f76c1d', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-3', 'sequence': 2, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-3', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 347, 'targets': {'Elbow': 1.57, 'Pitch': -1.57, 'Rotation': 0.0, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 447}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.0531 rad from its target', 'steps_advanced': 458, 'targets_written': 347, 'initial_q': {'Rotation': -1.7304681539535522, 'Pitch': -1.5208040475845337, 'Elbow': 1.605850100517273, 'Wrist_Pitch': 1.5691049098968506, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': 0.0, 'Pitch': -1.57, 'Elbow': 1.57, 'Wrist_Pitch': 1.57, 'Wrist_Roll': -1.57}, 'final_q': {'Rotation': 0.0024194037541747093, 'Pitch': -1.5169049501419067, 'Elbow': 1.60978364944458, 'Wrist_Pitch': 1.5684380531311035, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -0.0024194037541747093, 'Pitch': -0.053095049858093324, 'Elbow': -0.039783649444580016, 'Wrist_Pitch': 0.0015619468688965465, 'Wrist_Roll': 5.245208734017126e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 2, 'after': {'generation': 0, 'step': 905}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000002.json', 'sha256': '928bff2f92e1ebcb048891e12bc3a095cf6419930bed46edd8d55fd233bf517a', 'identity': {'task_id': 'robot-playtest', 'run_id': '7467ecb9b14149d490e27ae508f76c1d', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 2, 'request_id': 'playtest-3', 'generation': 0, 'world_id': 0, 'step': 905, 'time_s': 9.05, 'config_sha256': '459989c724243cfb626641dee18998ea01d68710316723e57b386d9dc5e61f92'}}"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '159bd27665bc4cf4a73de99cfd722b05', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'Elbow': 0.005, 'Pitch': 0.005, 'Rotation': 0.005, 'Wrist_Pitch': 0.005, 'Wrist_Roll': 0.005}, 'steps': 82, 'targets': {'Elbow': 1.2007269990664975, 'Pitch': -1.2907269990665087, 'Rotation': -2.6278049142474923e-12, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: Pitch is 0.06014 rad from its target', 'steps_advanced': 193, 'targets_written': 82, 'initial_q': {'Rotation': 2.3019108397193122e-08, 'Pitch': -1.5209417343139648, 'Elbow': 1.6059285402297974, 'Wrist_Pitch': 1.5690994262695312, 'Wrist_Roll': -1.5700000524520874}, 'final_target': {'Rotation': -2.6278049142474923e-12, 'Pitch': -1.2907269990665087, 'Elbow': 1.2007269990664975, 'Wrist_Pitch': 1.66, 'Wrist_Roll': -1.5699999999973704}, 'final_q': {'Rotation': 1.7007090491460986e-07, 'Pitch': -1.2305881977081299, 'Elbow': 1.2371375560760498, 'Wrist_Pitch': 1.6554125547409058, 'Wrist_Roll': -1.5700000524520874}, 'tracking_error': {'Rotation': -1.700735327195241e-07, 'Pitch': -0.06013880135837879, 'Elbow': -0.03641055700955231, 'Wrist_Pitch': 0.004587445259094158, 'Wrist_Roll': 5.245471701442739e-08}, 'units': {'Rotation': 'rad', 'Pitch': 'rad', 'Elbow': 'rad', 'Wrist_Pitch': 'rad', 'Wrist_Roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'Rotation': True, 'Pitch': True, 'Elbow': True, 'Wrist_Pitch': True, 'Wrist_Roll': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 693}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': 'd3d1c1a76b426751ae76462495f8a0df58cab53023095693b938daaf92629e1b', 'identity': {'task_id': 'robot-playtest', 'run_id': '159bd27665bc4cf4a73de99cfd722b05', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 693, 'time_s': 6.93, 'config_sha256': '459989c724243cfb626641dee18998ea01d68710316723e57b386d9dc5e61f92'}}"
+          ]
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

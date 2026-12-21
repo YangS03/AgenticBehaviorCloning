@@ -1,0 +1,362 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/arms/trlc-dk1-follower",
+  "control_hz": 100.0,
+  "checklist": "playtest",
+  "checklist_inputs_sha256": "7dcc7ded9552ac3bf69bb221ee8b2fb85bef2a9406d247c286abbe8300137807",
+  "engines": {
+    "mujoco": "4.1.0",
+    "newton": "1.9.0rc1",
+    "warp-lang": "1.19.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.0005,
+    0.001,
+    0.00125,
+    0.0016666666666666668,
+    0.0025,
+    0.005
+  ],
+  "verified_timestep_s": 0.0005,
+  "failing_at_finest": [
+    "actuation.rest",
+    "hold"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.0005,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00012129744225860761,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.012025231392682039,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.0006671245773766592,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.012020693093618872,
+            "rotation_deg": 1.5723552405030576
+          },
+          "stretched": {
+            "displacement_m": 0.0005671370417234281,
+            "rotation_deg": 0.06122552502252778
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.001,
+      "substeps": 10,
+      "passed": false,
+      "regressions": [
+        "sweep"
+      ],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.0012619418298493294,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.01204142186399878,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.0006506948028019466,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "self-collision 4.7 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.012036578523515265,
+            "rotation_deg": 1.57257017787337
+          },
+          "stretched": {
+            "displacement_m": 0.0005484422255896803,
+            "rotation_deg": 0.05974713173128462
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.00125,
+      "substeps": 8,
+      "passed": false,
+      "regressions": [
+        "actuation.health",
+        "sweep"
+      ],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.008336535544528772,
+          "fault": null,
+          "failed": [
+            "penetration 8.3 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.012049512125025646,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.0006156855921661389,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 8.3 mm > 3 mm (['arm_trlc-dk1-follower_worldbody_base_link_link1_2_link2_3_link3_4_link4_5_link5_6_link6_7_finger_left', 'arm_trlc-dk1-follower_worldbody_base_link_link1_2_link2_3_link3_4_link4_5_link5_6_link6_7_finger_right'], gripper)",
+            "self-collision 8.3 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.012044476934615496,
+            "rotation_deg": 1.5726816832853645
+          },
+          "stretched": {
+            "displacement_m": 0.0005521693714708639,
+            "rotation_deg": 0.0601022907499415
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0016666666666666668,
+      "substeps": 6,
+      "passed": false,
+      "regressions": [
+        "actuation.health",
+        "sweep"
+      ],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.011572663346231464,
+          "fault": null,
+          "failed": [
+            "penetration 11.6 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.012062991509038355,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.0005781036525842914,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 11.6 mm > 3 mm (['arm_trlc-dk1-follower_worldbody_base_link_link1_2_link2_3_link3_4_link4_5_link5_6_link6_7_finger_left', 'arm_trlc-dk1-follower_worldbody_base_link_link1_2_link2_3_link3_4_link4_5_link5_6_link6_7_finger_right'], gripper)",
+            "self-collision 11.2 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.0120576270196564,
+            "rotation_deg": 1.5728799771361424
+          },
+          "stretched": {
+            "displacement_m": 0.000558071588132746,
+            "rotation_deg": 0.060652424858446984
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 4,
+      "passed": false,
+      "regressions": [
+        "actuation.health",
+        "sweep"
+      ],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.027390829009069,
+          "fault": null,
+          "failed": [
+            "penetration 27.4 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.0120899406936616,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.0005398962585777997,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 27.4 mm > 3 mm (['arm_trlc-dk1-follower_worldbody_base_link_link1_2_link2_3_link3_4_link4_5_link5_6_link6_7_finger_left', 'arm_trlc-dk1-follower_worldbody_base_link_link1_2_link2_3_link3_4_link4_5_link5_6_link6_7_finger_right'], gripper)",
+            "self-collision 27.5 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.012083902872652211,
+            "rotation_deg": 1.57332213060082
+          },
+          "stretched": {
+            "displacement_m": 0.0005669329945653944,
+            "rotation_deg": 0.061514593491061344
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 2,
+      "passed": false,
+      "regressions": [
+        "actuation.health",
+        "sweep"
+      ],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.03278521631384808,
+          "fault": null,
+          "failed": [
+            "penetration 32.8 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.012170655443357848,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.0004829017147484935,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 32.8 mm > 3 mm (['arm_trlc-dk1-follower_worldbody_base_link_link1_2_link2_3_link3_4_link4_5_link5_6_link6_7_finger_left', 'arm_trlc-dk1-follower_worldbody_base_link_link1_2_link2_3_link3_4_link4_5_link5_6_link6_7_finger_right'], gripper)",
+            "self-collision 32.8 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.012162490663939039,
+            "rotation_deg": 1.574974765619716
+          },
+          "stretched": {
+            "displacement_m": 0.0005798320099508102,
+            "rotation_deg": 0.06299164594917789
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

@@ -1,0 +1,1740 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/galaxea-r1-pro-whole-nohand",
+  "control_hz": 100.0,
+  "checklist": "drive",
+  "checklist_inputs_sha256": "e5b3b9bf8a82bfaf1b10d38eef6f2ca8aed695919df0bc5f0afbbaa39874f667",
+  "engines": {
+    "mujoco": "4.1.0",
+    "newton": "1.9.0rc1",
+    "warp-lang": "1.19.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.0005,
+    0.001,
+    0.00125,
+    0.0016666666666666668,
+    0.0025,
+    0.005
+  ],
+  "verified_timestep_s": 0.0016666666666666668,
+  "failing_at_finest": [
+    "drive.turn.wheel_load"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.0005,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "drive.straight.vx",
+          "value": 0.001294802742743656,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.19870519725725636,
+          "target": 0.2
+        },
+        {
+          "check": "drive.straight.vy",
+          "value": 4.763262673400629e-10,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -4.763262673400629e-10,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.yaw",
+          "value": 5.5522466411989734e-08,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 5.5522466411989734e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.wheel_load",
+          "value": 110.00239691200589,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.straight.odometry.vx",
+          "value": 0.0003842141607928451,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.vy",
+          "value": 3.902337341712691e-09,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.yaw",
+          "value": 1.2502918757590048e-06,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.vx",
+          "value": 1.1665525414333764e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 1.1665525414333764e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.vy",
+          "value": 4.746873582830032e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 4.746873582830032e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.yaw",
+          "value": 0.0024205927019641527,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.39757940729803587,
+          "target": 0.4
+        },
+        {
+          "check": "drive.turn.wheel_load",
+          "value": 0.0,
+          "unit": "N",
+          "threshold": 0,
+          "passed": false,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.turn.odometry.vx",
+          "value": 1.357271494929005e-06,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.vy",
+          "value": 2.9510935466785727e-05,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.yaw",
+          "value": 0.0007641652588598613,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.vx",
+          "value": 8.38186073470773e-09,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 8.38186073470773e-09,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.vy",
+          "value": 0.0012114373840012016,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.1987885626159988,
+          "target": 0.2
+        },
+        {
+          "check": "drive.strafe.yaw",
+          "value": 2.092078744217566e-06,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 2.092078744217566e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.wheel_load",
+          "value": 37.62276855135147,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.strafe.odometry.vx",
+          "value": 8.446179556955348e-09,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.vy",
+          "value": 0.0003820280161609957,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.yaw",
+          "value": 0.00011862302328850487,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.vx",
+          "value": 3.716873563800602e-09,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -3.716873563800602e-09,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.vy",
+          "value": 9.003926930555049e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -9.003926930555049e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.yaw",
+          "value": 1.0376515806400701e-09,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -1.0376515806400701e-09,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.wheel_load",
+          "value": 53.47583844115614,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.stop.odometry.vx",
+          "value": 3.718240460383833e-09,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.vy",
+          "value": 1.2559440515594283e-10,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.yaw",
+          "value": 2.0899657531559768e-10,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.001,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "drive.straight.vx",
+          "value": 0.001298913764742421,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.1987010862352576,
+          "target": 0.2
+        },
+        {
+          "check": "drive.straight.vy",
+          "value": 4.325224360789236e-10,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -4.325224360789236e-10,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.yaw",
+          "value": 6.76531996849574e-08,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 6.76531996849574e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.wheel_load",
+          "value": 109.56635654170071,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.straight.odometry.vx",
+          "value": 0.0003864141036958868,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.vy",
+          "value": 3.5587294367091618e-09,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.yaw",
+          "value": 1.1870713580156753e-06,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.vx",
+          "value": 1.965175349074601e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 1.965175349074601e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.vy",
+          "value": 4.7518112943804996e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 4.7518112943804996e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.yaw",
+          "value": 0.0024207608534968506,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.39757923914650317,
+          "target": 0.4
+        },
+        {
+          "check": "drive.turn.wheel_load",
+          "value": 0.0,
+          "unit": "N",
+          "threshold": 0,
+          "passed": false,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.turn.odometry.vx",
+          "value": 2.153468926593897e-06,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.vy",
+          "value": 2.9564299863988827e-05,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.yaw",
+          "value": 0.0007642866319836905,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.vx",
+          "value": 1.22335641981151e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 1.22335641981151e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.vy",
+          "value": 0.0012114414682668218,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.1987885585317332,
+          "target": 0.2
+        },
+        {
+          "check": "drive.strafe.yaw",
+          "value": 2.0965995816842146e-06,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 2.0965995816842146e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.wheel_load",
+          "value": 34.66707674568168,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.strafe.odometry.vx",
+          "value": 1.2297881132628988e-08,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.vy",
+          "value": 0.00038203054849206275,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.yaw",
+          "value": 0.00011862746784932067,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.vx",
+          "value": 6.263911657518398e-09,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -6.263911657518398e-09,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.vy",
+          "value": 8.763592750182773e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -8.763592750182773e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.yaw",
+          "value": 5.141370285307455e-10,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 5.141370285307455e-10,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.wheel_load",
+          "value": 52.48262333790022,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.stop.odometry.vx",
+          "value": 6.265006921262666e-09,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.vy",
+          "value": 3.4579647688007513e-10,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.yaw",
+          "value": 1.737769614166227e-09,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.00125,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "drive.straight.vx",
+          "value": 0.0013009319876832182,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.1986990680123168,
+          "target": 0.2
+        },
+        {
+          "check": "drive.straight.vy",
+          "value": 3.9980793187151735e-10,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -3.9980793187151735e-10,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.yaw",
+          "value": 7.390597354310115e-08,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 7.390597354310115e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.wheel_load",
+          "value": 109.32093356114554,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.straight.odometry.vx",
+          "value": 0.0003874651361569781,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.vy",
+          "value": 3.3746851563155593e-09,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.yaw",
+          "value": 1.1552887044775913e-06,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.vx",
+          "value": 2.362698697013695e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 2.362698697013695e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.vy",
+          "value": 4.754773825710089e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 4.754773825710089e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.yaw",
+          "value": 0.002420848340158932,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.3975791516598411,
+          "target": 0.4
+        },
+        {
+          "check": "drive.turn.wheel_load",
+          "value": 0.0,
+          "unit": "N",
+          "threshold": 0,
+          "passed": false,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.turn.odometry.vx",
+          "value": 2.551430727420046e-06,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.vy",
+          "value": 2.9591402450663224e-05,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.yaw",
+          "value": 0.000764346235424207,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.vx",
+          "value": 1.4317948564343385e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 1.4317948564343385e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.vy",
+          "value": 0.0012114434959118736,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.19878855650408814,
+          "target": 0.2
+        },
+        {
+          "check": "drive.strafe.yaw",
+          "value": 2.098896082119553e-06,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 2.098896082119553e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.wheel_load",
+          "value": 32.53825753085628,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.strafe.odometry.vx",
+          "value": 1.4382263474862516e-08,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.vy",
+          "value": 0.0003820317797572914,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.yaw",
+          "value": 0.00011863014354546011,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.vx",
+          "value": 7.910072784033567e-09,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -7.910072784033567e-09,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.vy",
+          "value": 8.643796140738568e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -8.643796140738568e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.yaw",
+          "value": 1.2566779371202302e-09,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 1.2566779371202302e-09,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.wheel_load",
+          "value": 50.991982128648466,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.stop.odometry.vx",
+          "value": 7.911032596822168e-09,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.vy",
+          "value": 5.763495920488457e-10,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.yaw",
+          "value": 2.4669886652882908e-09,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0016666666666666668,
+      "substeps": 6,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "drive.straight.vx",
+          "value": 0.0013042401632847034,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.1986957598367153,
+          "target": 0.2
+        },
+        {
+          "check": "drive.straight.vy",
+          "value": 3.2907508202875125e-10,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -3.2907508202875125e-10,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.yaw",
+          "value": 8.460954722098953e-08,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 8.460954722098953e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.wheel_load",
+          "value": 108.88600748878154,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.straight.odometry.vx",
+          "value": 0.0003891439885204684,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.vy",
+          "value": 3.049630492423633e-09,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.yaw",
+          "value": 1.1020695783725572e-06,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.vx",
+          "value": 3.0265104109566293e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 3.0265104109566293e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.vy",
+          "value": 4.759584948417144e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 4.759584948417144e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.yaw",
+          "value": 0.002420992775591435,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.3975790072244086,
+          "target": 0.4
+        },
+        {
+          "check": "drive.turn.wheel_load",
+          "value": 0.0,
+          "unit": "N",
+          "threshold": 0,
+          "passed": false,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.turn.odometry.vx",
+          "value": 3.216901808093482e-06,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.vy",
+          "value": 2.963568885785714e-05,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.yaw",
+          "value": 0.0007644439786466117,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.vx",
+          "value": 1.7846125280280565e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 1.7846125280280565e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.vy",
+          "value": 0.0012114468200661033,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.1987885531799339,
+          "target": 0.2
+        },
+        {
+          "check": "drive.strafe.yaw",
+          "value": 2.102784650718447e-06,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 2.102784650718447e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.wheel_load",
+          "value": 28.61131553420169,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.strafe.odometry.vx",
+          "value": 1.791043061287643e-08,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.vy",
+          "value": 0.00038203377455897636,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.yaw",
+          "value": 0.00011863561088431822,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.vx",
+          "value": 1.1668027706533664e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -1.1668027706533664e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.vy",
+          "value": 8.443596674581157e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -8.443596674581157e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.yaw",
+          "value": 2.4603124182874596e-09,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 2.4603124182874596e-09,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.wheel_load",
+          "value": 47.56022083643472,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.stop.odometry.vx",
+          "value": 1.1668761187937655e-08,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.vy",
+          "value": 9.669143277012353e-10,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.yaw",
+          "value": 3.655897255394797e-09,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 4,
+      "passed": false,
+      "regressions": [
+        "drive.stop.wheel_load"
+      ],
+      "rows": [
+        {
+          "check": "drive.straight.vx",
+          "value": 0.0013106469200339643,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.19868935307996605,
+          "target": 0.2
+        },
+        {
+          "check": "drive.straight.vy",
+          "value": 1.2591028980378891e-10,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -1.2591028980378891e-10,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.yaw",
+          "value": 1.0709762663965546e-07,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 1.0709762663965546e-07,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.wheel_load",
+          "value": 107.93276329417482,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.straight.odometry.vx",
+          "value": 0.00039222669865221493,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.vy",
+          "value": 2.3299557807233532e-09,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.yaw",
+          "value": 9.947319512901596e-07,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.vx",
+          "value": 4.3442066074814575e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 4.3442066074814575e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.vy",
+          "value": 4.769962598228169e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 4.769962598228169e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.yaw",
+          "value": 0.0024212758467776485,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.3975787241532224,
+          "target": 0.4
+        },
+        {
+          "check": "drive.turn.wheel_load",
+          "value": 0.0,
+          "unit": "N",
+          "threshold": 0,
+          "passed": false,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.turn.odometry.vx",
+          "value": 4.543966186738376e-06,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.vy",
+          "value": 2.9723094929720873e-05,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.yaw",
+          "value": 0.0007646326127798697,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.vx",
+          "value": 2.977058821374482e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 2.977058821374482e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.vy",
+          "value": 0.001211453626107667,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.19878854637389234,
+          "target": 0.2
+        },
+        {
+          "check": "drive.strafe.yaw",
+          "value": 2.110490162043865e-06,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 2.110490162043865e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.wheel_load",
+          "value": 23.312445336015468,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.strafe.odometry.vx",
+          "value": 2.98349028115375e-08,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.vy",
+          "value": 0.00038203784273080355,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.yaw",
+          "value": 0.00011864101722845241,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.vx",
+          "value": 2.201102767403528e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -2.201102767403528e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.vy",
+          "value": 8.065159403643481e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -8.065159403643481e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.yaw",
+          "value": 4.7016145458857294e-09,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 4.7016145458857294e-09,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.wheel_load",
+          "value": 0.0,
+          "unit": "N",
+          "threshold": 0,
+          "passed": false,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.stop.odometry.vx",
+          "value": 2.20113045041132e-08,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.vy",
+          "value": 1.7366752974315661e-09,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.yaw",
+          "value": 5.842081839678941e-09,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 2,
+      "passed": false,
+      "regressions": [
+        "drive.stop.wheel_load",
+        "drive.strafe.wheel_load"
+      ],
+      "rows": [
+        {
+          "check": "drive.straight.vx",
+          "value": 0.0013281642314376951,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.19867183576856232,
+          "target": 0.2
+        },
+        {
+          "check": "drive.straight.vy",
+          "value": 9.955126060993424e-10,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 9.955126060993424e-10,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.yaw",
+          "value": 1.8365681477709084e-07,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 1.8365681477709084e-07,
+          "target": 0.0
+        },
+        {
+          "check": "drive.straight.wheel_load",
+          "value": 104.68811263225376,
+          "unit": "N",
+          "threshold": 0,
+          "passed": true,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.straight.odometry.vx",
+          "value": 0.00039924085990558633,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.vy",
+          "value": 4.0386579393159693e-10,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.straight.odometry.yaw",
+          "value": 6.659964101075917e-07,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.vx",
+          "value": 8.434535939866572e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 8.434535939866572e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.vy",
+          "value": 4.791956359103681e-06,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 4.791956359103681e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.turn.yaw",
+          "value": 0.0024220211551087556,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.39757797884489127,
+          "target": 0.4
+        },
+        {
+          "check": "drive.turn.wheel_load",
+          "value": 0.0,
+          "unit": "N",
+          "threshold": 0,
+          "passed": false,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.turn.odometry.vx",
+          "value": 8.680614303327399e-06,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.vy",
+          "value": 2.9945208821009457e-05,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.turn.odometry.yaw",
+          "value": 0.0007651742851652044,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.vx",
+          "value": 2.5488417980784433e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 2.5488417980784433e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.vy",
+          "value": 0.0012114771422314652,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 0.19878852285776855,
+          "target": 0.2
+        },
+        {
+          "check": "drive.strafe.yaw",
+          "value": 2.13373544204491e-06,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 2.13373544204491e-06,
+          "target": 0.0
+        },
+        {
+          "check": "drive.strafe.wheel_load",
+          "value": 0.0,
+          "unit": "N",
+          "threshold": 0,
+          "passed": false,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.strafe.odometry.vx",
+          "value": 2.555271737014484e-08,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.vy",
+          "value": 0.00038205907670865735,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.strafe.odometry.yaw",
+          "value": 0.00011868794526461141,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.vx",
+          "value": 5.8911417121782104e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -5.8911417121782104e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.vy",
+          "value": 5.917920801702918e-08,
+          "unit": "m/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": -5.917920801702918e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.yaw",
+          "value": 1.0674982973343121e-08,
+          "unit": "rad/s",
+          "threshold": 0.002,
+          "passed": true,
+          "level": "measured",
+          "formula": "mean body twist over the final second",
+          "measured": 1.0674982973343121e-08,
+          "target": 0.0
+        },
+        {
+          "check": "drive.stop.wheel_load",
+          "value": 0.0,
+          "unit": "N",
+          "threshold": 0,
+          "passed": false,
+          "level": "measured",
+          "formula": "minimum driven-wheel floor reaction over the segment must be positive"
+        },
+        {
+          "check": "drive.stop.odometry.vx",
+          "value": 5.891030384061348e-08,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.vy",
+          "value": 1.3142396398766575e-08,
+          "unit": "m/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        },
+        {
+          "check": "drive.stop.odometry.yaw",
+          "value": 1.1895301830294956e-08,
+          "unit": "rad/s",
+          "threshold": 0.005,
+          "passed": true,
+          "level": "measured",
+          "formula": "encoder versus measured mean body twist"
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "id": "airbot-g2-gripper",
+  "source": "local_robot",
+  "entry": "airbot-g2-gripper/model.xml",
+  "semantics": "semantics.json",
+  "semantics_sha256": "4c4dee385902f6c4294d2548d4e678685d558481e33fc946bc61f8bb093f7030",
+  "overrides": [
+    {
+      "kind": "actuator",
+      "name": "lft_gripper",
+      "field": "force_limited_grasp",
+      "value": {
+        "force_limit": 40,
+        "saturation_error": 0.0008,
+        "target_range": [
+          -0.12,
+          0.08
+        ],
+        "damping": 30
+      },
+      "reason": "AIRBOT G2 force control: 20 N grip, shared between the driven slide and mirrored slide (40 N actuator limit)."
+    },
+    {
+      "kind": "joint",
+      "name": "lft_finger_left_joint",
+      "field": "damping",
+      "value": 133.33333333333334,
+      "reason": "20 N per jaw at the pack nominal slide speed of 0.15 m/s."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_lft_finger_left_link_0",
+      "field": "priority",
+      "value": 1,
+      "reason": "Use the finger contact time constant at the pad."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_lft_finger_left_link_0",
+      "field": "solref",
+      "value": [
+        0.004,
+        1
+      ],
+      "reason": "4 ms rigid fingertip contact, as on the Franka Hand pads."
+    },
+    {
+      "kind": "joint",
+      "name": "lft_finger_right_joint",
+      "field": "damping",
+      "value": 133.33333333333334,
+      "reason": "20 N per jaw at the pack nominal slide speed of 0.15 m/s."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_lft_finger_right_link_0",
+      "field": "priority",
+      "value": 1,
+      "reason": "Use the finger contact time constant at the pad."
+    },
+    {
+      "kind": "geom",
+      "name": "ars_geom_lft_finger_right_link_0",
+      "field": "solref",
+      "value": [
+        0.004,
+        1
+      ],
+      "reason": "4 ms rigid fingertip contact, as on the Franka Hand pads."
+    },
+    {
+      "kind": "equality",
+      "name": "ars_equality_0",
+      "field": "solref",
+      "value": [
+        0.004,
+        1
+      ],
+      "reason": "Keep the passive slide coupled under rated grip."
+    },
+    {
+      "kind": "equality",
+      "name": "ars_equality_0",
+      "field": "solimp",
+      "value": [
+        0.95,
+        0.99,
+        0.001,
+        0.5,
+        2
+      ],
+      "reason": "Mirrored finger coupling under load."
+    }
+  ]
+}

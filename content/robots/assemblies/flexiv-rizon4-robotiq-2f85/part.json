@@ -1,0 +1,200 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/assemblies/flexiv-rizon4-robotiq-2f85",
+  "roles": [
+    "whole_robot",
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root of the assembled pack (the arm base)",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 19.306656012620994,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 15,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "tendon"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "assembly_home"
+  },
+  "tags": {
+    "ars:vendor": "flexiv",
+    "ars:morphology": "serial-7r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/assemblies/flexiv-rizon4-robotiq-2f85/part.json: morphology and roles",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "assembled: arm + Robotiq 2F-85"
+  ],
+  "actuator_limits": {
+    "gripper__fingers_actuator": {
+      "tendon": "gripper__split",
+      "speed_unit": "mm/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 150,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 235,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      },
+      "coordinate": "total finger opening width; effort is the sum of both finger normal forces",
+      "stroke": {
+        "value": 85,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      }
+    },
+    "joint1": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0944,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 123,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      }
+    },
+    "joint2": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0944,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 123,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      }
+    },
+    "joint3": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.4435,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 64,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      }
+    },
+    "joint4": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.4435,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 64,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      }
+    },
+    "joint5": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.8869,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 39,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      }
+    },
+    "joint6": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.8869,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 39,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      }
+    },
+    "joint7": {
+      "joint": "joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.8869,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 39,
+        "source": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4/joint_limits.yaml",
+        "level": "datasheet"
+      }
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/franka-panda-nohand",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": "franka:base-4xM8",
+        "source": "Franka Research 3 quick installation guide (M8 holes, 6 H7 pin holes, tilting torque 280 N m): https://download.franka.de/documents/Quick%20Guide%20for%20Installation%20Franka%20Production-Research%203_R02040_1.0_ML.pdf",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "load": {
+        "moment_Nm": {
+          "value": 280,
+          "source": "Franka Research 3 quick installation guide (M8 holes, 6 H7 pin holes, tilting torque 280 N m): https://download.franka.de/documents/Quick%20Guide%20for%20Installation%20Franka%20Production-Research%203_R02040_1.0_ML.pdf (FR3 value applied to the Panda base)",
+          "level": "inferred"
+        }
+      },
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "Franka Research 3 datasheet \"DIN ISO 9409-1-A50\" and Robotiq mounting note (50 mm PCD, 4 x M6, no adapter): https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.6_EN_July%202026.pdf , https://blog.robotiq.com/knowledge/mounting-robotiq-2f-and-hand-e-grippers-on-franka-emika-robots",
+        "level": "datasheet"
+      },
+      "frame": {
+        "site": "attachment_site"
+      },
+      "pin": {
+        "angle_deg": {
+          "value": -45,
+          "source": "DROID wrist-camera IoU evidence (content/robots/assemblies/franka-panda-robotiq-2f85/mount.json): net 2F-85 yaw 0 about link7 z, i.e. -45 deg between attachment_site +X and the gripper frame; split as flange pin -45 deg under the assumption that the 2F-85 coupling pin sits at +X of its model frame. Franka does not publish the pin orientation.",
+          "level": "inferred"
+        }
+      },
+      "load": {
+        "payload_kg": {
+          "value": 3.0,
+          "source": "Franka Emika Panda datasheet: https://www.generationrobots.com/media/panda-franka-emika-datasheet.pdf",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "Menagerie attachment_site (+Z out of the face)",
+        "level": "datasheet"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "Franka Control Interface: the robot controller compensates gravity (libfranka Model gravity, the arm holds its pose under load): https://frankaemika.github.io/docs/libfranka.html",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 16.691901,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 7,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.3192623327153459,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "franka",
+    "ars:morphology": "serial-7r",
+    "ars:reach_m": {
+      "value": 0.855,
+      "source": "Franka Emika Panda datasheet: https://www.generationrobots.com/media/panda-franka-emika-datasheet.pdf",
+      "level": "datasheet"
+    },
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/arms/franka-panda-nohand/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "franka.panda",
+      "source": "https://download.franka.de/documents/100010_Product%20Manual%20Franka%20Emika%20Robot_10.21_EN.pdf",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "actuator1": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.175,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 87,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      }
+    },
+    "actuator2": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.175,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 87,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      }
+    },
+    "actuator3": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.175,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 87,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      }
+    },
+    "actuator4": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.175,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 87,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      }
+    },
+    "actuator5": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.61,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 12,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      }
+    },
+    "actuator6": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.61,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 12,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      }
+    },
+    "actuator7": {
+      "joint": "joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.61,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 12,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

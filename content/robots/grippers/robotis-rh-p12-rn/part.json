@@ -1,0 +1,109 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/robotis-rh-p12-rn",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "robotis:ffw-sg2-wrist",
+        "source": "content/robots/mobile_manipulators/robotis-ffw-sg2-whole: stock wrist interface",
+        "level": "model"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/robotis-ffw-sg2-whole: root origin sits on arm_l_link7 flange face, +Z into end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "stroke_m": {
+      "value": 0.109,
+      "source": "RH-P12-RN e-Manual, stroke 0-109 mm (https://emanual.robotis.com/docs/en/platform/rh_p12_rn/)",
+      "level": "datasheet"
+    },
+    "grip_force_N": {
+      "value": 170.0,
+      "source": "RH-P12-RN e-Manual, maximum gripping force 170 N (https://emanual.robotis.com/docs/en/platform/rh_p12_rn/)",
+      "level": "datasheet"
+    },
+    "open_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 1.1,
+      "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 0.4162,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 4,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the actuation checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tcp",
+        "site": "tcp",
+        "source": "content/robots/mobile_manipulators/robotis-ffw-sg2-whole: tcp_left",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "actuator_limits": {
+    "gripper_l_joint1": {
+      "joint": "gripper_l_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.757,
+        "source": "RH-P12-RN e-Manual, 75 mm/s closing speed (https://emanual.robotis.com/docs/en/platform/rh_p12_rn/) x 1.1 rad / 109 mm",
+        "level": "derived"
+      },
+      "max_effort": {
+        "value": 18.4,
+        "source": "170 N per finger (e-Manual) measured on a 50 mm block",
+        "level": "derived"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/robotis-rh-p12-rn/part.json",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "parallel-jaw"
+  ]
+}

@@ -1,0 +1,240 @@
+{
+ "schema": "ars.hand-import.v2",
+ "id": "wuji-hand-left",
+ "source": {
+  "root": "meshes",
+  "xml": "mjcf/left.xml",
+  "docs": [
+   "step/adapter/Adapter-Installation-Instructions.md"
+  ],
+  "url": "https://github.com/wuji-technology/wuji-hand-description/tree/bbc2f64eec834aae616eacc2db1f69016f860c2d",
+  "commit": "bbc2f64eec834aae616eacc2db1f69016f860c2d"
+ },
+ "vendor": "wuji",
+ "product": {
+  "value": "wuji.hand",
+  "source": "https://github.com/wuji-technology/wuji-hand-description (Wuji Hand, first generation)",
+  "level": "model"
+ },
+ "license": "MIT (Copyright (c) 2025 Wuji Technology; meshes/LICENSE)",
+ "mount": {
+  "body": "left_palm_link",
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "standard": {
+   "value": null,
+   "level": "inferred",
+   "source": "Wuji Hand: the wrist end fastens to Wuji's direct or impact-resistant adapter with M4x6 screws (upstream README.md Adapters; STEP in the vendor repo); no arm flange standard published; adapters are generated"
+  },
+  "source": "wrist end of the palm (palm_link frame origin side, z min of the palm geometry)",
+  "level": "model"
+ },
+ "contact_pads": {
+  "radius_m": 0.005,
+  "rolling_length_m": 0.0005,
+  "regions": [
+   {
+    "geoms": [
+     ".//geom[@mesh='left_finger1_tip_link']",
+     ".//geom[@mesh='left_finger2_tip_link']",
+     ".//geom[@mesh='left_finger3_tip_link']",
+     ".//geom[@mesh='left_finger4_tip_link']",
+     ".//geom[@mesh='left_finger5_tip_link']"
+    ],
+    "thickness_m": 0.001,
+    "modulus_pa": 2000000000.0,
+    "level": "estimated",
+    "source": "First-generation hands carry temporary plastic tip caps, no soft pad: a rigid plastic (2 GPa) and a thin layer."
+   }
+  ],
+  "source": "Gen 1 temporary fingertip caps; pad material, (coverage provisional). https://github.com/wuji-technology/wuji-hand-description/tree/bbc2f64e"
+ },
+ "fingers": {
+  "thumb": {
+   "joints": "^left_finger1_",
+   "tip_body": "left_finger1_link4",
+   "thumb": true
+  },
+  "index": {
+   "joints": "^left_finger2_",
+   "tip_body": "left_finger2_link4"
+  },
+  "middle": {
+   "joints": "^left_finger3_",
+   "tip_body": "left_finger3_link4"
+  },
+  "ring": {
+   "joints": "^left_finger4_",
+   "tip_body": "left_finger4_link4"
+  },
+  "little": {
+   "joints": "^left_finger5_",
+   "tip_body": "left_finger5_link4"
+  }
+ },
+ "option": {
+  "value": {
+   "integrator": "implicitfast"
+  },
+  "source": "designed: the vendor MJCF option (RK4, Newton 50 iterations, tolerance 1e-10, sparse jacobian) is a viewer demo setting; library arms and hands use implicitfast at the scene step (same as tetheria-aero-hand-open-right)"
+ },
+ "geom_contact": [
+  {
+   "bodies": "^left_finger[1-5]_link2$",
+   "contype": 1,
+   "conaffinity": 1,
+   "source": "vendor MJCF puts the proximal phalanx (link2) collision mesh in contact bit 2 only, so it touches the other proximal phalanges but passes through the palm-side objects and every contype-1 scene body; the real phalanx contacts what it grasps"
+  }
+ ],
+ "exclude": [
+  {
+   "bodies": [
+    "left_palm_link",
+    "left_finger2_link2"
+   ],
+   "source": "the vendor link2 and palm collision meshes overlap at the MCP joint at every posture (home interpenetrates once link2 is in contact bit 1); the vendor model never lets them meet (link2 in bit 2 only); same treatment as Menagerie leap_hand, which excludes palm vs every proximal finger link"
+  },
+  {
+   "bodies": [
+    "left_palm_link",
+    "left_finger3_link2"
+   ],
+   "source": "the vendor link2 and palm collision meshes overlap at the MCP joint at every posture (home interpenetrates once link2 is in contact bit 1); the vendor model never lets them meet (link2 in bit 2 only); same treatment as Menagerie leap_hand, which excludes palm vs every proximal finger link"
+  },
+  {
+   "bodies": [
+    "left_palm_link",
+    "left_finger4_link2"
+   ],
+   "source": "the vendor link2 and palm collision meshes overlap at the MCP joint at every posture (home interpenetrates once link2 is in contact bit 1); the vendor model never lets them meet (link2 in bit 2 only); same treatment as Menagerie leap_hand, which excludes palm vs every proximal finger link"
+  },
+  {
+   "bodies": [
+    "left_palm_link",
+    "left_finger5_link2"
+   ],
+   "source": "the vendor link2 and palm collision meshes overlap at the MCP joint at every posture (home interpenetrates once link2 is in contact bit 1); the vendor model never lets them meet (link2 in bit 2 only); same treatment as Menagerie leap_hand, which excludes palm vs every proximal finger link"
+  }
+ ],
+ "grip_force": {
+  "source": "upstream MJCF: vendor forcerange of each position actuator (equal to the joint actuatorfrcrange), kept",
+  "level": "model"
+ },
+ "grasp": {
+  "open": {
+   "patterns": []
+  },
+  "closed": {
+   "patterns": [
+    [
+     "finger[2-5]_joint2_",
+     "home"
+    ],
+    [
+     "finger1_joint1_",
+     0.85
+    ],
+    [
+     "finger1_joint2_",
+     0.3
+    ],
+    [
+     "finger1_joint[34]_",
+     0.5
+    ],
+    [
+     "finger[2-5]_joint[134]_",
+     0.75
+    ]
+   ]
+  },
+  "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+  "object": {
+   "value": {
+    "shape": "cylinder",
+    "radius_m": 0.02,
+    "half_height_m": 0.05,
+    "mass_kg": 0.1,
+    "friction": 1.0,
+    "contact": {
+     "priority": 1,
+     "solref": "0.004 1",
+     "solimp": "0.95 0.99 0.0005"
+    },
+    "in_palm_m": [
+     0.07,
+     0.045,
+     0.03
+    ]
+   },
+   "source": "designed rigid test cylinder standing on a pedestal of its own footprint (same object and contact as sharpa-wave-right); in_palm_m (palm frame) is a point of a sweep around the closed-grasp centre that met the shared playtest lift/slip/depth bounds",
+   "level": "designed"
+  }
+ },
+ "properties": {
+  "rated_mass_kg": {
+   "value": 0.58,
+   "level": "listing",
+   "source": "https://www.mybotshop.de/Wuji-Robotic-Hand-v10_1 (net weight 0.58 kg); https://humanoid.guide/product/wuji-hand/ (skeleton < 600 g)"
+  },
+  "fingertip_force_N": {
+   "value": 15,
+   "level": "listing",
+   "source": "https://humanoid.guide/product/wuji-hand/ (about 15 N)"
+  }
+ },
+ "channel_meaning": "Wuji Hand joint position targets in rad, one per actuator in vendor order (finger1 thumb, finger2 index, finger3 middle, finger4 ring, finger5 little; joints 1-4 per finger)",
+ "conversion": "Wuji wuji-hand-description bbc2f64e mjcf/left.xml (files unchanged in meshes/); option replaced by implicitfast; proximal phalanx (link2) collision geoms moved to contact bit 1; servo ctrlrange widened past the stops (grip_force); home key, mount/palm/fingertip sites; visual materials from hand.json look (vendor product photos)",
+ "look": {
+  "materials": {
+   "wuji_aluminium": {
+    "rgba": [
+     0.91,
+     0.92,
+     0.92,
+     1
+    ],
+    "metallic": 1.0,
+    "roughness": 0.3
+   },
+   "wuji_palm_shell": {
+    "rgba": [
+     0.17,
+     0.18,
+     0.19,
+     1
+    ],
+    "metallic": 0.0,
+    "roughness": 0.55
+   },
+   "wuji_fingertip": {
+    "rgba": [
+     0.86,
+     0.86,
+     0.85,
+     1
+    ],
+    "metallic": 0.0,
+    "roughness": 0.7
+   }
+  },
+  "geoms": [
+   {
+    "mesh": "_tip_link$",
+    "material": "wuji_fingertip"
+   },
+   {
+    "mesh": "_palm_link$",
+    "material": "wuji_palm_shell"
+   },
+   {
+    "mesh": "_finger[1-5]_link[1-4]$",
+    "material": "wuji_aluminium"
+   }
+  ],
+  "source": "https://wuji.tech/zh/hand (official product page; renders https://wuji.tech/assets/images/hand/C_1_2.webp and the hero image): finger phalanges brushed silver aluminium, palm shell dark charcoal satin plastic, fingertip caps off-white matte"
+ }
+}

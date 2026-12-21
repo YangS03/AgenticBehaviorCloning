@@ -1,0 +1,89 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/hello-robot-stretch-3-fixed",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 2.0,
+      "source": "Stretch 3 hardware guide (2 kg): https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 23.6877467347562,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 14,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "tendon"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.9755700182439396,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper",
+      "head"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "hello-robot",
+    "ars:morphology": "prismatic-lift-telescoping",
+    "ars:reach_m": {
+      "value": 0.52,
+      "source": "Stretch 3 hardware guide (520 mm arm extension): https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+      "level": "datasheet"
+    },
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm",
+      "source": "content/robots/arms/hello-robot-stretch-3-fixed/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "hello-robot.stretch.stretch-3",
+      "source": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper",
+    "fixed base"
+  ]
+}

@@ -1,0 +1,18 @@
+<mujoco model="drawer">
+  <!-- Push-push drawer: a spring pops it 3 cm out; the script's latch weld holds it closed (behavior.json). -->
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="cabinet">
+      <geom name="bottom" type="box" pos="0 0 0.005" size="0.12 0.12 0.005" rgba="0.55 0.4 0.25 1"/>
+      <geom name="top" type="box" pos="-0.01 0 0.105" size="0.11 0.12 0.005" rgba="0.55 0.4 0.25 1"/>
+      <geom name="left" type="box" pos="0 0.115 0.055" size="0.12 0.005 0.045" rgba="0.55 0.4 0.25 1"/>
+      <geom name="right" type="box" pos="0 -0.115 0.055" size="0.12 0.005 0.045" rgba="0.55 0.4 0.25 1"/>
+      <geom name="back" type="box" pos="-0.115 0 0.055" size="0.005 0.11 0.045" rgba="0.55 0.4 0.25 1"/>
+    </body>
+    <body name="drawer" pos="0.005 0 0.055">
+      <joint name="slide" type="slide" axis="1 0 0" range="-0.006 0.15" stiffness="150" springref="0.03" damping="3"/>
+      <geom name="tray" type="box" pos="0 0 -0.035" size="0.105 0.1 0.005" mass="0.2" rgba="0.85 0.8 0.7 1"/>
+      <geom name="front" type="box" pos="0.115 0 0" size="0.005 0.105 0.04" mass="0.05" rgba="0.9 0.9 0.88 1"/>
+    </body>
+  </worldbody>
+</mujoco>

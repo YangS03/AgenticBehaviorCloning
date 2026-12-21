@@ -1,0 +1,99 @@
+<mujoco model="robotnik-rb-vogui">
+  <compiler angle="radian" meshdir="assets" autolimits="true" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="rbvogui_chassis" file="rbvogui_chassis.obj" />
+    <mesh name="rbvogui_battery" file="rbvogui_battery.obj" />
+    <mesh name="rbvogui_base_logos" file="rbvogui_base_logos.obj" />
+    <mesh name="rbvogui_leds" file="rbvogui_leds.obj" />
+    <mesh name="rbvogui_base_docking_contact" file="rbvogui_base_docking_contact.obj" />
+    <mesh name="mw_frame_stl_color" file="mw_frame_stl_color.obj" />
+    <mesh name="rubber_wheel_dae0_0" file="materials/rubber_wheel_dae0_0.obj" inertia="shell" /><material name="mat_rubber_wheel_dae0_0" rgba="0.107574 0.107574 0.107574 1" metallic="0" roughness="0.5" /><mesh name="rubber_wheel_dae0_1" file="materials/rubber_wheel_dae0_1.obj" inertia="shell" /><material name="mat_rubber_wheel_dae0_1" rgba="0.009759 0.009759 0.009759 1" metallic="0" roughness="0.5" /></asset>
+  <actuator>
+    <position name="turn0" joint="steer0" kp="47.143181250000005" dampratio="1" forcerange="-200 200" ctrlrange="-3 3" />
+    <velocity name="motor0" joint="spin0" kv="11.48768046016316" ctrlrange="-21.4592274678 21.4592274678" forcerange="-23.3 23.3" />
+    <position name="turn1" joint="steer1" kp="47.143181250000005" dampratio="1" forcerange="-200 200" ctrlrange="-3 3" />
+    <velocity name="motor1" joint="spin1" kv="11.48768046016316" ctrlrange="-21.4592274678 21.4592274678" forcerange="-23.3 23.3" />
+    <position name="turn2" joint="steer2" kp="47.143181250000005" dampratio="1" forcerange="-200 200" ctrlrange="-3 3" />
+    <velocity name="motor2" joint="spin2" kv="11.48768046016316" ctrlrange="-21.4592274678 21.4592274678" forcerange="-23.3 23.3" />
+    <position name="turn3" joint="steer3" kp="47.143181250000005" dampratio="1" forcerange="-200 200" ctrlrange="-3 3" />
+    <velocity name="motor3" joint="spin3" kv="11.48768046016316" ctrlrange="-21.4592274678 21.4592274678" forcerange="-23.3 23.3" />
+  </actuator>
+  <contact>
+    <exclude body1="chassis" body2="hub0" />
+    <exclude body1="chassis" body2="hub1" />
+    <exclude body1="chassis" body2="hub2" />
+    <exclude body1="chassis" body2="hub3" />
+  </contact>
+  <worldbody>
+    <body name="chassis" pos="0 0 0.1165">
+      <freejoint name="floating_chassis" />
+      <geom type="mesh" mesh="rbvogui_chassis" pos="-0.012 0 0.1775" euler="0 0 0" group="2" rgba=".75 .56 .19 1" contype="0" conaffinity="0" />
+      <geom type="mesh" mesh="rbvogui_battery" pos="0.01752 0 0.1775" euler="0 0 0" group="2" rgba=".33 .35 .36 1" contype="0" conaffinity="0" />
+      <geom type="mesh" mesh="rbvogui_base_logos" pos="-0.027 0 0" euler="0 0 0" group="2" rgba=".33 .35 .36 1" contype="0" conaffinity="0" />
+      <geom type="mesh" mesh="rbvogui_leds" pos="-0.012 0 0.28" euler="0 0 0" group="2" rgba=".33 .35 .36 1" contype="0" conaffinity="0" />
+      <geom type="mesh" mesh="rbvogui_base_docking_contact" pos="0.5115 0 0.27015" euler="0 0 0" group="2" rgba=".33 .35 .36 1" contype="0" conaffinity="0" />
+      <geom name="hull" type="box" pos="-0.012 0 0.294999999702" size="0.519999980927 0.324999988079 0.117499999702" group="3" rgba="0 0 0 0" />
+      <inertial mass="135.0" pos="-0.012 0 0.294999999702" diaginertia="5.37440589816 12.7892803542 16.9211237587" />
+      <body name="susp0_carrier" pos="0.368 0.235 0">
+        <inertial pos="0 -0.020676405 0.064816425" mass="0.001" diaginertia="1e-06 1e-06 1e-06" />
+        <joint type="slide" name="susp0" axis="0 0 1" stiffness="69469.95708154507" damping="3385.6377417637195" />
+        <body name="fork0">
+          <joint name="steer0" axis="0 0 1" range="-3 3" />
+          <geom type="mesh" mesh="mw_frame_stl_color" pos="0 0 0" euler="0 0 0" group="2" rgba=".28 .29 .28 1" contype="0" conaffinity="0" />
+          <inertial mass="2.499" pos="0 -0.020676405 0.064816425" diaginertia="0.0143448998973 0.0123668331248 0.00573747552253" />
+          <body name="hub0" pos="0 0 -0">
+            <joint name="spin0" axis="0 1 0" />
+            <geom type="mesh" mesh="rubber_wheel_dae0_0" pos="0 0 0" euler="0 0 0" group="2" contype="0" conaffinity="0" material="mat_rubber_wheel_dae0_0" /><geom type="mesh" mesh="rubber_wheel_dae0_1" pos="0 0 0" euler="0 0 0" group="2" contype="0" conaffinity="0" material="mat_rubber_wheel_dae0_1" /><inertial pos="0 0 0" mass="5.0" diaginertia="0.0254207765431 0.033930625 0.0254207765431" />
+            <geom name="contact0" type="sphere" size="0.1165" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="susp1_carrier" pos="0.368 -0.235 0">
+        <inertial pos="-0 0.020676405 0.064816425" mass="0.001" diaginertia="1e-06 1e-06 1e-06" />
+        <joint type="slide" name="susp1" axis="0 0 1" stiffness="69469.95708154507" damping="3385.6377417637195" />
+        <body name="fork1">
+          <joint name="steer1" axis="0 0 1" range="-3 3" />
+          <geom type="mesh" mesh="mw_frame_stl_color" pos="0 0 0" euler="0 0 3.14159265359" group="2" rgba=".28 .29 .28 1" contype="0" conaffinity="0" />
+          <inertial mass="2.499" pos="-0 0.020676405 0.064816425" diaginertia="0.0143448998973 0.0123668331248 0.00573747552253" />
+          <body name="hub1" pos="0 0 -0">
+            <joint name="spin1" axis="0 1 0" />
+            <geom type="mesh" mesh="rubber_wheel_dae0_0" pos="0 0 0" euler="3.14159265359 0 0" group="2" contype="0" conaffinity="0" material="mat_rubber_wheel_dae0_0" /><geom type="mesh" mesh="rubber_wheel_dae0_1" pos="0 0 0" euler="3.14159265359 0 0" group="2" contype="0" conaffinity="0" material="mat_rubber_wheel_dae0_1" /><inertial pos="0 0 0" mass="5.0" diaginertia="0.0254207765431 0.033930625 0.0254207765431" />
+            <geom name="contact1" type="sphere" size="0.1165" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="susp2_carrier" pos="-0.368 0.235 0">
+        <inertial pos="0 -0.020676405 0.064816425" mass="0.001" diaginertia="1e-06 1e-06 1e-06" />
+        <joint type="slide" name="susp2" axis="0 0 1" stiffness="69469.95708154507" damping="3385.6377417637195" />
+        <body name="fork2">
+          <joint name="steer2" axis="0 0 1" range="-3 3" />
+          <geom type="mesh" mesh="mw_frame_stl_color" pos="0 0 0" euler="0 0 0" group="2" rgba=".28 .29 .28 1" contype="0" conaffinity="0" />
+          <inertial mass="2.499" pos="0 -0.020676405 0.064816425" diaginertia="0.0143448998973 0.0123668331248 0.00573747552253" />
+          <body name="hub2" pos="0 0 -0">
+            <joint name="spin2" axis="0 1 0" />
+            <geom type="mesh" mesh="rubber_wheel_dae0_0" pos="0 0 0" euler="0 0 0" group="2" contype="0" conaffinity="0" material="mat_rubber_wheel_dae0_0" /><geom type="mesh" mesh="rubber_wheel_dae0_1" pos="0 0 0" euler="0 0 0" group="2" contype="0" conaffinity="0" material="mat_rubber_wheel_dae0_1" /><inertial pos="0 0 0" mass="5.0" diaginertia="0.0254207765431 0.033930625 0.0254207765431" />
+            <geom name="contact2" type="sphere" size="0.1165" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="susp3_carrier" pos="-0.368 -0.235 0">
+        <inertial pos="-0 0.020676405 0.064816425" mass="0.001" diaginertia="1e-06 1e-06 1e-06" />
+        <joint type="slide" name="susp3" axis="0 0 1" stiffness="69469.95708154507" damping="3385.6377417637195" />
+        <body name="fork3">
+          <joint name="steer3" axis="0 0 1" range="-3 3" />
+          <geom type="mesh" mesh="mw_frame_stl_color" pos="0 0 0" euler="0 0 3.14159265359" group="2" rgba=".28 .29 .28 1" contype="0" conaffinity="0" />
+          <inertial mass="2.499" pos="-0 0.020676405 0.064816425" diaginertia="0.0143448998973 0.0123668331248 0.00573747552253" />
+          <body name="hub3" pos="0 0 -0">
+            <joint name="spin3" axis="0 1 0" />
+            <geom type="mesh" mesh="rubber_wheel_dae0_0" pos="0 0 0" euler="3.14159265359 0 0" group="2" contype="0" conaffinity="0" material="mat_rubber_wheel_dae0_0" /><geom type="mesh" mesh="rubber_wheel_dae0_1" pos="0 0 0" euler="3.14159265359 0 0" group="2" contype="0" conaffinity="0" material="mat_rubber_wheel_dae0_1" /><inertial pos="0 0 0" mass="5.0" diaginertia="0.0254207765431 0.033930625 0.0254207765431" />
+            <geom name="contact3" type="sphere" size="0.1165" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

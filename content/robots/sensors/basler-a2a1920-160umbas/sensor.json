@@ -1,0 +1,131 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "basler-a2a1920-160umbas",
+  "pack": "content/robots/sensors/basler-a2a1920-160umbas",
+  "kind": "sensor.camera.rgb.pinhole",
+  "product": "basler.ace2.a2a1920_160umbas",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        29,
+        29,
+        36.3
+      ],
+      "source": "https://docs.baslerweb.com/a2a1920-160umbas (basis: Body without lens mount or connectors. The documented overall depth including both is 48.1 mm.)",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.085,
+      "source": "https://www.baslerweb.com/en/shop/a2a1920-160umbas/ (basis: Nominal catalogue value. Product documentation specifies <85 g. camera body; the example lens mass is not included)",
+      "level": "datasheet"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          0.014499169,
+          -0.0,
+          0.0145
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            1.19358797942e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.55144431063e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.55144431063e-05
+          ]
+        ]
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: mass over the generated volume (55.464 cm^3) at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "face": "bottom"
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: centre of the bottom face, +Z into the part",
+      "level": "designed"
+    },
+    "standard": null,
+    "interface": {
+      "value": "3 x M3 and 2 x M2, all 4 mm deep.",
+      "source": "https://docs.baslerweb.com/images/drawing-ace-2-usb-dimensions.svg",
+      "level": "datasheet"
+    }
+  },
+  "default_stream": "color",
+  "streams": {
+    "color": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.04635,
+            0.0,
+            0.0145
+          ],
+          "quaternion": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        "source": "ars.world.robots.parts.sensors.procedural: lens axis at the front of the barrel (housing face without a barrel)",
+        "level": "inferred"
+      },
+      "fov_deg": {
+        "value": [
+          31.104,
+          null,
+          null
+        ],
+        "source": "https://www2.baslerweb.cn/media/downloads/documents/accessories_datasheets/lenses/Computar_Lens_M1214-MP2_F1.4_f12mm_data_sheet.pdf (basis: Rectilinear estimate at infinity: 2 * atan((1936 * 3.45 / 1000) / (2 * 12)) * 180 / pi. Uses full declared horizontal resolution. Distortion and focus breathing excluded.) (horizontal, vertical, diagonal)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 1936,
+          "height": 1216,
+          "fps": [],
+          "intrinsics": {
+            "fx": 3478.2338497790843,
+            "fy": 3478.2338497790843,
+            "cx": 967.5,
+            "cy": 607.5
+          },
+          "level": "inferred",
+          "source": "https://www2.baslerweb.cn/media/downloads/documents/accessories_datasheets/lenses/Computar_Lens_M1214-MP2_F1.4_f12mm_data_sheet.pdf (basis: Rectilinear estimate at infinity: 2 * atan((1936 * 3.45 / 1000) / (2 * 12)) * 180 / pi. Uses full declared horizontal resolution. Distortion and focus breathing excluded.) (HFOV, inferred); https://docs.baslerweb.com/a2a1920-160umbas (basis: Sony IMX392LLR-C 1/2.3\") (resolution, datasheet)",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 31.104 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the stated horizontal field of view; lens distortion and crop change the delivered value"
+        }
+      ]
+    }
+  },
+  "collision": {
+    "hulls": 2,
+    "inward_violation_mm": 0.0,
+    "outward_gap_upper_mm": 0.0,
+    "method": "procedural: every visual primitive is its own convex collision hull"
+  },
+  "properties": {
+    "geometry": {
+      "value": "procedural",
+      "source": "ars.world.robots.parts.sensors.procedural (ars.procedural-camera.v1, procedural.json)",
+      "level": "designed"
+    }
+  }
+}

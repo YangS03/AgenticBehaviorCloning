@@ -1,0 +1,81 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "AgiBot OmniPicker",
+    "hardware": "OmniPicker, 120 mm",
+    "firmware": "user manual V2025-02-12"
+  },
+  "sources": {
+    "manual": {
+      "url": "https://agibot.com/filepage/265.html",
+      "note": "OmniPicker user manual V2025-02-12: 30 N, 0.7 s for the stroke, 120 mm"
+    },
+    "pack": {
+      "url": "",
+      "note": "README.md of this pack: calibration on a 50 mm block"
+    }
+  },
+  "default_mode": "grasp",
+  "recommended_mode": {
+    "name": "grasp",
+    "reason": "the only command the device takes; missing in the simulation: a grip force set per grasp, because the inner loop is not published, so the servo always closes with up to the full force"
+  },
+  "simulated_as": "A position servo on idx31_gripper_l_inner_joint1, cut at the drive torque that presses each finger with 30 N. The control stack limits the speed of the target.",
+  "simulation": {
+    "kp": {
+      "value": 60,
+      "unit": "N*m/rad",
+      "source": "not published",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": 6,
+      "unit": "N*m*s/rad",
+      "source": "not published",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "grasp": {
+      "kind": "gripper_force_speed",
+      "law": "the gripper closes at the set speed and holds the set force; the loop inside is not published",
+      "force_range": {
+        "value": [
+          null,
+          30
+        ],
+        "unit": "N",
+        "source": "manual",
+        "level": "datasheet",
+        "note": "largest force, taken per finger; the manual does not say how it is measured"
+      },
+      "stroke": {
+        "value": 0.12,
+        "unit": "m",
+        "source": "manual",
+        "level": "datasheet",
+        "note": "the model opens to about 110 mm"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": 1.122,
+      "unit": "rad/s",
+      "source": "manual: 0.7 s for the stroke of 0.7854 rad",
+      "level": "derived"
+    },
+    "torque": {
+      "value": 4.3,
+      "unit": "N*m",
+      "source": "manual: 30 N per finger; pack: measured on a 50 mm block",
+      "level": "derived"
+    }
+  },
+  "not_published": [
+    {
+      "what": "gains, motor and gear data, smallest force",
+      "instead": "the servo gains above; motors are not simulated"
+    }
+  ]
+}

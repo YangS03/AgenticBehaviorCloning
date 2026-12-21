@@ -1,0 +1,106 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "arm": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ]
+  },
+  "channels": {
+    "arm": {
+      "actuators": [
+        "joint1_motor",
+        "joint2_motor",
+        "joint3_motor",
+        "joint4_motor",
+        "joint5_motor",
+        "joint6_motor"
+      ],
+      "meaning": "joint position in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "gripper_left_motor"
+      ],
+      "meaning": "finger displacement in metres; 0 open, -0.04002028703689575 closed; earlier of mesh contact and official 4.7 rad * 8.75 mm Grip force: servo force = kp*(target - q), clipped at forcerange (existing 114.3 N limit = 1 N m / 8.75 mm, this provenance grip_force_source); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    }
+  },
+  "tcp": {
+    "site": "tcp"
+  },
+  "tcp_frames": {
+    "default": {
+      "site": "tcp",
+      "joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6"
+      ],
+      "actuators": [
+        "joint1_motor",
+        "joint2_motor",
+        "joint3_motor",
+        "joint4_motor",
+        "joint5_motor",
+        "joint6_motor"
+      ],
+      "gripper": [
+        "gripper_left_motor"
+      ]
+    }
+  },
+  "embedded_sensors": {
+    "wrist_camera": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "camera",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "fov_deg": {
+            "value": [
+              89.15957277247843,
+              58
+            ],
+            "level": "inferred",
+            "source": "https://github.com/robot-learning-co/trlc-dk1/blob/main/README.md wrist raster; 58 degree VFOV inferred from a comparable wrist module, lens calibration unavailable."
+          },
+          "modes": [
+            {
+              "width": 960,
+              "height": 540,
+              "level": "inferred",
+              "source": "https://github.com/robot-learning-co/trlc-dk1/blob/main/README.md wrist raster; 58 degree VFOV inferred from a comparable wrist module, lens calibration unavailable.",
+              "formula": "Rectilinear projection, square pixels, centred principal point."
+            }
+          ],
+          "site": "wrist_camera__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.5,
+                -0.5,
+                0.5,
+                -0.5
+              ]
+            },
+            "level": "inferred",
+            "source": "trlc-dk1-follower/model.xml fixed URDF camera frame, ROS link axes"
+          }
+        }
+      }
+    }
+  }
+}

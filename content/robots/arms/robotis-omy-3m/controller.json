@@ -1,0 +1,189 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "ROBOTIS OMY-3M",
+    "hardware": "2 x YM080-230-A099, 4 x YM070-210-A099; 24 V",
+    "firmware": "ros2_control configuration 9d66eee"
+  },
+  "sources": {
+    "config": {
+      "url": "https://github.com/ROBOTIS-GIT/open_manipulator/blob/9d66eee9d563c30df8776dff8681d80279d877e1/open_manipulator_description/ros2_control/omy_3m_position.ros2_control.xacro",
+      "note": "registers the driver writes"
+    },
+    "ym070": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-r099-rh",
+      "note": "torque and speed"
+    },
+    "ym080": {
+      "url": "https://www.robotis.us/robotis-ir-pr-blog/omy-durable-flexible-and-industryready-robotic-manipulation/",
+      "note": "torque of the YM080; read as a search excerpt"
+    },
+    "menagerie": {
+      "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_omy_3m",
+      "note": "model of the pack"
+    }
+  },
+  "groups": {
+    "arm": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "large": [
+      "joint1",
+      "joint2"
+    ],
+    "small": [
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ]
+  },
+  "default_mode": "position",
+  "simulated_as": "MuJoCo position actuators with the servo of the MuJoCo Menagerie model, cut to the peak torque; full gravity compensation stands for the integral part of the real speed loop, which leaves no sag.",
+  "modes": {
+    "position": {
+      "kind": "position_servo",
+      "law": "position loop, speed loop with integral part and current loop inside each drive",
+      "kp": {
+        "value": 800,
+        "unit": "N*m/rad",
+        "source": "menagerie",
+        "level": "estimated",
+        "range": [
+          200,
+          5000
+        ],
+        "note": "the registers have no published factor to SI units"
+      },
+      "kd": {
+        "value": {
+          "joint1": 22.381,
+          "joint2": 39.256,
+          "joint3": 22.265,
+          "joint4": 18.927,
+          "joint5": 18.187,
+          "joint6": 17.913
+        },
+        "unit": "N*m*s/rad",
+        "source": "menagerie: critically damped",
+        "level": "estimated",
+        "range": [
+          10,
+          200
+        ]
+      },
+      "integral": {
+        "value": true,
+        "unit": "",
+        "source": "config",
+        "level": "firmware"
+      },
+      "registers": {
+        "value": [
+          [
+            "Position P Gain",
+            1583185
+          ],
+          [
+            "Velocity P Gain joints 1-2",
+            41387
+          ],
+          [
+            "Velocity P Gain joints 3-6",
+            18184
+          ],
+          [
+            "Velocity I Gain joints 1-2",
+            1565630
+          ],
+          [
+            "Velocity I Gain joints 3-6",
+            1585331
+          ]
+        ],
+        "unit": "",
+        "source": "config",
+        "level": "firmware"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "large": 3.37,
+        "small": 6.0
+      },
+      "unit": "rad/s",
+      "source": "ym080, ym070",
+      "level": "datasheet",
+      "note": "no-load speed"
+    },
+    "torque": {
+      "value": {
+        "large": 61.4,
+        "small": 31.7
+      },
+      "unit": "N*m",
+      "source": "ym080, ym070",
+      "level": "datasheet",
+      "note": "peak torque"
+    },
+    "torque_continuous": {
+      "value": {
+        "large": 26.0,
+        "small": 14.6
+      },
+      "unit": "N*m",
+      "source": "ym080, ym070",
+      "level": "datasheet"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "the integral part of the speed loop",
+      "unit": "",
+      "source": "config",
+      "level": "firmware"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": {
+        "large": "YM080-230-A099",
+        "small": "YM070-210-A099"
+      },
+      "unit": "",
+      "source": "ym080",
+      "level": "datasheet"
+    },
+    "gear_ratio": {
+      "value": 99,
+      "unit": "1",
+      "source": "ym070",
+      "level": "datasheet"
+    }
+  },
+  "not_modelled": [
+    "the time profile of 40 ms in front of the position loop",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "gains in SI units",
+      "instead": "servo of the MuJoCo Menagerie model"
+    },
+    {
+      "what": "rotor inertia and joint friction",
+      "instead": "values of the MuJoCo Menagerie model"
+    },
+    {
+      "what": "heat model and derating",
+      "instead": "motor heat is not simulated"
+    }
+  ]
+}

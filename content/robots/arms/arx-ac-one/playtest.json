@@ -1,0 +1,68 @@
+{
+  "rated_payload_kg": {
+    "value": 2.0,
+    "source": "Inferred from the ARX L5/X5 arm family (content/robots/arx-l5/playtest.json: 2 kg rated); ARX publishes no AC one per-arm payload in ARX_Model"
+  },
+  "grasp_objects": [
+    {
+      "shape": "cylinder",
+      "size_m": {
+        "value": [
+          0.033,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    },
+    {
+      "shape": "box",
+      "size_m": {
+        "value": [
+          0.066,
+          0.066,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    }
+  ],
+  "grasp_position_m": {
+    "value": [
+      0.334,
+      -0.248,
+      0.1
+    ],
+    "source": "Inferred test fixture: bounded IK on the compiled pack (default TCP from home, joint limits, 1 mm / 0.01 rad) reaches the grasp point, 0.12 m above it and 0.1 m above it; 0 deg tool tilt, 0.35 m in front of the arm base [-0.016, -0.25, 0.107]; table top 0.0 m"
+  },
+  "grasp_quaternion_xyzw": {
+    "value": [
+      0.999172,
+      -0.040677,
+      0.0,
+      0.0
+    ],
+    "source": "Inferred test fixture: bounded IK on the compiled pack (default TCP from home, joint limits, 1 mm / 0.01 rad) reaches the grasp point, 0.12 m above it and 0.1 m above it; 0 deg tool tilt, 0.35 m in front of the arm base [-0.016, -0.25, 0.107]; table top 0.0 m (straight top-down unless tilted)"
+  },
+  "gripper": {
+    "stroke_m": {
+      "value": 0.088,
+      "source": "https://github.com/ARXroboticsX/ARX_Model @ a45e8dbb: AC one/URDF/urdf/acone.urdf: finger slides 0..0.044 m each"
+    },
+    "open": {
+      "value": 0.044,
+      "source": "https://github.com/ARXroboticsX/ARX_Model @ a45e8dbb: AC one/URDF/urdf/acone.urdf: finger upper limit"
+    },
+    "closed": {
+      "value": -0.002624,
+      "source": "closed stop minus forcerange/kp"
+    }
+  }
+}

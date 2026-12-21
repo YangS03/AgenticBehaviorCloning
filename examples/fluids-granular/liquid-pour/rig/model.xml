@@ -1,0 +1,27 @@
+<mujoco model="pour">
+  <compiler angle="radian" fusestatic="false"/>
+  <default><geom type="box" density="950"/></default>
+  <asset>
+    <material name="ceramic" rgba=".8 .51 .25 1"/>
+    <material name="basin" rgba=".36 .45 .48 1"/>
+  </asset>
+  <worldbody>
+    <body name="cup" pos="-.025 0 .055">
+      <joint name="pivot" type="hinge" pos=".025 0 .085" axis="0 1 0" damping=".02"/>
+      <geom name="ceramic_floor" pos="0 0 -0.0025" size="0.028 0.028 0.0025" material="ceramic"/>
+      <geom name="ceramic_left" pos="-0.0255 0 0.0425" size="0.0025 0.028 0.0425" material="ceramic"/>
+      <geom name="ceramic_right" pos="0.0255 0 0.0425" size="0.0025 0.028 0.0425" material="ceramic"/>
+      <geom name="ceramic_back" pos="0 0.0255 0.0425" size="0.023 0.0025 0.0425" material="ceramic"/>
+      <geom name="ceramic_front" pos="0 -0.0255 0.0425" size="0.023 0.0025 0.0425" material="ceramic"/>
+    </body>
+    <body name="receiver" pos=".06 0 .005">
+      <geom name="basin_floor" pos="0 0 -0.0025" size="0.055 0.055 0.0025" material="basin"/>
+      <geom name="basin_left" pos="-0.0525 0 0.03" size="0.0025 0.055 0.03" material="basin"/>
+      <geom name="basin_right" pos="0.0525 0 0.03" size="0.0025 0.055 0.03" material="basin"/>
+      <geom name="basin_back" pos="0 0.0525 0.03" size="0.05 0.0025 0.03" material="basin"/>
+      <geom name="basin_front" pos="0 -0.0525 0.03" size="0.05 0.0025 0.03" material="basin"/>
+    </body>
+  </worldbody>
+  <actuator><position name="tilt" joint="pivot" kp="5" kv=".07" ctrlrange="0 1.95"/></actuator>
+  <keyframe><key name="home"/></keyframe>
+</mujoco>

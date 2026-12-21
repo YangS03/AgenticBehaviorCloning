@@ -1,0 +1,59 @@
+# Upstream Source: `airbot-mmk2`
+
+- Repo: `https://github.com/TJU-RCAC/DISCOVERSE` @ `d67f47c084aba0e0cf422a8725235f8b9238655a` (MIT)
+- Upstream MJCF: `models/mjcf/mobile_chassis/mmk2/` + `models/mjcf/manipulator/airbot_play/airbot_play_dependencies.xml`
+- Upstream meshes: `models/meshes/mmk2/` (8.2 MB) + `models/meshes/airbot_play/` (3.0 MB)
+- Mass/inertia correction: upstream DISCOVERSE omitted `<inertial>` on `agv_link`, `slide_link`, and `arm_base`, letting MuJoCo sum `density=1000` over all visual meshes to 297.76 kg. Explicit `<inertial>` elements and `density=0` on geoms restore the official AIRBOT MMK2 mass (~73.6 kg vs datasheet <= 77 kg).
+
+## File SHA-256
+
+- `LICENSE`
+- `meshes/airbot_play/arm_base_0.obj`
+- `meshes/airbot_play/arm_base_1.obj`
+- `meshes/airbot_play/camera_stand.obj`
+- `meshes/airbot_play/left.obj`
+- `meshes/airbot_play/link1.obj`
+- `meshes/airbot_play/link2_0.obj`
+- `meshes/airbot_play/link2_1.obj`
+- `meshes/airbot_play/link3_0.obj`
+- `meshes/airbot_play/link3_1.obj`
+- `meshes/airbot_play/link4.obj`
+- `meshes/airbot_play/link5_0.obj`
+- `meshes/airbot_play/link5_1.obj`
+- `meshes/airbot_play/link6.obj`
+- `meshes/airbot_play/right.obj`
+- `meshes/mmk2/head_black.obj`
+- `meshes/mmk2/head_green.obj`
+- `meshes/mmk2/head_pitch_link.obj`
+- `meshes/mmk2/head_white.obj`
+- `meshes/mmk2/head_yaw_link.STL`
+- `meshes/mmk2/lft_behind_wheel_link.obj`
+- `meshes/mmk2/lft_front_wheel_link.obj`
+- `meshes/mmk2/lft_wheel_link.STL`
+- `meshes/mmk2/mmk2_agv_0.obj`
+- `meshes/mmk2/mmk2_agv_1.obj`
+- `meshes/mmk2/mmk2_agv_2.obj`
+- `meshes/mmk2/mmk2_agv_3.obj`
+- `meshes/mmk2/mmk2_agv_4.obj`
+- `meshes/mmk2/mmk2_assembly_board_0.obj`
+- `meshes/mmk2/mmk2_assembly_board_1.obj`
+- `meshes/mmk2/mmk2_head_0.obj`
+- `meshes/mmk2/mmk2_head_1.obj`
+- `meshes/mmk2/mmk2_head_2.obj`
+- `meshes/mmk2/mmk2_lift_link_0.obj`
+- `meshes/mmk2/mmk2_lift_link_1.STL`
+- `meshes/mmk2/mmk2_lift_link_2.obj`
+- `meshes/mmk2/rgt_behind_wheel_link.obj`
+- `meshes/mmk2/rgt_front_wheel_link.obj`
+- `meshes/mmk2/rgt_wheel_link.STL`
+- `meshes/mmk2/slide_link_black.obj`
+- `meshes/mmk2/slide_link_white.obj`
+- `mjcf/airbot_play/airbot_play_dependencies.xml`
+- `mjcf/mmk2/arm_left.xml`
+- `mjcf/mmk2/arm_right.xml`
+- `mjcf/mmk2/head.xml`
+- `mjcf/mmk2/mmk2.xml`
+- `mjcf/mmk2/mmk2_control.xml`
+- `mjcf/mmk2/mmk2_dependencies.xml`
+- `mjcf/mmk2/mmk2_options.xml`
+- `mjcf/mmk2/mmk2_sensor.xml`

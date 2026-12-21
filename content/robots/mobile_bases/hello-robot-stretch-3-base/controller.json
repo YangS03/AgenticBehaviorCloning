@@ -1,0 +1,66 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Hello Robot Stretch 3",
+    "hardware": "hello-robot-stretch-3-base",
+    "firmware": "not stated"
+  },
+  "sources": {
+    "maker": {
+      "url": "https://github.com/hello-robot/stretch_body/blob/HEAD/body/stretch_body/robot_params_SE3.py",
+      "note": "SE3"
+    }
+  },
+  "default_mode": "velocity command",
+  "recommended_mode": {
+    "name": "velocity command",
+    "reason": "The real base takes speed commands, and the default model already does."
+  },
+  "simulated_as": "The wanted speed runs through the speed and acceleration limits of the base and becomes wheel speeds; velocity actuators drive the wheels up to their torque limit.",
+  "modes": {
+    "velocity command": {
+      "kind": "base_velocity",
+      "law": "position and speed loops with an integral part, in the motor boards",
+      "registers": {
+        "value": [
+          ["vKp", 0.2],
+          ["vKi", 0.005]
+        ],
+        "unit": "",
+        "source": "maker",
+        "level": "firmware",
+        "note": "in the units of the controller"
+      }
+    }
+  },
+  "base": {
+    "forward_speed": {
+      "value": 0.3,
+      "unit": "m/s",
+      "source": "maker",
+      "level": "firmware",
+      "note": "largest preset; the default preset is 0.12"
+    },
+    "forward_acceleration": {
+      "value": 0.3,
+      "unit": "m/s^2",
+      "source": "maker",
+      "level": "firmware",
+      "note": "largest preset; the default preset is 0.12"
+    }
+  },
+  "not_published": [
+    {
+      "what": "turning speed limit, turning acceleration limit",
+      "instead": "the values and sources in part.json"
+    },
+    {
+      "what": "delay",
+      "instead": "nothing: no delay"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

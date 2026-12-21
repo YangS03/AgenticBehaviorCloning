@@ -1,0 +1,342 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/yam-v1-linear-4310",
+  "control_hz": 100.0,
+  "checklist": "playtest",
+  "checklist_inputs_sha256": "49cb64483b82dca002ce4669b41079a03e4703850b5f7457692ca02697e4ceb0",
+  "engines": {
+    "mujoco": "4.1.0",
+    "newton": "1.9.0rc1",
+    "warp-lang": "1.19.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.0005,
+    0.001,
+    0.00125,
+    0.0016666666666666668,
+    0.0025,
+    0.005
+  ],
+  "verified_timestep_s": 0.0016666666666666668,
+  "failing_at_finest": [
+    "actuation.rest",
+    "actuation.return",
+    "hold"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.0005,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.001695259018371687,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.0053360879823646885,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.0022447144373637902,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.00734562555381227,
+            "rotation_deg": 1.5061667187909036
+          },
+          "stretched": {
+            "displacement_m": 0.0016363366075029867,
+            "rotation_deg": 0.1871745040111141
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.001,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.0019894984473090844,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.005338289287407505,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.002204054167537581,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.00740825722946204,
+            "rotation_deg": 1.515220725819103
+          },
+          "stretched": {
+            "displacement_m": 0.0017897802244203982,
+            "rotation_deg": 0.20215993904226734
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.00125,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.002261408081842564,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.005339261172641765,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.002193202890986923,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.007420224835417003,
+            "rotation_deg": 1.5171673229723492
+          },
+          "stretched": {
+            "displacement_m": 0.00181863715057407,
+            "rotation_deg": 0.20493299584267227
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0016666666666666668,
+      "substeps": 6,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.0023783747822523683,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.005341222328563022,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.0021827402612445397,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.007424107660586383,
+            "rotation_deg": 1.518244877028497
+          },
+          "stretched": {
+            "displacement_m": 0.0018552571256318423,
+            "rotation_deg": 0.20829344893600166
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 4,
+      "passed": false,
+      "regressions": [
+        "actuation.health",
+        "sweep"
+      ],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.0030602327927838104,
+          "fault": null,
+          "failed": [
+            "penetration 3.1 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.005344953088457277,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.0021740338495247024,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 3.1 mm > 3 mm (['arm_yam_linear_4310_worldbody_arm_link_1_link_2_link_3_link_4_link_5_link_6_left_finger_left_pad', 'arm_yam_linear_4310_worldbody_arm_link_1_link_2_link_3_link_4_link_5_link_6_right_finger_right_pad'], gripper)"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.007426282789868368,
+            "rotation_deg": 1.5196779868093502
+          },
+          "stretched": {
+            "displacement_m": 0.0018928777250422889,
+            "rotation_deg": 0.21153095859366908
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 2,
+      "passed": false,
+      "regressions": [
+        "actuation.health",
+        "sweep"
+      ],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.0033035744148832277,
+          "fault": null,
+          "failed": [
+            "penetration 3.3 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.005356371572999832,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.051082482145426676,
+          "threshold": 0.001,
+          "actuators": 7
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 3.3 mm > 3 mm (['arm_yam_linear_4310_worldbody_arm_link_1_link_2_link_3_link_4_link_5_link_6_left_finger_left_pad', 'arm_yam_linear_4310_worldbody_arm_link_1_link_2_link_3_link_4_link_5_link_6_right_finger_right_pad'], gripper)",
+            "self-collision 10.4 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.007443543322518509,
+            "rotation_deg": 1.5249735358191272
+          },
+          "stretched": {
+            "displacement_m": 0.0019577258146246173,
+            "rotation_deg": 0.216585298644581
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

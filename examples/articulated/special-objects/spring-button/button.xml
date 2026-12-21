@@ -1,0 +1,13 @@
+<mujoco model="button">
+  <!-- Spring push button: the cap slides 8 mm on a joint spring (stiffness N/m, springref = rest height). -->
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="housing">
+      <geom name="housing" type="box" pos="0 0 0.02" size="0.04 0.04 0.02" mass="0.5" rgba="0.25 0.25 0.28 1"/>
+    </body>
+    <body name="cap" pos="0 0 0.06">
+      <joint name="press" type="slide" axis="0 0 1" range="-0.008 0" stiffness="300" springref="0" damping="1"/>
+      <geom name="cap" type="cylinder" size="0.022 0.008" mass="0.02" rgba="0.8 0.15 0.15 1"/>
+    </body>
+  </worldbody>
+</mujoco>

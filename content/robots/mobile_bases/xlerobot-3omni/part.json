@@ -1,0 +1,212 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/xlerobot-3omni",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "Printed connectors on the cart, no verified common bolt pattern",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          -0.09,
+          -0.11,
+          0.775
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/Vector-Wangel/XLeRobot/tree/de51ed3/simulation/xlerobot/xlerobot.urdf fixed_Base in chassis; chassis z=0.38 m",
+        "level": "model"
+      }
+    }
+  ],
+  "base": {
+    "kind": "fixed",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 29.41995,
+        "source": "Three 120-degree omni wheels; guaranteed pure-translation force = 1.5 * rated per-wheel torque / radius; STS3215 12 V rating 10 kgf cm: https://www.waveshare.com/st3215-servo.htm",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 7.3549875,
+        "source": "Three equal rim forces at 0.125 m; STS3215 rated 10 kgf cm and 0.05 m wheels",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 0.15595294834702392,
+        "source": "Replay bandwidth inferred from upstream velocity damping 10 N s/m and corrected mass",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 10.205318,
+      "source": "https://github.com/Vector-Wangel/XLeRobot/tree/de51ed3/docs/en/source/hardware/hardware_intro/index.md approximate 12 kg complete assembly less 1.79468 kg of arm and head link masses from https://github.com/Vector-Wangel/XLeRobot/tree/de51ed3/simulation/xlerobot/xlerobot.urdf",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 1.7946819999999999,
+      "source": "Demonstrated assembled pair of SO arms and camera mast; sum of moving assembly and mounts from https://github.com/Vector-Wangel/XLeRobot/tree/de51ed3/simulation/xlerobot/xlerobot.urdf; no drive rating published. IKEA shelf rating is structural only.",
+      "level": "inferred"
+    },
+    "footprint_m": {
+      "value": [
+        0.451,
+        0.349
+      ],
+      "source": "IKEA RASKOG article 405.821.81",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.772,
+      "source": "IKEA RASKOG article 405.821.81",
+      "level": "datasheet"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.6104353483858334,
+        0.6798315107858334,
+        0.27656581868633334
+      ],
+      "source": "Uniform cart footprint and height at corrected chassis mass; CoM estimated at half height",
+      "level": "inferred"
+    },
+    "wheel_type": {
+      "value": "three_omni",
+      "source": "https://github.com/Vector-Wangel/XLeRobot/tree/de51ed3/docs/en/source/hardware/hardware_intro/index.md",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "omni",
+      "source": "XLeRobot de51ed3, xlerobot.py _body_to_wheel_raw and speed_levels",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.05,
+      "source": "XLeRobot de51ed3, xlerobot.py _body_to_wheel_raw and speed_levels",
+      "level": "model"
+    },
+    "traction_radius_m": {
+      "value": 0.125,
+      "source": "XLeRobot de51ed3, xlerobot.py _body_to_wheel_raw and speed_levels; hardware controller uses the effective wheel radius from chassis centre for twist conversion; MJCF mount frame offsets about 0.092 m describe motor brackets",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.06250000000000001,
+          0.10825317547305482
+        ],
+        [
+          -0.125,
+          1.5308084989341915e-17
+        ],
+        [
+          0.06250000000000001,
+          -0.10825317547305482
+        ]
+      ],
+      "source": "XLeRobot de51ed3, xlerobot.py _body_to_wheel_raw and speed_levels; 120-degree contact triangle from tangential drive directions 150/270/30 deg and effective lever arm",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 0.23009711818284617,
+      "source": "XLeRobot de51ed3, xlerobot.py _body_to_wheel_raw and speed_levels wheel limit 3000 counts/s * 2pi /4096 * 0.05 m; conservative all-direction bound below 0.3 m/s teleop maximum",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.5707963267948966,
+      "source": "XLeRobot de51ed3, xlerobot.py _body_to_wheel_raw and speed_levels 90 deg/s teleop ceiling below wheel-only yaw limit",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.9325,
+      "source": "VEX 4-inch omnis measured on foam tile with wheels locked: https://www.vexforum.com/t/anyone-have-friction-coefficient-of-vex-wheels/19261/3 ; XLeRobot publishes no climb rating",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 2.882805807717114,
+      "source": "min(rated omni drive force / corrected mass, wheel-on-foam friction * g)",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 26.59398596303633,
+      "source": "Rated pure yaw moment / estimated chassis yaw inertia",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          -17.320508075688775,
+          9.999999999999998,
+          2.5
+        ],
+        [
+          -3.673940397442059e-15,
+          -20.0,
+          2.5
+        ],
+        [
+          17.320508075688775,
+          9.999999999999998,
+          2.5
+        ]
+      ],
+      "source": "XLeRobot de51ed3, xlerobot.py _body_to_wheel_raw and speed_levels; pure rolling rim speed projected on each of three tangents",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 4.601942363656923,
+      "source": "XLeRobot de51ed3, xlerobot.py _body_to_wheel_raw and speed_levels; encoder rate limit 3000/4096 rev/s",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/Vector-Wangel/XLeRobot/tree/de51ed3/docs/en/source/hardware/hardware_intro/index.md",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "mast",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.73
+        ],
+        "source": "https://github.com/Vector-Wangel/XLeRobot/tree/de51ed3/simulation/xlerobot/xlerobot.urdf fixed_top_base_link",
+        "level": "model"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source": "https://github.com/RobotnikAutomation/robotnik_description/tree/48b4d3c/urdf",
+  "mass_before_kg": {
+    "value": 54.0,
+    "source": "https://github.com/RobotnikAutomation/robotnik_description/tree/48b4d3c/urdf",
+    "level": "model"
+  },
+  "mass_after_kg": {
+    "value": 70,
+    "source": "https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-THERON_EN_2024.pdf",
+    "level": "datasheet"
+  },
+  "cause": "Vendor wheel and housing link masses underrepresent the equipped base. The datasheet includes battery, compute and sensing equipment. Allocate the mass difference to the enclosure and estimate its central inertia using the footprint and height.",
+  "files": {
+    "robotnik-rb-theron/model.xml": "bfe0560f35a513bd91cd34e16a5929edb6e509097d7f9cbe96730f5498cff19f",
+    "robotnik-rb-theron/assets/caster_wheel.stl": "594076d6700eb8f88e0ff5aa47953ac289a7d2f4cef12f9d2adb380561ade0bb",
+    "robotnik-rb-theron/assets/theron_base_v4.stl": "af8ce8f849d8976a5345f3925acadd6bc024a626396bf540bbaa33468295808d",
+    "robotnik-rb-theron/assets/theron_base_v4_hull.stl": "4a1b806262c73815575280a13f85851f733fd010d11db11dea8ddd610f35b4fc"
+  },
+  "mesh_processing": {
+    "robotnik-rb-theron/assets/theron_base_v4_hull.stl": {
+      "tool": "trimesh 4.12.2",
+      "operation": "convex_hull",
+      "original_sha256": "f22458e5982322f09b7027a723d2fcf946a87ee6a4c531e804d9ab1681cf7299"
+    },
+    "robotnik-rb-theron/assets/theron_base_v4.stl": {
+      "tool": "NumPy vertex clustering, trimesh 4.12.2",
+      "target_faces": 10000,
+      "cells_on_longest_axis": 72,
+      "representative": "vertex centroid",
+      "original_sha256": "f22458e5982322f09b7027a723d2fcf946a87ee6a4c531e804d9ab1681cf7299",
+      "original_faces": 69176,
+      "faces": 9987
+    }
+  },
+  "license": "BSD-3-Clause"
+}

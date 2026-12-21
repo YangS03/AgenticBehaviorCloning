@@ -1,0 +1,93 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "DH-Robotics AG-95",
+    "hardware": "AG-95, 24 V",
+    "firmware": "not stated in the manual"
+  },
+  "sources": {
+    "manual": {
+      "url": "https://uploads.unchainedrobotics.de/media/file_upload/AG-95-User-Manual_v1_e6dd104d.pdf",
+      "note": "AG-95 User Manual v1: stroke 0-95 mm, 45-160 N, 136 mm/s"
+    },
+    "pack": {
+      "url": "",
+      "note": "README.md of this pack: calibration on a 50 mm block"
+    }
+  },
+  "default_mode": "grasp",
+  "recommended_mode": {
+    "name": "grasp",
+    "reason": "the only command the device takes; missing in the simulation: a grip force set per grasp, because the inner loop is not published, so the servo always closes with up to the full force"
+  },
+  "simulated_as": "A position servo on gripper_finger1_joint, cut at the drive torque that presses each finger with 160 N. The control stack limits the speed of the target; a set force below the maximum is a lower force range.",
+  "simulation": {
+    "kp": {
+      "value": 491.631,
+      "unit": "N*m/rad",
+      "source": "not published; stiff enough to reach the force limit within 0.05 rad",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": 27.7453,
+      "unit": "N*m*s/rad",
+      "source": "not published",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "grasp": {
+      "kind": "gripper_force_speed",
+      "law": "the gripper closes at the set speed and holds the set force; the loop inside is not published",
+      "force_range": {
+        "value": [
+          45,
+          160
+        ],
+        "unit": "N",
+        "source": "manual",
+        "level": "datasheet",
+        "note": "per finger"
+      },
+      "speed_range": {
+        "value": [
+          null,
+          0.136
+        ],
+        "unit": "m/s",
+        "source": "manual",
+        "level": "datasheet",
+        "note": "opening width per second"
+      },
+      "stroke": {
+        "value": 0.095,
+        "unit": "m",
+        "source": "manual",
+        "level": "datasheet"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": 0.9063,
+      "unit": "rad/s",
+      "source": "manual: 136 mm/s; pack: 0.6396 rad over 95.98 mm",
+      "level": "derived"
+    },
+    "torque": {
+      "value": 25.155763,
+      "unit": "N*m",
+      "source": "manual: 160 N per finger; pack: measured on a 50 mm block",
+      "level": "derived"
+    }
+  },
+  "not_modelled": [
+    "the stop on contact of the device and its force ramp"
+  ],
+  "not_published": [
+    {
+      "what": "gains, motor and gear data, motor current limit",
+      "instead": "the servo gains above; motors are not simulated"
+    }
+  ]
+}

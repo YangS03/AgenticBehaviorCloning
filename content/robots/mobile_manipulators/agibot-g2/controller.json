@@ -1,0 +1,140 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "AgiBot G2",
+    "hardware": "arms with joint torque sensors, OmniPicker grippers",
+    "firmware": "not stated"
+  },
+  "sources": {
+    "manual": {
+      "url": "https://agibot.com/filepage/296.html",
+      "note": "AgiBot G2"
+    },
+    "omnipicker": {
+      "url": "https://agibot.com/filepage/265.html",
+      "note": "OmniPicker user manual V2025-02-12"
+    }
+  },
+  "groups": {
+    "body": ["idx01_body_joint1", "idx02_body_joint2", "idx03_body_joint3", "idx04_body_joint4", "idx05_body_joint5"],
+    "arm_1_2": ["idx21_arm_l_joint1", "idx22_arm_l_joint2", "idx61_arm_r_joint1", "idx62_arm_r_joint2"],
+    "arm_3_4": ["idx23_arm_l_joint3", "idx24_arm_l_joint4", "idx63_arm_r_joint3", "idx64_arm_r_joint4"],
+    "arm_5_7": [
+      "idx25_arm_l_joint5",
+      "idx26_arm_l_joint6",
+      "idx27_arm_l_joint7",
+      "idx65_arm_r_joint5",
+      "idx66_arm_r_joint6",
+      "idx67_arm_r_joint7"
+    ],
+    "gripper": ["idx31_gripper_l_inner_joint1", "idx71_gripper_r_inner_joint1"],
+    "head": ["idx11_head_joint1", "idx12_head_joint2", "idx13_head_joint3"],
+    "steering": [
+      "idx111_chassis_lwheel_front_joint1",
+      "idx131_chassis_rwheel_front_joint1",
+      "idx141_chassis_rwheel_rear_joint1",
+      "idx121_chassis_lwheel_rear_joint1"
+    ],
+    "drive": [
+      "idx112_chassis_lwheel_front_joint2",
+      "idx132_chassis_rwheel_front_joint2",
+      "idx142_chassis_rwheel_rear_joint2",
+      "idx122_chassis_lwheel_rear_joint2"
+    ]
+  },
+  "default_mode": {
+    "drive": "base velocity",
+    "steering": "base velocity",
+    "*": "joint position"
+  },
+  "recommended_mode": {
+    "name": {
+      "drive": "base velocity",
+      "steering": "base velocity",
+      "*": "joint position"
+    },
+    "reason": "the position control of the robot; the gains are our choice, because the maker publishes none"
+  },
+  "simulated_as": "MuJoCo position actuators with a chosen stiffness and damping, cut at the torque of part.json; the upper body carries its own weight. Drive wheels: velocity actuators.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "arm_1_2": 450.0,
+        "arm_3_4": 300.0,
+        "arm_5_7": 140.0,
+        "gripper": 60.0,
+        "head": 120.0
+      },
+      "unit": "N*m/rad",
+      "source": "soft position servo of the pack; the maker publishes no gains",
+      "level": "chosen",
+      "note": "arms, head and grippers; body joints and wheels differ joint by joint, see model.xml"
+    },
+    "kd": {
+      "value": {
+        "arm_1_2": 160.7,
+        "arm_3_4": 107.1,
+        "arm_5_7": 50.0,
+        "gripper": 6.0,
+        "head": 15.0
+      },
+      "unit": "N*m*s/rad",
+      "source": "soft position servo of the pack; the maker publishes no gains",
+      "level": "chosen",
+      "note": "arms, head and grippers; body joints and wheels differ joint by joint, see model.xml"
+    }
+  },
+  "modes": {
+    "joint position": {
+      "kind": "position_servo",
+      "law": "not published"
+    },
+    "base velocity": {
+      "kind": "base_velocity",
+      "law": "four steered wheels: steering angle and wheel speed from the wanted speed of the base"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "gripper": 1.122
+      },
+      "unit": "rad/s",
+      "source": "omnipicker: 0.7 s to close, over 0.7854 rad",
+      "level": "derived",
+      "note": "grippers only: the maker publishes no joint speeds"
+    },
+    "torque": {
+      "value": {
+        "gripper": 4.3
+      },
+      "unit": "N*m",
+      "source": "omnipicker: 30 N per finger, at the finger pad of this model",
+      "level": "derived",
+      "note": "grippers only: the maker publishes no joint torques"
+    }
+  },
+  "base": {
+    "forward_speed": {
+      "value": 1.5,
+      "unit": "m/s",
+      "source": "manual",
+      "level": "datasheet",
+      "note": "the simulated base reaches 1.463 m/s, from the wheel speed of the vendor model"
+    }
+  },
+  "not_published": [
+    {
+      "what": "control law, gains and rates",
+      "instead": "the stiffness and damping in `simulation`"
+    },
+    {
+      "what": "joint torques and speeds of arms, body and head",
+      "instead": "values of the vendor model or inferred ones, see part.json"
+    },
+    {
+      "what": "electrical data and temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

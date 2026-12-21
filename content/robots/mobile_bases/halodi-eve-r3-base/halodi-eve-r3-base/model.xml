@@ -1,0 +1,35 @@
+<mujoco model="halodi-eve-r3-base">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="base" file="base.obj" />
+    <mesh name="wheel" file="wheel.obj" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <inertial mass="12.487535" pos="-0.005001 0.002979 0.125716" fullinertia="0.330887 0.233226 0.532943 0.005202 -0.015354 -3.7E-5" />
+      <geom type="mesh" mesh="base" pos="0 0 0.1334" rgba=".83 .83 .84 1" contype="0" conaffinity="0" group="2" quat="0.5000000133974483 0.4999999999999998 0.4999999866025518 0.4999999999999998" />
+      <body name="drive0" pos="0.142 0.26983 0.1524">
+        <joint name="wheel0" axis="0 1 0" />
+        <inertial mass="2.17850874" pos="1.45e-06 -0.00487572 -0.00014137" fullinertia="0.0042794 0.0074513 0.00423463 -1.22E-6 -7.84E-6 -5.69E-6" />
+        <geom type="mesh" mesh="wheel" pos="0 0 0" rgba=".14 .14 .15 1" contype="0" conaffinity="0" group="2" quat="0.5000000133974483 0.4999999999999998 -0.4999999866025518 -0.4999999999999998" />
+        <geom type="sphere" name="contact0" size="0.1524" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <body name="drive1" pos="0.142 -0.26983 0.1524">
+        <joint name="wheel1" axis="0 1 0" />
+        <inertial mass="2.17850874" pos="-1.45e-06 0.00487572 -0.00014137" fullinertia="0.0042794 0.0074513 0.00423463 -1.22E-6 7.84E-6 5.69E-6" />
+        <geom type="mesh" mesh="wheel" pos="0 0 0" rgba=".14 .14 .15 1" contype="0" conaffinity="0" group="2" quat="0.5000000133974483 0.4999999999999998 0.4999999866025518 0.4999999999999998" />
+        <geom type="sphere" name="contact1" size="0.1524" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <geom type="sphere" name="contact2" pos="-0.284 0 0.1524" size="0.1524" condim="1" priority="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity joint="wheel0" name="motor0" kv="195.6137666039424" ctrlrange="-3.28083989501 3.28083989501" forcerange="-0.898488429283 0.898488429283" />
+    <velocity joint="wheel1" name="motor1" kv="195.6137666039424" ctrlrange="-3.28083989501 3.28083989501" forcerange="-0.898488429283 0.898488429283" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

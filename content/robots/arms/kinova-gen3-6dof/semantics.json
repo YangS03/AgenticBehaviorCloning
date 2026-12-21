@@ -1,0 +1,198 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "arm": [
+      "joint_1",
+      "joint_2",
+      "joint_3",
+      "joint_4",
+      "joint_5",
+      "joint_6"
+    ]
+  },
+  "channels": {
+    "arm": {
+      "actuators": [
+        "joint_1_motor",
+        "joint_2_motor",
+        "joint_3_motor",
+        "joint_4_motor",
+        "joint_5_motor",
+        "joint_6_motor"
+      ],
+      "meaning": "joint position in radians"
+    }
+  },
+  "tcp": {
+    "site": "tcp"
+  },
+  "tcp_frames": {
+    "default": {
+      "site": "tcp",
+      "joints": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6"
+      ],
+      "actuators": [
+        "joint_1_motor",
+        "joint_2_motor",
+        "joint_3_motor",
+        "joint_4_motor",
+        "joint_5_motor",
+        "joint_6_motor"
+      ],
+      "gripper": []
+    }
+  },
+  "embedded_sensors": {
+    "wrist_color": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "camera_color_frame",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "modes": [
+            {
+              "width": 640,
+              "height": 480,
+              "fps": [
+                15,
+                30
+              ],
+              "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+              "level": "derived",
+              "formula": "Centred square-pixel pinhole from 65 degree diagonal FOV: f = hypot(W,H)/(2*tan(DFOV/2)).",
+              "intrinsics": {
+                "fx": 627.8742308469962,
+                "fy": 627.8742308469962,
+                "cx": 319.5,
+                "cy": 239.5
+              }
+            },
+            {
+              "width": 320,
+              "height": 240,
+              "fps": [
+                15,
+                30
+              ],
+              "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+              "level": "derived",
+              "formula": "Centred square-pixel pinhole from 65 degree diagonal FOV: f = hypot(W,H)/(2*tan(DFOV/2)).",
+              "intrinsics": {
+                "fx": 313.9371154234981,
+                "fy": 313.9371154234981,
+                "cx": 159.5,
+                "cy": 119.5
+              }
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "fps": [
+                15,
+                30
+              ],
+              "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+              "level": "derived",
+              "formula": "Centred square-pixel pinhole from 60 degree diagonal FOV: f = hypot(W,H)/(2*tan(DFOV/2)).",
+              "intrinsics": {
+                "fx": 1271.8490476467719,
+                "fy": 1271.8490476467719,
+                "cx": 639.5,
+                "cy": 359.5
+              }
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "fps": [
+                15,
+                30
+              ],
+              "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+              "level": "derived",
+              "formula": "Centred square-pixel pinhole from 47 degree diagonal FOV: f = hypot(W,H)/(2*tan(DFOV/2)).",
+              "intrinsics": {
+                "fx": 2533.169818683544,
+                "fy": 2533.169818683544,
+                "cx": 959.5,
+                "cy": 539.5
+              }
+            }
+          ],
+          "site": "wrist_color__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "level": "inferred",
+            "source": "kinova-gen3-6dof/model.xml named camera frame"
+          }
+        }
+      }
+    },
+    "wrist_depth": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "camera_depth_frame",
+      "streams": {
+        "depth": {
+          "kind": "depth",
+          "projection": "pinhole",
+          "modes": [
+            {
+              "width": 480,
+              "height": 270,
+              "fps": [
+                15,
+                30
+              ],
+              "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+              "level": "derived",
+              "formula": "Centred square-pixel pinhole from 72 degree diagonal FOV: f = hypot(W,H)/(2*tan(DFOV/2)).",
+              "intrinsics": {
+                "fx": 379.005200172199,
+                "fy": 379.005200172199,
+                "cx": 239.5,
+                "cy": 134.5
+              }
+            }
+          ],
+          "site": "wrist_depth__optical_depth",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "level": "inferred",
+            "source": "kinova-gen3-6dof/model.xml named camera frame"
+          }
+        }
+      }
+    }
+  }
+}

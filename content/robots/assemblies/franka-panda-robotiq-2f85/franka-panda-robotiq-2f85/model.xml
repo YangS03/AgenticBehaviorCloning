@@ -1,0 +1,342 @@
+<mujoco model="panda nohand">
+  <compiler angle="radian" autolimits="true" />
+  <option integrator="implicitfast" impratio="10" cone="elliptic" />
+  <default>
+    <default class="panda">
+      <material specular="0.5" shininess="0.25" />
+      <joint armature="0.1" damping="1" axis="0 0 1" range="-2.8973 2.8973" />
+      <general dyntype="none" biastype="affine" ctrlrange="-2.8973 2.8973" forcerange="-87 87" />
+      <default class="finger">
+        <joint axis="0 1 0" type="slide" range="0 0.04" />
+      </default>
+      <default class="panda/visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="panda/collision">
+        <geom type="mesh" group="3" />
+      </default>
+      <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4" />
+    </default>
+    <default class="gripper__main">
+      <default class="gripper__2f85">
+        <mesh scale="0.001 0.001 0.001" />
+        <general biastype="affine" />
+        <joint axis="1 0 0" />
+        <default class="gripper__driver">
+          <joint range="0 0.8" armature="0.005" damping="3.505" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+        </default>
+        <default class="gripper__follower">
+          <joint range="-0.872664 0.872664" armature="0.001" pos="0 -0.018 0.0065" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+        </default>
+        <default class="gripper__spring_link">
+          <joint range="-0.29670597283 0.8" armature="0.001" stiffness="0.05" springref="2.62" damping="0.00125" />
+        </default>
+        <default class="gripper__coupler">
+          <joint range="-1.57 0" armature="0.001" solimplimit="0.95 0.99 0.001" solreflimit="0.005 1" />
+        </default>
+        <default class="gripper__visual">
+          <geom type="mesh" contype="0" conaffinity="0" group="2" />
+        </default>
+        <default class="gripper__collision">
+          <geom type="mesh" group="3" />
+          <default class="gripper__pad_box1">
+            <geom condim="4" mass="0" type="box" pos="0 -0.0026 0.028125" size="0.011 0.004 0.009375" friction="0.7" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.55 0.55 0.55 1" />
+          </default>
+          <default class="gripper__pad_box2">
+            <geom condim="4" mass="0" type="box" pos="0 -0.0026 0.009375" size="0.011 0.004 0.009375" friction="0.6" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" rgba="0.45 0.45 0.45 1" />
+          </default>
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material class="panda" name="white" rgba="1 1 1 1" />
+    <material class="panda" name="off_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material class="panda" name="dark_grey" rgba="0.25 0.25 0.25 1" />
+    <material class="panda" name="green" rgba="0 1 0 1" />
+    <material class="panda" name="light_blue" rgba="0.039216 0.541176 0.780392 1" />
+    <mesh name="link0_c" file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0.stl" />
+    <mesh name="link1_c" file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link1.stl" />
+    <mesh name="link2_c" file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link2.stl" />
+    <mesh name="link3_c" file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link3.stl" />
+    <mesh name="link4_c" file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link4.stl" />
+    <mesh name="link5_c0" file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link5_collision_0.obj" />
+    <mesh name="link5_c1" file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link5_collision_1.obj" />
+    <mesh name="link5_c2" file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link5_collision_2.obj" />
+    <mesh name="link6_c" file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6.stl" />
+    <mesh name="link7_c" file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link7.stl" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_0.obj" name="link0_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_1.obj" name="link0_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_2.obj" name="link0_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_3.obj" name="link0_3" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_4.obj" name="link0_4" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_5.obj" name="link0_5" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_7.obj" name="link0_7" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_8.obj" name="link0_8" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_9.obj" name="link0_9" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_10.obj" name="link0_10" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link0_11.obj" name="link0_11" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link1.obj" name="link1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link2.obj" name="link2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link3_0.obj" name="link3_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link3_1.obj" name="link3_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link3_2.obj" name="link3_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link3_3.obj" name="link3_3" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link4_0.obj" name="link4_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link4_1.obj" name="link4_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link4_2.obj" name="link4_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link4_3.obj" name="link4_3" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link5_0.obj" name="link5_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link5_1.obj" name="link5_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link5_2.obj" name="link5_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_0.obj" name="link6_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_1.obj" name="link6_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_2.obj" name="link6_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_3.obj" name="link6_3" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_4.obj" name="link6_4" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_5.obj" name="link6_5" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_6.obj" name="link6_6" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_7.obj" name="link6_7" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_8.obj" name="link6_8" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_9.obj" name="link6_9" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_10.obj" name="link6_10" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_11.obj" name="link6_11" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_12.obj" name="link6_12" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_13.obj" name="link6_13" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_14.obj" name="link6_14" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_15.obj" name="link6_15" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link6_16.obj" name="link6_16" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link7_0.obj" name="link7_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link7_1.obj" name="link7_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link7_2.obj" name="link7_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link7_3.obj" name="link7_3" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link7_4.obj" name="link7_4" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link7_5.obj" name="link7_5" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link7_6.obj" name="link7_6" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/franka_emika_panda/assets/link7_7.obj" name="link7_7" />
+    <material name="gripper__metal" rgba="0.58 0.58 0.58 1" />
+    <material name="gripper__silicone" rgba="0.1882 0.1882 0.1882 1" />
+    <material name="gripper__gray" rgba="0.4627 0.4627 0.4627 1" />
+    <material name="gripper__black" rgba="0.149 0.149 0.149 1" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/base_mount.stl" name="gripper__base_mount" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/base.stl" name="gripper__base" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/driver.stl" name="gripper__driver" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/coupler.stl" name="gripper__coupler" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/follower.stl" name="gripper__follower" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/pad.stl" name="gripper__pad" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/silicone_pad.stl" name="gripper__silicone_pad" />
+    <mesh class="gripper__2f85" file="../../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/spring_link.stl" name="gripper__spring_link" />
+  </asset>
+  <worldbody>
+    <body name="link0" childclass="panda">
+      <inertial mass="0.629769" pos="-0.041018 -0.00014 0.049974" fullinertia="0.00315 0.00388 0.004285 8.2904e-7 0.00015 8.2299e-6" />
+      <geom mesh="link0_0" material="off_white" class="panda/visual" name="ars_material_geom_0" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_1" material="dark_grey" class="panda/visual" name="ars_material_geom_1" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_2" material="off_white" class="panda/visual" name="ars_material_geom_2" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_3" material="dark_grey" class="panda/visual" name="ars_material_geom_3" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_4" material="off_white" class="panda/visual" name="ars_material_geom_4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_5" material="dark_grey" class="panda/visual" name="ars_material_geom_5" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_7" material="white" class="panda/visual" name="ars_material_geom_6" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_8" material="white" class="panda/visual" name="ars_material_geom_7" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_9" material="dark_grey" class="panda/visual" name="ars_material_geom_8" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_10" material="off_white" class="panda/visual" name="ars_material_geom_9" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_11" material="white" class="panda/visual" name="ars_material_geom_10" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="link0_c" class="panda/collision" name="ars_material_geom_11" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <body name="link1" pos="0 0 0.333">
+        <inertial mass="4.970684" pos="0.003875 0.002081 -0.04762" fullinertia="0.70337 0.70661 0.0091170 -0.00013900 0.0067720 0.019169" />
+        <joint name="joint1" damping="40" />
+        <geom material="white" mesh="link1" class="panda/visual" name="ars_material_geom_12" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom mesh="link1_c" class="panda/collision" name="ars_material_geom_13" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="link2" quat="1 -1 0 0">
+          <inertial mass="0.646926" pos="-0.003141 -0.02872 0.003495" fullinertia="0.0079620 2.8110e-2 2.5995e-2 -3.925e-3 1.0254e-2 7.04e-4" />
+          <joint name="joint2" range="-1.7628 1.7628" damping="40" />
+          <geom material="white" mesh="link2" class="panda/visual" name="ars_material_geom_14" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom mesh="link2_c" class="panda/collision" name="ars_material_geom_15" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="link3" pos="0 -0.316 0" quat="1 1 0 0">
+            <joint name="joint3" damping="40" />
+            <inertial mass="3.228604" pos="2.7518e-2 3.9252e-2 -6.6502e-2" fullinertia="3.7242e-2 3.6155e-2 1.083e-2 -4.761e-3 -1.1396e-2 -1.2805e-2" />
+            <geom mesh="link3_0" material="white" class="panda/visual" name="ars_material_geom_16" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom mesh="link3_1" material="white" class="panda/visual" name="ars_material_geom_17" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom mesh="link3_2" material="white" class="panda/visual" name="ars_material_geom_18" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom mesh="link3_3" material="dark_grey" class="panda/visual" name="ars_material_geom_19" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom mesh="link3_c" class="panda/collision" name="ars_material_geom_20" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="link4" pos="0.0825 0 0" quat="1 1 0 0">
+              <inertial mass="3.587895" pos="-5.317e-2 1.04419e-1 2.7454e-2" fullinertia="2.5853e-2 1.9552e-2 2.8323e-2 7.796e-3 -1.332e-3 8.641e-3" />
+              <joint name="joint4" range="-3.0718 -0.0698" damping="40" />
+              <geom mesh="link4_0" material="white" class="panda/visual" name="ars_material_geom_21" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom mesh="link4_1" material="white" class="panda/visual" name="ars_material_geom_22" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom mesh="link4_2" material="dark_grey" class="panda/visual" name="ars_material_geom_23" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom mesh="link4_3" material="white" class="panda/visual" name="ars_material_geom_24" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom mesh="link4_c" class="panda/collision" name="ars_material_geom_25" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <body name="link5" pos="-0.0825 0.384 0" quat="1 -1 0 0">
+                <inertial mass="1.225946" pos="-1.1953e-2 4.1065e-2 -3.8437e-2" fullinertia="3.5549e-2 2.9474e-2 8.627e-3 -2.117e-3 -4.037e-3 2.29e-4" />
+                <joint name="joint5" damping="4.597701149425288" />
+                <geom mesh="link5_0" material="dark_grey" class="panda/visual" name="ars_material_geom_26" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom mesh="link5_1" material="white" class="panda/visual" name="ars_material_geom_27" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom mesh="link5_2" material="white" class="panda/visual" name="ars_material_geom_28" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom mesh="link5_c0" class="panda/collision" name="ars_material_geom_29" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom mesh="link5_c1" class="panda/collision" name="ars_material_geom_30" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom mesh="link5_c2" class="panda/collision" name="ars_material_geom_31" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <body name="link6" quat="1 1 0 0">
+                  <inertial mass="1.666555" pos="6.0149e-2 -1.4117e-2 -1.0517e-2" fullinertia="1.964e-3 4.354e-3 5.433e-3 1.09e-4 -1.158e-3 3.41e-4" />
+                  <joint name="joint6" range="-0.0175 3.7525" damping="4.597701149425288" />
+                  <geom mesh="link6_0" material="off_white" class="panda/visual" name="ars_material_geom_32" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_1" material="white" class="panda/visual" name="ars_material_geom_33" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_2" material="dark_grey" class="panda/visual" name="ars_material_geom_34" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_3" material="white" class="panda/visual" name="ars_material_geom_35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_4" material="white" class="panda/visual" name="ars_material_geom_36" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_5" material="white" class="panda/visual" name="ars_material_geom_37" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_6" material="white" class="panda/visual" name="ars_material_geom_38" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_7" material="light_blue" class="panda/visual" name="ars_material_geom_39" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_8" material="light_blue" class="panda/visual" name="ars_material_geom_40" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_9" material="dark_grey" class="panda/visual" name="ars_material_geom_41" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_10" material="dark_grey" class="panda/visual" name="ars_material_geom_42" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_11" material="white" class="panda/visual" name="ars_material_geom_43" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_12" material="green" class="panda/visual" name="ars_material_geom_44" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_13" material="white" class="panda/visual" name="ars_material_geom_45" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_14" material="dark_grey" class="panda/visual" name="ars_material_geom_46" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_15" material="dark_grey" class="panda/visual" name="ars_material_geom_47" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_16" material="white" class="panda/visual" name="ars_material_geom_48" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom mesh="link6_c" class="panda/collision" name="ars_material_geom_49" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <body name="link7" pos="0.088 0 0" quat="1 1 0 0">
+                    <inertial mass="7.35522e-01" pos="1.0517e-2 -4.252e-3 6.1597e-2" fullinertia="1.2516e-2 1.0027e-2 4.815e-3 -4.28e-4 -1.196e-3 -7.41e-4" />
+                    <joint name="joint7" damping="4.597701149425288" />
+                    <geom mesh="link7_0" material="white" class="panda/visual" name="ars_material_geom_50" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <geom mesh="link7_1" material="dark_grey" class="panda/visual" name="ars_material_geom_51" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <geom mesh="link7_2" material="dark_grey" class="panda/visual" name="ars_material_geom_52" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <geom mesh="link7_3" material="dark_grey" class="panda/visual" name="ars_material_geom_53" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <geom mesh="link7_4" material="dark_grey" class="panda/visual" name="ars_material_geom_54" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <geom mesh="link7_5" material="dark_grey" class="panda/visual" name="ars_material_geom_55" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <geom mesh="link7_6" material="dark_grey" class="panda/visual" name="ars_material_geom_56" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <geom mesh="link7_7" material="white" class="panda/visual" name="ars_material_geom_57" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <geom mesh="link7_c" class="panda/collision" name="ars_material_geom_58" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                    <body name="attachment" pos="0 0 0.107" quat="0.3826834 0 0 0.9238795">
+                      <site name="attachment_site" />
+                      <body name="assembly_flange" pos="0 0 0" quat="1 0 0 0">
+                        <body name="assembly_adapter" pos="0 0 0.01" quat="0.92387953251128674 0 0 -0.38268343236508978" childclass="main">
+                          <geom name="adapter" type="cylinder" size="0.0315 0.0050000000000000001" pos="0 0 -0.0050000000000000001" density="2700" rgba="0.75 0.76000000000000001 0.78000000000000003 1" />
+                          <body name="gripper__base_mount" pos="0 0 0.007" childclass="gripper__2f85">
+                            <geom class="gripper__visual" mesh="gripper__base_mount" material="gripper__black" name="gripper__ars_material_geom_0" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                            <geom class="gripper__collision" mesh="gripper__base_mount" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_1" />
+                            <body name="gripper__base" pos="0 0 0.0038" quat="1 0 0 -1">
+                              <inertial mass="0.777441" pos="0 -2.70394e-05 0.0354675" quat="1 -0.00152849 0 0" diaginertia="0.000260285 0.000225381 0.000152708" />
+                              <geom class="gripper__visual" mesh="gripper__base" material="gripper__black" name="gripper__ars_material_geom_2" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                              <geom class="gripper__collision" mesh="gripper__base" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_3" />
+                              <site name="gripper__pinch" pos="0 0 0.145" type="sphere" group="5" rgba="0.9 0.9 0.9 1" size="0.005" />
+                              <body name="gripper__right_driver" pos="0 0.0306011 0.054904">
+                                <inertial mass="0.00899563" pos="2.96931e-12 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                                <joint name="gripper__right_driver_joint" class="gripper__driver" />
+                                <geom class="gripper__visual" mesh="gripper__driver" material="gripper__gray" name="gripper__ars_material_geom_4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <geom class="gripper__collision" mesh="gripper__driver" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_5" />
+                                <body name="gripper__right_coupler" pos="0 0.0315 -0.0041">
+                                  <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                                  <joint name="gripper__right_coupler_joint" class="gripper__coupler" />
+                                  <geom class="gripper__visual" mesh="gripper__coupler" material="gripper__black" name="gripper__ars_material_geom_6" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                  <geom class="gripper__collision" mesh="gripper__coupler" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_7" />
+                                </body>
+                              </body>
+                              <body name="gripper__right_spring_link" pos="0 0.0132 0.0609">
+                                <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                                <joint name="gripper__right_spring_link_joint" class="gripper__spring_link" />
+                                <geom class="gripper__visual" mesh="gripper__spring_link" material="gripper__black" name="gripper__ars_material_geom_8" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <geom class="gripper__collision" mesh="gripper__spring_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_9" />
+                                <body name="gripper__right_follower" pos="0 0.055 0.0375">
+                                  <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                                  <joint name="gripper__right_follower_joint" class="gripper__follower" />
+                                  <geom class="gripper__visual" mesh="gripper__follower" material="gripper__black" name="gripper__ars_material_geom_10" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                  <geom class="gripper__collision" mesh="gripper__follower" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_11" />
+                                  <body name="gripper__right_pad" pos="0 -0.0189 0.01352">
+                                    <geom class="gripper__pad_box1" name="gripper__right_pad1" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001 0.5 2" />
+                                    <geom class="gripper__pad_box2" name="gripper__right_pad2" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001 0.5 2" />
+                                    <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="0.707107 0 0 0.707107" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                                    <geom class="gripper__visual" mesh="gripper__pad" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_14" />
+                                    <body name="gripper__right_silicone_pad">
+                                      <geom class="gripper__visual" mesh="gripper__silicone_pad" material="gripper__black" name="gripper__ars_material_geom_15" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                    </body>
+                                    <site name="gripper__ars_gripper_right_tip" pos="0.0005 -0.0066 0.020493" quat="0.508063 0.493547 -0.491855 0.506322" size="0.001" />
+                                  </body>
+                                </body>
+                              </body>
+                              <body name="gripper__left_driver" pos="0 -0.0306011 0.054904" quat="0 0 0 1">
+                                <inertial mass="0.00899563" pos="0 0.0177547 0.00107314" quat="0.681301 0.732003 0 0" diaginertia="1.72352e-06 1.60906e-06 3.22006e-07" />
+                                <joint name="gripper__left_driver_joint" class="gripper__driver" />
+                                <geom class="gripper__visual" mesh="gripper__driver" material="gripper__gray" name="gripper__ars_material_geom_16" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <geom class="gripper__collision" mesh="gripper__driver" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_17" />
+                                <body name="gripper__left_coupler" pos="0 0.0315 -0.0041">
+                                  <inertial mass="0.0140974" pos="0 0.00301209 0.0232175" quat="0.705636 -0.0455904 0.0455904 0.705636" diaginertia="4.16206e-06 3.52216e-06 8.88131e-07" />
+                                  <joint name="gripper__left_coupler_joint" class="gripper__coupler" />
+                                  <geom class="gripper__visual" mesh="gripper__coupler" material="gripper__black" name="gripper__ars_material_geom_18" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                  <geom class="gripper__collision" mesh="gripper__coupler" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_19" />
+                                </body>
+                              </body>
+                              <body name="gripper__left_spring_link" pos="0 -0.0132 0.0609" quat="0 0 0 1">
+                                <inertial mass="0.0221642" pos="-8.65005e-09 0.0181624 0.0212658" quat="0.663403 -0.244737 0.244737 0.663403" diaginertia="8.96853e-06 6.71733e-06 2.63931e-06" />
+                                <joint name="gripper__left_spring_link_joint" class="gripper__spring_link" />
+                                <geom class="gripper__visual" mesh="gripper__spring_link" material="gripper__black" name="gripper__ars_material_geom_20" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                <geom class="gripper__collision" mesh="gripper__spring_link" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_21" />
+                                <body name="gripper__left_follower" pos="0 0.055 0.0375">
+                                  <inertial mass="0.0125222" pos="0 -0.011046 0.0124786" quat="1 0.1664 0 0" diaginertia="2.67415e-06 2.4559e-06 6.02031e-07" />
+                                  <joint name="gripper__left_follower_joint" class="gripper__follower" />
+                                  <geom class="gripper__visual" mesh="gripper__follower" material="gripper__black" name="gripper__ars_material_geom_22" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                  <geom class="gripper__collision" mesh="gripper__follower" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_23" />
+                                  <body name="gripper__left_pad" pos="0 -0.0189 0.01352">
+                                    <geom class="gripper__pad_box1" name="gripper__left_pad1" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001 0.5 2" />
+                                    <geom class="gripper__pad_box2" name="gripper__left_pad2" solref="0.0040000000000000001 1" solimp="0.94999999999999996 0.98999999999999999 0.001 0.5 2" />
+                                    <inertial mass="0.0035" pos="0 -0.0025 0.0185" quat="1 0 0 1" diaginertia="4.73958e-07 3.64583e-07 1.23958e-07" />
+                                    <geom class="gripper__visual" mesh="gripper__pad" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" name="gripper__ars_material_geom_26" />
+                                    <body name="gripper__left_silicone_pad">
+                                      <geom class="gripper__visual" mesh="gripper__silicone_pad" material="gripper__black" name="gripper__ars_material_geom_27" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                                    </body>
+                                    <site name="gripper__ars_gripper_left_tip" pos="-0.0005 -0.0066 0.020493" quat="0.506322 0.491855 -0.493547 0.508063" size="0.001" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <site name="assembly_tcp" pos="0 0 0.13447000000000001" size="0.003" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <general class="panda" name="actuator1" joint="joint1" gainprm="4500" biasprm="0 -4500 -450" />
+    <general class="panda" name="actuator2" joint="joint2" gainprm="4500" biasprm="0 -4500 -450" ctrlrange="-1.7628 1.7628" />
+    <general class="panda" name="actuator3" joint="joint3" gainprm="3500" biasprm="0 -3500 -350" />
+    <general class="panda" name="actuator4" joint="joint4" gainprm="3500" biasprm="0 -3500 -350" ctrlrange="-3.0718 -0.0698" />
+    <general class="panda" name="actuator5" joint="joint5" gainprm="2000" biasprm="0 -2000 -200" forcerange="-12 12" />
+    <general class="panda" name="actuator6" joint="joint6" gainprm="2000" biasprm="0 -2000 -200" forcerange="-12 12" ctrlrange="-0.0175 3.7525" />
+    <general class="panda" name="actuator7" joint="joint7" gainprm="2000" biasprm="0 -2000 -200" forcerange="-12 12" />
+    <general name="gripper__fingers_actuator" class="gripper__2f85" tendon="gripper__split" ctrlrange="0 255" ctrllimited="true" forcelimited="true" actlimited="false" forcerange="-9.1758128477643375 9.1758128477643375" dyntype="filterexact" dynprm="0.14999999999999999 0 0 0 0 0 0 0 0 0" gainprm="0.47519926606966406 0 0 0 0 0 0 0 0 0" biasprm="0 -140 -7 0 0 0 0 0 0 0" gaintype="fixed" biastype="affine" gear="1 0 0 0 0 0" actrange="0 0" lengthrange="0 0" />
+  </actuator>
+  <contact>
+    <exclude body1="link0" body2="link1" />
+    <exclude body1="gripper__base" body2="gripper__left_driver" />
+    <exclude body1="gripper__base" body2="gripper__right_driver" />
+    <exclude body1="gripper__base" body2="gripper__left_spring_link" />
+    <exclude body1="gripper__base" body2="gripper__right_spring_link" />
+    <exclude body1="gripper__right_coupler" body2="gripper__right_follower" />
+    <exclude body1="gripper__left_coupler" body2="gripper__left_follower" />
+  </contact>
+  <equality>
+    <connect anchor="0 0 0" body1="gripper__right_follower" body2="gripper__right_coupler" solimp=".99 .999 .0001" solref="0.005 1" />
+    <connect anchor="0 0 0" body1="gripper__left_follower" body2="gripper__left_coupler" solimp=".99 .999 .0001" solref="0.005 1" />
+    <joint joint1="gripper__right_driver_joint" joint2="gripper__left_driver_joint" polycoef="0 1 0 0 0" solimp=".99 .999 .0001" solref="0.005 1" />
+  </equality>
+  <tendon>
+    <fixed name="gripper__split">
+      <joint joint="gripper__right_driver_joint" coef="0.5" />
+      <joint joint="gripper__left_driver_joint" coef="0.5" />
+    </fixed>
+  </tendon>
+  <keyframe>
+    <key name="assembly_home" qpos="0 0 0 -1.5707899999999999 0 1.5707899999999999 -0.7853 0 0 0 0 0 0 0 0" qvel="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 -1.5707899999999999 0 1.5707899999999999 -0.7853 0" />
+  </keyframe>
+</mujoco>

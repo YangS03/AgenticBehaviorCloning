@@ -1,0 +1,85 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Rainbow Robotics RB-Y1 A, base only",
+    "hardware": "version 1.2, differential",
+    "firmware": "rby1-sdk"
+  },
+  "sources": {
+    "hardware": {
+      "url": "https://rainbowrobotics.github.io/rby1-dev/hardware/mechanical_part.html",
+      "note": "wheel 150 rpm, 200 W per wheel"
+    },
+    "urdf": {
+      "url": "https://github.com/RainbowRobotics/rby1-sdk/blob/main/models/rby1a/urdf/model_v1.0.urdf",
+      "note": "the SDK reads its joint limits from this file"
+    },
+    "model_page": {
+      "url": "https://rainbowrobotics.github.io/rby1-dev/sdk/models/generated/model_a.html",
+      "note": "default limits of the commands"
+    }
+  },
+  "default_mode": "velocity command",
+  "recommended_mode": {
+    "name": "velocity command",
+    "reason": "The real base takes speed commands, and the default model already does."
+  },
+  "simulated_as": "The wanted speed runs through the speed and acceleration limits of the base and becomes wheel speeds; velocity actuators drive the wheels up to their torque limit.",
+  "modes": {
+    "velocity command": {
+      "kind": "base_velocity",
+      "law": "the base takes forward and turning speed and controls its wheel speeds itself"
+    }
+  },
+  "base": {
+    "forward_speed": {
+      "value": 1.5,
+      "unit": "m/s",
+      "source": "hardware",
+      "level": "datasheet",
+      "note": "the product sheet rates the base at 1.0 m/s"
+    },
+    "turn_speed": {
+      "value": 5.6604,
+      "unit": "rad/s",
+      "source": "hardware: both wheels at full speed in opposite directions, 0.53 m apart",
+      "level": "derived"
+    },
+    "forward_acceleration": {
+      "value": 0.31416,
+      "unit": "m/s^2",
+      "source": "urdf: wheel acceleration limit 3.1416 rad/s^2 times the wheel radius",
+      "level": "derived",
+      "note": "the command interface alone would allow 5 m/s^2"
+    },
+    "turn_acceleration": {
+      "value": 1.0,
+      "unit": "rad/s^2",
+      "source": "model_page",
+      "level": "datasheet",
+      "note": "default limit of the base command"
+    },
+    "wheel_radius": {
+      "value": 0.1,
+      "unit": "m",
+      "source": "urdf",
+      "level": "firmware"
+    },
+    "wheel_distance": {
+      "value": 0.53,
+      "unit": "m",
+      "source": "urdf",
+      "level": "firmware"
+    }
+  },
+  "not_published": [
+    {
+      "what": "gains of the wheel speed loop, delay",
+      "instead": "the chosen stiffness of the wheel actuators, no delay"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

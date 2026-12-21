@@ -1,0 +1,193 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/pal-pmb2",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 40.0,
+      "source": "https://docs.pal-robotics.com/tiago-base/handbook.html",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 100,
+      "source": "https://docs.pal-robotics.com/tiago-base/handbook.html",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.3,
+      "source": "https://docs.pal-robotics.com/tiago-base/handbook.html",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.54,
+        0.54
+      ],
+      "source": "https://docs.pal-robotics.com/tiago-base/handbook.html",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "differential",
+      "source": "https://docs.pal-robotics.com/tiago-base/handbook.html",
+      "level": "datasheet"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0,
+          0.2022
+        ],
+        [
+          0,
+          -0.2022
+        ]
+      ],
+      "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413/pmb2_controller_configuration/config/mobile_base_controller.yaml",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.0985,
+      "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413/pmb2_controller_configuration/config/mobile_base_controller.yaml",
+      "level": "model"
+    },
+    "track_gauge_m": {
+      "value": 0.4044,
+      "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413/pmb2_controller_configuration/config/mobile_base_controller.yaml",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.7575098788219277,
+        0.6581553255148372,
+        0.8906226178380862
+      ],
+      "source": "Compiled tensor at corrected chassis COM using PAL link components and parallel-axis theorem.",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.15350000000000003,
+          0.102
+        ],
+        [
+          -0.1895,
+          0.102
+        ],
+        [
+          -0.1895,
+          -0.102
+        ],
+        [
+          0.15350000000000003,
+          -0.102
+        ]
+      ],
+      "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413 Four caster wheel centres in forward orientation, conservative hull.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.0,
+      "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413/pmb2_controller_configuration/config/mobile_base_controller.yaml linear.x.max_velocity.",
+      "level": "inferred"
+    },
+    "rated_speed_m_s": {
+      "value": 1.5,
+      "source": "https://pal-robotics.com/wp-content/uploads/2024/05/Datasheet_TIAGo-Base-2024-updated.pdf",
+      "level": "datasheet"
+    },
+    "max_reverse_speed_m_s": {
+      "value": 0.2,
+      "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413/pmb2_controller_configuration/config/mobile_base_controller.yaml linear.x.min_velocity.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.05,
+      "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413/pmb2_controller_configuration/config/mobile_base_controller.yaml angular.z.max_velocity.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 0.5,
+      "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413/pmb2_controller_configuration/config/mobile_base_controller.yaml linear.x.max_acceleration.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 1.05,
+      "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413/pmb2_controller_configuration/config/mobile_base_controller.yaml angular.z.max_acceleration.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 6.0,
+      "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413/pmb2_description/urdf/base/base.urdf.xacro wheel_torque.",
+      "level": "model"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Table 6.1 rubber on dry concrete, sliding coefficient used conservatively.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.0,
+          0.0,
+          0.2960155919790268
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413 Centre of upper base.stl face in footprint frame.",
+        "level": "inferred"
+      },
+      "standard": {
+        "value": null,
+        "source": "Unverified module bolt pattern.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://docs.pal-robotics.com/tiago-base/handbook.html",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0.0,
+          0.0,
+          0.2960155919790268
+        ],
+        "source": "https://github.com/pal-robotics/pmb2_robot/tree/e658413 Centre of upper base.stl face in footprint frame.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

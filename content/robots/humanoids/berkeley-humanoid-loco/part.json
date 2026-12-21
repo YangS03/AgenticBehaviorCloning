@@ -1,0 +1,64 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/humanoids/berkeley-humanoid-loco",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [],
+  "controllers": {
+    "locomotion": "locomotion/locomotion.json"
+  },
+  "properties": {
+    "max_speed_m_s": {
+      "value": 0.5,
+      "level": "inferred",
+      "source": "Trained on vx in [-1, 1] m/s, vy in [-0.8, 0.8] m/s (https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/berkeley_humanoid/joystick.py); capped for the base planner, measured in ARS (README)."
+    },
+    "max_yaw_rad_s": {
+      "value": 1.0,
+      "level": "inferred",
+      "source": "Trained on wz in [-1, 1] rad/s (https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/berkeley_humanoid/joystick.py); measured in ARS (README)."
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "level": "designed",
+      "source": "Chosen for the base planner: 0 to the speed cap in 0.5 s."
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 2.0,
+      "level": "designed",
+      "source": "Chosen for the base planner: 0 to the yaw cap in 0.5 s."
+    },
+    "verified_timestep_s": {
+      "value": 0.002,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ]
+  },
+  "tags": {
+    "ars:vendor": "hybrid-robotics",
+    "ars:morphology": "humanoid-12dof",
+    "ars:base.type": "legged",
+    "ars:class": {
+      "value": "support.humanoid",
+      "source": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/berkeley_humanoid/xmls/berkeley_humanoid_mjx_feetonly.xml",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "locomotion policy",
+    "primitive collision"
+  ]
+}

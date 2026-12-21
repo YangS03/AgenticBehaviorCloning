@@ -1,0 +1,227 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Tianji Marvin M6S",
+    "hardware": "M6-S CCS-696, 7 joints with torque sensors",
+    "firmware": "controller 100343014"
+  },
+  "sources": {
+    "teleop": {
+      "url": "https://github.com/DJN2001/marvin-teleop/blob/HEAD/config/marvin_speed.yaml",
+      "note": "third-party project that drives and measured a real M6S, controller 100343014: gains of the vendor example, limits, rates and delay"
+    },
+    "sdk": {
+      "url": "https://github.com/slabpanic/pymarvin/blob/HEAD/pymarvin/fx_robot.py",
+      "note": "third-party binding of the vendor SDK: control modes"
+    },
+    "product_page": {
+      "url": "https://en.tianjizn.com/products/marvin-series/",
+      "note": "M6S CCS-696: every joint 180 deg/s"
+    },
+    "urdf": {
+      "url": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Dual-arm_URDF/M6_CCS.tar.gz",
+      "note": "effort of the URDF of the maker"
+    }
+  },
+  "groups": {
+    "arm": ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6", "joint7"],
+    "shoulder": ["joint1", "joint2"],
+    "elbow": ["joint3", "joint4"],
+    "wrist": ["joint5", "joint6", "joint7"]
+  },
+  "default_mode": "joint impedance",
+  "recommended_mode": {
+    "name": "joint impedance",
+    "reason": "the joint impedance of the robot with published stiffness; the damping of the arm is our choice"
+  },
+  "simulated_as": "MuJoCo position actuators with the stiffness of the example of the maker and a speed gain that gives the measured delay, cut to the torque limits; every link is weightless.",
+  "simulation": {
+    "kd": {
+      "value": {
+        "joint1": 34.32,
+        "joint2": 34.32,
+        "joint3": 34.32,
+        "joint4": 27.48,
+        "joint5": 20.64,
+        "joint6": 20.64,
+        "joint7": 13.8
+      },
+      "unit": "N*m*s/rad",
+      "source": "kp times the measured delay of 0.12 s; the damping ratio alone does not give a speed gain",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": {
+        "joint1": 0.14832,
+        "joint2": 0.14832,
+        "joint3": 0.067,
+        "joint4": 0.067,
+        "joint5": 0.088,
+        "joint6": 0.088,
+        "joint7": 0.088
+      },
+      "unit": "kg*m^2",
+      "source": "model of the maker (MJCF)",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "joint impedance": {
+      "kind": "joint_impedance",
+      "law": "torque = K (q_target - q) + damping (dq_target - dq) + gravity torque, computed in the controller",
+      "kp": {
+        "value": {
+          "joint1": 286,
+          "joint2": 286,
+          "joint3": 286,
+          "joint4": 229,
+          "joint5": 172,
+          "joint6": 172,
+          "joint7": 115
+        },
+        "unit": "N*m/rad",
+        "source": "teleop: 5, 5, 5, 4, 3, 3, 2 N*m/deg, the example of the maker",
+        "level": "firmware"
+      },
+      "kp_range": {
+        "value": [0, 573],
+        "unit": "N*m/rad",
+        "source": "teleop: at most 10 N*m/deg",
+        "level": "firmware"
+      },
+      "damping_ratio": {
+        "value": {
+          "joint1": 0.3,
+          "joint2": 0.3,
+          "joint3": 0.3,
+          "joint4": 0.2,
+          "joint5": 0.2,
+          "joint6": 0.2,
+          "joint7": 0.2
+        },
+        "unit": "1",
+        "source": "teleop",
+        "level": "firmware"
+      },
+      "tracking_delay_s": {
+        "value": 0.12,
+        "unit": "s",
+        "source": "teleop",
+        "level": "measured",
+        "range": [0.1, 0.14]
+      },
+      "steady_state_error": {
+        "value": 0.0056,
+        "unit": "rad",
+        "source": "teleop: 0.32 degrees",
+        "level": "measured",
+        "note": "largest at rest; 1.9 degrees behind while moving at 14 deg/s"
+      },
+      "note": "The teleoperation project itself drives the arm with twice these gains."
+    },
+    "position": {
+      "kind": "position_servo",
+      "law": "the controller follows the joint targets with its own position loop"
+    },
+    "cartesian impedance": {
+      "kind": "cartesian_impedance",
+      "law": "tool force = stiffness times pose error plus damping"
+    },
+    "force": {
+      "kind": "torque",
+      "law": "the controller keeps a set force"
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 200,
+      "unit": "Hz",
+      "source": "teleop",
+      "level": "measured"
+    },
+    "feedback_hz": {
+      "value": 1000,
+      "unit": "Hz",
+      "source": "teleop",
+      "level": "measured"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "joint1": 3.1416,
+        "joint2": 3.1416,
+        "joint3": 3.1416,
+        "joint4": 3.1416,
+        "joint5": 3.1416,
+        "joint6": 3.1416,
+        "joint7": 3.1416
+      },
+      "unit": "rad/s",
+      "source": "product_page",
+      "level": "datasheet"
+    },
+    "torque": {
+      "value": {
+        "joint1": 108,
+        "joint2": 108,
+        "joint3": 66,
+        "joint4": 66,
+        "joint5": 18,
+        "joint6": 18,
+        "joint7": 18
+      },
+      "unit": "N*m",
+      "source": "urdf",
+      "level": "firmware",
+      "note": "the 66 of joints 3 and 4 may be a peak: the controller of a real arm reports 35"
+    },
+    "torque_continuous": {
+      "value": {
+        "joint1": 108,
+        "joint2": 108,
+        "joint3": 35,
+        "joint4": 35,
+        "joint5": 18,
+        "joint6": 18,
+        "joint7": 18
+      },
+      "unit": "N*m",
+      "source": "teleop: read from the controller",
+      "level": "measured"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "device: the controller holds the weight of the arm",
+      "unit": "",
+      "source": "teleop",
+      "level": "measured"
+    },
+    "payload": {
+      "value": "mass and centre of the tool can be set",
+      "unit": "",
+      "source": "teleop",
+      "level": "measured"
+    }
+  },
+  "not_modelled": ["the protective stop: the real arm stops when it is blocked or hit, the simulated arm keeps pushing up to its torque limit"],
+  "not_published": [
+    {
+      "what": "gains, rates and delay on a page of the maker",
+      "instead": "the numbers of a third-party project that drives a real arm"
+    },
+    {
+      "what": "peak torque of joints 3 and 4",
+      "instead": "66 N*m, the effort of the URDF"
+    },
+    {
+      "what": "rotor inertia",
+      "instead": "the values in the model of the maker"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

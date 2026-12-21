@@ -1,0 +1,153 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/pollen-robotics/reachy2_mujoco",
+  "upstream_commit": "f6d8284e812d3b96b557e2e844d55bd09d6e3ee6",
+  "license": "Apache-2.0",
+  "base_offset": {
+    "position": "0 0.2 0",
+    "quaternion_wxyz": "0.790334 -0.606445 0.0530571 -0.0691453",
+    "frame": "torso"
+  },
+  "conversion": "Single shoulder subtree; head, neck, antennas, torso, tripod and mobile base omitted. Arm ranges, gains and effort limits retained. Gripper proximal equality and passive ranges corrected from official original URDF. Official finger collider meshes and a derived force budget replace the MJCF box approximation; see physical_gripper. Retained bodies use ideal gravity compensation. TCP is vendor arm_tip_bottom; home is the stated bent-arm pose.",
+  "files": {
+    "pollen-reachy2-left/meshes/reachy2/2D_sphere_visual.obj": "8769134e400535dc15c74dedb533940b7d5b62c28d33ccb04971ebbe182193a8",
+    "pollen-reachy2-left/meshes/reachy2/forearm_collider.obj": "4cf6f4e7a3a063e9ce377319496184ec68d6265fc4236fef23ab79722d11901d",
+    "pollen-reachy2-left/meshes/reachy2/forearm_visual.obj": "9258ba192afc25cad7e31607f093f066d530a0ba2e3340cc79ae2aac3a165c19",
+    "pollen-reachy2-left/meshes/reachy2/pincette_base_collider.obj": "ebed2d583daa54de3532d049ef400c1342bd7de7fb324132e0cae9e02e21ad3f",
+    "pollen-reachy2-left/meshes/reachy2/pincette_base_visual.obj": "592669abbb4a42b7995040b6b5abe857cccae8984c23902e952140234d730c45",
+    "pollen-reachy2-left/meshes/reachy2/pincette_distal.obj": "d7d018827900f48010a81b0bf3a31d6f81356fd41c0254cf9aaa80aa368aff45",
+    "pollen-reachy2-left/meshes/reachy2/pincette_distal_collider.obj": "0f78068c7650ede12fdcef4bcb8b566a0cb6af4943ca008322dc0a478bb5bfd5",
+    "pollen-reachy2-left/meshes/reachy2/pincette_proximal_collider.obj": "7c89916253847345a5858efeac85b79d0fd531829fe9f9c13e45a976ad9e9a66",
+    "pollen-reachy2-left/meshes/reachy2/pincette_proximal_visual.obj": "445f6640c81ddee229eb04fd2bf4cdd6de2e74e9dc59164f56498fbb384de562",
+    "pollen-reachy2-left/meshes/reachy2/upper_arm_collider.obj": "fd1797de63c334f912d20e9b47120c57b204da8769d09ddb074410ea4d7800bb",
+    "pollen-reachy2-left/meshes/reachy2/upper_arm_visual.obj": "c30eb9575f219d34039ae12c3f952590635f309ab3398d7d4c2a190b6564f8ba",
+    "pollen-reachy2-left/model.xml": "186a3dcaed10b3f35218bcb301a7667fff1182d5c373d96774a4bf72d659f0f6"
+  },
+  "physical_gripper": {
+    "collision_source": "original_urdf/reachy2.urdf uses pincette_proximal_collider and pincette_distal_collider; identical named official OBJ assets replace MJCF box approximations",
+    "passive_dynamics_source": "Original URDF finger joints: damping 0.01, friction 0.1; no reflected armature is declared. Remove MJCF 1 kg m2 numerical armature from gripper only.",
+    "force_source": "https://docs.pollen-robotics.com/hardware-guide/specifications/grippers/",
+    "force_budget": "Conservative total normal-force ceiling 50 N: 25 N/finger * min(J_gap), J_gap=2*0.049997*0.4689*cos(proximal), minimum at proximal=.554. Do not add Coulomb losses: static friction need not consume its full bound.",
+    "virtual_torque_cap_Nm": 0.9968531873590393,
+    "torque_meaning": "Derived simulation transmission limit, not a hardware motor torque rating.",
+    "damping_reason": "Virtual motor damping 0.25 N m s/rad bounds the unloaded steady speed below the original URDF 10 rad/s limit; simulated speed limiting, not an identified hardware gain. Position kp=200, kv=0 retained.",
+    "contact_reason": "Official mesh friction coefficient 1 retained. condim=6 represents finite-area finger pads (upstream gripper collider also uses 6); inferred torsional/rolling length scales 5 mm/0.1 mm, below the measured 30 by 40 mm pad extent. These are contact-patch approximations, not measured rubber coefficients. Contact solref 4 ms at 1 ms timestep represents rigid pad compliance; the former 10 ms allowed >3 mm penetration in the centered grasp. No geometry, force ceiling or acceptance threshold changed.",
+    "qualification": "Must pass measured stroke, contact-only grasp, rest and CPU/CUDA acceptance; dataset command calibration and physical bandwidth are not identified.",
+    "simulation_step_s": 0.001,
+    "step_reason": "Owner probe retained force caps but light passive linkage failed at 5 ms and 2.5 ms; 1 ms converged. Acceptance uses 100 Hz control and 10 substeps without changing tolerances.",
+    "virtual_rotor_inference": {
+      "armature_kg_m2": 7.416857907596613e-05,
+      "method": "Numerical reflected-load regularizer: two finger masses (proximal+distal) times 49.997 mm lever squared times mimic ratio 0.4689 squared. Applied only to the virtual motor, whose source 1 g frame inertia is not a physical rotor. This is inferred, not an identified motor inertia."
+    },
+    "rigid_coupling": "Ideal rigid linkage equality: impedance .999, time constant .004 s at 1 ms step. Original .95-.99 constraints allowed gross linkage deformation under load after removing the 1 kg m2 gripper armature. This changes numerical constraint compliance, not geometric mapping or grasp thresholds."
+  },
+  "fixed_shoulder_mass": {
+    "source": "https://docs.pollen-robotics.com/images/hardware-guide/specifications/general/arm_dimension_hu_d5c61a31277e8412.png",
+    "mass_kg": 1.8,
+    "replaces_kg": 0.001,
+    "whole_arm_datasheet_kg": 5.7,
+    "moving_arm_datasheet_kg": 3.9,
+    "method": "Drawing total minus in-motion mass = 1.8 kg fixed shoulder actuator assembly; replaces source fixed shoulder-base 1 g placeholder. Source moving links remain unchanged.",
+    "com_inertia_status": "inferred",
+    "com_inertia_method": "Uniform 110 mm diameter sphere centered on shoulder origin, using drawing shoulder diameter. Fixed assembly CAD/COM unavailable; this fixed-base inertia does not alter joint dynamics."
+  },
+  "grip_force": {
+    "rule": "forcerange = the force limit below; ctrlrange = joint range +- forcerange/kp, so a target past a joint stop saturates at forcerange (the real hand or gripper applies its force or current limit at any posture); kp unchanged; targets inside the joint range keep ctrl = joint position",
+    "root_cause": "gripper servo kp 200 N m/rad with the documented 0.997 N m virtual torque cap but ctrlrange = joint range: squeeze <= kp x gap (needs 5 mm-equivalent 0.005 rad overtravel).",
+    "force": [
+      {
+        "match": ".*",
+        "keep": true,
+        "level": "existing documented forcerange",
+        "source": "provenance physical_gripper.force_budget / virtual_torque_cap_Nm (https://docs.pollen-robotics.com/hardware-guide/specifications/grippers/)"
+      }
+    ],
+    "actuators": [
+      {
+        "actuator": "l_hand_finger",
+        "kp": 200.0,
+        "joint_range": [
+          0.0,
+          2.27
+        ],
+        "forcerange_before": [
+          -0.9968531873590393,
+          0.9968531873590393
+        ],
+        "ctrlrange_before": [
+          0.0,
+          2.27
+        ],
+        "forcerange": [
+          -0.9968531873590393,
+          0.9968531873590393
+        ],
+        "ctrlrange": [
+          -0.0049842659,
+          2.2749843
+        ]
+      }
+    ]
+  },
+  "controller": {
+    "source": "controller.json, which cites the source of every value; applied by tools/robots/apply_controller.py",
+    "model_values_before": {
+      "l_shoulder_pitch": {
+        "kp": 500.0,
+        "kd": 10.0,
+        "torque_limit": null,
+        "damping": 10.0,
+        "armature": 1.0
+      },
+      "l_shoulder_roll": {
+        "kp": 500.0,
+        "kd": 10.0,
+        "torque_limit": null,
+        "damping": 10.0,
+        "armature": 1.0
+      },
+      "l_elbow_yaw": {
+        "kp": 500.0,
+        "kd": 10.0,
+        "torque_limit": null,
+        "damping": 10.0,
+        "armature": 1.0
+      },
+      "l_elbow_pitch": {
+        "kp": 500.0,
+        "kd": 10.0,
+        "torque_limit": null,
+        "damping": 10.0,
+        "armature": 1.0
+      },
+      "l_wrist_roll": {
+        "kp": 500.0,
+        "kd": 10.0,
+        "torque_limit": null,
+        "damping": 10.0,
+        "armature": 1.0
+      },
+      "l_wrist_pitch": {
+        "kp": 500.0,
+        "kd": 10.0,
+        "torque_limit": null,
+        "damping": 10.0,
+        "armature": 1.0
+      },
+      "l_wrist_yaw": {
+        "kp": 500.0,
+        "kd": 10.0,
+        "torque_limit": null,
+        "damping": 10.0,
+        "armature": 1.0
+      },
+      "l_hand_finger": {
+        "kp": 200.0,
+        "kd": 0.0,
+        "torque_limit": 0.9968531873590393,
+        "damping": 0.25,
+        "armature": 7.416857907596613e-05
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+ "schema": "ars.hand-import.v2",
+ "id": "sharpa-wave-left",
+ "source": {
+  "xml": "sharpa_wave/left_hand.xml",
+  "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/sharpa_wave"
+ },
+ "vendor": "sharpa",
+ "product": {
+  "value": "sharpa.wave",
+  "source": "https://www.sharpa.com",
+  "level": "datasheet"
+ },
+ "license": "Apache-2.0 (Menagerie model, third_party/mujoco_menagerie/sharpa_wave/LICENSE)",
+ "mount": {
+  "body": "left_hand_C_MC",
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "standard": {
+   "value": null,
+   "source": "Sharpa Wave: wrist interface not published; adapters are generated",
+   "level": "inferred"
+  },
+  "source": "wrist end of the palm (Menagerie wrist_site at z=0)",
+  "level": "model"
+ },
+ "contact_pads": {
+  "radius_m": 0.005,
+  "rolling_length_m": 0.0005,
+  "regions": [
+   {
+    "geoms": [
+     ".//geom[@class='elastomer_collision']"
+    ],
+    "thickness_m": 0.005,
+    "shore_a": 30,
+    "level": "estimated",
+    "source": "Thickness: median wall of the maker's elastomer mesh along its inward normals (finger 4.9 mm, thumb 5.6 mm; Menagerie sharpa_wave/assets elastomer_HB1_4F.STL and elastomer_HB1_TH.STL). Hardness is not published: Shore A 30 is an estimate for a camera-imaged elastomer that must stay clear of its core at the 30 N force range."
+   }
+  ],
+  "source": "Wave W01 fingertip elastomer (coverage provisional). https://github.com/sharpa-robotics/sharpa-urdf-usd-xml"
+ },
+ "fingers": {
+  "thumb": {
+   "joints": "left_thumb",
+   "tip_site": "left_thumb_fingertip",
+   "thumb": true
+  },
+  "index": {
+   "joints": "left_index",
+   "tip_site": "left_index_fingertip"
+  },
+  "middle": {
+   "joints": "left_middle",
+   "tip_site": "left_middle_fingertip"
+  },
+  "ring": {
+   "joints": "left_ring",
+   "tip_site": "left_ring_fingertip"
+  },
+  "little": {
+   "joints": "left_pinky",
+   "tip_site": "left_pinky_fingertip"
+  }
+ },
+ "grasp": {
+  "open": {
+   "patterns": []
+  },
+  "closed": {
+   "patterns": [
+    [
+     "_AA$",
+     "home"
+    ],
+    [
+     "pinky_CMC$",
+     "home"
+    ],
+    [
+     "thumb_CMC_FE",
+     0.8
+    ],
+    [
+     "thumb_MCP_FE",
+     0.5
+    ],
+    [
+     "thumb_IP",
+     0.6
+    ],
+    [
+     "_(MCP_FE|PIP|DIP)$",
+     0.75
+    ]
+   ]
+  },
+  "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+  "object": {
+   "value": {
+    "shape": "cylinder",
+    "radius_m": 0.02,
+    "half_height_m": 0.05,
+    "mass_kg": 0.1,
+    "friction": 1.0,
+    "contact": {
+     "priority": 1,
+     "solref": "0.004 1",
+     "solimp": "0.95 0.99 0.0005"
+    },
+    "in_palm_m": [
+     0.0306,
+     0.0,
+     0.0307
+    ]
+   },
+   "source": "designed rigid test cylinder standing on a pedestal of its own footprint; its contact takes precedence over the hand's (priority 1) with solref 0.004 s (two 2 ms steps) and solimp 0.95 0.99 0.5 mm, so the measured depth is the geometry, not solver softness; in_palm_m (palm frame) is a point of a sweep of in_palm_m (+-15 mm, then +-6 mm in 3 mm steps), radius and approach axis around the closed-grasp centre (midpoint of the closed thumb tip and the mean closed finger tip) that met (left hand: its own sweep) the shared playtest lift/slip/depth bounds",
+   "level": "designed"
+  }
+ },
+ "properties": {
+  "rated_mass_kg": {
+   "value": 1.3,
+   "source": "https://www.cnx-software.com/2026/06/02/sharpa-wave-high-end-dexterous-robotic-hand-with-22-dof-high-sensitivity-dynamic-tactile-array/ (1.3 kg)",
+   "level": "listing"
+  },
+  "fingertip_force_N": {
+   "value": 20,
+   "source": "same cnx-software listing (about 20 N)",
+   "level": "listing"
+  }
+ },
+ "channel_meaning": "Sharpa Wave joint position targets in rad, one per actuator in Menagerie order (thumb, index, middle, ring, pinky)",
+ "conversion": "Menagerie 6da8b971 sharpa_wave/left_hand.xml unchanged except: joint armature and damping (the maker's own MJCF, controller.json), servo forcerange/ctrlrange (grip_force), meshes referenced in the submodule, home key, mount/palm sites; visual materials from hand.json look (vendor product photos)",
+ "grip_force": {
+  "source": "Sharpa Robotics W01 hand URDF, joint effort limits: https://github.com/sharpa-robotics/sharpa-urdf-usd-xml wave_01/<side>_sharpa_wave/<side>_sharpa_wave.urdf (same values in the D01 URDF cited in part.json actuator_limits)",
+  "level": "model",
+  "forcerange": {
+   "left_thumb_CMC_FE": 3.3,
+   "left_thumb_CMC_AA": 3.3,
+   "left_thumb_MCP_FE": 1.864,
+   "left_thumb_MCP_AA": 1.864,
+   "left_thumb_IP": 0.638,
+   "left_index_MCP_FE": 1.864,
+   "left_index_MCP_AA": 1.864,
+   "left_index_PIP": 0.638,
+   "left_index_DIP": 0.189369,
+   "left_middle_MCP_FE": 1.864,
+   "left_middle_MCP_AA": 1.864,
+   "left_middle_PIP": 0.638,
+   "left_middle_DIP": 0.189369,
+   "left_ring_MCP_FE": 1.864,
+   "left_ring_MCP_AA": 1.864,
+   "left_ring_PIP": 0.638,
+   "left_ring_DIP": 0.189369,
+   "left_pinky_CMC": 0.5285,
+   "left_pinky_MCP_FE": 1.864,
+   "left_pinky_MCP_AA": 1.864,
+   "left_pinky_PIP": 0.638,
+   "left_pinky_DIP": 0.189369
+  }
+ },
+ "look": {
+  "materials": {
+   "sharpa_shell": {
+    "rgba": [
+     0.8,
+     0.8,
+     0.8,
+     1
+    ],
+    "metallic": 1.0,
+    "roughness": 0.4
+   },
+   "sharpa_elastomer": {
+    "rgba": [
+     0.7,
+     0.7,
+     0.69,
+     1
+    ],
+    "metallic": 0.0,
+    "roughness": 0.85
+   }
+  },
+  "geoms": [
+   {
+    "mesh": "^elastomer_",
+    "material": "sharpa_elastomer"
+   },
+   {
+    "mesh": "(?i)(_visual|_VL)$|^DP_visual_",
+    "material": "sharpa_shell"
+   }
+  ],
+  "source": "https://www.sharpa.com/pages/wave (official product page and its video stills, e.g. https://www.sharpa.com/cdn/shop/files/preview_images/646cf94d7c204c0eb2e770c70026c142.thumbnail.0000000000_2000x.jpg); https://humanoid.guide/product/wave-w01/ (vendor press photo): shell and phalanges satin titanium-grey metal, fingertip elastomer light grey matte (the Menagerie model colours the elastomer debug green)"
+ }
+}

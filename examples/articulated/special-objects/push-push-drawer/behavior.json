@@ -1,0 +1,66 @@
+{
+  "schema": "ars.object-behavior.v1",
+  "state": [
+    {
+      "name": "latched",
+      "initial": 1,
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "pressing",
+      "initial": 0,
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "armed",
+      "initial": 0,
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "touching",
+      "initial": 0,
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "opens",
+      "initial": 0,
+      "lower": 0
+    }
+  ],
+  "constraints": [
+    {
+      "id": "latch",
+      "type": "weld",
+      "body1": "drawer/cabinet",
+      "body2": "drawer/drawer"
+    }
+  ],
+  "drives": [
+    {
+      "joint": "pusher/x",
+      "ke": 2000,
+      "kd": 60
+    },
+    {
+      "joint": "pusher/y",
+      "ke": 2000,
+      "kd": 60
+    },
+    {
+      "joint": "pusher/z",
+      "ke": 2000,
+      "kd": 60
+    }
+  ],
+  "script": {
+    "path": "behavior.py",
+    "params": {
+      "armed_below_m": -0.004,
+      "release_above_m": -0.0002
+    }
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "ROBOTIS AI Worker FFW-SG2",
+    "hardware": "arm joints 1 to 3 YM080-230-R099-RH, 4 to 6 YM070-210-R099-RH",
+    "firmware": "ai_worker"
+  },
+  "sources": {
+    "arm_config": {
+      "url": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro",
+      "note": "registers that the robot software writes"
+    },
+    "base_config": {
+      "url": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_base.ros2_control.xacro",
+      "note": "registers of the wheel servos"
+    },
+    "rates": {
+      "url": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_bringup/config/ffw_sg2_rev1_follower/ffw_sg2_follower_ai_hardware_controller.yaml",
+      "note": "controller rates and time-out"
+    },
+    "ym080": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/y/ym080-230-r099-rh/",
+      "note": "servo manual"
+    },
+    "ym070": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-r099-rh",
+      "note": "servo manual"
+    }
+  },
+  "groups": {
+    "steering": ["left_wheel_steer", "right_wheel_steer", "rear_wheel_steer"],
+    "drive": ["left_wheel_drive", "right_wheel_drive", "rear_wheel_drive"],
+    "lift": ["lift_joint"],
+    "head": ["head_joint1", "head_joint2"],
+    "arm_1_3": ["arm_l_joint1", "arm_l_joint2", "arm_l_joint3", "arm_r_joint1", "arm_r_joint2", "arm_r_joint3"],
+    "arm_4_6": ["arm_l_joint4", "arm_l_joint5", "arm_l_joint6", "arm_r_joint4", "arm_r_joint5", "arm_r_joint6"],
+    "arm_7": ["arm_l_joint7", "arm_r_joint7"]
+  },
+  "default_mode": {
+    "drive": "base velocity",
+    "steering": "base velocity",
+    "*": "model_pd"
+  },
+  "recommended_mode": {
+    "name": "position",
+    "reason": "the position control in the drives of the robot: it follows with a short delay and holds the target under load"
+  },
+  "simulated_as": "MuJoCo position actuators with a chosen stiffness and damping, cut at the largest torque of the servo; the model carries its own weight. A scene that chooses the mode position gets the integral part for the arms. Drive wheels: velocity actuators.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "arm_1_3": 450.0,
+        "arm_4_6": 250.0,
+        "arm_7": 80.0
+      },
+      "unit": "N*m/rad",
+      "source": "soft position servo of the pack; the vendor gives its gains only in register units",
+      "level": "chosen",
+      "note": "arms"
+    },
+    "kd": {
+      "value": {
+        "arm_1_3": 150.0,
+        "arm_4_6": 85.0,
+        "arm_7": 28.0
+      },
+      "unit": "N*m*s/rad",
+      "source": "soft position servo of the pack; the vendor gives its gains only in register units",
+      "level": "chosen",
+      "note": "arms"
+    }
+  },
+  "modes": {
+    "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`."
+    },
+    "position": {
+      "kp": {
+        "value": {
+          "arm_1_3": 2560.0,
+          "arm_4_6": 539.0,
+          "arm_7": 650.0
+        },
+        "unit": "N*m/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2)",
+        "level": "estimated",
+        "range": [130.0, 7100.0],
+        "note": "the maker gives its gains only in register units; the range is a delay of 0.03 to 0.1 s; arms and torso only"
+      },
+      "kd": {
+        "value": {
+          "arm_1_3": 111.0,
+          "arm_4_6": 22.0,
+          "arm_7": 31.0
+        },
+        "unit": "N*m*s/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2)",
+        "level": "estimated",
+        "range": [11.0, 190.0],
+        "note": "arms and torso only"
+      },
+      "ki": {
+        "value": {
+          "arm_1_3": 5120.0,
+          "arm_4_6": 1080.0,
+          "arm_7": 1300.0
+        },
+        "unit": "N*m/(rad*s)",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2), kp / ki = 0.5 s",
+        "level": "estimated",
+        "range": [270.0, 14000.0],
+        "note": "arms and torso only"
+      },
+      "integral_limit": {
+        "value": {
+          "arm_1_3": 5.9,
+          "arm_4_6": 5.9,
+          "arm_7": 1.5
+        },
+        "unit": "N*m",
+        "source": "torque of a quarter of the rated payload (3 kg) at full reach (0.8 m), wrists at 0.2 m, torso twice for two arms",
+        "level": "estimated",
+        "range": [0, 23.6],
+        "note": "bounded because the protective stop of the robot is not simulated: it limits what the integral part adds when the arm is blocked; arms and torso only"
+      },
+      "holds_weight": {
+        "value": true,
+        "unit": "",
+        "source": "the speed loop with its integral part carries the weight",
+        "level": "derived"
+      },
+      "tracking_delay_s": {
+        "value": 0.05,
+        "unit": "s",
+        "source": "chosen between 0.03 and 0.1 s, no measurement of this robot found",
+        "level": "estimated",
+        "range": [0.03, 0.1]
+      },
+      "kind": "position_servo",
+      "law": "position P -> speed PI -> current, in the servo; the target runs through a time-based profile",
+      "integral": {
+        "value": true,
+        "unit": "",
+        "source": "arm_config",
+        "level": "firmware",
+        "note": "in the speed loop; the integral gain of the position loop is 0"
+      },
+      "registers": {
+        "value": [
+          ["position P", 1583185],
+          ["speed P, joints 1-3", 41387],
+          ["speed P, joints 4-6", 18184],
+          ["speed I, joints 1-3", 1565630],
+          ["speed I, joints 4-6", 1585331]
+        ],
+        "unit": "",
+        "source": "arm_config",
+        "level": "firmware",
+        "note": "factory values 6283185, 51387, 26184, 5765630 and 2585331; physical units are not published"
+      }
+    },
+    "velocity": {
+      "kind": "velocity_servo",
+      "law": "speed PI -> current, in the servo"
+    },
+    "current": {
+      "kind": "torque",
+      "law": "current control in the servo"
+    },
+    "base velocity": {
+      "kind": "base_velocity",
+      "law": "three steered wheels: steering angle and wheel speed from the wanted speed of the base",
+      "registers": {
+        "value": [
+          ["speed P", 100000],
+          ["speed I", 2300000],
+          ["feed-forward", 50000],
+          ["current limit", 2000]
+        ],
+        "unit": "",
+        "source": "base_config",
+        "level": "firmware",
+        "note": "drive wheels"
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 100,
+      "unit": "Hz",
+      "source": "rates",
+      "level": "firmware"
+    },
+    "interpolation": {
+      "value": "profile over time: 100 ms to the target, 50 ms of it speeding up",
+      "unit": "",
+      "source": "arm_config",
+      "level": "firmware",
+      "note": "registers 500 and 250 of 0.2 ms; arms; not simulated"
+    },
+    "watchdog_s": {
+      "value": 1.0,
+      "unit": "s",
+      "source": "rates",
+      "level": "firmware",
+      "note": "base"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "arm_1_3": 3.76,
+        "arm_4_6": 6.79
+      },
+      "unit": "rad/s",
+      "source": "arm_config",
+      "level": "firmware",
+      "note": "only the YM080 and YM070 servos of the arms are documented"
+    },
+    "torque": {
+      "value": {
+        "arm_1_3": 61.4,
+        "arm_4_6": 31.7
+      },
+      "unit": "N*m",
+      "source": "ym080: 61.4 N*m; ym070: 31.7 N*m, largest torque",
+      "level": "datasheet",
+      "note": "only the YM080 and YM070 servos of the arms are documented"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": {
+        "arm_1_3": "YM080-230-R099-RH",
+        "arm_4_6": "YM070-210-R099-RH"
+      },
+      "unit": "",
+      "source": "ym080 and ym070",
+      "level": "datasheet",
+      "note": "only the YM080 and YM070 servos of the arms are documented"
+    },
+    "gear_ratio": {
+      "value": {
+        "arm_1_3": 99,
+        "arm_4_6": 99
+      },
+      "unit": "1",
+      "source": "ym080",
+      "level": "datasheet",
+      "note": "only the YM080 and YM070 servos of the arms are documented"
+    },
+    "rated_torque": {
+      "value": {
+        "arm_1_3": 26.0,
+        "arm_4_6": 14.6
+      },
+      "unit": "N*m",
+      "source": "ym080 and ym070",
+      "level": "datasheet",
+      "note": "only the YM080 and YM070 servos of the arms are documented"
+    },
+    "rated_current": {
+      "value": {
+        "arm_1_3": 10.7,
+        "arm_4_6": 11.0
+      },
+      "unit": "A",
+      "source": "ym080 and ym070",
+      "level": "datasheet",
+      "note": "only the YM080 and YM070 servos of the arms are documented"
+    },
+    "peak_torque": {
+      "value": {
+        "arm_1_3": 61.4,
+        "arm_4_6": 31.7
+      },
+      "unit": "N*m",
+      "source": "ym080 and ym070",
+      "level": "datasheet",
+      "note": "only the YM080 and YM070 servos of the arms are documented"
+    },
+    "peak_current": {
+      "value": {
+        "arm_1_3": 22.4,
+        "arm_4_6": 20.8
+      },
+      "unit": "A",
+      "source": "ym080 and ym070",
+      "level": "datasheet",
+      "note": "only the YM080 and YM070 servos of the arms are documented"
+    },
+    "supply_voltage": {
+      "value": {
+        "arm_1_3": 24,
+        "arm_4_6": 24
+      },
+      "unit": "V",
+      "source": "ym080",
+      "level": "datasheet",
+      "note": "only the YM080 and YM070 servos of the arms are documented"
+    }
+  },
+  "protection": {
+    "fault": {
+      "value": {
+        "arm_1_3": 60,
+        "arm_4_6": 60
+      },
+      "unit": "degC",
+      "source": "ym080",
+      "level": "datasheet",
+      "note": "motor temperature, factory setting; 80 degC for the inverter. only the YM080 and YM070 servos of the arms are documented"
+    },
+    "enable_after_fault": {
+      "value": true,
+      "unit": "",
+      "source": "ym080",
+      "level": "datasheet",
+      "note": "the fault switches the torque off; a command clears a temperature fault"
+    },
+    "overcurrent": {
+      "value": "current above the rated one for an extended time; the time is not published",
+      "unit": "",
+      "source": "ym080",
+      "level": "datasheet"
+    },
+    "supply_range": {
+      "value": [16, 32],
+      "unit": "V",
+      "source": "ym080",
+      "level": "datasheet"
+    }
+  },
+  "signals": {
+    "current": {
+      "value": true,
+      "unit": "",
+      "source": "ym080",
+      "level": "firmware"
+    },
+    "temperature": {
+      "value": true,
+      "unit": "",
+      "source": "ym080",
+      "level": "firmware"
+    },
+    "error_code": {
+      "value": true,
+      "unit": "",
+      "source": "ym080",
+      "level": "firmware"
+    }
+  },
+  "not_modelled": [
+    "in the default mode the integral part of the speed loop: under load the simulated joints sag a little, the real ones do not",
+    "the 100 ms profile of the target"
+  ],
+  "not_published": [
+    {
+      "what": "physical units of the servo gains",
+      "instead": "the stiffness and damping in `simulation`"
+    },
+    {
+      "what": "data of the lift, head and wrist servos",
+      "instead": "the values of the vendor MuJoCo model, inferred speeds in part.json"
+    },
+    {
+      "what": "idle temperature, overload time",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "intel-realsense-d435i",
+  "pack": "content/robots/sensors/intel-realsense-d435i",
+  "kind": "sensor.camera.rgbd.active_ir_stereo",
+  "product": "intel.realsense.d435.d435i",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        90,
+        25,
+        25
+      ],
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: width, height, depth)",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.075,
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "level": "datasheet"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          0.004314147168425405,
+          0.0003743692586495187,
+          0.01202896982895657
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            4.46718355688971e-05,
+            -3.2492979206136227e-07,
+            1.8386402906854443e-09
+          ],
+          [
+            -3.2492979206136227e-07,
+            6.776804591692668e-06,
+            -5.946851402600045e-08
+          ],
+          [
+            1.8386402906854443e-09,
+            -5.946851402600045e-08,
+            4.4127881454542846e-05
+          ]
+        ]
+      },
+      "source": "datasheet mass over the collision-partition volume at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "name": "mount",
+        "axes": "+X forward, +Y left, +Z up"
+      },
+      "source": "https://raw.githubusercontent.com/realsenseai/realsense-ros/ros2-master/realsense2_description/urdf/_d435i.urdf.xacro (basis: Nominal ROS frame, not factory calibration. See expanded URDF and optical_frames.)",
+      "level": "inferred"
+    },
+    "interface": {
+      "value": "Bottom 1/4-20 tripod; two rear M3 threads",
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "level": "datasheet"
+    },
+    "hole_pattern_mm": {
+      "value": {
+        "rear_spacing": 45,
+        "rear_max_insertion": 3
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: D400 figures 10-8, 10-9 visually inspected)",
+      "level": "datasheet"
+    },
+    "standard": "unc-1/4-20"
+  },
+  "default_stream": "color",
+  "streams": {
+    "depth": {
+      "kind": "depth",
+      "projection": "pinhole",
+      "site": "optical_depth",
+      "frame": {
+        "value": {
+          "position": [
+            0.010600000000000002,
+            0.0175,
+            0.0125
+          ],
+          "quaternion": [
+            -0.5,
+            0.5,
+            -0.5,
+            0.5000000000000001
+          ]
+        },
+        "source": "https://raw.githubusercontent.com/realsenseai/realsense-ros/ros2-master/realsense2_description/urdf/_d435i.urdf.xacro (camera_depth_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 1280,
+          "height": 720,
+          "fps": [
+            30
+          ],
+          "intrinsics": {
+            "fx": 674.4192801798159,
+            "fy": 674.4192801798159,
+            "cx": 639.5,
+            "cy": 359.5
+          },
+          "level": "inferred",
+          "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 87 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        },
+        {
+          "width": 848,
+          "height": 480,
+          "fps": [
+            30
+          ],
+          "intrinsics": {
+            "fx": 446.80277311912806,
+            "fy": 446.80277311912806,
+            "cx": 423.5,
+            "cy": 239.5
+          },
+          "level": "inferred",
+          "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 87 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          87,
+          58,
+          95
+        ],
+        "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "global",
+        "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+        "level": "datasheet"
+      },
+      "model": {
+        "kind": "active_stereo",
+        "pair": [
+          "ir_left",
+          "ir_right"
+        ],
+        "subpixel_px": {
+          "value": 0.25,
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): residual disparity noise 1.4-12 mm over 0.5-2 m after removing the 31 px local bias; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "disparity_step_px": {
+          "value": 0.03125,
+          "source": "Keselman et al. 2017, arXiv:1705.05548 (R200 five fractional bits assumed for this matcher)",
+          "level": "inferred"
+        },
+        "iid_fraction": {
+          "value": 0.0,
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): error autocorrelation half-length 4 px; no white component resolved; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "noise_window_px": {
+          "value": 10,
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): correlation cell matching the 4 px autocorrelation half-length; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "depth_unit_m": {
+          "value": 0.001,
+          "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (millimetre depth output)",
+          "level": "datasheet"
+        },
+        "pixel_jitter_px": {
+          "value": 0,
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): no lateral jitter resolved beyond the correlated field; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "min_z_m": {
+          "value": {
+            "1280x720": 0.28,
+            "848x480": 0.195
+          },
+          "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf Table 4-12",
+          "level": "datasheet"
+        },
+        "max_z_m": {
+          "value": 10.0,
+          "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (working range)",
+          "level": "datasheet"
+        },
+        "min_signal": {
+          "value": 0.005,
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): carbon-black table (IR 0.007 of white) holes 43 % at 0.6-1.2 m; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "noise_signal": {
+          "value": 0.04,
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): noise rise on dark materials; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "max_incidence_deg": {
+          "value": 89,
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): hard cut kept only for degenerate grazing; the soft grazing term carries the falloff; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "edge": {
+          "value": {
+            "jump_rel": 0.05,
+            "width_px": 4,
+            "hole_p": 0.12,
+            "flying_p": 1.0
+          },
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): holes 0.41 at the edge falling to 0.26 at 8 px; background fattening; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "base_hole_p": {
+          "value": 0.03,
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): fill far from edges on matte surfaces 0.76 with the other terms; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "grazing": {
+          "value": {
+            "start_deg": 45,
+            "end_deg": 80,
+            "hole_p": 0.45
+          },
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): fill 0.8 above cos 0.7, 0.49 near grazing; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "saturation": {
+          "value": {
+            "signal": 3.0,
+            "hole_p": 0.5
+          },
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): fill 0.54 at 0.25-0.35 m on bright surfaces; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        },
+        "outlier": {
+          "value": {
+            "p": 0.03,
+            "disparity_px": 2.0
+          },
+          "source": "HAMMER fit (D435 848x480, 122 frames, 6 scenes vs mesh ground truth): 3 % of pixels off by more than max(3 % z, 15 mm) away from edges; transferred from the D435 (same optics and D4 processor)",
+          "level": "inferred"
+        }
+      }
+    },
+    "ir_left": {
+      "kind": "ir",
+      "projection": "pinhole",
+      "site": "optical_ir_left",
+      "frame": {
+        "value": {
+          "position": [
+            0.010600000000000002,
+            0.0175,
+            0.0125
+          ],
+          "quaternion": [
+            -0.5,
+            0.5,
+            -0.5,
+            0.5000000000000001
+          ]
+        },
+        "source": "https://raw.githubusercontent.com/realsenseai/realsense-ros/ros2-master/realsense2_description/urdf/_d435i.urdf.xacro (camera_depth_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 1280,
+          "height": 720,
+          "fps": [
+            30
+          ],
+          "intrinsics": {
+            "fx": 674.4192801798159,
+            "fy": 674.4192801798159,
+            "cx": 639.5,
+            "cy": 359.5
+          },
+          "level": "inferred",
+          "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 87 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        },
+        {
+          "width": 848,
+          "height": 480,
+          "fps": [
+            30
+          ],
+          "intrinsics": {
+            "fx": 446.80277311912806,
+            "fy": 446.80277311912806,
+            "cx": 423.5,
+            "cy": 239.5
+          },
+          "level": "inferred",
+          "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 87 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          87,
+          58,
+          95
+        ],
+        "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "global",
+        "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+        "level": "datasheet"
+      }
+    },
+    "ir_right": {
+      "kind": "ir",
+      "projection": "pinhole",
+      "site": "optical_ir_right",
+      "frame": {
+        "value": {
+          "position": [
+            0.010600000000000002,
+            -0.0325,
+            0.0125
+          ],
+          "quaternion": [
+            -0.5,
+            0.5,
+            -0.5,
+            0.5000000000000001
+          ]
+        },
+        "source": "https://raw.githubusercontent.com/realsenseai/realsense-ros/ros2-master/realsense2_description/urdf/_d435i.urdf.xacro (camera_infra2_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 1280,
+          "height": 720,
+          "fps": [
+            30
+          ],
+          "intrinsics": {
+            "fx": 674.4192801798159,
+            "fy": 674.4192801798159,
+            "cx": 639.5,
+            "cy": 359.5
+          },
+          "level": "inferred",
+          "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 87 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        },
+        {
+          "width": 848,
+          "height": 480,
+          "fps": [
+            30
+          ],
+          "intrinsics": {
+            "fx": 446.80277311912806,
+            "fy": 446.80277311912806,
+            "cx": 423.5,
+            "cy": 239.5
+          },
+          "level": "inferred",
+          "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 87 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          87,
+          58,
+          95
+        ],
+        "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "global",
+        "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+        "level": "datasheet"
+      }
+    },
+    "color": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.010600000000000002,
+            0.0325,
+            0.0125
+          ],
+          "quaternion": [
+            -0.5,
+            0.5,
+            -0.5,
+            0.5000000000000001
+          ]
+        },
+        "source": "https://raw.githubusercontent.com/realsenseai/realsense-ros/ros2-master/realsense2_description/urdf/_d435i.urdf.xacro (camera_color_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "fps": [
+            30
+          ],
+          "intrinsics": {
+            "fx": 1396.8086675255472,
+            "fy": 1396.8086675255472,
+            "cx": 959.5,
+            "cy": 539.5
+          },
+          "level": "inferred",
+          "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 69 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          69,
+          42,
+          77
+        ],
+        "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "rolling",
+        "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+        "level": "datasheet"
+      }
+    }
+  },
+  "collision": {
+    "hulls": 404,
+    "inward_violation_mm": 0,
+    "outward_gap_upper_mm": 1.9847358844383542,
+    "method": "Independent triangle clipping/halfspace containment; external nominal convex-union boundary certified with adaptive distance + covering radius. Support points rounded to a 0.01 mm grid then Minkowski-expanded by a cube of half-width 0.015 mm. Padding exceeds each coordinate rounding error (<=0.005 mm), so no source point is lost. sqrt(3)*0.020 mm bounds added outward displacement. Shared internal faces are excluded only from boundary analysis.",
+    "evidence_sha256": "b304a4dc4f87b989007fa9e3cb82d996861236c00aa8132d04ea307f37ad0266"
+  },
+  "properties": {
+    "interface": {
+      "value": "USB 3.1 Gen 1 Type-C",
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "level": "datasheet"
+    },
+    "imu": {
+      "value": true,
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "level": "datasheet"
+    },
+    "power": {
+      "value": {
+        "supply_V": 5,
+        "maximum_board_current_A": 0.7
+      },
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: Vision Processor D4 board limits; not a measured complete camera operating power)",
+      "level": "datasheet"
+    },
+    "depth.technology": {
+      "value": "active_ir_stereo",
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "level": "datasheet"
+    },
+    "depth.baseline_m": {
+      "value": 0.05,
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "level": "datasheet"
+    },
+    "depth.range_m": {
+      "value": [
+        0.1,
+        10
+      ],
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: Indicative operating/ideal range, not a guaranteed hard minimum/maximum; Min-Z varies by resolution; see section 4.)",
+      "level": "datasheet"
+    }
+  }
+}

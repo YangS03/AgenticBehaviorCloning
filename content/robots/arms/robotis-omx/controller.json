@@ -1,0 +1,245 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "ROBOTIS OMX-F",
+    "hardware": "3 x XL430-W250 at 12 V, 3 x XL330-M288 at 5 V",
+    "firmware": "registers as LeRobot sets them"
+  },
+  "sources": {
+    "lerobot": {
+      "url": "https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/omx_follower/omx_follower.py",
+      "note": "set by LeRobot, not by the maker; other registers keep the factory value"
+    },
+    "law": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "note": "control table of the X series: position gain / 128, PWM limit 885"
+    },
+    "XL330-M288": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+      "note": "stall torque 0.52 N*m, no-load speed 103 rpm at 5 V"
+    },
+    "XL430-W250": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "note": "stall torque 1.5 N*m, no-load speed 61 rpm at 12 V"
+    },
+    "bam": {
+      "url": "https://github.com/Rhoban/bam/tree/main/bam/params",
+      "note": "model m1 identified on real XL330 and MX-64 servos"
+    }
+  },
+  "default_mode": "position (operating mode 3)",
+  "simulated_as": "MuJoCo position actuators: kp from the position register, force limit = stall torque, and the back-EMF of the motor as joint damping, so a joint reaches no more than its no-load speed. No gravity compensation: like the real arm it sags under its weight and a load.",
+  "modes": {
+    "position (operating mode 3)": {
+      "kind": "register_servo",
+      "law": "PWM = P/128 x position error in encoder ticks (4096 per turn), at most 100 % (885); motor voltage = PWM x supply. No current or torque loop, so the torque falls with the speed (back-EMF)",
+      "kp": {
+        "value": {
+          "Joint1": 5.5246,
+          "Joint2": 5.5246,
+          "Joint3": 12.9482,
+          "Joint4": 1.197,
+          "Joint5": 1.197,
+          "Gripper": 1.197
+        },
+        "unit": "N*m/rad",
+        "source": "law: P/128 x 651.9 ticks/rad / 885 x stall torque (XL330-M288, XL430-W250)",
+        "level": "derived",
+        "note": "LeRobot sets P 1500 on joint 3. The ROS 2 driver of ROBOTIS sets P 1000 everywhere: 8.63 (XL430) and 2.99 (XL330)"
+      },
+      "kd": {
+        "value": {
+          "Joint1": 0,
+          "Joint2": 0,
+          "Joint3": 0,
+          "Joint4": 0,
+          "Joint5": 0,
+          "Gripper": 0
+        },
+        "unit": "N*m*s/rad",
+        "source": "law: the back-EMF is motors.viscous_friction, the D register is left out",
+        "level": "derived"
+      },
+      "registers": {
+        "value": [
+          [
+            "Position P Gain XL430",
+            640
+          ],
+          [
+            "Position P Gain XL330",
+            400
+          ],
+          [
+            "Position P Gain joint 3",
+            1500
+          ],
+          [
+            "Position D Gain joint 3",
+            600
+          ]
+        ],
+        "unit": "",
+        "source": "lerobot",
+        "level": "firmware",
+        "note": "kp and kd leave out I and D"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "Joint1": 6.388,
+        "Joint2": 6.388,
+        "Joint3": 6.388,
+        "Joint4": 10.786,
+        "Joint5": 10.786,
+        "Gripper": 10.786
+      },
+      "unit": "rad/s",
+      "source": "XL330-M288, XL430-W250",
+      "level": "datasheet",
+      "note": "no-load speed"
+    },
+    "torque": {
+      "value": {
+        "Joint1": 1.5,
+        "Joint2": 1.5,
+        "Joint3": 1.5,
+        "Joint4": 0.52,
+        "Joint5": 0.52,
+        "Gripper": 0.52
+      },
+      "unit": "N*m",
+      "source": "XL330-M288, XL430-W250",
+      "level": "datasheet",
+      "note": "stall torque"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "nobody: the servo holds the weight with its position error",
+      "unit": "",
+      "source": "law",
+      "level": "datasheet"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": {
+        "Joint1": "XL430-W250",
+        "Joint2": "XL430-W250",
+        "Joint3": "XL430-W250",
+        "Joint4": "XL330-M288",
+        "Joint5": "XL330-M288",
+        "Gripper": "XL330-M288"
+      },
+      "unit": "",
+      "source": "lerobot",
+      "level": "firmware"
+    },
+    "peak_torque": {
+      "value": {
+        "Joint1": 1.5,
+        "Joint2": 1.5,
+        "Joint3": 1.5,
+        "Joint4": 0.52,
+        "Joint5": 0.52,
+        "Gripper": 0.52
+      },
+      "unit": "N*m",
+      "source": "XL330-M288, XL430-W250",
+      "level": "datasheet",
+      "note": "stall torque"
+    },
+    "peak_current": {
+      "value": {
+        "Joint1": 1.4,
+        "Joint2": 1.4,
+        "Joint3": 1.4,
+        "Joint4": 1.47,
+        "Joint5": 1.47,
+        "Gripper": 1.47
+      },
+      "unit": "A",
+      "source": "XL330-M288, XL430-W250",
+      "level": "datasheet",
+      "note": "stall current"
+    },
+    "no_load_speed": {
+      "value": {
+        "Joint1": 6.388,
+        "Joint2": 6.388,
+        "Joint3": 6.388,
+        "Joint4": 10.786,
+        "Joint5": 10.786,
+        "Gripper": 10.786
+      },
+      "unit": "rad/s",
+      "source": "XL330-M288, XL430-W250",
+      "level": "datasheet"
+    },
+    "rotor_inertia": {
+      "value": {
+        "Joint1": 0.005,
+        "Joint2": 0.005,
+        "Joint3": 0.005,
+        "Joint4": 0.0016,
+        "Joint5": 0.0016,
+        "Gripper": 0.0016
+      },
+      "unit": "kg*m^2",
+      "source": "bam: XL330 measured; XL430 between XL330 and MX-64",
+      "level": "estimated",
+      "range": [
+        0.0016,
+        0.06
+      ]
+    },
+    "joint_friction": {
+      "value": {
+        "Joint1": 0.05,
+        "Joint2": 0.05,
+        "Joint3": 0.05,
+        "Joint4": 0.0191,
+        "Joint5": 0.0191,
+        "Gripper": 0.0191
+      },
+      "unit": "N*m",
+      "source": "bam: XL330 measured; XL430 between XL330 and MX-64",
+      "level": "estimated",
+      "range": [
+        0.019,
+        0.4
+      ]
+    },
+    "viscous_friction": {
+      "value": {
+        "Joint1": 0.2348,
+        "Joint2": 0.2348,
+        "Joint3": 0.2348,
+        "Joint4": 0.0482,
+        "Joint5": 0.0482,
+        "Gripper": 0.0482
+      },
+      "unit": "N*m*s/rad",
+      "source": "XL330-M288, XL430-W250: stall torque / no-load speed (back-EMF of the motor)",
+      "level": "derived"
+    }
+  },
+  "not_modelled": [
+    "the I and D registers",
+    "the overload protection: a real servo switches its torque off when it is blocked too long",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "rotor inertia and friction of the joints",
+      "instead": "values of measured servos of the same family"
+    },
+    {
+      "what": "heat model and derating of the servos",
+      "instead": "motor heat is not simulated"
+    }
+  ]
+}

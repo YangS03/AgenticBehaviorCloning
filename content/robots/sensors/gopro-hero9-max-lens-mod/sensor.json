@@ -1,0 +1,149 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "gopro-hero9-max-lens-mod",
+  "pack": "content/robots/sensors/gopro-hero9-max-lens-mod",
+  "kind": "sensor.camera.rgb.fisheye",
+  "product": "gopro.hero9-black.max-lens-mod",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        71.0,
+        55.0,
+        33.6
+      ],
+      "source": "https://www.cined.com/gopro-hero9-black-released-5k-recording-larger-battery-and-front-display/ (71.0 x 55.0 x 33.6 mm)",
+      "level": "listing"
+    },
+    "mass_kg": {
+      "value": 0.185,
+      "source": "https://www.cined.com/gopro-hero9-black-released-5k-recording-larger-battery-and-front-display/ (camera 158 g) + https://www.bestbuy.com/site/6450297.p (Max Lens Mod 0.06 lb = 27 g)",
+      "level": "listing"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          0.005808709,
+          0.003684629,
+          0.0290172
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            0.000119599508106,
+            -1.4308846446e-05,
+            -5.891877948e-06
+          ],
+          [
+            -1.4308846446e-05,
+            8.1385636698e-05,
+            -3.737385266e-06
+          ],
+          [
+            -5.891877948e-06,
+            -3.737385266e-06,
+            0.000113266851972
+          ]
+        ]
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: mass over the generated volume (167.516 cm^3) at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "face": "bottom"
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: centre of the bottom face, +Z into the part",
+      "level": "designed"
+    },
+    "standard": null,
+    "interface": {
+      "value": "folding GoPro mounting fingers under the housing",
+      "source": "https://gopro.com/en/us/shop/mounts-accessories/max-lens-mod/ADWAL-001.html (the mod replaces the lens cover; the camera keeps its own mount)",
+      "level": "inferred"
+    }
+  },
+  "default_stream": "color",
+  "streams": {
+    "color": {
+      "kind": "rgb",
+      "projection": "fisheye",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.0368,
+            0.017,
+            0.0345
+          ],
+          "quaternion": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        "source": "ars.world.robots.parts.sensors.procedural: lens axis at the front of the barrel (housing face without a barrel)",
+        "level": "inferred"
+      },
+      "lens": {
+        "value": {
+          "k": [
+            -0.02196117964405394,
+            -0.018959717016668237,
+            0.001693880829392453,
+            -0.00016807228608000285
+          ],
+          "fov_deg": 155.0
+        },
+        "source": "https://raw.githubusercontent.com/real-stanford/universal_manipulation_interface/main/example/calibration/gopro_intrinsics_2_7k.json (radial_distortion_1..4, intrinsic_type FISHEYE = OpenCV fisheye); fov_deg: 155 degree lens attachment, https://arxiv.org/abs/2402.10329, taken as the full angle of the image circle",
+        "level": "measured"
+      },
+      "modes": [
+        {
+          "width": 1352,
+          "height": 1014,
+          "fps": [],
+          "intrinsics": {
+            "fx": 398.4272312613171,
+            "fy": 399.61410448670006,
+            "cx": 676.9632622988678,
+            "cy": 505.49236550058436
+          },
+          "level": "derived",
+          "source": "https://raw.githubusercontent.com/real-stanford/universal_manipulation_interface/main/example/calibration/gopro_intrinsics_2_7k.json",
+          "formula": "the calibrated 2704x2028 mode at half size: fx/2, fy/2, (cx + 0.5)/2 - 0.5, (cy + 0.5)/2 - 0.5"
+        },
+        {
+          "width": 2704,
+          "height": 2028,
+          "fps": [
+            60
+          ],
+          "intrinsics": {
+            "fx": 796.8544625226342,
+            "fy": 799.2282089734001,
+            "cx": 1354.4265245977356,
+            "cy": 1011.4847310011687
+          },
+          "level": "measured",
+          "source": "https://raw.githubusercontent.com/real-stanford/universal_manipulation_interface/main/example/calibration/gopro_intrinsics_2_7k.json (59 pictures, final_reproj_error 0.29; fx = focal_length, fy = focal_length x aspect_ratio)"
+        }
+      ]
+    }
+  },
+  "collision": {
+    "hulls": 2,
+    "inward_violation_mm": 0.0,
+    "outward_gap_upper_mm": 0.0,
+    "method": "procedural: every visual primitive is its own convex collision hull"
+  },
+  "properties": {
+    "geometry": {
+      "value": "procedural",
+      "source": "ars.world.robots.parts.sensors.procedural (ars.procedural-camera.v1, procedural.json)",
+      "level": "designed"
+    }
+  }
+}

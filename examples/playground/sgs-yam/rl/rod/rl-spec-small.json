@@ -1,0 +1,248 @@
+{
+ "schema": "ars.rl-task.v3",
+ "task": {
+  "horizon_steps": 4400,
+  "decimation": 10,
+  "action": {
+   "schema": "ars.agent-policy.v1",
+   "robot": "robot",
+   "action_space": "joint",
+   "joint": {
+    "mode": "delta",
+    "speed_fraction": 0.2
+   }
+  },
+  "observation": {
+   "actor": {
+    "tags": [
+     "proprio"
+    ],
+    "privileged": [
+     "world"
+    ],
+    "fields": [
+     "joints.q",
+     "joints.qd",
+     "tcp.pose",
+     "goal.subjects",
+     "goal.error",
+     "prev_action"
+    ]
+   },
+   "critic": {
+    "tags": [
+     "proprio",
+     "world"
+    ],
+    "fields": [
+     "joints.q",
+     "joints.qd",
+     "tcp.pose",
+     "goal.subjects",
+     "goal.error",
+     "prev_action"
+    ]
+   }
+  },
+  "reward": {
+   "kind": "terms",
+   "terms": {
+    "success": 100.0,
+    "progress": 1.0,
+    "time": 0.01,
+    "reach": 0.0
+   },
+   "fault": "truncate"
+  },
+  "statistics": {
+   "object_hull": {
+    "radius_m": 0.008,
+    "axis_m": [
+     -0.025,
+     0.025
+    ]
+   },
+   "stages": [
+    "reach",
+    "poke_a",
+    "poke_b",
+    "upright",
+    "descend_close",
+    "lift",
+    "carry",
+    "enter",
+    "insert",
+    "release"
+   ]
+  },
+  "randomization": {
+   "robot": {
+    "kp_scale": {
+     "joint1": [
+      0.9,
+      1.1
+     ],
+     "joint2": [
+      0.9,
+      1.1
+     ],
+     "joint3": [
+      0.9,
+      1.1
+     ],
+     "joint4": [
+      0.9,
+      1.1
+     ],
+     "joint5": [
+      0.9,
+      1.1
+     ],
+     "joint6": [
+      0.9,
+      1.1
+     ],
+     "gripper": [
+      0.8,
+      1.2
+     ]
+    },
+    "kd_scale": {
+     "joint1": [
+      0.8,
+      1.2
+     ],
+     "joint2": [
+      0.8,
+      1.2
+     ],
+     "joint3": [
+      0.8,
+      1.2
+     ],
+     "joint4": [
+      0.8,
+      1.2
+     ],
+     "joint5": [
+      0.8,
+      1.2
+     ],
+     "joint6": [
+      0.8,
+      1.2
+     ],
+     "gripper": [
+      0.8,
+      1.2
+     ]
+    },
+    "force_limit_scale": [
+     0.9,
+     1.1
+    ],
+    "gravity_comp_scale": {
+     "joint2": [
+      0.9,
+      1.1
+     ],
+     "joint3": [
+      0.9,
+      1.1
+     ],
+     "joint4": [
+      0.9,
+      1.1
+     ]
+    },
+    "joint_friction_scale": [
+     0.9,
+     1.1
+    ],
+    "joint_damping_scale": [
+     0.8,
+     1.2
+    ],
+    "joint_armature_scale": [
+     1.0,
+     1.05
+    ],
+    "link_mass_scale": [
+     0.9,
+     1.1
+    ],
+    "link_com_m": 0.005,
+    "payload": {
+     "body": "link_6",
+     "mass_kg": [
+      0.0,
+      0.05
+     ]
+    }
+   },
+   "objects": {
+    "mass_scale": [
+     0.8,
+     1.2
+    ],
+    "friction_scale": [
+     0.8,
+     1.2
+    ],
+    "shape_friction": [
+     {
+      "shapes": "^(rod/.*/rod|board/.*/hole\\d+)$",
+      "mu": [
+       0.2,
+       0.3
+      ]
+     }
+    ]
+   },
+   "observation": {
+    "joint_position_lsb_rad": 0.00038,
+    "joint_position_offset_rad": {
+     "joint1": 0.015,
+     "joint2": 0.015,
+     "joint3": 0.015,
+     "joint4": 0.015,
+     "joint5": 0.015,
+     "joint6": 0.015
+    },
+    "noise": {
+     "joints.q": 0.0058
+    }
+   },
+   "action": {
+    "delay_control_steps": [
+     0,
+     1
+    ],
+    "redraw": "episode"
+   }
+  }
+ },
+ "init_state": {
+  "sampler": {
+   "kind": "sgs"
+  }
+ },
+ "method": {
+  "kind": "ppo",
+  "budget": {
+   "iterations": null,
+   "gpu_hours": null,
+   "worlds": 2048
+  },
+  "config": {
+   "policy": {
+    "noise_std_type": "heteroscedastic",
+    "init_noise_std": 0.5
+   },
+   "algorithm": {
+    "learning_rate": 0.0003
+   },
+   "save_interval": 50
+  }
+ }
+}

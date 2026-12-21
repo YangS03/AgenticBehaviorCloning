@@ -1,0 +1,226 @@
+<mujoco model="adept-powerbot">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <material name="powerbot_yellow" rgba="0.94 0.74 0.07 1" metallic="0" roughness="0.42" />
+    <material name="powerbot_plate" rgba="0.05 0.05 0.055 1" metallic="0.5" roughness="0.38" />
+    <material name="powerbot_plastic" rgba="0.09 0.09 0.1 1" metallic="0" roughness="0.6" />
+    <material name="powerbot_sonar" rgba="0.72 0.64 0.45 1" metallic="0.9" roughness="0.35" />
+    <material name="powerbot_rubber" rgba="0.04 0.04 0.04 1" metallic="0" roughness="0.9" />
+    <material name="powerbot_trim" rgba="0.18 0.18 0.19 1" metallic="0.2" roughness="0.55" />
+    <material name="powerbot_rim" rgba="0.72 0.73 0.75 1" metallic="0.85" roughness="0.3" />
+    <material name="powerbot_red" rgba="0.78 0.05 0.04 1" metallic="0" roughness="0.35" />
+    <material name="powerbot_laser" rgba="0.1 0.36 0.7 1" metallic="0" roughness="0.45" />
+    <material name="powerbot_glass" rgba="0.02 0.02 0.03 1" metallic="0" roughness="0.08" />
+    <mesh name="chassis_body" file="chassis_body.obj" />
+    <mesh name="chassis_plate" file="chassis_plate.obj" />
+    <mesh name="chassis_plastic" file="chassis_plastic.obj" />
+    <mesh name="chassis_sonar" file="chassis_sonar.obj" />
+    <mesh name="chassis_bumper" file="chassis_bumper.obj" />
+    <mesh name="chassis_trim" file="chassis_trim.obj" />
+    <mesh name="chassis_estop" file="chassis_estop.obj" />
+    <mesh name="laser_body" file="laser_body.obj" />
+    <mesh name="laser_window" file="laser_window.obj" />
+    <mesh name="drive_tyre" file="drive_tyre.obj" />
+    <mesh name="drive_rim" file="drive_rim.obj" />
+    <mesh name="caster_tyre" file="caster_tyre.obj" />
+    <mesh name="caster_rim" file="caster_rim.obj" />
+    <mesh name="caster_fork" file="caster_fork.obj" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <geom type="box" size="0.33 0.235 0.125" pos="-0.14 0 0.34" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.201 0.235 0.07" pos="-0.011 0 0.145" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.129 0.042 0.07" pos="-0.341 0 0.145" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.045 0.07 0.07" pos="-0.22646 0.05646 0.145" quat="0.92388 0 0 -0.38268" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.045 0.07 0.07" pos="-0.22646 -0.05646 0.145" quat="0.92388 0 0 0.38268" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.26469 0.3125 0.0075" pos="-0.1 0 0.4725" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.052 0.08892 0.0375" pos="0.18332 -0.21367 0.4425" quat="0.944 0 0 -0.32995" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.052 0.08892 0.0375" pos="0.24942 -0.07625 0.4425" quat="0.99373 0 0 -0.11185" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.052 0.08892 0.0375" pos="0.24942 0.07625 0.4425" quat="0.99373 0 0 0.11185" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.052 0.08892 0.0375" pos="0.18332 0.21367 0.4425" quat="0.944 0 0 0.32995" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.052 0.08892 0.0375" pos="-0.38332 -0.21367 0.4425" quat="-0.32995 0 0 0.944" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.052 0.08892 0.0375" pos="-0.44942 -0.07625 0.4425" quat="-0.11185 0 0 0.99373" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.052 0.08892 0.0375" pos="-0.44942 0.07625 0.4425" quat="0.11185 0 0 0.99373" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.052 0.08892 0.0375" pos="-0.38332 0.21367 0.4425" quat="0.32995 0 0 0.944" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.0225 0.11747 0.025" pos="0.26044 -0.2103 0.1" quat="0.96285 0 0 -0.27004" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.0225 0.11747 0.025" pos="0.31942 0 0.1" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.0225 0.11747 0.025" pos="0.26044 0.2103 0.1" quat="0.96285 0 0 0.27004" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.065 0.2 0.025" pos="0.235 0 0.1" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.02 0.0718 0.025" pos="-0.52137 -0.068 0.1" quat="-0.08281 0 0 0.99657" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="box" size="0.02 0.0718 0.025" pos="-0.52137 0.068 0.1" quat="0.08281 0 0 0.99657" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="cylinder" size=".022 .01" pos="-.4 .235 .49" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <geom type="cylinder" size=".022 .01" pos="-.4 -.235 .49" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <inertial mass="101" pos="-.1 0 .275" diaginertia="3.77908333333 8.23234166667 9.18174166667" />
+      <geom type="mesh" mesh="chassis_body" group="2" contype="0" conaffinity="0" material="powerbot_yellow" />
+      <geom type="mesh" mesh="chassis_plate" group="2" contype="0" conaffinity="0" material="powerbot_plate" />
+      <geom type="mesh" mesh="chassis_plastic" group="2" contype="0" conaffinity="0" material="powerbot_plastic" />
+      <geom type="mesh" mesh="chassis_sonar" group="2" contype="0" conaffinity="0" material="powerbot_sonar" />
+      <geom type="mesh" mesh="chassis_bumper" group="2" contype="0" conaffinity="0" material="powerbot_rubber" />
+      <geom type="mesh" mesh="chassis_trim" group="2" contype="0" conaffinity="0" material="powerbot_trim" />
+      <geom type="mesh" mesh="chassis_estop" group="2" contype="0" conaffinity="0" material="powerbot_red" />
+      <body name="laser" pos=".27 0 .145">
+        <geom type="box" size="0.0685 0.072 0.0255" pos="-0.0035 0 0.0075" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="box" size="0.046 0.06 0.022" pos="-0.026 0 0.053" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="cylinder" size=".0675 .022" pos="-.008 0 .053" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <inertial mass="1" pos="0 0 0" diaginertia="0.00375 0.00375 0.00375" />
+        <geom type="mesh" mesh="laser_body" group="2" contype="0" conaffinity="0" material="powerbot_laser" />
+        <geom type="mesh" mesh="laser_window" group="2" contype="0" conaffinity="0" material="powerbot_glass" />
+      </body>
+      <body name="drive0" pos="0 0.29125 0.1315">
+        <joint name="wheel0" axis="0 1 0" />
+        <inertial mass="6" pos="0 0 0" diaginertia="0.029988375 0.05187675 0.029988375" />
+        <geom type="mesh" mesh="drive_tyre" group="2" contype="0" conaffinity="0" material="powerbot_rubber" />
+        <geom type="mesh" mesh="drive_rim" group="2" contype="0" conaffinity="0" material="powerbot_rim" />
+        <geom name="hub0" type="sphere" size="0.038" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0" type="sphere" size="0.038" pos="0.093500 0 0.006128" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_1" type="sphere" size="0.038" pos="0.091900 0 0.018280" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_2" type="sphere" size="0.038" pos="0.088728 0 0.030119" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_3" type="sphere" size="0.038" pos="0.084038 0 0.041443" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_4" type="sphere" size="0.038" pos="0.077909 0 0.052057" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_5" type="sphere" size="0.038" pos="0.070448 0 0.061781" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_6" type="sphere" size="0.038" pos="0.061781 0 0.070448" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_7" type="sphere" size="0.038" pos="0.052057 0 0.077909" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_8" type="sphere" size="0.038" pos="0.041443 0 0.084038" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_9" type="sphere" size="0.038" pos="0.030119 0 0.088728" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_10" type="sphere" size="0.038" pos="0.018280 0 0.091900" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_11" type="sphere" size="0.038" pos="0.006128 0 0.093500" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_12" type="sphere" size="0.038" pos="-0.006128 0 0.093500" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_13" type="sphere" size="0.038" pos="-0.018280 0 0.091900" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_14" type="sphere" size="0.038" pos="-0.030119 0 0.088728" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_15" type="sphere" size="0.038" pos="-0.041443 0 0.084038" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_16" type="sphere" size="0.038" pos="-0.052057 0 0.077909" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_17" type="sphere" size="0.038" pos="-0.061781 0 0.070448" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_18" type="sphere" size="0.038" pos="-0.070448 0 0.061781" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_19" type="sphere" size="0.038" pos="-0.077909 0 0.052057" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_20" type="sphere" size="0.038" pos="-0.084038 0 0.041443" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_21" type="sphere" size="0.038" pos="-0.088728 0 0.030119" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_22" type="sphere" size="0.038" pos="-0.091900 0 0.018280" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_23" type="sphere" size="0.038" pos="-0.093500 0 0.006128" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_24" type="sphere" size="0.038" pos="-0.093500 0 -0.006128" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_25" type="sphere" size="0.038" pos="-0.091900 0 -0.018280" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_26" type="sphere" size="0.038" pos="-0.088728 0 -0.030119" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_27" type="sphere" size="0.038" pos="-0.084038 0 -0.041443" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_28" type="sphere" size="0.038" pos="-0.077909 0 -0.052057" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_29" type="sphere" size="0.038" pos="-0.070448 0 -0.061781" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_30" type="sphere" size="0.038" pos="-0.061781 0 -0.070448" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_31" type="sphere" size="0.038" pos="-0.052057 0 -0.077909" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_32" type="sphere" size="0.038" pos="-0.041443 0 -0.084038" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_33" type="sphere" size="0.038" pos="-0.030119 0 -0.088728" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_34" type="sphere" size="0.038" pos="-0.018280 0 -0.091900" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_35" type="sphere" size="0.038" pos="-0.006128 0 -0.093500" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_36" type="sphere" size="0.038" pos="0.006128 0 -0.093500" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_37" type="sphere" size="0.038" pos="0.018280 0 -0.091900" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_38" type="sphere" size="0.038" pos="0.030119 0 -0.088728" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_39" type="sphere" size="0.038" pos="0.041443 0 -0.084038" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_40" type="sphere" size="0.038" pos="0.052057 0 -0.077909" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_41" type="sphere" size="0.038" pos="0.061781 0 -0.070448" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_42" type="sphere" size="0.038" pos="0.070448 0 -0.061781" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_43" type="sphere" size="0.038" pos="0.077909 0 -0.052057" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_44" type="sphere" size="0.038" pos="0.084038 0 -0.041443" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_45" type="sphere" size="0.038" pos="0.088728 0 -0.030119" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_46" type="sphere" size="0.038" pos="0.091900 0 -0.018280" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact0_47" type="sphere" size="0.038" pos="0.093500 0 -0.006128" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <body name="fork0" pos="-0.37 0.2 0.095">
+        <joint name="swivel0" axis="0 0 1" />
+        <geom type="box" size="0.04 0.0035 0.063" pos="-0.02 0.0305 0.043" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="box" size="0.04 0.0035 0.063" pos="-0.02 -0.0305 0.043" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="box" size="0.0275 0.034 0.004" pos="-0.0025 0 0.104" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="cylinder" size=".05 .006" pos="0 0 .112" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="cylinder" size=".018 .01" pos="0 0 .126" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="cylinder" size=".008 .038" pos="-.045 0 0" quat=".70711 .70711 0 0" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <inertial mass=".3" pos="-.0225 0 .02" diaginertia="9.0625e-05 9.0625e-05 0.00010125" />
+        <geom type="mesh" mesh="caster_fork" group="2" contype="0" conaffinity="0" material="powerbot_trim" />
+        <body name="rear0" pos="-.045 0 0">
+          <joint name="wheel2" axis="0 1 0" />
+          <inertial mass="2.7" pos="0 0 0" diaginertia="0.0065475 0.01218375 0.0065475" />
+          <geom type="mesh" mesh="caster_tyre" group="2" contype="0" conaffinity="0" material="powerbot_rubber" />
+          <geom type="mesh" mesh="caster_rim" group="2" contype="0" conaffinity="0" material="powerbot_rim" />
+          <geom name="contact2" type="sphere" size="0.095" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        </body>
+      </body>
+      <body name="drive1" pos="0 -0.29125 0.1315">
+        <joint name="wheel1" axis="0 1 0" />
+        <inertial mass="6" pos="0 0 0" diaginertia="0.029988375 0.05187675 0.029988375" />
+        <geom type="mesh" mesh="drive_tyre" group="2" contype="0" conaffinity="0" material="powerbot_rubber" />
+        <geom type="mesh" mesh="drive_rim" quat="0 0 0 1" group="2" contype="0" conaffinity="0" material="powerbot_rim" />
+        <geom name="hub1" type="sphere" size="0.038" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1" type="sphere" size="0.038" pos="0.093500 0 0.006128" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_1" type="sphere" size="0.038" pos="0.091900 0 0.018280" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_2" type="sphere" size="0.038" pos="0.088728 0 0.030119" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_3" type="sphere" size="0.038" pos="0.084038 0 0.041443" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_4" type="sphere" size="0.038" pos="0.077909 0 0.052057" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_5" type="sphere" size="0.038" pos="0.070448 0 0.061781" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_6" type="sphere" size="0.038" pos="0.061781 0 0.070448" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_7" type="sphere" size="0.038" pos="0.052057 0 0.077909" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_8" type="sphere" size="0.038" pos="0.041443 0 0.084038" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_9" type="sphere" size="0.038" pos="0.030119 0 0.088728" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_10" type="sphere" size="0.038" pos="0.018280 0 0.091900" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_11" type="sphere" size="0.038" pos="0.006128 0 0.093500" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_12" type="sphere" size="0.038" pos="-0.006128 0 0.093500" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_13" type="sphere" size="0.038" pos="-0.018280 0 0.091900" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_14" type="sphere" size="0.038" pos="-0.030119 0 0.088728" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_15" type="sphere" size="0.038" pos="-0.041443 0 0.084038" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_16" type="sphere" size="0.038" pos="-0.052057 0 0.077909" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_17" type="sphere" size="0.038" pos="-0.061781 0 0.070448" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_18" type="sphere" size="0.038" pos="-0.070448 0 0.061781" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_19" type="sphere" size="0.038" pos="-0.077909 0 0.052057" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_20" type="sphere" size="0.038" pos="-0.084038 0 0.041443" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_21" type="sphere" size="0.038" pos="-0.088728 0 0.030119" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_22" type="sphere" size="0.038" pos="-0.091900 0 0.018280" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_23" type="sphere" size="0.038" pos="-0.093500 0 0.006128" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_24" type="sphere" size="0.038" pos="-0.093500 0 -0.006128" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_25" type="sphere" size="0.038" pos="-0.091900 0 -0.018280" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_26" type="sphere" size="0.038" pos="-0.088728 0 -0.030119" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_27" type="sphere" size="0.038" pos="-0.084038 0 -0.041443" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_28" type="sphere" size="0.038" pos="-0.077909 0 -0.052057" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_29" type="sphere" size="0.038" pos="-0.070448 0 -0.061781" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_30" type="sphere" size="0.038" pos="-0.061781 0 -0.070448" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_31" type="sphere" size="0.038" pos="-0.052057 0 -0.077909" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_32" type="sphere" size="0.038" pos="-0.041443 0 -0.084038" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_33" type="sphere" size="0.038" pos="-0.030119 0 -0.088728" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_34" type="sphere" size="0.038" pos="-0.018280 0 -0.091900" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_35" type="sphere" size="0.038" pos="-0.006128 0 -0.093500" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_36" type="sphere" size="0.038" pos="0.006128 0 -0.093500" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_37" type="sphere" size="0.038" pos="0.018280 0 -0.091900" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_38" type="sphere" size="0.038" pos="0.030119 0 -0.088728" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_39" type="sphere" size="0.038" pos="0.041443 0 -0.084038" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_40" type="sphere" size="0.038" pos="0.052057 0 -0.077909" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_41" type="sphere" size="0.038" pos="0.061781 0 -0.070448" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_42" type="sphere" size="0.038" pos="0.070448 0 -0.061781" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_43" type="sphere" size="0.038" pos="0.077909 0 -0.052057" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_44" type="sphere" size="0.038" pos="0.084038 0 -0.041443" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_45" type="sphere" size="0.038" pos="0.088728 0 -0.030119" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_46" type="sphere" size="0.038" pos="0.091900 0 -0.018280" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        <geom name="contact1_47" type="sphere" size="0.038" pos="0.093500 0 -0.006128" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <body name="fork1" pos="-0.37 -0.2 0.095">
+        <joint name="swivel1" axis="0 0 1" />
+        <geom type="box" size="0.04 0.0035 0.063" pos="-0.02 0.0305 0.043" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="box" size="0.04 0.0035 0.063" pos="-0.02 -0.0305 0.043" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="box" size="0.0275 0.034 0.004" pos="-0.0025 0 0.104" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="cylinder" size=".05 .006" pos="0 0 .112" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="cylinder" size=".018 .01" pos="0 0 .126" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <geom type="cylinder" size=".008 .038" pos="-.045 0 0" quat=".70711 .70711 0 0" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+        <inertial mass=".3" pos="-.0225 0 .02" diaginertia="9.0625e-05 9.0625e-05 0.00010125" />
+        <geom type="mesh" mesh="caster_fork" group="2" contype="0" conaffinity="0" material="powerbot_trim" />
+        <body name="rear1" pos="-.045 0 0">
+          <joint name="wheel3" axis="0 1 0" />
+          <inertial mass="2.7" pos="0 0 0" diaginertia="0.0065475 0.01218375 0.0065475" />
+          <geom type="mesh" mesh="caster_tyre" group="2" contype="0" conaffinity="0" material="powerbot_rubber" />
+          <geom type="mesh" mesh="caster_rim" quat="0 0 0 1" group="2" contype="0" conaffinity="0" material="powerbot_rim" />
+          <geom name="contact3" type="sphere" size="0.095" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="1037.535" ctrlrange="-7.60456273764 7.60456273764" forcerange="-20.397832 20.397832" />
+    <velocity name="motor1" joint="wheel1" kv="1037.535" ctrlrange="-7.60456273764 7.60456273764" forcerange="-20.397832 20.397832" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

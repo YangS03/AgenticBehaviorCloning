@@ -1,0 +1,20 @@
+<mujoco model="writing_pen">
+  <asset>
+    <mesh name="pen_barrel" file="meshes/pen_barrel.obj" inertia="shell"/>
+    <mesh name="pen_nib" file="meshes/pen_nib.obj" inertia="shell"/>
+    <mesh name="pen_gold" file="meshes/pen_gold.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+    <body name="pen" pos="0 0 0">
+      <freejoint name="pen_free"/>
+      <inertial pos="0 0 -0.010" mass="0.078" diaginertia="2.4e-4 2.4e-4 3.2e-5"/>
+      <geom name="vis_pen_barrel" type="mesh" mesh="pen_barrel" contype="0" conaffinity="0" group="1" rgba="0.08 0.14 0.34 1"/>
+      <geom name="vis_pen_nib" type="mesh" mesh="pen_nib" contype="0" conaffinity="0" group="1" rgba="0.06 0.07 0.11 1"/>
+      <geom name="vis_pen_gold" type="mesh" mesh="pen_gold" contype="0" conaffinity="0" group="1" rgba="0.86 0.70 0.28 1"/>
+      <geom name="col_barrel" type="box" size="0.0080 0.0080 0.050" pos="0 0 0.018" mass="0.062"
+            friction="1.9 0.02 0.001" group="3" rgba="0.5 0.5 0.5 0"/>
+      <geom name="col_tip" type="capsule" fromto="0 0 -0.032 0 0 -0.0732" size="0.0028" mass="0.016"
+            friction="0.10 0.005 0.0001" group="3" rgba="0.5 0.5 0.5 0"/>
+    </body>
+  </worldbody>
+</mujoco>

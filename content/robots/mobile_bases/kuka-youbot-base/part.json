@@ -1,0 +1,169 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/kuka-youbot-base",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Vendor frame does not specify a bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.05850000000000001
+        ]
+      },
+      "provenance": {
+        "level": "model",
+        "source": "https://github.com/a2s-institute/youbot_description/tree/cffac5de2c4c821aa7e62c62df31cb2f8c08d535 rated deck height above the wheel-ground plane; six M8 platform holes per KUKA drawing"
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 20.0,
+      "source": "https://www.aetlabs.com/wp-content/uploads/2016/05/youBot_data_sheet.pdf",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 20.0,
+      "source": "https://www.aetlabs.com/wp-content/uploads/2016/05/youBot_data_sheet.pdf",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.58,
+        0.376
+      ],
+      "source": "https://www.aetlabs.com/wp-content/uploads/2016/05/youBot_data_sheet.pdf",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.14,
+      "source": "https://www.aetlabs.com/wp-content/uploads/2016/05/youBot_data_sheet.pdf",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "mecanum",
+      "source": "https://www.aetlabs.com/wp-content/uploads/2016/05/youBot_data_sheet.pdf",
+      "level": "datasheet"
+    },
+    "wheel_type": {
+      "value": "mecanum",
+      "source": "https://www.aetlabs.com/wp-content/uploads/2016/05/youBot_data_sheet.pdf",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": 0.0475,
+      "source": "https://github.com/youbot/youbot_driver/blob/814989dc4337dc6c41236301819780ddf120b5e7/config/youbot-base.cfg",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.235,
+          0.15
+        ],
+        [
+          -0.235,
+          0.15
+        ],
+        [
+          -0.235,
+          -0.15
+        ],
+        [
+          0.235,
+          -0.15
+        ]
+      ],
+      "source": "https://github.com/youbot/youbot_driver/blob/814989dc4337dc6c41236301819780ddf120b5e7/config/youbot-base.cfg Hardware calibration overrides Gazebo track and wheelbase.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.28635396258550794,
+        0.6839655697283679,
+        0.9315089285718546
+      ],
+      "source": "https://github.com/a2s-institute/youbot_description/tree/cffac5de2c4c821aa7e62c62df31cb2f8c08d535 Aggregate about model COM; shape approximations described in README.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 0.475,
+      "source": "https://github.com/a2s-institute/youbot_description/tree/cffac5de2c4c821aa7e62c62df31cb2f8c08d535 10 rad/s simulation joint cap times calibrated radius. Platform datasheet gives 0.8 m/s.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 9.81,
+      "source": "https://github.com/a2s-institute/youbot_description/tree/cffac5de2c4c821aa7e62c62df31cb2f8c08d535 Wheel effort over radius and mass, limited by dry-floor adhesion.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.2337662337662336,
+      "source": "https://github.com/youbot/youbot_driver/blob/814989dc4337dc6c41236301819780ddf120b5e7/config/youbot-base.cfg Mecanum Jacobian at xacro hub speed limit.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 25.48051948051948,
+      "source": "Traction-limited tangential acceleration over mecanum yaw arm.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 1.0,
+      "source": "OpenStax University Physics vol. 1 table 6.1, static rubber on dry concrete. No published grade.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 30.0,
+      "source": "https://github.com/a2s-institute/youbot_description/tree/cffac5de2c4c821aa7e62c62df31cb2f8c08d535/urdf/youbot_base/base.urdf.xacro wheel_joint_effort",
+      "level": "model"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://www.aetlabs.com/wp-content/uploads/2016/05/youBot_data_sheet.pdf",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.05850000000000001
+        ],
+        "level": "model",
+        "source": "https://github.com/a2s-institute/youbot_description/tree/cffac5de2c4c821aa7e62c62df31cb2f8c08d535 rated deck height above the wheel-ground plane; six M8 platform holes per KUKA drawing"
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/agilex-pika",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "Pika gripper mounting pattern not published; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "gripper_base_link",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0.70710678,
+          0,
+          0.70710678
+        ]
+      },
+      "provenance": {
+        "source": "content/robots/grippers/agilex-pika: fingers extend along the base +X and the base geometry starts at x=0 (official pika_ros meshes); port +Z = base +X (native +X maps to flange +Z, content/robots/assemblies/realman-rm75b-pika/mount.json)",
+        "level": "derived"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 0.69,
+      "source": "Pika gripper listing (0.69 kg, 2 kgf grip): https://www.mybotshop.de/Agilexpikagripper_EN",
+      "level": "listing"
+    },
+    "stroke_m": {
+      "value": 0.095,
+      "source": "Pika stroke 0-95 mm: https://new.agilex.ai/raw/upload/20250218/7fca39d59c52abbdc384d16fe137e08d_65185.pdf",
+      "level": "datasheet"
+    },
+    "grip_force_N": {
+      "value": 19.6,
+      "source": "Pika gripper listing (2 kgf): https://www.mybotshop.de/Agilexpikagripper_EN",
+      "level": "listing"
+    },
+    "mass_kg": {
+      "value": 0.69,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 2,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "agilex",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/agilex-pika/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "agilex.pika",
+      "source": "https://github.com/agilexrobotics/pika_ros",
+      "level": "datasheet"
+    }
+  },
+  "labels": []
+}

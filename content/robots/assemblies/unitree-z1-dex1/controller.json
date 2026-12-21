@@ -1,0 +1,299 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "parts": [
+    {
+      "prefix": "",
+      "controller": {
+        "schema": "ars.motor-controller.v2",
+        "device": {
+          "name": "Unitree Z1",
+          "hardware": "Z1, 24 V",
+          "firmware": "z1_sdk"
+        },
+        "sources": {
+          "lowcmd": {
+            "url": "https://github.com/unitreerobotics/z1_sdk/blob/master/include/unitree_arm_sdk/message/LowlevelCmd.h#L38-L39",
+            "note": "default gains kp 20, 30, 30, 20, 15, 10 (gripper 20) and kd 2000 in units of the SDK"
+          },
+          "units": {
+            "url": "https://github.com/Agnel-Wang/dev-z1-en.github.io/blob/HEAD/use/introduction.md",
+            "note": "mirror of the SDK documentation: the control law, 25.6 and 0.0128, 500 Hz"
+          },
+          "parameters": {
+            "url": "https://github.com/Agnel-Wang/dev-z1-en.github.io/blob/HEAD/brief/parameter.md",
+            "note": "mirror of the documentation: 24 V, above 20 A"
+          },
+          "example": {
+            "url": "https://github.com/unitreerobotics/z1_sdk/blob/master/examples_py/example_lowcmd.py",
+            "note": "inverse dynamics as feed-forward"
+          },
+          "config": {
+            "url": "https://github.com/unitreerobotics/z1_controller/blob/main/config/config.xml",
+            "note": "collision limit"
+          },
+          "product_page": {
+            "url": "https://www.unitree.com/z1",
+            "note": "180 deg/s; largest torque 33 N*m, one value for the arm"
+          }
+        },
+        "groups": {
+          "arm": [
+            "joint1",
+            "joint2",
+            "joint3",
+            "joint4",
+            "joint5",
+            "joint6"
+          ]
+        },
+        "default_mode": "low level",
+        "recommended_mode": {
+          "name": "low level",
+          "reason": "the low level command of the robot with the gains of its SDK"
+        },
+        "simulated_as": "MuJoCo position actuators with the gains the SDK sends by default, cut to 33 N*m; the arm is weightless.",
+        "simulation": {
+          "rotor_inertia": {
+            "value": 0.036,
+            "unit": "kg*m^2",
+            "source": "estimated: a gear of 60 and a rotor of 1e-5 kg*m^2",
+            "level": "chosen"
+          },
+          "joint_friction": {
+            "value": 1,
+            "unit": "N*m",
+            "source": "model of MuJoCo Menagerie",
+            "level": "chosen"
+          },
+          "viscous_friction": {
+            "value": {
+              "joint1": 1,
+              "joint2": 2,
+              "joint3": 1,
+              "joint4": 1,
+              "joint5": 1,
+              "joint6": 1
+            },
+            "unit": "N*m*s/rad",
+            "source": "model of MuJoCo Menagerie",
+            "level": "chosen"
+          }
+        },
+        "modes": {
+          "low level": {
+            "kind": "mit_pd",
+            "law": "torque = 25.6 kp (q_target - q) + 0.0128 kd (dq_target - dq) + feed-forward, kp and kd in units of the SDK",
+            "kp": {
+              "value": {
+                "joint1": 512,
+                "joint2": 768,
+                "joint3": 768,
+                "joint4": 512,
+                "joint5": 384,
+                "joint6": 256
+              },
+              "unit": "N*m/rad",
+              "source": "lowcmd times 25.6 (units)",
+              "level": "derived"
+            },
+            "kd": {
+              "value": 25.6,
+              "unit": "N*m*s/rad",
+              "source": "lowcmd times 0.0128 (units)",
+              "level": "derived"
+            },
+            "registers": {
+              "value": [
+                [
+                  "kp",
+                  [
+                    20,
+                    30,
+                    30,
+                    20,
+                    15,
+                    10
+                  ]
+                ],
+                [
+                  "kd",
+                  [
+                    2000,
+                    2000,
+                    2000,
+                    2000,
+                    2000,
+                    2000
+                  ]
+                ]
+              ],
+              "unit": "",
+              "source": "lowcmd",
+              "level": "firmware"
+            },
+            "torque_feedforward": {
+              "value": "the torque of the inverse dynamics, computed on the host",
+              "unit": "",
+              "source": "example",
+              "level": "firmware"
+            }
+          }
+        },
+        "timing": {
+          "command_hz": {
+            "value": 500,
+            "unit": "Hz",
+            "source": "units",
+            "level": "datasheet"
+          }
+        },
+        "limits": {
+          "speed": {
+            "value": 3.1416,
+            "unit": "rad/s",
+            "source": "product_page",
+            "level": "datasheet"
+          },
+          "torque": {
+            "value": 33,
+            "unit": "N*m",
+            "source": "product_page",
+            "level": "datasheet"
+          }
+        },
+        "compensation": {
+          "gravity": {
+            "value": "host: the torque of the inverse dynamics is sent as feed-forward",
+            "unit": "",
+            "source": "example",
+            "level": "firmware"
+          }
+        },
+        "motors": {
+          "supply_voltage": {
+            "value": 24,
+            "unit": "V",
+            "source": "parameters",
+            "level": "datasheet"
+          }
+        },
+        "protection": {
+          "collision_torque": {
+            "value": 10,
+            "unit": "N*m",
+            "source": "config",
+            "level": "firmware"
+          }
+        },
+        "not_modelled": [
+          "the 500 Hz command loop",
+          "the protective stop: the real arm stops when it is blocked or hit, the simulated arm keeps pushing up to its torque limit"
+        ],
+        "not_published": [
+          {
+            "what": "torque limit of each joint",
+            "instead": "33 N*m for every joint"
+          },
+          {
+            "what": "rotor inertia",
+            "instead": "0.036 kg*m^2"
+          },
+          {
+            "what": "temperature limits",
+            "instead": "nothing: motor heat is not simulated"
+          }
+        ]
+      }
+    },
+    {
+      "prefix": "gripper__",
+      "controller": {
+        "schema": "ars.motor-controller.v2",
+        "device": {
+          "name": "Unitree Dex1-1",
+          "hardware": "Dex1-1",
+          "firmware": "xr_teleoperate 7e5026e, dex1_1_service ced3216"
+        },
+        "sources": {
+          "teleop": {
+            "url": "https://github.com/unitreerobotics/xr_teleoperate/tree/7e5026e",
+            "note": "gripper controller: kp 5.0, kd 0.05, motor travel 5.4 rad"
+          },
+          "service": {
+            "url": "https://github.com/unitreerobotics/dex1_1_service/tree/ced3216",
+            "note": "motor service: the same gains"
+          },
+          "product": {
+            "url": "https://www.unitree.com/Dex1-1/",
+            "note": "90 mm, 5-120 N, 50-375 mm/s"
+          }
+        },
+        "default_mode": "position",
+        "recommended_mode": {
+          "name": "position",
+          "reason": "the position gains the maker sends to the motor"
+        },
+        "simulated_as": "A position servo on the tendon opening (sum of both finger slides), cut at 120 N per finger; kd is the joint damping of each finger (360 N*s/m), which is the same friction on the opening.",
+        "modes": {
+          "position": {
+            "kind": "mit_pd",
+            "law": "motor torque = kp (q_target - q) - kd dq; no integral part",
+            "kp": {
+              "value": 18000,
+              "unit": "N/m",
+              "source": "teleop, service: 5 N*m/rad at the motor, divided by (0.09 m / 5.4 rad)^2",
+              "level": "derived",
+              "note": "force per finger over the opening width"
+            },
+            "kd": {
+              "value": 180,
+              "unit": "N*s/m",
+              "source": "teleop, service: 0.05 N*m*s/rad at the motor, divided by (0.09 m / 5.4 rad)^2",
+              "level": "derived",
+              "note": "on the opening width"
+            },
+            "force_range": {
+              "value": [
+                5,
+                120
+              ],
+              "unit": "N",
+              "source": "product",
+              "level": "datasheet",
+              "note": "per finger"
+            },
+            "speed_range": {
+              "value": [
+                0.05,
+                0.375
+              ],
+              "unit": "m/s",
+              "source": "product",
+              "level": "datasheet",
+              "note": "opening width per second"
+            },
+            "stroke": {
+              "value": 0.09,
+              "unit": "m",
+              "source": "product",
+              "level": "datasheet"
+            }
+          }
+        },
+        "not_modelled": [
+          "the teleoperation program keeps its target within 0.18 rad of the motor, which holds an object with about 54 N; the pack follows the target up to 120 N"
+        ],
+        "not_published": [
+          {
+            "what": "rotor inertia at the finger",
+            "instead": "2 kg per finger, estimated from a small pinion; below 1 kg the grasp oscillated with the former, stiffer gains"
+          },
+          {
+            "what": "torque per ampere, heat and thermal limits",
+            "instead": "nothing: motor heat is not simulated"
+          }
+        ]
+      }
+    }
+  ]
+}

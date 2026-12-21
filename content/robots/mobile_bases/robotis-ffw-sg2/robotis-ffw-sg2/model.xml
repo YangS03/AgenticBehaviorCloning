@@ -1,0 +1,83 @@
+<mujoco model="robotis-ffw-sg2">
+  <compiler angle="radian" meshdir="assets" autolimits="true" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="base_link" file="base_link.obj" />
+    <mesh name="left_wheel_steer_link" file="left_wheel_steer_link.obj" />
+    <mesh name="left_wheel_drive_link" file="left_wheel_drive_link.obj" />
+    <mesh name="right_wheel_steer_link" file="right_wheel_steer_link.obj" />
+    <mesh name="right_wheel_drive_link" file="right_wheel_drive_link.obj" />
+    <mesh name="rear_wheel_steer_link" file="rear_wheel_steer_link.obj" />
+    <mesh name="rear_wheel_drive_link" file="right_wheel_drive_link.obj" />
+    <mesh name="base_link_hull" file="base_link_hull.stl" />
+  </asset>
+  <actuator>
+    <position name="turn0" joint="steer0" kp="13.383397466999996" dampratio="1" ctrlrange="-18.8495559215 18.8495559215" forcerange="-16 16" />
+    <velocity name="motor0" joint="spin0" kv="2.8101204035727823" ctrlrange="-17.3410404624 17.3410404624" forcerange="-1.2975 1.2975" />
+    <position name="turn1" joint="steer1" kp="13.383397466999996" dampratio="1" ctrlrange="-18.8495559215 18.8495559215" forcerange="-16 16" />
+    <velocity name="motor1" joint="spin1" kv="2.8101204035727823" ctrlrange="-17.3410404624 17.3410404624" forcerange="-1.2975 1.2975" />
+    <position name="turn2" joint="steer2" kp="13.383397466999996" dampratio="1" ctrlrange="-18.8495559215 18.8495559215" forcerange="-16 16" />
+    <velocity name="motor2" joint="spin2" kv="2.8101204035727823" ctrlrange="-17.3410404624 17.3410404624" forcerange="-1.2975 1.2975" />
+  </actuator>
+  <contact>
+    <exclude body1="chassis" body2="hub0" />
+    <exclude body1="chassis" body2="hub1" />
+    <exclude body1="chassis" body2="hub2" />
+  </contact>
+  <worldbody>
+    <body name="chassis" pos="0 0 -2.77555756156e-17">
+      <freejoint name="floating_chassis" />
+      <inertial pos="0 0 0" mass="34.303319287875325" fullinertia="1.64463437158 3.79710732515 2.71279671812 6.16858927427e-06 1.8016477532e-05 1.63614543064e-05" />
+      <geom type="mesh" mesh="base_link" rgba=".40 .43 .46 1" group="2" contype="0" conaffinity="0" />
+      <geom name="hull" type="mesh" mesh="base_link_hull" group="3" rgba="0 0 0 0" />
+      <body name="suspension0" pos="0.1371 0.2554 0.27555">
+        <body name="fork0">
+          <inertial pos="0.0098027693 -0.054712409 -0.13765338" mass="0.3598592952228312" fullinertia="0.00133313536108 0.00170721717333 0.00080235847151 -1.56831606459e-05 -9.2964102026e-05 -0.000135980644076" />
+          <geom type="mesh" mesh="left_wheel_steer_link" rgba=".35 .37 .39 1" group="2" contype="0" conaffinity="0" />
+          <joint name="steer0" axis="0 0 1" range="-18.8495559215 18.8495559215" damping="0.16" />
+          <body name="hub0" pos="0 0 -0.18905">
+            <inertial pos="0 -0.0014996017 0" mass="3.6176416469292265" fullinertia="0.00685112635676 0.0110222209894 0.00685121738255 0 0 0" />
+            <geom type="mesh" mesh="left_wheel_drive_link" rgba=".16 .17 .18 1" group="2" contype="0" conaffinity="0" />
+            <joint name="spin0" axis="0 1 0" />
+            <geom name="contact0" type="sphere" size="0.0865" friction="0.7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+        <inertial pos="0.0098027693 -0.054712409 -0.13765338" mass="0.3598592952228312" fullinertia="0.00133313536108 0.00170721717333 0.00080235847151 -1.56831606459e-05 -9.2964102026e-05 -0.000135980644076" />
+        <joint name="susp0" type="slide" axis="0 0 1" stiffness="35773.72439306358" damping="1502.2862927984402" />
+      </body>
+      <body name="suspension1" pos="0.1371 -0.2554 0.27555">
+        <body name="fork1">
+          <inertial pos="0.0098027286 0.054712409 -0.13765334" mass="0.3598592952228312" fullinertia="0.00133313359775 0.00170721593423 0.000802358995745 1.56832821724e-05 -9.2962705662e-05 0.000135980534464" />
+          <geom type="mesh" mesh="right_wheel_steer_link" rgba=".35 .37 .39 1" group="2" contype="0" conaffinity="0" />
+          <joint name="steer1" axis="0 0 1" range="-18.8495559215 18.8495559215" damping="0.16" />
+          <body name="hub1" pos="0 0 -0.18905">
+            <inertial pos="0 0.0014996017 0" mass="3.6176416469292265" fullinertia="0.00685112635676 0.0110222209894 0.00685121738255 0 0 0" />
+            <geom type="mesh" mesh="right_wheel_drive_link" rgba=".16 .17 .18 1" group="2" contype="0" conaffinity="0" />
+            <joint name="spin1" axis="0 1 0" />
+            <geom name="contact1" type="sphere" size="0.0865" friction="0.7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+        <inertial pos="0.0098027286 0.054712409 -0.13765334" mass="0.3598592952228312" fullinertia="0.00133313359775 0.00170721593423 0.000802358995745 1.56832821724e-05 -9.2962705662e-05 0.000135980534464" />
+        <joint name="susp1" type="slide" axis="0 0 1" stiffness="35773.72439306358" damping="1502.2862927984402" />
+      </body>
+      <body name="suspension2" pos="-0.2899 0 0.27555">
+        <body name="fork2">
+          <inertial pos="0.0098027286 0.054712409 -0.13765334" mass="0.3598592952228312" fullinertia="0.00133313359775 0.00170721593423 0.000802358995745 1.56832821724e-05 -9.2962705662e-05 0.000135980534464" />
+          <geom type="mesh" mesh="rear_wheel_steer_link" rgba=".35 .37 .39 1" group="2" contype="0" conaffinity="0" />
+          <joint name="steer2" axis="0 0 1" range="-18.8495559215 18.8495559215" damping="0.16" />
+          <body name="hub2" pos="0 0 -0.18905">
+            <inertial pos="0 0.0014996017 0" mass="3.6176416469292265" fullinertia="0.00685112635676 0.0110222209894 0.00685121738255 0 0 0" />
+            <geom type="mesh" mesh="rear_wheel_drive_link" rgba=".16 .17 .18 1" group="2" contype="0" conaffinity="0" />
+            <joint name="spin2" axis="0 1 0" />
+            <geom name="contact2" type="sphere" size="0.0865" friction="0.7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+        <inertial pos="0.0098027286 0.054712409 -0.13765334" mass="0.3598592952228312" fullinertia="0.00133313359775 0.00170721593423 0.000802358995745 1.56832821724e-05 -9.2962705662e-05 0.000135980534464" />
+        <joint name="susp2" type="slide" axis="0 0 1" stiffness="35773.72439306358" damping="1502.2862927984402" />
+      </body>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

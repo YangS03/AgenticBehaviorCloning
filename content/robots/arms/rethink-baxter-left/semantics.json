@@ -1,0 +1,120 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "arm": [
+      "left_s0",
+      "left_s1",
+      "left_e0",
+      "left_e1",
+      "left_w0",
+      "left_w1",
+      "left_w2"
+    ],
+    "gripper": [
+      "l_gripper_l_finger_joint",
+      "l_gripper_r_finger_joint"
+    ]
+  },
+  "channels": {
+    "arm": {
+      "actuators": [
+        "left_s0_motor",
+        "left_s1_motor",
+        "left_e0_motor",
+        "left_e1_motor",
+        "left_w0_motor",
+        "left_w1_motor",
+        "left_w2_motor"
+      ],
+      "meaning": "Native joint position targets in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "gripper"
+      ],
+      "meaning": "one-finger displacement in m; positive opens; mirrored follower"
+    }
+  },
+  "tcp": {
+    "site": "grasp_tcp"
+  },
+  "embedded_sensors": {
+    "hand_camera": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "left_hand_camera_axis",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "fov_deg": {
+            "value": [
+              73.45266864074327,
+              50
+            ],
+            "level": "inferred",
+            "source": "Baxter hand camera native 1280x800; approximate vertical FOV for wide-angle hand lens."
+          },
+          "modes": [
+            {
+              "width": 1280,
+              "height": 800,
+              "level": "inferred",
+              "source": "Baxter hand camera native 1280x800; approximate vertical FOV for wide-angle hand lens.",
+              "formula": "Rectilinear projection, square pixels, centred principal point."
+            }
+          ],
+          "site": "hand_camera__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "level": "inferred",
+            "source": "rethink-baxter-left/model.xml hand camera axis and 5 mm lens cylinder half-height"
+          }
+        }
+      }
+    }
+  },
+  "gripper_tips": {
+    "gripper": {
+      "left_tip": {
+        "body": "l_gripper_l_finger_tip",
+        "position": [
+          0.0,
+          -0.00775,
+          -0.015
+        ],
+        "quaternion": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "right_tip": {
+        "body": "l_gripper_r_finger_tip",
+        "position": [
+          -0.0,
+          0.00775,
+          -0.015
+        ],
+        "quaternion": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ]
+      }
+    }
+  }
+}

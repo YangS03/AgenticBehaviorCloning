@@ -1,0 +1,183 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/assemblies/dobot-cr5a-dh-ag95",
+  "roles": [
+    "whole_robot",
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root of the assembled pack (the arm base)",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 26.07358357738416,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 14,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.376476205581451,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.001,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "assembly_home"
+  },
+  "tags": {
+    "ars:vendor": "dobot",
+    "ars:morphology": "serial-6r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/assemblies/dobot-cr5a-dh-ag95/part.json: morphology and roles",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "assembled: arm + DH-Robotics AG-95"
+  ],
+  "actuator_limits": {
+    "joint1_position": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (180 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 230,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "joint2_position": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (180 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 230,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "joint3_position": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (180 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 230,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "joint4_position": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8921,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (223 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 36,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "joint5_position": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8921,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (223 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 36,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "joint6_position": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8921,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (223 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 36,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "gripper__gripper_finger1_joint_position": {
+      "joint": "gripper__gripper_finger1_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.9063,
+        "source": "AG-95 user manual, 136 mm/s closing speed (https://uploads.unchainedrobotics.de/media/file_upload/AG-95-User-Manual_v1_e6dd104d.pdf) x 0.6396 rad / 95.98 mm, the drive angle over the full opening",
+        "level": "derived"
+      },
+      "max_effort": {
+        "value": 25.156,
+        "source": "force range of the pack: 160 N per finger (AG-95 user manual) measured on a 50 mm block, see README.md",
+        "level": "derived"
+      }
+    }
+  }
+}

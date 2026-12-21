@@ -1,0 +1,11 @@
+{
+  "schema": "ars.object-behavior.v1",
+  "state": [{"name": "running", "initial": 1, "lower": 0, "upper": 1}, {"name": "pressed", "initial": 0, "lower": 0, "upper": 1},
+            {"name": "presses", "initial": 0, "lower": 0}, {"name": "minutes", "initial": 0, "lower": 0},
+            {"name": "hours_shown", "initial": 0}],
+  "constraints": [{"id": "gear", "type": "gear", "driver": "clock/minute", "driven": "clock/hour", "ratio": 0.08333333333333333}],
+  "drives": [{"joint": "clock/minute", "ke": 0.05, "kd": 0.001},
+             {"joint": "pusher/x", "ke": 2000, "kd": 60}, {"joint": "pusher/y", "ke": 2000, "kd": 60},
+             {"joint": "pusher/z", "ke": 2000, "kd": 60}],
+  "script": {"path": "behavior.py", "params": {"minutes_per_second": 20, "on_below_m": -0.003, "off_above_m": -0.001}}
+}

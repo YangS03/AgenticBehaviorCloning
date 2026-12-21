@@ -1,0 +1,213 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/kuka-iiwa-14",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "KUKA LBR iiwa: axis-7 mounting flange DIN ISO 9409-1-A50 (KUKA cobot brochure, search summary); the media flanges carry DIN ISO 9409-1-50-7-M6 (7 x M6 on 50 mm, kuka.com LBR iiwa page); modelled as the A50 4 x M6 face: https://kuka.com/ro-ro/produse-servicii/robotics-systems/industrial-robots/lbr-iiwa",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "attachment_site"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 14.0,
+          "source": "KUKA LBR iiwa 14 R820: https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iiwa",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "Menagerie attachment_site (+Z out of the face)",
+        "level": "datasheet"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "KUKA Sunrise.OS impedance and position control include gravity compensation of the LBR iiwa: https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iiwa",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 30.61,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 7,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.306,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "kuka",
+    "ars:morphology": "serial-7r",
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/arms/kuka-iiwa-14/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "kuka.lbr-iiwa.iiwa14",
+      "source": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iiwa",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "actuator1": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.48353,
+        "source": "85 deg/s: KUKA data sheet LBR iiwa 14 R820 CR, 0000-291-253 V1.2, 01.06.2022, speed with rated payload (copy: https://k2tool.ru/downloads/709-broshjura-promyshlennogo-robota-kuka-lbr-iiwa-14-r820); same A1-A6 values for LBR iiwa 14 R820 in KUKA Product Range 03/2026; the Drake iiwa14 URDF limits agree",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 320,
+        "source": "https://www.kuka.com/-/media/kuka-downloads/imported/8350ff3ca11642998dbdc81dcc2ed44c/db_lbr_iiwa_en.pdf : pp.22-23 LBR iiwa 14 R820 axis torque diagram",
+        "level": "datasheet"
+      }
+    },
+    "actuator2": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.48353,
+        "source": "85 deg/s: KUKA data sheet LBR iiwa 14 R820 CR, 0000-291-253 V1.2, 01.06.2022, speed with rated payload (copy: https://k2tool.ru/downloads/709-broshjura-promyshlennogo-robota-kuka-lbr-iiwa-14-r820); same A1-A6 values for LBR iiwa 14 R820 in KUKA Product Range 03/2026; the Drake iiwa14 URDF limits agree",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 320,
+        "source": "https://www.kuka.com/-/media/kuka-downloads/imported/8350ff3ca11642998dbdc81dcc2ed44c/db_lbr_iiwa_en.pdf : pp.22-23 LBR iiwa 14 R820 axis torque diagram",
+        "level": "datasheet"
+      }
+    },
+    "actuator3": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.745329,
+        "source": "100 deg/s: KUKA data sheet LBR iiwa 14 R820 CR, 0000-291-253 V1.2, 01.06.2022, speed with rated payload (copy: https://k2tool.ru/downloads/709-broshjura-promyshlennogo-robota-kuka-lbr-iiwa-14-r820); same A1-A6 values for LBR iiwa 14 R820 in KUKA Product Range 03/2026; the Drake iiwa14 URDF limits agree",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 176,
+        "source": "https://www.kuka.com/-/media/kuka-downloads/imported/8350ff3ca11642998dbdc81dcc2ed44c/db_lbr_iiwa_en.pdf : pp.22-23 LBR iiwa 14 R820 axis torque diagram",
+        "level": "datasheet"
+      }
+    },
+    "actuator4": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.308997,
+        "source": "75 deg/s: KUKA data sheet LBR iiwa 14 R820 CR, 0000-291-253 V1.2, 01.06.2022, speed with rated payload (copy: https://k2tool.ru/downloads/709-broshjura-promyshlennogo-robota-kuka-lbr-iiwa-14-r820); same A1-A6 values for LBR iiwa 14 R820 in KUKA Product Range 03/2026; the Drake iiwa14 URDF limits agree",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 176,
+        "source": "https://www.kuka.com/-/media/kuka-downloads/imported/8350ff3ca11642998dbdc81dcc2ed44c/db_lbr_iiwa_en.pdf : pp.22-23 LBR iiwa 14 R820 axis torque diagram",
+        "level": "datasheet"
+      }
+    },
+    "actuator5": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.268928,
+        "source": "130 deg/s: KUKA data sheet LBR iiwa 14 R820 CR, 0000-291-253 V1.2, 01.06.2022, speed with rated payload (copy: https://k2tool.ru/downloads/709-broshjura-promyshlennogo-robota-kuka-lbr-iiwa-14-r820); same A1-A6 values for LBR iiwa 14 R820 in KUKA Product Range 03/2026; the Drake iiwa14 URDF limits agree",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 110,
+        "source": "https://www.kuka.com/-/media/kuka-downloads/imported/8350ff3ca11642998dbdc81dcc2ed44c/db_lbr_iiwa_en.pdf : pp.22-23 LBR iiwa 14 R820 axis torque diagram",
+        "level": "datasheet"
+      }
+    },
+    "actuator6": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.356194,
+        "source": "135 deg/s: KUKA data sheet LBR iiwa 14 R820 CR, 0000-291-253 V1.2, 01.06.2022, speed with rated payload (copy: https://k2tool.ru/downloads/709-broshjura-promyshlennogo-robota-kuka-lbr-iiwa-14-r820); same A1-A6 values for LBR iiwa 14 R820 in KUKA Product Range 03/2026; the Drake iiwa14 URDF limits agree",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40,
+        "source": "https://www.kuka.com/-/media/kuka-downloads/imported/8350ff3ca11642998dbdc81dcc2ed44c/db_lbr_iiwa_en.pdf : pp.22-23 LBR iiwa 14 R820 axis torque diagram",
+        "level": "datasheet"
+      }
+    },
+    "actuator7": {
+      "joint": "joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.356194,
+        "source": "135 deg/s: KUKA data sheet LBR iiwa 14 R820 CR, 0000-291-253 V1.2, 01.06.2022, speed with rated payload (copy: https://k2tool.ru/downloads/709-broshjura-promyshlennogo-robota-kuka-lbr-iiwa-14-r820); same A1-A6 values for LBR iiwa 14 R820 in KUKA Product Range 03/2026; the Drake iiwa14 URDF limits agree",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40,
+        "source": "https://www.kuka.com/-/media/kuka-downloads/imported/8350ff3ca11642998dbdc81dcc2ed44c/db_lbr_iiwa_en.pdf : pp.22-23 LBR iiwa 14 R820 axis torque diagram",
+        "level": "datasheet"
+      }
+    }
+  }
+}

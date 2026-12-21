@@ -1,0 +1,178 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Trossen WidowX AI follower",
+    "hardware": "wxai_v0, 24 V",
+    "firmware": "driver configuration wxai_v0"
+  },
+  "sources": {
+    "driver": {
+      "url": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/demos/python/default_configurations_wxai_v0.yaml",
+      "note": "loop gains, effort limits, friction and gravity feed-forward"
+    },
+    "spec": {
+      "url": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/docs/specifications/wxai.rst",
+      "note": "joint speeds, gripper speed and force"
+    },
+    "menagerie": {
+      "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/trossen_wxai",
+      "note": "model of the pack"
+    }
+  },
+  "groups": {
+    "arm": [
+      "joint_0",
+      "joint_1",
+      "joint_2",
+      "joint_3",
+      "joint_4",
+      "joint_5"
+    ],
+    "gripper_finger": [
+      "right_carriage_joint"
+    ]
+  },
+  "default_mode": {
+    "arm": "position",
+    "gripper_finger": "gripper"
+  },
+  "simulated_as": "MuJoCo position actuators with the product of the two loop gains, cut to the effort limit; full gravity compensation, and no joint friction because the driver compensates it. The gripper keeps the servo of the MuJoCo Menagerie model: its jaws meet before the joint stop, so its target does not go past the stop.",
+  "modes": {
+    "position": {
+      "kind": "position_servo",
+      "law": "speed target = position gain x error, cut to the speed limit; torque = speed gain x speed error + gravity and friction feed-forward, cut to the effort limit",
+      "kp": {
+        "value": {
+          "joint_0": 128,
+          "joint_1": 128,
+          "joint_2": 128,
+          "joint_3": 80,
+          "joint_4": 40,
+          "joint_5": 40
+        },
+        "unit": "N*m/rad",
+        "source": "driver: 16, 16, 16, 80, 40, 40 1/s x 8, 8, 8, 1, 1, 1 N*m*s/rad",
+        "level": "derived",
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "joint_0": 8,
+          "joint_1": 8,
+          "joint_2": 8,
+          "joint_3": 1,
+          "joint_4": 1,
+          "joint_5": 1
+        },
+        "unit": "N*m*s/rad",
+        "source": "driver",
+        "level": "firmware",
+        "note": "arm only"
+      }
+    },
+    "gripper": {
+      "kind": "gripper_force_speed",
+      "law": "position target of the gripper drive with a torque limit",
+      "holds_force_after_stop": {
+        "value": true,
+        "unit": "",
+        "source": "driver",
+        "level": "firmware"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "joint_0": 6.283,
+        "joint_1": 6.283,
+        "joint_2": 6.283,
+        "joint_3": 9.425,
+        "joint_4": 9.425,
+        "joint_5": 9.425,
+        "gripper_finger": 0.25
+      },
+      "unit": "rad/s",
+      "source": "spec",
+      "level": "datasheet",
+      "note": "the gripper in m/s"
+    },
+    "torque": {
+      "value": {
+        "joint_0": 27,
+        "joint_1": 27,
+        "joint_2": 27,
+        "joint_3": 7,
+        "joint_4": 7,
+        "joint_5": 7,
+        "gripper_finger": 35
+      },
+      "unit": "N*m",
+      "source": "driver",
+      "level": "firmware",
+      "note": "effort limit; the gripper in N, from the MuJoCo Menagerie model (the maker states 100 N)"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "the arm: feed-forward from its own model",
+      "unit": "",
+      "source": "driver",
+      "level": "firmware"
+    }
+  },
+  "not_modelled": [
+    "the error stop when a joint passes its effort limit by a fifth",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "rotor inertia",
+      "instead": "values of an arm with drives of the same torque"
+    },
+    {
+      "what": "heat model and temperature thresholds as built into the arm",
+      "instead": "motor heat is not simulated"
+    }
+  ],
+  "simulation": {
+    "viscous_friction": {
+      "value": {
+        "arm": 0
+      },
+      "unit": "N*m*s/rad",
+      "source": "none on top of kd: a current-controlled drive has no other damping below its speed limit, which the control stack keeps",
+      "level": "chosen",
+      "note": "arm only"
+    },
+    "joint_friction": {
+      "value": {
+        "arm": 0
+      },
+      "unit": "N*m",
+      "source": "driver: the friction feed-forward cancels it",
+      "level": "chosen",
+      "note": "arm only"
+    }
+  },
+  "motors": {
+    "rotor_inertia": {
+      "value": {
+        "joint_0": 0.032,
+        "joint_1": 0.032,
+        "joint_2": 0.032,
+        "joint_3": 0.0018,
+        "joint_4": 0.0018,
+        "joint_5": 0.0018
+      },
+      "unit": "kg*m^2",
+      "source": "drives of 27 and 7 N*m in the YAM arm of the MuJoCo Menagerie; the values in the WidowX AI model were fitted together with a softer servo and do not fit these gains",
+      "level": "estimated",
+      "range": [
+        0.001,
+        0.2
+      ],
+      "note": "arm only"
+    }
+  }
+}

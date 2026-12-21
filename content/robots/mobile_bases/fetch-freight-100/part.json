@@ -1,0 +1,191 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/fetch-freight-100",
+  "roles": [
+    "support"
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 68.0,
+      "source": "Zebra/Fetch Robotics Freight100 Base Specifications 2020 v3, p. 2 (zebra_freight100_base_spec_2020_v3.pdf)",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 100,
+      "source": "Zebra/Fetch Robotics Freight100 Base Specifications 2020 v3, p. 2 (zebra_freight100_base_spec_2020_v3.pdf)",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "differential",
+      "source": "https://github.com/fetchrobotics/fetch_ros/tree/d22b98f/fetch_description",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.573,
+        0.528
+      ],
+      "source": "https://github.com/fetchrobotics/fetch_ros/tree/d22b98f/fetch_description Mesh extents.",
+      "level": "model"
+    },
+    "height_m": {
+      "value": 0.359,
+      "source": "https://github.com/fetchrobotics/fetch_ros/tree/d22b98f/fetch_description Mesh extent.",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.060297247022390366,
+      "source": "https://github.com/fetchrobotics/fetch_ros/tree/d22b98f/fetch_description Wheel mesh z diameter / 2.",
+      "level": "model"
+    },
+    "track_gauge_m": {
+      "value": 0.37476,
+      "source": "https://github.com/fetchrobotics/fetch_ros/tree/d22b98f/fetch_description",
+      "level": "model"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.0012914,
+          0.18738
+        ],
+        [
+          0.0012914,
+          -0.18738
+        ]
+      ],
+      "source": "https://github.com/fetchrobotics/fetch_ros/tree/d22b98f/fetch_description",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.0012914,
+          0.18738
+        ],
+        [
+          -0.2102035,
+          0.117524
+        ],
+        [
+          -0.2101695,
+          -0.1165065
+        ],
+        [
+          0.0012914,
+          -0.18738
+        ],
+        [
+          0.16583,
+          -0.116534
+        ],
+        [
+          0.165796,
+          0.117524
+        ]
+      ],
+      "source": "https://github.com/fetchrobotics/fetch_ros/tree/d22b98f/fetch_description Convex hull of drive contacts and four caster treads identified in base_link.dae.",
+      "level": "inferred"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        1.4662425653137046,
+        1.2282077039585841,
+        1.1756172132441134
+      ],
+      "source": "Parallel-axis sum at assembly COM after replacing housing mass and separating casters.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "Zebra/Fetch Robotics Freight100 Base Specifications 2020 v3, p. 2 (zebra_freight100_base_spec_2020_v3.pdf)",
+      "level": "datasheet"
+    },
+    "max_yaw_rad_s": {
+      "value": 8.005123278898495,
+      "source": "Opposed wheel rim speeds at longitudinal rating divided by half track.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 2.0,
+      "source": "https://github.com/fetchrobotics/fetch_robots/blob/ros1/freight_bringup/config/default_controllers.yaml: max_acceleration_x",
+      "level": "datasheet"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 46.7878490978117,
+      "source": "Opposed wheel moments divided by yaw inertia.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 8.85,
+      "source": "https://github.com/fetchrobotics/fetch_ros/tree/d22b98f/fetch_description freight.urdf wheel joint effort limits.",
+      "level": "model"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Table 6.1 rubber on dry concrete, sliding coefficient used conservatively.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the drive checklist passes with every finer one"
+    }
+  },
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.004699999999999982,
+          2.749999999998587e-05,
+          0.358474
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/fetchrobotics/fetch_ros/tree/d22b98f/fetch_description Centre of uppermost 1 mm of housing CAD.",
+        "level": "inferred"
+      },
+      "standard": {
+        "value": null,
+        "source": "Mating hole spacing unverified.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "Zebra/Fetch Robotics Freight100 Base Specifications 2020 v3, p. 2 (zebra_freight100_base_spec_2020_v3.pdf)",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0.004699999999999982,
+          2.749999999998587e-05,
+          0.358474
+        ],
+        "source": "https://github.com/fetchrobotics/fetch_ros/tree/d22b98f/fetch_description Centre of uppermost 1 mm of housing CAD.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

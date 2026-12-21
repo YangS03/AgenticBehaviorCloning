@@ -1,0 +1,79 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Clearpath Dingo-D",
+    "hardware": "clearpath-dingo-d",
+    "firmware": "not stated"
+  },
+  "sources": {
+    "maker": {
+      "url": "https://github.com/clearpathrobotics/clearpath_common/blob/HEAD/clearpath_control/config/dd100/control/diff_fwd.yaml"
+    }
+  },
+  "default_mode": "velocity command",
+  "recommended_mode": {
+    "name": "velocity command",
+    "reason": "The real base takes speed commands, and the default model already does."
+  },
+  "simulated_as": "The wanted speed runs through the speed and acceleration limits of the base and becomes wheel speeds; velocity actuators drive the wheels up to their torque limit.",
+  "modes": {
+    "velocity command": {
+      "kind": "base_velocity",
+      "law": "wheel speed PI, the integral part is not simulated",
+      "registers": {
+        "value": [
+          ["p", 0.025],
+          ["i", 0.005]
+        ],
+        "unit": "",
+        "source": "maker",
+        "level": "firmware",
+        "note": "in the units of the controller"
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 20,
+      "unit": "Hz",
+      "source": "maker",
+      "level": "firmware"
+    }
+  },
+  "base": {
+    "forward_speed": {
+      "value": 1.3,
+      "unit": "m/s",
+      "source": "maker",
+      "level": "firmware"
+    },
+    "forward_acceleration": {
+      "value": 1,
+      "unit": "m/s^2",
+      "source": "maker",
+      "level": "firmware"
+    },
+    "turn_speed": {
+      "value": 4,
+      "unit": "rad/s",
+      "source": "maker",
+      "level": "firmware"
+    },
+    "turn_acceleration": {
+      "value": 2,
+      "unit": "rad/s^2",
+      "source": "maker",
+      "level": "firmware"
+    }
+  },
+  "not_published": [
+    {
+      "what": "delay",
+      "instead": "nothing: no delay"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

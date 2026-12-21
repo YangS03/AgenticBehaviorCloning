@@ -1,0 +1,167 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/so101",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": false,
+      "source": "position-only hobby servos (Dynamixel/Feetech) without a gravity model; judged against recorded static sag",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 0.64545,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "default"
+  },
+  "tags": {
+    "ars:vendor": "the-robot-studio",
+    "ars:morphology": "serial-5r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.serial.5r",
+      "source": "content/robots/arms/so101/part.json: morphology and roles",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "built-in gripper"
+  ],
+  "actuator_limits": {
+    "shoulder_pan": {
+      "joint": "shoulder_pan",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.71,
+        "source": "https://docs.waveshare.com/ST3215_Servo (no-load speed at 12 V)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 2.94,
+        "source": "https://docs.waveshare.com/ST3215_Servo: stall torque; https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/so_follower/so_follower.py: Max_Torque_Limit 500 cuts the gripper to 50 %",
+        "level": "datasheet"
+      }
+    },
+    "shoulder_lift": {
+      "joint": "shoulder_lift",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.71,
+        "source": "https://docs.waveshare.com/ST3215_Servo (no-load speed at 12 V)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 2.94,
+        "source": "https://docs.waveshare.com/ST3215_Servo: stall torque; https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/so_follower/so_follower.py: Max_Torque_Limit 500 cuts the gripper to 50 %",
+        "level": "datasheet"
+      }
+    },
+    "elbow_flex": {
+      "joint": "elbow_flex",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.71,
+        "source": "https://docs.waveshare.com/ST3215_Servo (no-load speed at 12 V)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 2.94,
+        "source": "https://docs.waveshare.com/ST3215_Servo: stall torque; https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/so_follower/so_follower.py: Max_Torque_Limit 500 cuts the gripper to 50 %",
+        "level": "datasheet"
+      }
+    },
+    "wrist_flex": {
+      "joint": "wrist_flex",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.71,
+        "source": "https://docs.waveshare.com/ST3215_Servo (no-load speed at 12 V)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 2.94,
+        "source": "https://docs.waveshare.com/ST3215_Servo: stall torque; https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/so_follower/so_follower.py: Max_Torque_Limit 500 cuts the gripper to 50 %",
+        "level": "datasheet"
+      }
+    },
+    "wrist_roll": {
+      "joint": "wrist_roll",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.71,
+        "source": "https://docs.waveshare.com/ST3215_Servo (no-load speed at 12 V)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 2.94,
+        "source": "https://docs.waveshare.com/ST3215_Servo: stall torque; https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/so_follower/so_follower.py: Max_Torque_Limit 500 cuts the gripper to 50 %",
+        "level": "datasheet"
+      }
+    },
+    "gripper": {
+      "joint": "gripper",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.71,
+        "source": "https://docs.waveshare.com/ST3215_Servo (no-load speed at 12 V)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.47,
+        "source": "https://docs.waveshare.com/ST3215_Servo: stall torque; https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/so_follower/so_follower.py: Max_Torque_Limit 500 cuts the gripper to 50 %",
+        "level": "datasheet"
+      }
+    }
+  }
+}

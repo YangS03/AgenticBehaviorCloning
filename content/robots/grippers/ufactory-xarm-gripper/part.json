@@ -1,0 +1,91 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/ufactory-xarm-gripper",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "ufactory:xarm-6xM6",
+        "source": "the xArm Gripper bolts directly to the xArm tool flange (no adapter in the official description): https://github.com/xArm-Developer/xarm_ros2/blob/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro#L240-L259; flange pattern: UFACTORY xArm user manual p.33 (6 x M6 + 6 mm pin, referenced ISO 9409-1-50-4-M6): https://www.manualslib.com/manual/3211390/Ufactory-Xarm.html?page=33",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "content/robots/grippers/ufactory-xarm-gripper model origin = the gripper base frame the official description joins to the flange with no offset (https://github.com/xArm-Developer/xarm_ros2/blob/ac736c92b02de7ca7e0be6f737d77d46707464d8/xarm_description/urdf/xarm_device_macro.xacro#L240-L259)",
+        "level": "datasheet"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.7514295781256707,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the actuation checklist passes with every finer one"
+    },
+    "stroke_m": {
+      "value": 0.084,
+      "source": "xArm user manual, gripper: 84 mm stroke (https://www.manualslib.com/manual/3211390/Ufactory-Xarm.html)",
+      "level": "datasheet"
+    },
+    "grip_force_N": {
+      "value": 30,
+      "source": "xArm user manual, gripper: maximum clamping force 30 N (https://www.manualslib.com/manual/3211390/Ufactory-Xarm.html)",
+      "level": "datasheet"
+    },
+    "open_ctrl": {
+      "value": 0.057211,
+      "source": "84 mm opening",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 0.85,
+      "source": "the fingers meet",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "ufactory",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/ufactory-xarm-gripper/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "ufactory.xarm-gripper",
+      "source": "https://github.com/xArm-Developer/xarm_ros2",
+      "level": "datasheet"
+    }
+  },
+  "labels": []
+}

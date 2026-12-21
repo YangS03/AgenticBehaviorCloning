@@ -1,0 +1,97 @@
+{
+  "schema": "ars.task.v1",
+  "name": "cafe_bar_wipe_and_park",
+  "scene": "scene.json",
+  "scene_sha256": "23a6b4648e56bd4cfe9a1109cd311af04f77508f5d37ac0927fd12cbfedfa8f3",
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "hold_for",
+        "seconds": 0.5,
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "surface_clean",
+                "surface": "espresso_rings",
+                "threshold": 0.2
+              },
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "bodies_in_region",
+                    "subject": "sponge/pad",
+                    "region": {
+                      "cylinder": [
+                        0.075,
+                        0.04
+                      ]
+                    },
+                    "position": [
+                      -0.22,
+                      0.22,
+                      0.765
+                    ],
+                    "stat": "count",
+                    "lower": 1,
+                    "upper": 1
+                  },
+                  {
+                    "kind": "contact_force",
+                    "subject": "sponge",
+                    "targets": [
+                      "arm"
+                    ],
+                    "lower": 0.0,
+                    "upper": 0.05
+                  },
+                  {
+                    "kind": "contact_force",
+                    "subject": "sponge",
+                    "targets": [
+                      "world"
+                    ],
+                    "lower": 0.2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "bodies_in_region",
+            "subject": "bottle/bottle",
+            "region": {
+              "box": [
+                0.46,
+                0.33,
+                0.18
+              ]
+            },
+            "position": [
+              0.08,
+              0.0,
+              0.84
+            ],
+            "stat": "count",
+            "lower": 1,
+            "upper": 1
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 3600,
+  "seed": 0,
+  "instructions": [
+    "Pick up the sponge, wipe the espresso stains on the cafe table until at most 20% remains, park and release the sponge on the ceramic dish for 0.5 s, and keep the syrup bottle on the table throughout."
+  ],
+  "terminate_on_success": true
+}

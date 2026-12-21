@@ -1,0 +1,129 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/robotiq-2f140",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "level": "datasheet",
+        "source": "https://s3.amazonaws.com/com-robotiq-website-prod-assets/website-assets/support_documents/document/2F-85_2F-140_General_PDF_20210623.pdf p.68 Fig.5-6: e-Series coupling GRP-ES-CPL-062 (OD 75 mm) on an ISO 9409-1-50-4-M6 robot flange"
+      },
+      "frame": {},
+      "provenance": {
+        "level": "inferred",
+        "source": "content/robots/assemblies/universal-robots-ur10e-robotiq-2f140/mount.json: the source base CAD includes the coupling at the mounting datum, which is the model origin (body mount)"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 2.5,
+      "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05): 2F-140 stroke 140 mm, grip force 10-125 N, closing speed 30-250 mm/s, form-fit payload 2.5 kg, 1 kg",
+      "level": "datasheet"
+    },
+    "stroke_m": {
+      "value": 0.14,
+      "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05): 2F-140 stroke 140 mm, grip force 10-125 N, closing speed 30-250 mm/s, form-fit payload 2.5 kg, 1 kg",
+      "level": "datasheet"
+    },
+    "grip_force_N": {
+      "value": 125,
+      "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05): 2F-140 stroke 140 mm, grip force 10-125 N, closing speed 30-250 mm/s, form-fit payload 2.5 kg, 1 kg",
+      "level": "datasheet"
+    },
+    "open_ctrl": {
+      "value": 0.0,
+      "source": "content/robots/grippers/robotiq-2f140/semantics.json: finger_joint_motor ctrlrange 0..0.7564720922907161 rad, 0 open (140 mm), 0.7564720922907161 closed (pads touch)",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 0.7564720922907161,
+      "source": "content/robots/grippers/robotiq-2f140/semantics.json: finger_joint_motor ctrlrange 0..0.7564720922907161 rad, 0 open (140 mm), 0.7564720922907161 closed (pads touch)",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 1.0250000000000001,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "tendon"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "tcp_frames": [
+      {
+        "id": "tool",
+        "site": "attachment_site",
+        "level": "datasheet",
+        "source": "https://s3.amazonaws.com/com-robotiq-website-prod-assets/website-assets/support_documents/document/2F-85_2F-140_General_PDF_20210623.pdf p.65 Fig.5-3: open-pad centre = 209.7 - 65.5/2 = 176.95 mm from the mounting plane"
+      }
+    ],
+    "channels": [
+      "gripper"
+    ],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "robotiq",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/robotiq-2f140/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "robotiq.2f.2f-140",
+      "source": "https://robotiq.com/products/adaptive-grippers",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "coupling included"
+  ],
+  "actuator_limits": {
+    "finger_joint_motor": {
+      "tendon": "split",
+      "speed_unit": "mm/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 250,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 125,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      },
+      "coordinate": "total finger opening width; effort is the sum of both finger normal forces",
+      "stroke": {
+        "value": 140,
+        "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

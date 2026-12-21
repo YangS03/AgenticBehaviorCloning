@@ -1,0 +1,194 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/ur3",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "UR UR3 (CB3) mechanical documentation: tool flange ISO 9409-1-50-4-M6: https://forum.universal-robots.com/t/ur3-mechanical-documentation/102",
+        "level": "datasheet"
+      },
+      "frame": {
+        "site": "attachment_site"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 3.0,
+          "source": "UR3/CB3 user manual (SW3.16) technical specifications: maximum payload 3 kg: https://www.universal-robots.com/manuals/EN/PDF/SW3_16/user-manual-UR3-PDF/UR3_User_Manual_en.pdf",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "content/robots/arms/ur3 model site attachment_site on the ROS-Industrial tool0 frame of the official description (flange face, +Z out)",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    },
+    "mass_kg": {
+      "value": 10.63,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.8038354434517879,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "universal-robots",
+    "ars:morphology": "serial-6r",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/ur3/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "universal-robots.cb3.ur3",
+      "source": "https://forum.universal-robots.com/t/ur3-mechanical-documentation/102",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot",
+    "CB3"
+  ],
+  "actuator_limits": {
+    "shoulder_pan_joint_motor": {
+      "joint": "shoulder_pan_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/media/240787/ur3_us.pdf (UR3 CB3 spec: all wrist joints 360 deg/s, other joints 180 deg/s) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 54,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "shoulder_lift_joint_motor": {
+      "joint": "shoulder_lift_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/media/240787/ur3_us.pdf (UR3 CB3 spec: all wrist joints 360 deg/s, other joints 180 deg/s) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 54,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "elbow_joint_motor": {
+      "joint": "elbow_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/media/240787/ur3_us.pdf (UR3 CB3 spec: all wrist joints 360 deg/s, other joints 180 deg/s) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_1_joint_motor": {
+      "joint": "wrist_1_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2832,
+        "source": "https://www.universal-robots.com/media/240787/ur3_us.pdf (UR3 CB3 spec: all wrist joints 360 deg/s, other joints 180 deg/s) (max speed 360 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 9,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_2_joint_motor": {
+      "joint": "wrist_2_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2832,
+        "source": "https://www.universal-robots.com/media/240787/ur3_us.pdf (UR3 CB3 spec: all wrist joints 360 deg/s, other joints 180 deg/s) (max speed 360 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 9,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_3_joint_motor": {
+      "joint": "wrist_3_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2832,
+        "source": "https://www.universal-robots.com/media/240787/ur3_us.pdf (UR3 CB3 spec: all wrist joints 360 deg/s, other joints 180 deg/s) (max speed 360 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 9,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

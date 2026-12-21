@@ -1,0 +1,416 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "orbbec-femto-bolt",
+  "pack": "content/robots/sensors/orbbec-femto-bolt",
+  "kind": "sensor.camera.rgbd.tof",
+  "product": "orbbec.femto.bolt",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        115.3,
+        40.26,
+        64.95
+      ],
+      "source": "https://doc.orbbec.com/documentation/Orbbec%20Femto%20Bolt%20Documentation/Femto%20Bolt%20Hardware%20Specifications (basis: Normalised width across optical front, vertical height, optical-axis depth; connector excluded.)",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.348,
+      "source": "https://doc.orbbec.com/documentation/Orbbec%20Femto%20Bolt%20Documentation/Femto%20Bolt%20Hardware%20Specifications",
+      "level": "datasheet"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          0.007030299964998111,
+          -0.00020088432585606226,
+          0.020564578201940444
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            0.00040176465972865163,
+            -1.7267838980493252e-05,
+            2.3396329327179536e-06
+          ],
+          [
+            -1.7267838980493252e-05,
+            0.0002937360366868506,
+            2.2402087663487645e-06
+          ],
+          [
+            2.3396329327179536e-06,
+            2.2402087663487645e-06,
+            0.0005938376113201822
+          ]
+        ]
+      },
+      "source": "datasheet mass over the collision-partition volume at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "name": "mount",
+        "axes": "+X forward, +Y left, +Z up"
+      },
+      "source": "https://github.com/orbbec/OrbbecSDK_ROS2/tree/main/orbbec_description (basis: Nominal ROS frame, not factory calibration. See expanded URDF and optical_frames.)",
+      "level": "inferred"
+    },
+    "interface": {
+      "value": "Bottom 1/4-20 UNC; Femto Bolt also has 4x M2.5 side threads",
+      "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+      "level": "datasheet"
+    },
+    "hole_pattern_mm": {
+      "value": null,
+      "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf (basis: Hole spacing/depth not resolved; no defensible numerical estimate assigned)",
+      "level": "inferred"
+    },
+    "standard": "unc-1/4-20"
+  },
+  "default_stream": "color",
+  "streams": {
+    "depth_nfov_unbinned": {
+      "kind": "depth",
+      "projection": "pinhole",
+      "site": "optical_depth_nfov_unbinned",
+      "frame": {
+        "value": {
+          "position": [
+            0.03645,
+            0.00198,
+            0.021
+          ],
+          "quaternion": [
+            0.5275496818115404,
+            -0.5240778261432375,
+            0.4742251011170421,
+            -0.47132188452908963
+          ]
+        },
+        "source": "https://github.com/orbbec/OrbbecSDK_ROS2/tree/main/orbbec_description (camera_depth_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 640,
+          "height": 576,
+          "fps": [
+            5,
+            15,
+            30
+          ],
+          "intrinsics": {
+            "fx": 417.0321193091858,
+            "fy": 417.0321193091858,
+            "cx": 319.5,
+            "cy": 287.5
+          },
+          "level": "inferred",
+          "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 75 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          75,
+          65,
+          null
+        ],
+        "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "global",
+        "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+        "level": "datasheet"
+      },
+      "model": {
+        "kind": "tof",
+        "sigma_m_at_1m": {
+          "value": 0.00059,
+          "source": "Tolgyessy et al. 2021, Sensors 21(2):413, Table 2: Azure NFOV unbinned 0.89 mm at 1.5 m divided by 1.5; same ToF technology in Femto Bolt.",
+          "level": "inferred"
+        },
+        "iid_fraction": {
+          "value": 1.0,
+          "source": "S1: independent ToF samples",
+          "level": "inferred"
+        },
+        "noise_window_px": {
+          "value": 1,
+          "source": "S1: independent ToF samples",
+          "level": "inferred"
+        },
+        "depth_unit_m": {
+          "value": 0.001,
+          "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf (millimetre depth output)",
+          "level": "inferred"
+        },
+        "pixel_jitter_px": {
+          "value": 0,
+          "source": "S1: ToF has no stereo correspondence jitter",
+          "level": "inferred"
+        },
+        "min_z_m": {
+          "value": {
+            "640x576": 0.5
+          },
+          "source": "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification (Azure NFOV unbinned range)",
+          "level": "datasheet"
+        },
+        "max_z_m": {
+          "value": 3.86,
+          "source": "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification (Azure NFOV unbinned range)",
+          "level": "datasheet"
+        },
+        "min_signal": {
+          "value": 0.0101,
+          "source": "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification (Azure NFOV unbinned range) (15% reflectivity divided by squared maximum range)",
+          "level": "inferred"
+        },
+        "max_incidence_deg": {
+          "value": 80,
+          "source": "S1: grazing return cutoff at 80 degrees",
+          "level": "inferred"
+        },
+        "edge": {
+          "value": {
+            "jump_rel": 0.05,
+            "width_px": 1,
+            "hole_p": 0.7,
+            "flying_p": 0.2
+          },
+          "source": "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/depth-camera (most multipath edge returns invalidated)",
+          "level": "inferred"
+        }
+      }
+    },
+    "depth_nfov_binned": {
+      "kind": "depth",
+      "projection": "pinhole",
+      "site": "optical_depth_nfov_binned",
+      "frame": {
+        "value": {
+          "position": [
+            0.03645,
+            0.00198,
+            0.021
+          ],
+          "quaternion": [
+            0.5275496818115404,
+            -0.5240778261432375,
+            0.4742251011170421,
+            -0.47132188452908963
+          ]
+        },
+        "source": "https://github.com/orbbec/OrbbecSDK_ROS2/tree/main/orbbec_description (camera_depth_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 320,
+          "height": 288,
+          "fps": [
+            5,
+            15,
+            30
+          ],
+          "intrinsics": {
+            "fx": 208.5160596545929,
+            "fy": 208.5160596545929,
+            "cx": 159.5,
+            "cy": 143.5
+          },
+          "level": "inferred",
+          "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 75 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          75,
+          65,
+          null
+        ],
+        "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "global",
+        "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+        "level": "datasheet"
+      },
+      "model": {
+        "kind": "tof",
+        "sigma_m_at_1m": {
+          "value": 0.00039,
+          "source": "Tolgyessy et al. 2021, Sensors 21(2):413, Table 2: Azure NFOV binned 0.58 mm at 1.5 m divided by 1.5; same ToF technology in Femto Bolt.",
+          "level": "inferred"
+        },
+        "iid_fraction": {
+          "value": 1.0,
+          "source": "S1: independent ToF samples",
+          "level": "inferred"
+        },
+        "noise_window_px": {
+          "value": 1,
+          "source": "S1: independent ToF samples",
+          "level": "inferred"
+        },
+        "depth_unit_m": {
+          "value": 0.001,
+          "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf (millimetre depth output)",
+          "level": "inferred"
+        },
+        "pixel_jitter_px": {
+          "value": 0,
+          "source": "S1: ToF has no stereo correspondence jitter",
+          "level": "inferred"
+        },
+        "min_z_m": {
+          "value": {
+            "320x288": 0.5
+          },
+          "source": "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification (Azure NFOV binned range)",
+          "level": "datasheet"
+        },
+        "max_z_m": {
+          "value": 5.46,
+          "source": "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification (Azure NFOV binned range)",
+          "level": "datasheet"
+        },
+        "min_signal": {
+          "value": 0.005,
+          "source": "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification (Azure NFOV binned range) (15% reflectivity divided by squared maximum range)",
+          "level": "inferred"
+        },
+        "max_incidence_deg": {
+          "value": 80,
+          "source": "S1: grazing return cutoff at 80 degrees",
+          "level": "inferred"
+        },
+        "edge": {
+          "value": {
+            "jump_rel": 0.05,
+            "width_px": 1,
+            "hole_p": 0.7,
+            "flying_p": 0.2
+          },
+          "source": "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/depth-camera (most multipath edge returns invalidated)",
+          "level": "inferred"
+        }
+      }
+    },
+    "color": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.03423122838542608,
+            -0.03070309937074928,
+            0.02034616492792364
+          ],
+          "quaternion": [
+            -0.500166351988701,
+            0.4998339135728094,
+            -0.4998279012014322,
+            0.5001717188740039
+          ]
+        },
+        "source": "https://github.com/orbbec/OrbbecSDK_ROS2/tree/main/orbbec_description (camera_color_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 3840,
+          "height": 2160,
+          "fps": [
+            5,
+            15,
+            25
+          ],
+          "intrinsics": {
+            "fx": 2288.1668977808836,
+            "fy": 2288.1668977808836,
+            "cx": 1919.5,
+            "cy": 1079.5
+          },
+          "level": "inferred",
+          "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 80 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "fps": [
+            5,
+            15,
+            25,
+            30
+          ],
+          "intrinsics": {
+            "fx": 1144.0834488904418,
+            "fy": 1144.0834488904418,
+            "cx": 959.5,
+            "cy": 539.5
+          },
+          "level": "inferred",
+          "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 80 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          80,
+          51,
+          null
+        ],
+        "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "rolling",
+        "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+        "level": "datasheet"
+      }
+    }
+  },
+  "collision": {
+    "hulls": 1110,
+    "inward_violation_mm": 0,
+    "outward_gap_upper_mm": 1.9847394489585566,
+    "method": "Independent triangle clipping/halfspace containment; external nominal convex-union boundary certified with adaptive distance + covering radius. Support points rounded to a 0.01 mm grid then Minkowski-expanded by a cube of half-width 0.015 mm. Padding exceeds each coordinate rounding error (<=0.005 mm), so no source point is lost. sqrt(3)*0.020 mm bounds added outward displacement. Shared internal faces are excluded only from boundary analysis.",
+    "evidence_sha256": "a8cdcc2bb4ddb019786a447a4a0cb85fcfc3caab22a601467700ad3fe5b1f7aa"
+  },
+  "properties": {
+    "interface": {
+      "value": "USB 3 Type-C; external sync",
+      "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+      "level": "datasheet"
+    },
+    "imu": {
+      "value": true,
+      "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+      "level": "datasheet"
+    },
+    "power": {
+      "value": "External DC or USB power; mode-dependent limitations",
+      "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+      "level": "datasheet"
+    },
+    "depth.technology": {
+      "value": "indirect_tof",
+      "source": "https://www.orbbec.com/wp-content/uploads/2023/08/ORBBEC_Datasheet_Femto-Bolt-0816-v01.pdf",
+      "level": "datasheet"
+    }
+  }
+}

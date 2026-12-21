@@ -1,0 +1,73 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3",
+  "mesh_conversion": "LFS sha256 verified, 1.5 mm vertex clustering of visual meshes.",
+  "mass_before_kg": {
+    "value": 57.4876495718956,
+    "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3",
+    "level": "model"
+  },
+  "mass_after_kg": {
+    "value": 49.6,
+    "source": "https://robotics.segway.com/wp-content/uploads/2023/11/Nova-Carter-Product-Manual-v1.0.pdf",
+    "level": "datasheet"
+  },
+  "files": {
+    "nvidia-nova-carter/model.xml": "e7165b95d9ba9825e32ede6b0db50f54388db93c603f900c4b3535535926474f",
+    "nvidia-nova-carter/assets/caster_frame_base.obj": "a18557f6ca086888cf5fdf6521d9b27b37368f9771854ff5d3336624191932e7",
+    "nvidia-nova-carter/assets/caster_swivel.obj": "183d10511bb3be91d265b87da5ee7f36691a63cabe9520e9f7f8a931d3f6bee2",
+    "nvidia-nova-carter/assets/caster_wheel.obj": "d32818e63f705b674c36afea20557cbc962a520495cbbce2bc6842676147966a",
+    "nvidia-nova-carter/assets/chassis_link.obj": "b85ae97c3fab53f48441d7a4a097fdaf568e29abc8827d055d89f61b6ebe3ced",
+    "nvidia-nova-carter/assets/nova_carter_wheel_left.obj": "dcd3ec7df4be7cdc02d5f45300e3991ef15fd7dec580b6f18e0caaa9b795fd98",
+    "nvidia-nova-carter/assets/chassis_link_hull.stl": "5b69b4c4567cb60a6888c712077afa7cefbb3ddf376c490b5e45da4ade1e1d7c"
+  },
+  "mesh_processing": {
+    "nvidia-nova-carter/assets/chassis_link_hull.stl": {
+      "tool": "trimesh 4.12.2",
+      "operation": "convex_hull",
+      "original_sha256": "9d516d65e2fe3a8261635a3d2ef62606c23f16262b95fc7fccd1ed65d83e8380"
+    },
+    "nvidia-nova-carter/assets/chassis_link.obj": {
+      "tool": "NumPy vertex clustering, trimesh 4.12.2",
+      "target_faces": 10000,
+      "cells_on_longest_axis": 41,
+      "representative": "vertex centroid",
+      "original_sha256": "9d516d65e2fe3a8261635a3d2ef62606c23f16262b95fc7fccd1ed65d83e8380",
+      "original_faces": 229855,
+      "faces": 9970,
+      "orientation": {
+        "tool": "tools/robots/orient_visual_meshes.py (ars.world.assets.winding.orient_outward)",
+        "flipped_faces": 3956,
+        "before_sha256": "736a88125c319fa9b3cfed8ac6050222ee2daebbf8ee755a8f1b1b74a3e3f44e",
+        "back_share_before": 0.2196,
+        "back_share_after": 0.0007
+      }
+    },
+    "nvidia-nova-carter/assets/nova_carter_wheel_left.obj": {
+      "tool": "NumPy vertex clustering, trimesh 4.12.2",
+      "target_faces": 10000,
+      "cells_on_longest_axis": 31,
+      "representative": "vertex centroid",
+      "original_sha256": "f84f3fa5b944593fc319191c6958e0e01f997d1a97e76019e5df31a5ad53277d",
+      "original_faces": 91858,
+      "faces": 9269,
+      "orientation": {
+        "tool": "tools/robots/orient_visual_meshes.py (ars.world.assets.winding.orient_outward)",
+        "flipped_faces": 3493,
+        "before_sha256": "67256637bdef149bb0838a4f2e8e70e59f74c33869eb5c1d82b7648a5b9afae5",
+        "back_share_before": 0.161,
+        "back_share_after": 0.0005
+      }
+    },
+    "nvidia-nova-carter/assets/caster_swivel.obj": {
+      "orientation": {
+        "tool": "tools/robots/orient_visual_meshes.py (ars.world.assets.winding.orient_outward)",
+        "flipped_faces": 1828,
+        "before_sha256": "41c705fe7f890d54e14622f944603ede9cb9440f9570ab38a85a166a4b0851c0",
+        "back_share_before": 0.1862,
+        "back_share_after": 0.0004
+      }
+    }
+  },
+  "license": "Apache-2.0"
+}

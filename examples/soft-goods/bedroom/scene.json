@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "control_hz": 60,
+  "substeps": 4,
+  "solver_iterations": 100,
+  "ground_height": 0.0,
+  "bodies": [],
+  "robots": [
+    {
+      "name": "aloha",
+      "pack": "../../../content/robots/assemblies/aloha/manifest.json",
+      "source_root": "../../../third_party/mujoco_menagerie",
+      "position": [
+        0.05,
+        -0.55,
+        0.72
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "name": "hotel_room",
+      "pack": "packs/hotel_room/manifest.json",
+      "pack_sha256": "d2c69e907a8e028950b966434534e73ac7deb924a96a9aaa3161608a031fe4d2",
+      "source_root": ".",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "statics": [
+    {
+      "name": "folding_table",
+      "kind": "box",
+      "position": [
+        0.05,
+        -0.55,
+        0.7
+      ],
+      "half_extents": [
+        0.72,
+        0.34,
+        0.02
+      ],
+      "friction": 0.65
+    }
+  ],
+  "cloths": [
+    {
+      "name": "towel",
+      "position": [
+        0.05,
+        -0.55,
+        0.7258
+      ],
+      "surface": {
+        "root": ".",
+        "path": "towel.npz",
+        "sha256": "d767575d08d4452bb0008be1d6ed87ebdae5f270abf6704b1548aae68f5784e9",
+        "license": "generated"
+      },
+      "particle_radius": 0.0018,
+      "tri_kd": 0.0,
+      "edge_kd": 0.0,
+      "zero_rest_angle": true,
+      "areal_density": 0.45,
+      "tri_ke": 158.0,
+      "tri_ka": 135.0,
+      "edge_ke": 3e-06
+    }
+  ],
+  "softs": [
+    {
+      "name": "sponge",
+      "position": [
+        -0.22,
+        -0.32,
+        0.731
+      ],
+      "size": [
+        0.1,
+        0.07,
+        0.036
+      ],
+      "cells": [
+        5,
+        4,
+        2
+      ],
+      "density": 45.0,
+      "young": 3500.0,
+      "poisson": 0.25,
+      "stiffness_damping": 0.0,
+      "particle_radius": 0.004
+    }
+  ],
+  "soft_contact": {
+    "ke": 1000.0,
+    "kd": 10.0,
+    "friction": 0.65
+  },
+  "fba": {
+    "contact_stiffness": 1000.0,
+    "memory_budget_bytes": 8589934592,
+    "contact_capacity": 65536,
+    "rayleigh_alpha": 1.2,
+    "particle_enable_self_contact": true,
+    "particle_self_contact_margin": 0.0036,
+    "particle_topological_contact_filter_threshold": 1
+  },
+  "fba_coupling": {
+    "direction": "two_way",
+    "soft_iterations": 5
+  },
+  "camera_rig": {
+    "schema": "ars.camera-rig.v1",
+    "cameras": [
+      {
+        "id": "hero_view",
+        "model": "pinhole",
+        "width": 1280,
+        "height": 720,
+        "intrinsics": {
+          "fx": 880.0,
+          "fy": 880.0,
+          "cx": 640.0,
+          "cy": 360.0
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.76,
+            -1.5,
+            1.46
+          ],
+          "quaternion": [
+            0.773221,
+            0.190072,
+            -0.144416,
+            -0.587491
+          ]
+        }
+      },
+      {
+        "id": "room_ref_view",
+        "model": "pinhole",
+        "width": 1280,
+        "height": 720,
+        "intrinsics": {
+          "fx": 800.0,
+          "fy": 800.0,
+          "cx": 640.0,
+          "cy": 360.0
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.85,
+            -1.05,
+            1.4
+          ],
+          "quaternion": [
+            0.717551,
+            0.201213,
+            -0.180039,
+            -0.642043
+          ]
+        }
+      },
+      {
+        "id": "towel_closeup",
+        "model": "pinhole",
+        "width": 960,
+        "height": 540,
+        "intrinsics": {
+          "fx": 820.0,
+          "fy": 820.0,
+          "cx": 480.0,
+          "cy": 270.0
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.18,
+            -1.22,
+            1.18
+          ],
+          "quaternion": [
+            0.862244,
+            0.081681,
+            -0.047141,
+            -0.497635
+          ]
+        }
+      }
+    ]
+  },
+  "camera_renderer": "ovrtx_reference",
+  "lighting": {
+    "key_light": false,
+    "lights": [
+      {
+        "type": "point",
+        "position": [
+          -1.42,
+          0.65,
+          1.58
+        ],
+        "range": 7.0,
+        "color": [
+          0.9,
+          0.95,
+          1.0
+        ],
+        "intensity_cd": 42.0
+      },
+      {
+        "type": "point",
+        "position": [
+          -1.42,
+          -0.2,
+          1.52
+        ],
+        "range": 7.0,
+        "color": [
+          0.9,
+          0.95,
+          1.0
+        ],
+        "intensity_cd": 36.0
+      },
+      {
+        "type": "point",
+        "position": [
+          -1.52,
+          0.9,
+          2.5
+        ],
+        "range": 4.0,
+        "color": [
+          1.0,
+          0.68,
+          0.28
+        ],
+        "intensity_cd": 16.0
+      },
+      {
+        "type": "point",
+        "position": [
+          -1.52,
+          -0.7,
+          2.52
+        ],
+        "range": 3.8,
+        "color": [
+          1.0,
+          0.68,
+          0.28
+        ],
+        "intensity_cd": 14.0
+      },
+      {
+        "type": "point",
+        "position": [
+          -1.12,
+          2.02,
+          0.62
+        ],
+        "range": 3.5,
+        "color": [
+          1.0,
+          0.78,
+          0.5
+        ],
+        "intensity_cd": 12.0
+      },
+      {
+        "type": "point",
+        "position": [
+          0.35,
+          -0.35,
+          2.52
+        ],
+        "range": 7.0,
+        "color": [
+          1.0,
+          0.92,
+          0.82
+        ],
+        "intensity_cd": 24.0
+      }
+    ],
+    "environment": {
+      "hdr": "../../../content/environments/small_empty_room_1_2k.hdr",
+      "multiplier": 0.4,
+      "rotation_deg": 0.0
+    },
+    "view": {
+      "tone_mapper": "ACES_1_3",
+      "exposure_ev": -0.45
+    }
+  }
+}

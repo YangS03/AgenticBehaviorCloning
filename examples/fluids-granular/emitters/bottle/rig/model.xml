@@ -1,0 +1,94 @@
+<mujoco model="bottle">
+  <compiler angle="radian" fusestatic="false" />
+  <default>
+    <geom type="box" density="950" />
+  </default>
+  <asset>
+    <material name="plastic" rgba=".35 .62 .78 1" />
+    <material name="panel" rgba=".30 .55 .72 1" />
+    <material name="cap" rgba=".95 .95 .95 1" />
+    <material name="finger" rgba=".18 .18 .20 1" />
+    <material name="plate" rgba=".93 .91 .86 1" />
+    <mesh name="flask" file="flask.obj" />
+    <mesh name="collar" file="collar.obj" />
+    <mesh name="band" file="band.obj" />
+    <mesh name="label" file="label.obj" />
+    <mesh name="print0" file="print0.obj" />
+    <mesh name="print1" file="print1.obj" />
+    <mesh name="print2" file="print2.obj" />
+    <mesh name="seal" file="seal.obj" />
+    <mesh name="grip_l" file="grip_l.obj" />
+    <mesh name="shoe_l" file="shoe_l.obj" />
+    <mesh name="jaw_l" file="jaw_l.obj" />
+    <mesh name="slide_l" file="slide_l.obj" />
+    <mesh name="bolt_l" file="bolt_l.obj" />
+    <mesh name="grip_r" file="grip_r.obj" />
+    <mesh name="shoe_r" file="shoe_r.obj" />
+    <mesh name="jaw_r" file="jaw_r.obj" />
+    <mesh name="slide_r" file="slide_r.obj" />
+    <mesh name="bolt_r" file="bolt_r.obj" />
+    <mesh name="actuator" file="actuator.obj" />
+    <mesh name="trim" file="trim.obj" />
+    <mesh name="foam" file="foam.obj" />
+    <mesh name="scrub" file="scrub.obj" />
+    <mesh name="counter" file="counter.obj" />
+  </asset>
+  <worldbody>
+    <body name="bottle" pos="0 0 0.063">
+      <geom name="wall_front" pos="0 -0.02 0.07" size="0.027 0.002 0.05" material="plastic" group="3" />
+      <geom name="wall_back" pos="0 0.02 0.07" size="0.027 0.002 0.05" material="plastic" group="3" />
+      <geom name="base" pos="0 0 0.122" size="0.027 0.022 0.002" material="plastic" group="3" />
+      <geom name="shoulder" pos="0 0 0.018" size="0.027 0.022 0.002" material="plastic" group="3" />
+      <geom name="neck" pos="0 0 0.008" size="0.006 0.006 0.009" material="cap" group="3" />
+      <body name="panel_l" pos="-0.025 0 0.07">
+        <joint name="squeeze_l" type="slide" axis="1 0 0" range="0 0.015" stiffness="2000" damping="8" />
+        <geom name="panel_l" size="0.002 0.018 0.045" material="panel" group="3" />
+        <geom type="mesh" mesh="grip_l" rgba=".13 .58 .61 1" contype="0" conaffinity="0" density="0" group="1" />
+      </body>
+      <body name="panel_r" pos="0.025 0 0.07">
+        <joint name="squeeze_r" type="slide" axis="-1 0 0" range="0 0.015" stiffness="2000" damping="8" />
+        <geom name="panel_r" size="0.002 0.018 0.045" material="panel" group="3" />
+        <geom type="mesh" mesh="grip_r" rgba=".13 .58 .61 1" contype="0" conaffinity="0" density="0" group="1" />
+      </body>
+      <geom type="mesh" mesh="flask" rgba=".09 .48 .52 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="collar" rgba=".94 .95 .96 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="band" rgba="1 .67 .16 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="label" rgba=".94 .95 .96 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="print0" rgba=".09 .48 .52 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="print1" rgba=".09 .48 .52 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="print2" rgba=".09 .48 .52 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="seal" rgba="1 .67 .16 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="actuator" rgba=".11 .17 .24 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="trim" rgba=".53 .65 .75 1" contype="0" conaffinity="0" density="0" group="1" />
+    </body>
+    <body name="finger_l" pos="-0.045 0 0.133">
+      <joint name="finger_l" type="slide" axis="1 0 0" range="0 0.035" damping="5" />
+      <geom name="pad_l" size="0.004 0.012 0.012" material="finger" friction="1.5" group="3" />
+      <geom type="mesh" mesh="shoe_l" rgba=".11 .17 .24 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="jaw_l" rgba=".53 .65 .75 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="slide_l" rgba=".11 .17 .24 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="bolt_l" rgba=".11 .17 .24 1" contype="0" conaffinity="0" density="0" group="1" />
+    </body>
+    <body name="finger_r" pos="0.045 0 0.133">
+      <joint name="finger_r" type="slide" axis="-1 0 0" range="0 0.035" damping="5" />
+      <geom name="pad_r" size="0.004 0.012 0.012" material="finger" friction="1.5" group="3" />
+      <geom type="mesh" mesh="shoe_r" rgba=".11 .17 .24 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="jaw_r" rgba=".53 .65 .75 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="slide_r" rgba=".11 .17 .24 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="bolt_r" rgba=".11 .17 .24 1" contype="0" conaffinity="0" density="0" group="1" />
+    </body>
+    <body name="plate" pos="0 0 0.02">
+      <geom name="sponge" pos="0 0 -0.01" size=".05 .035 .01" material="plate" group="3" />
+      <geom type="mesh" mesh="foam" rgba="1 .67 .16 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="scrub" rgba=".14 .35 .25 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="counter" rgba=".35 .43 .52 1" contype="0" conaffinity="0" density="0" group="1" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="grip_l" joint="finger_l" kp="1500" kv="20" ctrlrange="0 0.035" forcerange="-40 40" />
+    <position name="grip_r" joint="finger_r" kp="1500" kv="20" ctrlrange="0 0.035" forcerange="-40 40" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

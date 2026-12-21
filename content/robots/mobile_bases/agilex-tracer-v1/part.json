@@ -1,0 +1,198 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/agilex-tracer-v1",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "Hole spacing and fasteners unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.15828182999999998
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/tracer/tracer_description Centre of upper deck.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 30.0,
+      "source": "https://docs.trossenrobotics.com/agilex_tracer_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 100.0,
+      "source": "https://docs.trossenrobotics.com/agilex_tracer_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.66,
+        0.516
+      ],
+      "source": "https://docs.trossenrobotics.com/agilex_tracer_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.1635,
+      "source": "https://docs.trossenrobotics.com/agilex_tracer_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "differential",
+      "source": "https://docs.trossenrobotics.com/agilex_tracer_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.1677416,
+          0.17
+        ],
+        [
+          -0.2113584,
+          0.17
+        ],
+        [
+          -0.2113584,
+          -0.17
+        ],
+        [
+          0.1677416,
+          -0.17
+        ]
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/tracer/tracer_description Four caster centres in forward rolling alignment; conservative hull omits drive contacts.",
+      "level": "inferred"
+    },
+    "wheel_radius_m": {
+      "value": 0.0605,
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/tracer/tracer_description Measured drive-wheel mesh radius; unused 0.16 m xacro property exceeds housing height.",
+      "level": "model"
+    },
+    "track_gauge_m": {
+      "value": 0.34,
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/tracer/tracer_description",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 1.6,
+      "source": "https://docs.trossenrobotics.com/agilex_tracer_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "wheel_torque_Nm": {
+      "value": 1.2389989692795547,
+      "source": "https://docs.trossenrobotics.com/agilex_tracer_docs/specifications.html Conservative effort from the force required on the rated 8 degree grade at curb mass, split between two wheels.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 9.411764705882353,
+      "source": "Opposed rim speeds divided by half the driven-wheel gauge.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 1.365288120418242,
+      "source": "min(2 * torque / (wheel radius * mass), mu * g).",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Table 6.1 rubber on dry concrete, sliding coefficient used conservatively.",
+      "level": "inferred"
+    },
+    "suspension_sag_fraction": {
+      "value": 0.05,
+      "source": "5% static sag at equal support load per validated differential/caster reference bench.",
+      "level": "designed"
+    },
+    "velocity_time_constant_s": {
+      "value": 0.02,
+      "source": "Differential wheel bench velocity gain m*r^2/(6*time constant).",
+      "level": "designed"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0,
+          0.17
+        ],
+        [
+          0,
+          -0.17
+        ]
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/tracer/tracer_description Driven axle positions; SLATE gauge uses manufacturer specification.",
+      "level": "inferred"
+    },
+    "caster_trail_m": {
+      "value": 0.0218084,
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/tracer/tracer_description",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.7553421189049166,
+        1.0687877483075832,
+        1.697957111946375
+      ],
+      "source": "COM tensor diagonal from corrected compiled link inertias and parallel-axis theorem.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 4.1007922786408635,
+      "source": "Opposed driven-wheel force times half gauge divided by corrected yaw inertia.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://docs.trossenrobotics.com/agilex_tracer_docs/specifications.html",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.15828182999999998
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/tracer/tracer_description Centre of upper deck.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

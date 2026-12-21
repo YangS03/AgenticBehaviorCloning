@@ -1,0 +1,62 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source": "https://github.com/a2s-institute/youbot_description/tree/cffac5de2c4c821aa7e62c62df31cb2f8c08d535",
+  "license": "GPL-3.0 (a2s-institute/youbot_description, package.xml says GPLv3)",
+  "source_sha256": {
+    "youbot-chassis.dae": "b17543f8816ef4396bc3cc8ab170d9ba1e7638f55fddee83525fb7cec9c253d3",
+    "youbot-base.xacro": "526c6d42b23a1794c572b34a63b464ed2c190e8487cd4d7bf2c5a22ae7a1c36e",
+    "youbot-base.cfg": "14e51a44b9f0239ebf27260c1dac69af7b836415d65d2ebbd6a6e373e577e962"
+  },
+  "mass_before_kg": {
+    "value": 28.0,
+    "source": "https://github.com/a2s-institute/youbot_description/tree/cffac5de2c4c821aa7e62c62df31cb2f8c08d535",
+    "level": "model"
+  },
+  "mass_after_kg": {
+    "value": 20.0,
+    "source": "https://www.aetlabs.com/wp-content/uploads/2016/05/youBot_data_sheet.pdf",
+    "level": "datasheet"
+  },
+  "cause": "The URDF sums to 28 kg (22 kg housing and four 1.5 kg modules); scale the mass fractions to the 20 kg platform rating. The housing tensor exceeds the dimensions of the mobile platform, so use its xacro box dimensions and wheel cylinders.",
+  "files": {
+    "kuka-youbot-base/model.xml": "d72d22c56cdc9d97af7f1c83ea7c1916aec9dcd5680d14e01e112b8fb78108c0",
+    "kuka-youbot-base/assets/chassis.obj": "3d9fb6c460d457c51c83eb38871d9563b645eda69dff26a4d8e24c4f030aba1b",
+    "kuka-youbot-base/assets/materials/chassis_dae0_0.obj": "e6e4f88ff0124f59d76b8d7a7d86dd8fd3354ef28620f88fb873804295769b00",
+    "kuka-youbot-base/assets/materials/chassis_dae0_1.obj": "91c7532d1f038947de7f304d1c6fdca3b2250bb0e8298739f780aca76a347fb1",
+    "kuka-youbot-base/assets/materials/chassis_dae0_2.obj": "1558cb5b08ae7914bf72de8a2332c17770331bcb99724e380f1494fef410f9f0"
+  },
+  "visual_material_conversion": {
+    "tool": "tools/robots/convert_dae.py",
+    "meshes": {
+      "chassis": {
+        "source": "youbot-chassis.dae",
+        "sha256": "b17543f8816ef4396bc3cc8ab170d9ba1e7638f55fddee83525fb7cec9c253d3",
+        "transforms": [
+          {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "k": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shift": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "slots": [
+          "Blue",
+          "White",
+          "Black"
+        ]
+      }
+    },
+    "processing": "Opaque pack finish. Per-slot Blender collapse targets the prior triangle budget with a 24-face minimum where available. If bounds move beyond 2.5% of the slot extent, use bounded vertex clustering or retain source detail."
+  }
+}

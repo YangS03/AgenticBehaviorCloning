@@ -1,0 +1,64 @@
+<mujoco model="omron-ld-90">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="platform" file="platform.obj" />
+    <mesh name="tyre0" file="tyre0.obj" />
+    <mesh name="tyre1" file="tyre1.obj" />
+    <mesh name="tyre2" file="tyre2.obj" />
+    <mesh name="tyre3" file="tyre3.obj" />
+    <mesh name="tyre4" file="tyre4.obj" />
+    <mesh name="tyre5" file="tyre5.obj" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <geom type="mesh" mesh="platform" contype="0" conaffinity="0" group="2" rgba=".71 .73 .74 1" />
+      <inertial mass="59.35339058707847" pos="0.00280049443245 0 0.191279493272" diaginertia="1.95102014369 3.13788672798 3.64116511961" />
+      <geom type="box" size="0.335335206985 0.229126005769 0.130070055425" pos="0.00280049443245 0 0.191279493272" conaffinity="1" contype="0" rgba="0 0 0 0" group="3" />
+      <body name="hub0" pos="0 0.196425 0.088">
+        <joint name="wheel0" axis="0 1 0" />
+        <inertial mass="1.0535940684115577" pos="0 0 0" diaginertia="0.0021758470781 0.00407951623289 0.0021758470781" />
+        <geom type="mesh" mesh="tyre0" contype="0" conaffinity="0" group="2" rgba=".17 .18 .19 1" />
+        <geom name="contact0" type="sphere" size="0.088" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <body name="hub1" pos="0 -0.196425 0.088">
+        <joint name="wheel1" axis="0 1 0" />
+        <inertial mass="1.0535940684115577" pos="0 0 0" diaginertia="0.0021758470781 0.00407951623289 0.0021758470781" />
+        <geom type="mesh" mesh="tyre1" contype="0" conaffinity="0" group="2" rgba=".17 .18 .19 1" />
+        <geom name="contact1" type="sphere" size="0.088" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <body name="hub2" pos="0.209 0.108 0.0375">
+        <joint name="passive2" type="ball" damping=".0001" />
+        <inertial mass="0.13485531902460252" pos="0 0 0" diaginertia="5.60639917701e-05 9.48201461892e-05 5.60639917701e-05" />
+        <geom type="mesh" mesh="tyre2" contype="0" conaffinity="0" group="2" rgba=".17 .18 .19 1" />
+        <geom name="contact2" type="sphere" size="0.0375" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <body name="hub3" pos="0.209 -0.108 0.0375">
+        <joint name="passive3" type="ball" damping=".0001" />
+        <inertial mass="0.13485531902460252" pos="0 0 0" diaginertia="5.60639917701e-05 9.48201461892e-05 5.60639917701e-05" />
+        <geom type="mesh" mesh="tyre3" contype="0" conaffinity="0" group="2" rgba=".17 .18 .19 1" />
+        <geom name="contact3" type="sphere" size="0.0375" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <body name="hub4" pos="-0.228 0.156 0.0375">
+        <joint name="passive4" type="ball" damping=".0001" />
+        <inertial mass="0.13485531902460252" pos="0 0 0" diaginertia="5.60639917701e-05 9.48201461892e-05 5.60639917701e-05" />
+        <geom type="mesh" mesh="tyre4" contype="0" conaffinity="0" group="2" rgba=".17 .18 .19 1" />
+        <geom name="contact4" type="sphere" size="0.0375" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <body name="hub5" pos="-0.228 -0.156 0.0375">
+        <joint name="passive5" type="ball" damping=".0001" />
+        <inertial mass="0.13485531902460252" pos="0 0 0" diaginertia="5.60639917701e-05 9.48201461892e-05 5.60639917701e-05" />
+        <geom type="mesh" mesh="tyre5" contype="0" conaffinity="0" group="2" rgba=".17 .18 .19 1" />
+        <geom name="contact5" type="sphere" size="0.0375" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="240.06399999999996" ctrlrange="-15.3409090909 15.3409090909" forcerange="-4.40648192411 4.40648192411" />
+    <velocity name="motor1" joint="wheel1" kv="240.06399999999996" ctrlrange="-15.3409090909 15.3409090909" forcerange="-4.40648192411 4.40648192411" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

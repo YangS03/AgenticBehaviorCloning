@@ -1,0 +1,192 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/seeed-rebot-devarm",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 6.00850457182895,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 8,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "seeed",
+    "ars:morphology": "serial-6r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/seeed-rebot-devarm/part.json: morphology and roles",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "built-in gripper"
+  ],
+  "actuator_limits": {
+    "joint1": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 50.27,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors (no-load speed; the fingers in m/s: 32.99 rad/s x 7.35 mm per rad, the transmission in the force limit of the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors, https://files.seeedstudio.com/Bazaar/product_pdf/100010715.pdf and https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/rebot_b601_follower/motor_family.py (peak torque; the fingers in N each: 1.0 N*m holding torque / 7.35 mm per rad, half for each)",
+        "level": "datasheet"
+      }
+    },
+    "joint2": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 50.27,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors (no-load speed; the fingers in m/s: 32.99 rad/s x 7.35 mm per rad, the transmission in the force limit of the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors, https://files.seeedstudio.com/Bazaar/product_pdf/100010715.pdf and https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/rebot_b601_follower/motor_family.py (peak torque; the fingers in N each: 1.0 N*m holding torque / 7.35 mm per rad, half for each)",
+        "level": "datasheet"
+      }
+    },
+    "joint3": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 50.27,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors (no-load speed; the fingers in m/s: 32.99 rad/s x 7.35 mm per rad, the transmission in the force limit of the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 36.0,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors, https://files.seeedstudio.com/Bazaar/product_pdf/100010715.pdf and https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/rebot_b601_follower/motor_family.py (peak torque; the fingers in N each: 1.0 N*m holding torque / 7.35 mm per rad, half for each)",
+        "level": "datasheet"
+      }
+    },
+    "joint4": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 32.99,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors (no-load speed; the fingers in m/s: 32.99 rad/s x 7.35 mm per rad, the transmission in the force limit of the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 14.0,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors, https://files.seeedstudio.com/Bazaar/product_pdf/100010715.pdf and https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/rebot_b601_follower/motor_family.py (peak torque; the fingers in N each: 1.0 N*m holding torque / 7.35 mm per rad, half for each)",
+        "level": "datasheet"
+      }
+    },
+    "joint5": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 32.99,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors (no-load speed; the fingers in m/s: 32.99 rad/s x 7.35 mm per rad, the transmission in the force limit of the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 14.0,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors, https://files.seeedstudio.com/Bazaar/product_pdf/100010715.pdf and https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/rebot_b601_follower/motor_family.py (peak torque; the fingers in N each: 1.0 N*m holding torque / 7.35 mm per rad, half for each)",
+        "level": "datasheet"
+      }
+    },
+    "joint6": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 32.99,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors (no-load speed; the fingers in m/s: 32.99 rad/s x 7.35 mm per rad, the transmission in the force limit of the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 14.0,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors, https://files.seeedstudio.com/Bazaar/product_pdf/100010715.pdf and https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/rebot_b601_follower/motor_family.py (peak torque; the fingers in N each: 1.0 N*m holding torque / 7.35 mm per rad, half for each)",
+        "level": "datasheet"
+      }
+    },
+    "joint_left": {
+      "joint": "joint_left",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.2425,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors (no-load speed; the fingers in m/s: 32.99 rad/s x 7.35 mm per rad, the transmission in the force limit of the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 68.0,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors, https://files.seeedstudio.com/Bazaar/product_pdf/100010715.pdf and https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/rebot_b601_follower/motor_family.py (peak torque; the fingers in N each: 1.0 N*m holding torque / 7.35 mm per rad, half for each)",
+        "level": "datasheet"
+      }
+    },
+    "joint_right": {
+      "joint": "joint_right",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.2425,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors (no-load speed; the fingers in m/s: 32.99 rad/s x 7.35 mm per rad, the transmission in the force limit of the MuJoCo Menagerie model)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 68.0,
+        "source": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors, https://files.seeedstudio.com/Bazaar/product_pdf/100010715.pdf and https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/rebot_b601_follower/motor_family.py (peak torque; the fingers in N each: 1.0 N*m holding torque / 7.35 mm per rad, half for each)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/changingtek-ctag2f90d",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "CTAG2F90-D mounting pattern not published; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "content/robots/grippers/changingtek-ctag2f90d model origin: the base geometry starts at z=0 (official meshes), taken as the mating face, +Z toward the fingers",
+        "level": "derived"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 0.8,
+      "source": "CTAG2F90-D listing (0.8 kg, 90 mm stroke, 25 N): https://www.robotshop.com/products/changingtek-90-d-2-finger-electric-gripper-collaborative",
+      "level": "listing"
+    },
+    "stroke_m": {
+      "value": 0.09,
+      "source": "CTAG2F90-D listing: https://www.robotshop.com/products/changingtek-90-d-2-finger-electric-gripper-collaborative",
+      "level": "listing"
+    },
+    "grip_force_N": {
+      "value": 25,
+      "source": "CTAG2F90-D listing: https://www.robotshop.com/products/changingtek-90-d-2-finger-electric-gripper-collaborative",
+      "level": "listing"
+    },
+    "mass_kg": {
+      "value": 0.8000000004,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "changingtek",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/changingtek-ctag2f90d/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "changingtek.ctag.ctag2f90-d",
+      "source": "https://www.robotshop.com/products/changingtek-90-d-2-finger-electric-gripper-collaborative",
+      "level": "datasheet"
+    }
+  },
+  "labels": [],
+  "actuator_limits": {
+    "Left_1_Joint_position": {
+      "joint": "Left_1_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.0145,
+        "source": "reseller page, 100 mm/s (https://www.robotshop.com/products/changingtek-90-d-2-finger-electric-gripper-collaborative) x 0.91 rad / 89.7 mm, the drive angle over the full opening",
+        "level": "derived"
+      },
+      "max_effort": {
+        "value": 2.6328,
+        "source": "force range of the pack: 25 N per finger (reseller page) measured on a 40 mm block, see README.md",
+        "level": "derived"
+      }
+    }
+  }
+}

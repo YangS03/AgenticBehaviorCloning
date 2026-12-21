@@ -1,0 +1,14 @@
+{
+  "about": "Station geometry of the real ABC kit that no public source pins down. The pack models the i2rt public station CAD (nominal); an RL env samples each row per episode, uniformly in [low, high]. Frames: station root on the work surface midway between the arm bases, +X forward (arms reach along +X), +Z up; left arm on +Y. No key here exists in task.randomization (rl-task v3) yet: the env applies them as body_pos/body_quat of the left__/right__ arm roots and as the top_cam binding pose.",
+  "source": "https://github.com/i2rt-robotics/i2rt/tree/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/yam_station_linear_4310_d405",
+  "rows": [
+    {"id": "arm_spacing_m", "applies_to": "Y distance between the two arm bases (each base moves by half, symmetric)", "nominal": 0.61, "low": 0.55, "high": 0.67, "source": "i2rt station URDF: right_base origin xyz (0, -0.61, 0); yambox variant also 0.61"},
+    {"id": "arm_offset_x_m", "applies_to": "per-arm fore/aft base offset (independent per arm)", "nominal": 0.0, "low": -0.02, "high": 0.02, "source": "estimate: clamp position on the table edge"},
+    {"id": "arm_offset_z_m", "applies_to": "per-arm base height above the work surface (spacer/clamp plate)", "nominal": 0.0, "low": -0.01, "high": 0.04, "source": "estimate: the station CAD puts the base bottom on the surface; real kits may sit on a plate. Negative values mean the table top is above the base bottom plate edge (thin plate under the clamp)"},
+    {"id": "arm_roll_pitch_deg", "applies_to": "per-arm base tilt about X and Y", "nominal": 0.0, "low": -2.0, "high": 2.0, "source": "estimate: clamp/table flatness"},
+    {"id": "arm_yaw_deg", "applies_to": "per-arm base yaw about Z", "nominal": 0.0, "low": -3.0, "high": 3.0, "source": "estimate: hand-aligned clamps"},
+    {"id": "top_camera_position_m", "applies_to": "top_cam optical-frame position, per axis offset from nominal (-0.16649, 0, 0.95432) in the station frame", "nominal": [0.0, 0.0, 0.0], "low": [-0.05, -0.05, -0.05], "high": [0.05, 0.05, 0.05], "source": "i2rt station URDF top_camera joint (relative to left_base: -0.16649, -0.305, 0.95432); offsets are an estimate for gantry build tolerance"},
+    {"id": "top_camera_rotation_deg", "applies_to": "top_cam optical-frame rotation, small roll/pitch/yaw about the nominal (optical axis 60 deg below horizontal, looking +X)", "nominal": [0.0, 0.0, 0.0], "low": [-5.0, -5.0, -5.0], "high": [5.0, 5.0, 5.0], "source": "i2rt station URDF top_camera quaternion; ranges are an estimate"},
+    {"id": "wrist_camera_mount", "applies_to": "per-arm wrist D405 mount position (mm) and rotation (deg) tolerance", "nominal": [0.0, 0.0], "low": [-2.0, -1.0], "high": [2.0, 1.0], "source": "yam-v1-linear-4310 wrist_camera body = i2rt linear_4310 D405 mount; tolerance is an estimate"}
+  ]
+}

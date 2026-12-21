@@ -1,0 +1,121 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Allegro Hand V4",
+    "hardware": "V4, the current product; mesh, masses and joint ranges of the pack are those of the V3 model in MuJoCo Menagerie, because no V4 model is available there",
+    "firmware": "allegro_hand_ros_v4 b19b18ea"
+  },
+  "sources": {
+    "gains": {
+      "url": "https://github.com/simlabrobotics/allegro_hand_ros_v4/blob/b19b18ea130c4fbe343f2c178eec6cb55186a4ac/src/allegro_hand_parameters/gains_pd.yaml",
+      "note": "p and d in PWM per rad and PWM*s per rad"
+    },
+    "driver": {
+      "url": "https://github.com/simlabrobotics/allegro_hand_ros_v4/blob/b19b18ea130c4fbe343f2c178eec6cb55186a4ac/src/allegro_hand_driver/src/AllegroHandDrv.cpp",
+      "note": "_tau_cov_const: 1200 PWM per N*m for version 4, a nominal factor and not a measurement; the PWM limit of every joint; one control step per joint message, every 3 ms"
+    }
+  },
+  "groups": {
+    "side": ["ffj0", "mfj0", "rfj0"],
+    "proximal": ["ffj1", "mfj1", "rfj1"],
+    "middle": ["ffj2", "mfj2", "rfj2"],
+    "distal": ["ffj3", "mfj3", "rfj3"]
+  },
+  "default_mode": "PD",
+  "simulated_as": "MuJoCo position actuators with these kp and kd, cut to the torque limit, evaluated every physics step.",
+  "simulation": {
+    "viscous_friction": {
+      "value": 0,
+      "unit": "N*m*s/rad",
+      "source": "not published; the 0.1 of the Menagerie model stood in for the damping of the controller, which is now kd",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "PD": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) - kd dq, computed on the host by the PD node, turned into PWM and cut per joint; no integral part",
+      "kp": {
+        "value": 3.333333,
+        "unit": "N*m/rad",
+        "source": "gains: 4000 PWM/rad; driver: 1200 PWM per N*m",
+        "level": "derived"
+      },
+      "kd": {
+        "value": {
+          "side": 0.125,
+          "proximal": 0.166667,
+          "middle": 0.125,
+          "distal": 0.125,
+          "thj0": 0.25,
+          "thj1": 0.166667,
+          "thj2": 0.166667,
+          "thj3": 0.125
+        },
+        "unit": "N*m*s/rad",
+        "source": "gains: 150, 200 or 300 PWM*s/rad; driver: 1200 PWM per N*m",
+        "level": "derived"
+      },
+      "target_speed": {
+        "value": "zero: the node takes no speed command",
+        "unit": "",
+        "source": "gains",
+        "level": "firmware"
+      },
+      "note": "The ROS package of the older hands has gains of 600 to 1000 PWM/rad, 0.75 to 1.25 N*m/rad at 800 PWM per N*m."
+    }
+  },
+  "timing": {
+    "inner_loop_hz": {
+      "value": 333,
+      "unit": "Hz",
+      "source": "driver",
+      "level": "firmware",
+      "note": "on the host, one step per joint message"
+    }
+  },
+  "limits": {
+    "torque": {
+      "value": {
+        "side": 0.3125,
+        "proximal": 0.5625,
+        "middle": 0.375,
+        "distal": 0.2375,
+        "thj0": 0.4375,
+        "thj1": 0.3375,
+        "thj2": 0.225,
+        "thj3": 0.225
+      },
+      "unit": "N*m",
+      "source": "driver: the PWM limit of the joint, 1200 PWM per N*m",
+      "level": "derived"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "nobody",
+      "unit": "",
+      "source": "gains",
+      "level": "firmware"
+    }
+  },
+  "motors": {
+    "peak_torque": {
+      "value": 0.7,
+      "unit": "N*m",
+      "source": "data sheet of the hand: largest motor torque",
+      "level": "datasheet"
+    }
+  },
+  "not_modelled": ["the 3 ms control period", "the speed filter of the driver", "joint friction: reported as large, no numbers per joint"],
+  "not_published": [
+    {
+      "what": "joint friction",
+      "instead": "none"
+    },
+    {
+      "what": "torque per ampere, heat and thermal limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

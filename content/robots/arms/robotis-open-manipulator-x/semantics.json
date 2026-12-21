@@ -1,0 +1,98 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "arm": [
+      "Joint1",
+      "Joint2",
+      "Joint3",
+      "Joint4"
+    ],
+    "gripper": [
+      "Gripper",
+      "Gripper_mimic"
+    ]
+  },
+  "channels": {
+    "arm": {
+      "actuators": [
+        "Joint1",
+        "Joint2",
+        "Joint3",
+        "Joint4"
+      ],
+      "meaning": "native joint position in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "Gripper"
+      ],
+      "meaning": "native finger displacement in metres; increasing opens Grip force: servo force = kp*(target - q), clipped at forcerange (existing 83.5 N limit, this provenance actuator_model.gripper_force_method); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    }
+  },
+  "tcp": {
+    "body": "link5",
+    "position": [
+      0.126,
+      0,
+      0
+    ],
+    "quaternion": [
+      0,
+      0.7071067811865476,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "tcp_frames": {
+    "default": {
+      "site": "ars_tcp",
+      "joints": [
+        "Joint1",
+        "Joint2",
+        "Joint3",
+        "Joint4"
+      ],
+      "actuators": [
+        "Joint1",
+        "Joint2",
+        "Joint3",
+        "Joint4"
+      ],
+      "gripper": [
+        "Gripper"
+      ]
+    }
+  },
+  "gripper_tips": {
+    "gripper": {
+      "left_tip": {
+        "body": "gripper_left",
+        "position": [
+          0.000895,
+          -0.011645,
+          -0.00429
+        ],
+        "quaternion": [
+          0.716752,
+          -0.007034,
+          0.006842,
+          0.697259
+        ]
+      },
+      "right_tip": {
+        "body": "gripper_right",
+        "position": [
+          0.000895,
+          0.011571,
+          0.007532
+        ],
+        "quaternion": [
+          -0.697259,
+          -0.006842,
+          -0.007034,
+          0.716752
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/PickNikRobotics/ros2_robotiq_gripper/tree/a74d007d8f2f06dc6a503ad21038ba869d4999a6",
+  "download": null,
+  "original_files": {
+    "generated/expanded.urdf": "b7b7a62329345ce7f1f8eee2351e7230971fbed9ffdd74c4ed4c1bf411dfaddf",
+    "generated/expansion.json": "a083dc00403bc0d8053bd2848ee075272388ee1da277d43906cb88718f228cfc",
+    "generated/model.urdf": "f9f5f120561a9236d6e0b1b08ca924c4b0d5afda840221519090551e8d229429",
+    "generated/wrapper.xacro": "ea9ffca96fbb243a5e228003e4081e9d6dd1df502667e428bb8e4aeb0028a09f",
+    "official/robotiq_description/LICENSE": "a47544ef0ad645c587e46348dc10e68b89c3e74732bd124c005cfcd8ede3b3b8",
+    "official/robotiq_description/meshes/collision/2f_140/robotiq_2f_140_base_link.stl": "111e37f13a664989dd54226f80f521b32ea0b71c975282a16696b14be7cc9249",
+    "official/robotiq_description/meshes/collision/2f_140/robotiq_2f_140_inner_finger.stl": "043901d9c22b38d09b30d11326108ab3ef1445b4bd655ef313f94199f25f57ed",
+    "official/robotiq_description/meshes/collision/2f_140/robotiq_2f_140_inner_knuckle.stl": "d341d986aa8aca7262565c039c04fb6b4c0f2f5c93443519eb7ca9bfc67ba17c",
+    "official/robotiq_description/meshes/collision/2f_140/robotiq_2f_140_outer_finger.stl": "bd7da1b31b73f1aa1d61b26a582cea10f16f17396d54b8937890fa51547d26b0",
+    "official/robotiq_description/meshes/collision/2f_140/robotiq_2f_140_outer_knuckle.stl": "37c1779f71fb5504a5898048a36f9f4bfce0f5e7039ff1dce53808b95c229777",
+    "official/robotiq_description/meshes/visual/2f_140/robotiq_2f_140_base_link.stl": "74a62de75ae10cf77c60f2c49749b5d11f4c265f8624bbe7697a941fa86f6b3b",
+    "official/robotiq_description/meshes/visual/2f_140/robotiq_2f_140_inner_finger.stl": "be21c5e18c901d4747cbc8fa1a2af15dad7173ff701482a8517e33278432bb21",
+    "official/robotiq_description/meshes/visual/2f_140/robotiq_2f_140_inner_knuckle.stl": "d61e9c5304d8015333856e4a26d99e32b695b6ada993253986b1afe8e396ab11",
+    "official/robotiq_description/meshes/visual/2f_140/robotiq_2f_140_outer_finger.stl": "666a92ee075f6f320ffb13b39995a5b374657cee90ded4c52c23ede20a812f34",
+    "official/robotiq_description/meshes/visual/2f_140/robotiq_2f_140_outer_knuckle.stl": "f042edc44ede9773e7cad00f7d7354d0b7c1c6a6353fe897b2ca2e6ac71107fc",
+    "official/robotiq_description/package.xml": "5395e79f5aa69af743f6dcec774107b6470ecd3bd87ab35f0556e1783ebe640f",
+    "official/robotiq_description/urdf/2f_140.ros2_control.xacro": "75f0b84cf76a491cdde8abbc8fd2eaec2a1bec1d59175da8d38e2f4c3ba55afb",
+    "official/robotiq_description/urdf/robotiq_2f_140.xacro": "76ea141c7b545ffaf22df3ef222eb38b097df6d076b59eb93205e887c6a66aa0",
+    "official/robotiq_description/urdf/robotiq_2f_140_macro.urdf.xacro": "1575443a850fe65a3a88106edbaa7484f074ee3ee67093a22bb2f5d8b4939bab"
+  },
+  "conversion": "Official xacro expanded with PyPI xacro, ROS package lookup map only. DAE visual geometry converted to OBJ with trimesh; URDF SI frames/inertias/mimic retained. The derived MJCF replaces the single-joint position servo with a force-limited servo on a split tendon over both outer knuckles (kp=2200 kv=20, force limit 10.97 N*m, driver damping 4.35 N*m*s/rad per knuckle), right passive mimics referenced to the right outer knuckle, stiff mimic equalities and 2F-85-style pad contacts; see README.",
+  "files": {
+    "meshes/meshes/mesh_043901d9c22b38d09b30d11326108ab3ef1445b4bd655ef313f94199f25f57ed.stl": "043901d9c22b38d09b30d11326108ab3ef1445b4bd655ef313f94199f25f57ed",
+    "meshes/meshes/mesh_111e37f13a664989dd54226f80f521b32ea0b71c975282a16696b14be7cc9249.stl": "111e37f13a664989dd54226f80f521b32ea0b71c975282a16696b14be7cc9249",
+    "meshes/meshes/mesh_37c1779f71fb5504a5898048a36f9f4bfce0f5e7039ff1dce53808b95c229777.stl": "37c1779f71fb5504a5898048a36f9f4bfce0f5e7039ff1dce53808b95c229777",
+    "meshes/meshes/mesh_666a92ee075f6f320ffb13b39995a5b374657cee90ded4c52c23ede20a812f34.stl": "666a92ee075f6f320ffb13b39995a5b374657cee90ded4c52c23ede20a812f34",
+    "meshes/meshes/mesh_74a62de75ae10cf77c60f2c49749b5d11f4c265f8624bbe7697a941fa86f6b3b.stl": "74a62de75ae10cf77c60f2c49749b5d11f4c265f8624bbe7697a941fa86f6b3b",
+    "meshes/meshes/mesh_bd7da1b31b73f1aa1d61b26a582cea10f16f17396d54b8937890fa51547d26b0.stl": "bd7da1b31b73f1aa1d61b26a582cea10f16f17396d54b8937890fa51547d26b0",
+    "meshes/meshes/mesh_be21c5e18c901d4747cbc8fa1a2af15dad7173ff701482a8517e33278432bb21.stl": "be21c5e18c901d4747cbc8fa1a2af15dad7173ff701482a8517e33278432bb21",
+    "meshes/meshes/mesh_d341d986aa8aca7262565c039c04fb6b4c0f2f5c93443519eb7ca9bfc67ba17c.stl": "d341d986aa8aca7262565c039c04fb6b4c0f2f5c93443519eb7ca9bfc67ba17c",
+    "meshes/meshes/mesh_d61e9c5304d8015333856e4a26d99e32b695b6ada993253986b1afe8e396ab11.stl": "d61e9c5304d8015333856e4a26d99e32b695b6ada993253986b1afe8e396ab11",
+    "meshes/meshes/mesh_f042edc44ede9773e7cad00f7d7354d0b7c1c6a6353fe897b2ca2e6ac71107fc.stl": "f042edc44ede9773e7cad00f7d7354d0b7c1c6a6353fe897b2ca2e6ac71107fc",
+    "meshes/model.xml": "199cf8a9c481693c1f725cd34141a051f6077ac1e4fa3da63a99ef998e47f108"
+  },
+  "commit": "a74d007d8f2f06dc6a503ad21038ba869d4999a6",
+  "license": "BSD-3-Clause",
+  "expansion": {
+    "version": "2.1.1",
+    "calls": [
+      {
+        "name": "ur3e",
+        "entry": "industrial-sources\\ur_description\\urdf\\ur.urdf.xacro",
+        "mappings": {
+          "name": "ur3e",
+          "ur_type": "ur3e",
+          "tf_prefix": "",
+          "joint_limit_params": "industrial-sources/ur_description/config/ur3e/joint_limits.yaml",
+          "kinematics_params": "industrial-sources/ur_description/config/ur3e/default_kinematics.yaml",
+          "physical_params": "industrial-sources/ur_description/config/ur3e/physical_parameters.yaml",
+          "visual_params": "industrial-sources/ur_description/config/ur3e/visual_parameters.yaml",
+          "transmission_hw_interface": "",
+          "safety_limits": "false",
+          "safety_pos_margin": "0.15",
+          "safety_k_position": "20",
+          "force_abs_paths": "false",
+          "smart_panel": ""
+        }
+      },
+      {
+        "name": "ur7e",
+        "entry": "industrial-sources\\ur_description\\urdf\\ur.urdf.xacro",
+        "mappings": {
+          "name": "ur7e",
+          "ur_type": "ur7e",
+          "tf_prefix": "",
+          "joint_limit_params": "industrial-sources/ur_description/config/ur7e/joint_limits.yaml",
+          "kinematics_params": "industrial-sources/ur_description/config/ur7e/default_kinematics.yaml",
+          "physical_params": "industrial-sources/ur_description/config/ur7e/physical_parameters.yaml",
+          "visual_params": "industrial-sources/ur_description/config/ur7e/visual_parameters.yaml",
+          "transmission_hw_interface": "",
+          "safety_limits": "false",
+          "safety_pos_margin": "0.15",
+          "safety_k_position": "20",
+          "force_abs_paths": "false",
+          "smart_panel": ""
+        }
+      },
+      {
+        "name": "ufactory-xarm6",
+        "entry": "expanded\\ufactory-xarm6.xacro",
+        "mappings": {}
+      },
+      {
+        "name": "ufactory-xarm-gripper",
+        "entry": "expanded\\ufactory-xarm-gripper.xacro",
+        "mappings": {}
+      },
+      {
+        "name": "robotiq-2f140",
+        "entry": "expanded\\robotiq-2f140.xacro",
+        "mappings": {}
+      }
+    ]
+  },
+  "physical_derivation": {
+    "source_mass_kg": 0.3953485410356241,
+    "mass_kg": 1.025,
+    "mass_method": "Original CAD relative mass/inertia scaled uniformly to vendor 1.025 kg; inferred distribution including rubber pads.",
+    "collision_exclusions": [
+      [
+        "left_outer_knuckle",
+        "left_inner_knuckle"
+      ],
+      [
+        "left_inner_finger",
+        "left_inner_knuckle"
+      ],
+      [
+        "right_outer_knuckle",
+        "right_inner_knuckle"
+      ],
+      [
+        "right_inner_finger",
+        "right_inner_knuckle"
+      ],
+      [
+        "left_inner_finger_pad",
+        "left_inner_knuckle"
+      ],
+      [
+        "right_inner_finger_pad",
+        "right_inner_knuckle"
+      ]
+    ],
+    "collision_reason": "Same-side parallelogram links overlap after convexification of interleaving fork/hinge CAD; retain all fingertip/object contacts.",
+    "raw_gap_m": [
+      0.12853462668069077,
+      -0.0001761049006140311
+    ],
+    "operating_ctrl_rad": [
+      0,
+      0.7564720922907161
+    ],
+    "operating_gap_m": [
+      0.14,
+      1.0061396160665481e-16
+    ],
+    "tcp_pad_center_in_base": [
+      0,
+      0,
+      0.17695
+    ],
+    "stroke_source": "https://www.universal-robots.com/marketplace/products/01tP40000071NgIIAU/",
+    "pad_dimensions_m": [
+      0.027,
+      0.0655,
+      0.0078
+    ],
+    "pad_placement_source": "https://s3.amazonaws.com/com-robotiq-website-prod-assets/website-assets/support_documents/document/2F-85_2F-140_General_PDF_20210623.pdf pp.65,76 Fig.5-3,5-15: opening 140 mm, top 209.7 mm, pad 27 x 65.5 x 7.8 mm. Derived CAD datum correction, not a physical spacer.",
+    "pad_local_positions_m": [
+      [
+        1.531173056441124e-17,
+        -1.3104302519855954e-05,
+        0.005882686659654621
+      ],
+      [
+        1.531173056441124e-17,
+        -1.3104302519855954e-05,
+        0.005882686659654621
+      ]
+    ]
+  },
+  "reflected_drive_inertia": {
+    "value_kg_m2": 0.1,
+    "status": "inferred",
+    "method": "10^-5 kg m^2 rotor through a nominal 100:1 reduction, split 0.05 + 0.05 over the two driven outer knuckles (tendon-space total unchanged); passive armature .001 retained. Hardware motor/reducer data unavailable."
+  },
+  "drive": {
+    "actuator": "finger_joint_motor: general, tendon split (finger_joint 0.5, right_outer_knuckle_joint -0.5; length = closure angle q), ctrlrange 0..0.7564720922907161 rad unchanged",
+    "position_gain_Nm_rad": 2200,
+    "velocity_gain_Nm_s_rad": 20,
+    "method": "Robotiq grip force is a motor current limit (https://blog.robotiq.com/knowledge/how-works-the-force-for-the-grippers-5-1736280826249): the servo saturates at the force limit within 0.005 rad (about 1 mm of width) of the target, so a closed-on object sees the limit at any width. The previous kp=32 position servo needed 0.39 rad of error to saturate and drove finger_joint only.",
+    "mimic_reference": "right_inner_finger_joint = -right_outer_knuckle_joint, right_inner_knuckle_joint = right_outer_knuckle_joint (kinematically identical to the URDF mimics; the passive links of each side follow that side's driven knuckle, so a fixed fixture sees equal forces)",
+    "mimic_solimp": [
+      0.95,
+      0.99,
+      0.001
+    ],
+    "pad_contact": {
+      "priority": 1,
+      "solref": [
+        0.004,
+        1
+      ],
+      "solimp": [
+        0.95,
+        0.99,
+        0.001
+      ],
+      "reason": "At the rated force the default contact impedance let 0.1 kg slabs sink 1.5 mm per pad, so a 3 mm slab let the pads meet; values follow the Menagerie 2F-85 pads (https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml)."
+    }
+  },
+  "force_calibration": {
+    "force_limit_Nm": 10.97,
+    "target_N": 125,
+    "force_definition": "sum of both finger normal forces",
+    "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+    "method": "Per-side force = 0.5 * F / J with J the per-side pad Jacobian (76.9 mm/rad open, 99.9 mm/rad closed). F = 125 N * sqrt(76.9 * 99.9) mm/rad = 10.97 N*m puts the rated total at the geometric mean of the linkage leverage; the remaining spread is the linkage, not the servo.",
+    "tolerance": "+-15% grip-force tolerance (https://en.idec-fs.com/robotiq/Products/2f-85-140.html)",
+    "dt_s": 0.005,
+    "fixture": "static world box (friction 0, condim 1) centred between the pad faces at the contact configuration; normal force averaged 3.5-4 s",
+    "measurements": [
+      {
+        "width_mm": 3.0,
+        "left_N": 54.9,
+        "right_N": 54.9,
+        "total_N": 109.8,
+        "actuator_Nm": 10.97
+      },
+      {
+        "width_mm": 10.0,
+        "left_N": 54.85,
+        "right_N": 54.85,
+        "total_N": 109.7,
+        "actuator_Nm": 10.97
+      },
+      {
+        "width_mm": 20.0,
+        "left_N": 54.9,
+        "right_N": 54.9,
+        "total_N": 109.8,
+        "actuator_Nm": 10.97
+      },
+      {
+        "width_mm": 50.0,
+        "left_N": 55.9,
+        "right_N": 55.9,
+        "total_N": 111.79,
+        "actuator_Nm": 10.97
+      },
+      {
+        "width_mm": 100.0,
+        "left_N": 61.17,
+        "right_N": 61.17,
+        "total_N": 122.33,
+        "actuator_Nm": 10.97
+      },
+      {
+        "width_mm": 135.0,
+        "left_N": 69.87,
+        "right_N": 69.87,
+        "total_N": 139.73,
+        "actuator_Nm": 10.97
+      }
+    ]
+  },
+  "speed_calibration": {
+    "driver_damping_Nm_s_rad": 4.35,
+    "max_speed_mm_s": 250,
+    "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+    "method": "Free closing speed = 2 * J * F / b_total with b_total = 2 * 4.35 + 4 * 0.02 = 8.78 N*m*s/rad; the peak (J = 99.9 mm/rad near closure) is 250 mm/s. A constant motor speed through the linkage makes the 10-90% stroke average lower (0.93x).",
+    "validation": [
+      {
+        "timestep_s": 0.005,
+        "peak_mm_s": 249.89,
+        "average_10_90_mm_s": 233.33,
+        "t90_s": 0.57,
+        "closed_gap_mm": -0.0
+      },
+      {
+        "timestep_s": 0.002,
+        "peak_mm_s": 249.89,
+        "average_10_90_mm_s": 234.31,
+        "t90_s": 0.564,
+        "closed_gap_mm": 0.0
+      }
+    ]
+  },
+  "look": {
+    "materials": {
+      "robotiq_black": {
+        "rgba": [
+          0.07,
+          0.07,
+          0.08,
+          1
+        ],
+        "metallic": 0.3,
+        "roughness": 0.45
+      },
+      "robotiq_pad": {
+        "rgba": [
+          0.15,
+          0.15,
+          0.15,
+          1
+        ],
+        "metallic": 0.0,
+        "roughness": 0.85
+      }
+    },
+    "geoms": [
+      {
+        "name": "pad",
+        "material": "robotiq_pad"
+      },
+      {
+        "mesh": "_visual_",
+        "material": "robotiq_black"
+      }
+    ],
+    "source": "https://robotiq.com/products/adaptive-grippers (2F-85 & 2F-140 photos): black anodised chassis and fingers, dark grey silicone pads"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "IPEC-COMMUNITY/bridge_orig_lerobot": {
+    "bindings": [
+      {
+        "instance": 0,
+        "stream": "ee",
+        "actuators": [
+          "waist",
+          "shoulder",
+          "elbow",
+          "forearm_roll",
+          "wrist_angle",
+          "wrist_rotate"
+        ],
+        "ik": {
+          "tcp": "default",
+          "tcp_from_ee": [
+            0.093575,
+            0,
+            0,
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "base_from_frame": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "source": "Interbotix base_link == recording base; gripper_link to ee_gripper_link is +X 0.043 + 0.023 + 0.027575 m; https://github.com/Interbotix/interbotix_ros_manipulators/blob/main/interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/wx250s.urdf.xacro; Bridge state orientation removes default Ry(pi/2), so tcp_from_ee rotates Ry(-pi/2): https://github.com/rail-berkeley/bridge_data_robot/blob/main/widowx_envs/widowx_controller/src/widowx_controller/widowx_controller.py and https://github.com/rail-berkeley/bridge_data_robot/blob/main/widowx_envs/widowx_envs/utils/transformation_utils.py; metres and extrinsic XYZ radians; base normal angle assumed default zero, no recorded joints for FK calibration."
+        }
+      },
+      {
+        "instance": 0,
+        "stream": "gripper",
+        "actuators": [
+          "gripper"
+        ],
+        "map": [
+          [
+            0,
+            0.015
+          ],
+          [
+            1,
+            0.037
+          ]
+        ]
+      }
+    ],
+    "source": "Bridge binary 0 closed / 1 open; vendor left_finger limits 0.015..0.037 m; Interbotix base_link == recording base; gripper_link to ee_gripper_link is +X 0.043 + 0.023 + 0.027575 m; https://github.com/Interbotix/interbotix_ros_manipulators/blob/main/interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/wx250s.urdf.xacro; Bridge state orientation removes default Ry(pi/2), so tcp_from_ee rotates Ry(-pi/2): https://github.com/rail-berkeley/bridge_data_robot/blob/main/widowx_envs/widowx_controller/src/widowx_controller/widowx_controller.py and https://github.com/rail-berkeley/bridge_data_robot/blob/main/widowx_envs/widowx_envs/utils/transformation_utils.py; metres and extrinsic XYZ radians; base normal angle assumed default zero, no recorded joints for FK calibration."
+  }
+}

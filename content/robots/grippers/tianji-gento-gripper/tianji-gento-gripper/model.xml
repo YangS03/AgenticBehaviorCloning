@@ -1,0 +1,91 @@
+<mujoco model="tianji-gento-gripper">
+  <compiler angle="radian" meshdir="../../../mobile_manipulators/tianji-gento-skye-v4/tianji-gento-skye-v4" eulerseq="xyz" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <default>
+    <default class="arm">
+      <joint type="hinge" axis="0 0 1" armature="0.03" damping="0.5" frictionloss="0" />
+    </default>
+    <default class="wrist">
+      <joint type="hinge" axis="0 0 1" armature="0.002" damping="0.1" frictionloss="0" />
+    </default>
+    <default class="head">
+      <joint type="hinge" axis="0 0 1" armature="0.004" damping="0.08" frictionloss="0.03" />
+    </default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" friction="0.6 0.02 0.002" solref="0.005 1" solimp="0.9 0.95 0.001" />
+    </default>
+  </default>
+  <asset>
+    <mesh name="Arm_L8_Link" file="../../../../robots/mobile_manipulators/tianji-gento-skye-v4/meshes/meshes/V4.0/Arm_R8_Link.STL" />
+    <mesh name="Arm_L9_Link" file="../../../../robots/mobile_manipulators/tianji-gento-skye-v4/meshes/meshes/V4.0/Arm_R9_Link.STL" />
+    <mesh name="Arm_L10_Link" file="../../../../robots/mobile_manipulators/tianji-gento-skye-v4/meshes/meshes/V4.0/Arm_R10_Link.STL" />
+    <mesh name="Arm_L11_Link" file="../../../../robots/mobile_manipulators/tianji-gento-skye-v4/meshes/meshes/V4.0/Arm_R11_Link.STL" />
+    <material name="skye_dark" rgba="0.18 0.19 0.21 1" specular="0.25" shininess="0.35" />
+  </asset>
+  <worldbody>
+    <body name="ee_base" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.0001" diaginertia="1e-7 1e-7 1e-7" />
+      <site name="mount" pos="0 0 0" quat="1 0 0 0" size="0.004" rgba="0 0 1 0.4" />
+      <body name="Arm_L_TCP" pos="0 0 0" quat="0.70710548 1.3010765e-06 1.3010765e-06 0.70710808" gravcomp="1">
+        <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9" />
+        <body name="Arm_L8_Link" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+          <inertial pos="0.0308770187661527 0.000104496628567263 0.024596746052334" mass="0.22700918" fullinertia="6.5855416e-05 6.1560138e-05 0.00011752272 -6.7813619e-09 -2.8052557e-06 -1.9291707e-08" />
+          <geom name="Arm_L8_Link_visual" mesh="Arm_L8_Link" pos="0 0 0" quat="1 0 0 0" type="mesh" group="2" contype="0" conaffinity="0" density="0" material="skye_dark" />
+          <body name="Arm_L_Wrist_Carema_Right_Link" pos="0.0651736017407595 0.0090000597980735 0.066632759199201" quat="0.70323222 -0.70323414 -0.073921928 -0.073903643" gravcomp="1">
+            <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9" />
+          </body>
+          <body name="Arm_L_Wrist_Carema_Left_Link" pos="0.0651740595448031 -0.0089999401958416 0.066632856508455" quat="0.70323222 -0.70323414 -0.073921928 -0.073903643" gravcomp="1">
+            <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9" />
+          </body>
+          <body name="Arm_L9_Link" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+            <inertial pos="0.00159342259047983 -1.7456039800301E-06 0.0479179555509965" mass="0.57877962" fullinertia="0.00046708104 0.00026690313 0.00058781744 1.1495641e-06 1.1584019e-06 4.2377354e-09" />
+            <geom name="Arm_L9_Link_visual" mesh="Arm_L9_Link" pos="0 0 0" quat="1 0 0 0" type="mesh" group="2" contype="0" conaffinity="0" density="0" material="skye_dark" />
+            <body name="Arm_L10_Link" pos="-9.76399087830454E-05 -0.0407184070891862 0.169446669036004" quat="0.70710678 -0.70710678 0 0" gravcomp="1">
+              <inertial pos="0.000998364806713489 0.0640292370894902 -0.0165259544087424" mass="0.035795423" fullinertia="1.2411858e-05 4.5480481e-06 1.3188518e-05 1.2875264e-07 2.2336651e-08 1.6776456e-06" />
+              <joint name="Arm_L10_Joint" type="slide" axis="0 0 1" armature="0.0002" damping="0.05" frictionloss="0" range="0 0.04" actuatorfrcrange="-30 30" solreflimit="0.005 1" />
+              <geom name="Arm_L10_Link_visual" mesh="Arm_L10_Link" pos="0 0 0" quat="1 0 0 0" type="mesh" group="2" contype="0" conaffinity="0" density="0" material="skye_dark" />
+              <geom type="mesh" mesh="Arm_L10_Link" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" density="0" rgba="0 0 0 0" condim="4" friction="1.2 0.01 0.001" solref="0.004 1" solimp="0.95 0.99 0.001" priority="1" />
+              <site name="left_gripper_left_tip" pos="0 0.031 0" size="0.003" rgba="1 0.5 0 0.5" />
+            </body>
+            <body name="Arm_L11_Link" pos="-9.7639908784003E-05 0.0407184070892876 0.169446669036004" quat="0.70710678 -0.70710678 0 0" gravcomp="1">
+              <inertial pos="-0.0008030849892465 0.0640292370894908 0.0165259544087262" mass="0.035795423" fullinertia="1.2411858e-05 4.5480481e-06 1.3188518e-05 -1.2875264e-07 2.2336651e-08 -1.6776456e-06" />
+              <joint name="Arm_L11_Joint" type="slide" axis="0 0 -1" armature="0.0002" damping="0.05" frictionloss="0" range="0 0.04" actuatorfrcrange="-30 30" solreflimit="0.005 1" />
+              <geom name="Arm_L11_Link_visual" mesh="Arm_L11_Link" pos="0 0 0" quat="1 0 0 0" type="mesh" group="2" contype="0" conaffinity="0" density="0" material="skye_dark" />
+              <geom type="mesh" mesh="Arm_L11_Link" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" density="0" rgba="0 0 0 0" condim="4" friction="1.2 0.01 0.001" solref="0.004 1" solimp="0.95 0.99 0.001" priority="1" />
+              <site name="left_gripper_right_tip" pos="0 0.031 0" size="0.003" rgba="1 0.5 0 0.5" />
+            </body>
+            <body name="Arm_L_Finger_TCP" pos="0 0 0.169446669036004" quat="0.70707013 -0.70714343 0 0" gravcomp="1">
+              <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9" />
+            </body>
+            <geom type="mesh" mesh="Arm_L9_Link" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" density="0" rgba="0 0 0 0" />
+          </body>
+          <geom type="mesh" mesh="Arm_L8_Link" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="1" density="0" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <site name="tcp" pos="5.152e-07 9.4795699e-13 0.14" quat="0.70710548 1.3010765e-06 1.3010765e-06 0.70710808" size="0.005" rgba="0 0.8 0 0.6" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="Arm_L_TCP" body2="Arm_L8_Link" />
+    <exclude body1="Arm_L8_Link" body2="Arm_L_Wrist_Carema_Right_Link" />
+    <exclude body1="Arm_L8_Link" body2="Arm_L_Wrist_Carema_Left_Link" />
+    <exclude body1="Arm_L8_Link" body2="Arm_L9_Link" />
+    <exclude body1="Arm_L9_Link" body2="Arm_L10_Link" />
+    <exclude body1="Arm_L9_Link" body2="Arm_L11_Link" />
+    <exclude body1="Arm_L9_Link" body2="Arm_L_Finger_TCP" />
+    <exclude body1="Arm_L9_Link" body2="Arm_L_TCP" />
+    <exclude body1="Arm_L10_Link" body2="Arm_L11_Link" />
+  </contact>
+  <equality>
+    <joint joint1="Arm_L10_Joint" joint2="Arm_L11_Joint" polycoef="0 1 0 0 0" solref="0.005 1" solimp="0.95 0.99 0.001" />
+  </equality>
+  <actuator>
+    <position name="act_Arm_L10_Joint" joint="Arm_L10_Joint" kp="20000" kv="300" ctrlrange="-0.0015 0.0415" forcerange="-30 30" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0" ctrl="0" />
+  </keyframe>
+</mujoco>

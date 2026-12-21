@@ -1,0 +1,203 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/dobot-cr5a",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "CR5A tool flange taken as ISO 9409-1-50-4-M6: the DH AG-95 standard flange plate bolts to it with M6 screws and a 6 mm pin (https://funduinoshop.com/media/pdf/99/df/20/AG-95-Gripper-User-Guide.pdf Fig. 2.1; content/robots/assemblies/dobot-cr5a-dh-ag95/mount.json); no Dobot drawing read",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "flange"
+      },
+      "provenance": {
+        "source": "content/robots/arms/dobot-cr5a model site flange at the Link6 origin (distal face, +Z out; no geometry past it)",
+        "level": "model"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "Dobot CRA series page: https://dobot-robots.com/products/cra-series/dobot-cra-series.html",
+          "level": "datasheet"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 5.0,
+      "source": "Dobot CRA series page (CR5A 5 kg): https://dobot-robots.com/products/cra-series/dobot-cra-series.html",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 24.999999954,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.1788362031376582,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "dobot",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.9,
+      "source": "Dobot CRA series page (CR5A 900 mm): https://dobot-robots.com/products/cra-series/dobot-cra-series.html",
+      "level": "datasheet"
+    },
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/dobot-cr5a/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "dobot.cra.cr5a",
+      "source": "https://dobot-robots.com/products/cra-series/dobot-cra-series.html",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "joint1_position": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (180 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 230,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "joint2_position": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (180 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 230,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "joint3_position": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (180 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 230,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "joint4_position": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8921,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (223 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 36,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "joint5_position": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8921,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (223 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 36,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    },
+    "joint6_position": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8921,
+        "source": "https://www.dobot-robots.com/products/crs-series/cr5as.html (CR5AS, the CR5A with a skin: J1-J3 180, J4-J6 223 deg/s; the older CR5 has 180 on all joints) (223 deg/s)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 36,
+        "source": "estimated in this pack from the static load envelope (README); no joint torque is published",
+        "level": "inferred"
+      }
+    }
+  }
+}

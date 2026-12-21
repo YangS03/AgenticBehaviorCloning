@@ -1,0 +1,51 @@
+{
+  "schema": "ars.task.v1",
+  "name": "latte_art_heart",
+  "scene": "scene.json",
+  "scene_sha256": "53ad035e03341c8c5eb95cb93458e0a4cb2e6fbfcbbdde4f4923b49028a01fde",
+  "goal": {
+    "kind": "hold_for",
+    "seconds": 0.25,
+    "of": [
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "surface_pattern",
+            "subject": "latte",
+            "metric": "heart_iou",
+            "lower": 0.6,
+            "upper": 1.0
+          },
+          {
+            "kind": "surface_pattern",
+            "subject": "latte",
+            "metric": "volume_ml",
+            "lower": 180.0,
+            "upper": 200.0
+          },
+          {
+            "kind": "surface_pattern",
+            "subject": "latte",
+            "metric": "symmetry",
+            "lower": 0.85,
+            "upper": 1.0
+          },
+          {
+            "kind": "liquid_volume",
+            "subject": "milk",
+            "container": "spilled",
+            "lower": 0.0,
+            "upper": 2.0
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 330,
+  "seed": 0,
+  "instructions": [
+    "Pour steamed milk from the pitcher into the 60 mL espresso cup to form a centred, symmetrical latte-art heart (heart_iou >= 0.60, symmetry >= 0.85) filled to 180-200 mL with at most 2 mL spilled."
+  ],
+  "terminate_on_success": false
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "ARX AC One (two X5-type arms)",
+    "hardware": "EC-A4310, DM-J4310 and DM-J4340 drives",
+    "firmware": "arx5-sdk, joint_controller_6"
+  },
+  "sources": {
+    "sdk": {
+      "url": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h",
+      "note": "gains, torque and command speed limits of joint_controller_6 and cartesian_controller_6; an SDK of the community, not of the maker"
+    },
+    "motors": {
+      "url": "https://docs.openarm.dev/1.0/hardware/specifications/motor/",
+      "note": "Damiao motors: peak torque"
+    }
+  },
+  "groups": {
+    "arm": [
+      "left_joint1",
+      "left_joint2",
+      "left_joint3",
+      "left_joint4",
+      "left_joint5",
+      "left_joint6",
+      "right_joint11",
+      "right_joint12",
+      "right_joint13",
+      "right_joint14",
+      "right_joint15",
+      "right_joint16"
+    ]
+  },
+  "default_mode": "MIT",
+  "simulated_as": "MuJoCo position actuators with these kp and kd, cut to the torque limit; full gravity compensation. The control stack keeps the speed limit. The gripper is described in the README.",
+  "modes": {
+    "MIT": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "left_joint1": 80,
+          "left_joint2": 70,
+          "left_joint3": 70,
+          "left_joint4": 30,
+          "left_joint5": 30,
+          "left_joint6": 20,
+          "right_joint11": 80,
+          "right_joint12": 70,
+          "right_joint13": 70,
+          "right_joint14": 30,
+          "right_joint15": 30,
+          "right_joint16": 20
+        },
+        "unit": "N*m/rad",
+        "source": "sdk",
+        "level": "firmware",
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "left_joint1": 2,
+          "left_joint2": 2,
+          "left_joint3": 2,
+          "left_joint4": 1,
+          "left_joint5": 1,
+          "left_joint6": 0.7,
+          "right_joint11": 2,
+          "right_joint12": 2,
+          "right_joint13": 2,
+          "right_joint14": 1,
+          "right_joint15": 1,
+          "right_joint16": 0.7
+        },
+        "unit": "N*m*s/rad",
+        "source": "sdk",
+        "level": "firmware",
+        "note": "arm only"
+      }
+    },
+    "MIT, gains of the Cartesian controller": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "left_joint1": 200,
+          "left_joint2": 200,
+          "left_joint3": 200,
+          "left_joint4": 120,
+          "left_joint5": 80,
+          "left_joint6": 60,
+          "right_joint11": 200,
+          "right_joint12": 200,
+          "right_joint13": 200,
+          "right_joint14": 120,
+          "right_joint15": 80,
+          "right_joint16": 60
+        },
+        "unit": "N*m/rad",
+        "source": "sdk",
+        "level": "firmware",
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "left_joint1": 5,
+          "left_joint2": 5,
+          "left_joint3": 5,
+          "left_joint4": 1,
+          "left_joint5": 1,
+          "left_joint6": 1,
+          "right_joint11": 5,
+          "right_joint12": 5,
+          "right_joint13": 5,
+          "right_joint14": 1,
+          "right_joint15": 1,
+          "right_joint16": 1
+        },
+        "unit": "N*m*s/rad",
+        "source": "sdk",
+        "level": "firmware",
+        "note": "arm only"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "left_joint1": 5,
+        "left_joint2": 5,
+        "left_joint3": 5.5,
+        "left_joint4": 5.5,
+        "left_joint5": 5,
+        "left_joint6": 5,
+        "right_joint11": 5,
+        "right_joint12": 5,
+        "right_joint13": 5.5,
+        "right_joint14": 5.5,
+        "right_joint15": 5,
+        "right_joint16": 5
+      },
+      "unit": "rad/s",
+      "source": "sdk",
+      "level": "firmware",
+      "note": "limit of the command speed, arm only"
+    },
+    "torque": {
+      "value": {
+        "left_joint1": 27,
+        "left_joint2": 27,
+        "left_joint3": 27,
+        "left_joint4": 7,
+        "left_joint5": 7,
+        "left_joint6": 7,
+        "right_joint11": 27,
+        "right_joint12": 27,
+        "right_joint13": 27,
+        "right_joint14": 7,
+        "right_joint15": 7,
+        "right_joint16": 7
+      },
+      "unit": "N*m",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "peak torque, arm only"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "the host: gravity torque of its model",
+      "unit": "",
+      "source": "sdk",
+      "level": "firmware"
+    }
+  },
+  "not_modelled": [
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "gains of the AC One itself",
+      "instead": "gains of the X5 arm"
+    },
+    {
+      "what": "rotor inertia and joint friction",
+      "instead": "values of the pack model"
+    },
+    {
+      "what": "heat model and temperature thresholds as built into the arm",
+      "instead": "motor heat is not simulated"
+    }
+  ],
+  "simulation": {
+    "viscous_friction": {
+      "value": {
+        "arm": 0
+      },
+      "unit": "N*m*s/rad",
+      "source": "none on top of kd: a current-controlled drive has no other damping below its speed limit, which the control stack keeps",
+      "level": "chosen",
+      "note": "arm only"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+<mujoco model="agilex-tracer-2">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="base_link" file="base_link.stl" />
+    <mesh name="left_Link" file="left_link.stl" />
+    <mesh name="right_link" file="right_link.stl" />
+    <mesh name="left_front_link" file="left_front_link.stl" />
+    <mesh name="right_front_link" file="right_front_link.stl" />
+    <mesh name="left_rear_link" file="left_rear_link.stl" />
+    <mesh name="right_rear_link" file="right_rear_link.stl" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <inertial pos="-0.0379794223597 -0.00314478249004 0.127080109468" mass="34.482164595295956" fullinertia="0.983758272159 0.837684238223 1.78007522721 0.00602429329232 -0.00286597253784 0.00355709902195" />
+      <geom type="mesh" mesh="base_link" group="2" contype="0" conaffinity="0" pos="0 0 0.153" rgba=".52 .53 .53 1" />
+      <geom type="box" size=".351 .305 .059" pos="-.0107 0 .10" group="3" rgba="0 0 0 0" />
+      <body name="carrier0" pos="-0.018818 0.2537 0.0625">
+        <joint name="susp0" type="slide" axis="0 0 1" stiffness="28776.0" damping="1027.19034263373" />
+        <inertial pos="0 0 0" mass="0.021105067257209852" diaginertia="3.29766675894e-05 3.29766675894e-05 3.29766675894e-05" />
+        <body name="wheel_link0">
+          <joint name="wheel0" axis="0 1 0" />
+          <inertial pos="0 0.005 0" mass="2.089401658463775" diaginertia="0.00229185597333 0.00408086261419 0.00229185597333" />
+          <geom type="mesh" mesh="left_Link" group="2" contype="0" conaffinity="0" euler="1.5708 0 0" rgba=".18 .18 .18 1" />
+          <geom type="sphere" name="contact0" size="0.0625" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="carrier1" pos="-0.018818 -0.2537 0.0625">
+        <joint name="susp1" type="slide" axis="0 0 1" stiffness="28776.0" damping="1027.19034263373" />
+        <inertial pos="0 0 0" mass="0.021105067257209852" diaginertia="3.29766675894e-05 3.29766675894e-05 3.29766675894e-05" />
+        <body name="wheel_link1">
+          <joint name="wheel1" axis="0 1 0" />
+          <inertial pos="0 -0.005 0" mass="2.089401658463775" diaginertia="0.00229185597333 0.00408086261419 0.00229185597333" />
+          <geom type="mesh" mesh="right_link" group="2" contype="0" conaffinity="0" euler="-1.5708 0 0" rgba=".18 .18 .18 1" />
+          <geom type="sphere" name="contact1" size="0.0625" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="carrier2" pos="0.23918 0.1977 0.095">
+        <joint name="susp2" type="slide" axis="0 0 1" stiffness="47960.0" damping="1326.0970301351758" />
+        <inertial pos="0 0 0" mass="0.04074205488315518" diaginertia="2.29174058718e-05 2.29174058718e-05 2.29174058718e-05" />
+        <body name="fork2">
+          <joint name="swivel2" axis="0 0 1" />
+          <inertial pos="-.01 0 -.03" mass="2.016731716716181" diaginertia="0.00113441159065 0.00113441159065 0.00113441159065" />
+          <geom type="mesh" mesh="left_front_link" group="2" contype="0" conaffinity="0" euler="0 0 0" rgba=".25 .26 .25 1" />
+          <body name="wheel_link2" pos="-0.02 0 -0.0575">
+            <joint name="wheel2" axis="0 1 0" />
+            <inertial pos="0 0 0" mass="2.016731716716181" diaginertia="0.000822448403223 0.00141801448832 0.000822448403223" />
+            <geom type="sphere" name="contact2" size="0.0375" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="carrier3" pos="0.23918 -0.1977 0.095">
+        <joint name="susp3" type="slide" axis="0 0 1" stiffness="47960.0" damping="1326.0970301351758" />
+        <inertial pos="0 0 0" mass="0.04074205488315518" diaginertia="2.29174058718e-05 2.29174058718e-05 2.29174058718e-05" />
+        <body name="fork3">
+          <joint name="swivel3" axis="0 0 1" />
+          <inertial pos="-.01 0 -.03" mass="2.016731716716181" diaginertia="0.00113441159065 0.00113441159065 0.00113441159065" />
+          <geom type="mesh" mesh="right_front_link" group="2" contype="0" conaffinity="0" euler="3.1416 0 0" rgba=".25 .26 .25 1" />
+          <body name="wheel_link3" pos="-0.02 0 -0.0575">
+            <joint name="wheel3" axis="0 1 0" />
+            <inertial pos="0 0 0" mass="2.016731716716181" diaginertia="0.000822448403223 0.00141801448832 0.000822448403223" />
+            <geom type="sphere" name="contact3" size="0.0375" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="carrier4" pos="-0.27077 0.18305 0.095">
+        <joint name="susp4" type="slide" axis="0 0 1" stiffness="47960.0" damping="1326.0970301351758" />
+        <inertial pos="0 0 0" mass="0.04074205488315518" diaginertia="2.29174058718e-05 2.29174058718e-05 2.29174058718e-05" />
+        <body name="fork4">
+          <joint name="swivel4" axis="0 0 1" />
+          <inertial pos="-.01 0 -.03" mass="2.016731716716181" diaginertia="0.00113441159065 0.00113441159065 0.00113441159065" />
+          <geom type="mesh" mesh="left_rear_link" group="2" contype="0" conaffinity="0" euler="0 0 0" rgba=".25 .26 .25 1" />
+          <body name="wheel_link4" pos="-0.02 0 -0.0575">
+            <joint name="wheel4" axis="0 1 0" />
+            <inertial pos="0 0 0" mass="2.016731716716181" diaginertia="0.000822448403223 0.00141801448832 0.000822448403223" />
+            <geom type="sphere" name="contact4" size="0.0375" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="carrier5" pos="-0.27082 -0.183 0.095">
+        <joint name="susp5" type="slide" axis="0 0 1" stiffness="47960.0" damping="1326.0970301351758" />
+        <inertial pos="0 0 0" mass="0.04074205488315518" diaginertia="2.29174058718e-05 2.29174058718e-05 2.29174058718e-05" />
+        <body name="fork5">
+          <joint name="swivel5" axis="0 0 1" />
+          <inertial pos="-.01 0 -.03" mass="2.016731716716181" diaginertia="0.00113441159065 0.00113441159065 0.00113441159065" />
+          <geom type="mesh" mesh="right_rear_link" group="2" contype="0" conaffinity="0" euler="3.1416 0 0" rgba=".25 .26 .25 1" />
+          <body name="wheel_link5" pos="-0.02 0 -0.0575">
+            <joint name="wheel5" axis="0 1 0" />
+            <inertial pos="0 0 0" mass="2.016731716716181" diaginertia="0.000822448403223 0.00141801448832 0.000822448403223" />
+            <geom type="sphere" name="contact5" size="0.0375" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="1.7903645833333335" ctrlrange="-32 32" forcerange="-2.34658895697 2.34658895697" />
+    <velocity name="motor1" joint="wheel1" kv="1.7903645833333335" ctrlrange="-32 32" forcerange="-2.34658895697 2.34658895697" />
+  </actuator>
+  <contact>
+    <exclude body1="chassis" body2="wheel_link0" />
+    <exclude body1="chassis" body2="wheel_link1" />
+    <exclude body1="chassis" body2="wheel_link2" />
+    <exclude body1="chassis" body2="wheel_link3" />
+    <exclude body1="chassis" body2="wheel_link4" />
+    <exclude body1="chassis" body2="wheel_link5" />
+  </contact>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

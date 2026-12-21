@@ -1,0 +1,44 @@
+<mujoco model="rainbow-rby1a-base">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="a_base_0" file="a_base_0.obj" />
+    <mesh name="a_base_1" file="a_base_1.obj" />
+    <mesh name="a_base_2" file="a_base_2.obj" />
+    <mesh name="a_base_3" file="a_base_3.obj" />
+    <mesh name="WHEEL" file="WHEEL.obj" />
+    <mesh name="a_base_3_hull" file="a_base_3_hull.stl" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <inertial pos="-0.0615794 -0.00142271 0.135139" quat="0.00383057 0.733861 -0.00742942 0.679248" mass="47.24432" diaginertia="2.96867396156 2.35452548114 1.07151417442" />
+      <geom type="mesh" mesh="a_base_0" rgba="0.749020 0.749020 0.749020 1.000000" group="2" contype="0" conaffinity="0" />
+      <geom type="mesh" mesh="a_base_1" rgba="0.929412 1.000000 0.658824 1.000000" group="2" contype="0" conaffinity="0" />
+      <geom type="mesh" mesh="a_base_2" rgba="0.745098 0.737255 0.729412 1.000000" group="2" contype="0" conaffinity="0" />
+      <geom type="mesh" mesh="a_base_3" rgba="0.100000 0.100000 0.100000 1.000000" group="2" contype="0" conaffinity="0" />
+      <geom type="mesh" mesh="a_base_3_hull" group="3" rgba="0 0 0 0" />
+      <body name="wheel_l" pos="0.228 0.265 0.1">
+        <joint name="wheel0" axis="0 1 0" />
+        <inertial pos="0 0.00073938 0" quat="0.707107 0 0 0.707107" mass="1.37784" diaginertia="0.00811815 0.00426657 0.00426657" />
+        <geom type="mesh" mesh="WHEEL" rgba="0.921569 0.921569 0.921569 1.000000" group="2" contype="0" conaffinity="0" />
+        <geom name="contact0" type="sphere" size="0.1" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" />
+      </body>
+      <body name="wheel_r" pos="0.228 -0.265 0.1">
+        <joint name="wheel1" axis="0 1 0" />
+        <inertial pos="0 -0.00073938 0" quat="0.707107 0 0 0.707107" mass="1.37784" diaginertia="0.00811815 0.00426657 0.00426657" />
+        <geom type="mesh" mesh="WHEEL" rgba="0.921569 0.921569 0.921569 1.000000" group="2" contype="0" conaffinity="0" />
+        <geom name="contact1" type="sphere" size="0.1" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" />
+      </body>
+      <geom name="contact2" type="sphere" size="0.0375" pos="-0.277 0.101 0.0375" condim="1" priority="1" group="3" rgba="0 0 0 0" />
+      <geom name="contact3" type="sphere" size="0.0375" pos="-0.277 -0.101 0.0375" condim="1" priority="1" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" ctrlrange="-15 15" kv="250.00000000000006" forcerange="-7.86578690213 7.86578690213" />
+    <velocity name="motor1" joint="wheel1" ctrlrange="-15 15" kv="250.00000000000006" forcerange="-7.86578690213 7.86578690213" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

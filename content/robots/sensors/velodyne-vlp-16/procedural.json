@@ -1,0 +1,153 @@
+{
+  "schema": "ars.procedural-lidar.v1",
+  "id": "velodyne-vlp-16",
+  "vendor": "velodyne",
+  "product": "velodyne.vlp_16",
+  "label": "VLP-16 Puck",
+  "kind": "sensor.lidar.rotating",
+  "shape": "cylinder",
+  "body_mm": {
+    "value": [
+      103.3,
+      71.7
+    ],
+    "source": "https://cdn.shopify.com/s/files/1/1750/5061/files/63-9229_Rev-H_Puck__Datasheet_Web.pdf (dimension drawing: diameter 103.3 mm, height 71.7 mm)",
+    "level": "datasheet"
+  },
+  "optical_height_mm": {
+    "value": 37.8,
+    "source": "https://cdn.shopify.com/s/files/1/1750/5061/files/63-9229_Rev-H_Puck__Datasheet_Web.pdf (dimension drawing: optical center 37.8 mm above the base)",
+    "level": "datasheet"
+  },
+  "mount": {
+    "standard": "unc-1/4-20",
+    "interface": {
+      "value": "1/4-20 mount 7.1 mm deep; two 0.16 in pin features",
+      "source": "https://cdn.shopify.com/s/files/1/1750/5061/files/63-9229_Rev-H_Puck__Datasheet_Web.pdf (dimension drawing)",
+      "level": "datasheet"
+    }
+  },
+  "mass_g": {
+    "value": 830,
+    "source": "https://cdn.shopify.com/s/files/1/1750/5061/files/63-9229_Rev-H_Puck__Datasheet_Web.pdf (~830 g without cabling and interface box)",
+    "level": "datasheet"
+  },
+  "stream": {
+    "name": "lidar",
+    "scan": {
+      "kind": "spinning",
+      "elevations_deg": {
+        "value": [
+          -15.0,
+          -13.0,
+          -11.0,
+          -9.0,
+          -7.0,
+          -5.0,
+          -3.0,
+          -1.0,
+          1.0,
+          3.0,
+          5.0,
+          7.0,
+          9.0,
+          11.0,
+          13.0,
+          15.0
+        ],
+        "source": "https://cdn.shopify.com/s/files/1/1750/5061/files/63-9229_Rev-H_Puck__Datasheet_Web.pdf (16 channels, vertical FOV +15 to -15 deg, vertical resolution 2.0 deg; listed bottom to top, not in firing order)",
+        "level": "datasheet"
+      },
+      "azimuth_fov_deg": {
+        "value": [
+          0.0,
+          360.0
+        ],
+        "source": "https://cdn.shopify.com/s/files/1/1750/5061/files/63-9229_Rev-H_Puck__Datasheet_Web.pdf (horizontal FOV 360 deg)",
+        "level": "datasheet"
+      },
+      "columns": {
+        "value": 1800,
+        "source": "https://cdn.shopify.com/s/files/1/1750/5061/files/63-9229_Rev-H_Puck__Datasheet_Web.pdf (~300,000 points/s single return over 16 channels at 10 Hz = 1875 columns; azimuth resolution 0.1-0.4 deg over 5-20 Hz gives 0.2 deg at 10 Hz) -> 1800 columns of 0.2 deg",
+        "level": "inferred"
+      },
+      "frame_rate_hz": {
+        "value": 10.0,
+        "source": "https://cdn.shopify.com/s/files/1/1750/5061/files/63-9229_Rev-H_Puck__Datasheet_Web.pdf (rotation rate 5-20 Hz; 10 Hz is the factory default, recalled from the VLP-16 user manual)",
+        "level": "inferred"
+      },
+      "direction": {
+        "value": "cw",
+        "source": "VLP-16 user manual: the sensor rotates clockwise seen from above (recalled; not in the datasheet)",
+        "level": "inferred"
+      }
+    },
+    "model": {
+      "min_range_m": {
+        "value": 0.5,
+        "source": "not in the VLP-16 datasheet; Ouster OS1 minimum range 0.5 m (https://cdn.shopify.com/s/files/1/0400/1752/6943/files/datasheet-rev7-v3p0-os1.pdf) used",
+        "level": "inferred"
+      },
+      "max_range_m": {
+        "value": {
+          "0.1": 55.0,
+          "0.8": 100.0
+        },
+        "source": "https://cdn.shopify.com/s/files/1/1750/5061/files/63-9229_Rev-H_Puck__Datasheet_Web.pdf (range 100 m, reflectivity not stated: taken as the 80 % value); 10 % value = 100 m x (0.1/0.8)^q with exponent q = 0.29, the mean of ln(R80/R10)/ln(8) over Ouster OS1 (90/170 m, https://cdn.shopify.com/s/files/1/0400/1752/6943/files/datasheet-rev7-v3p0-os1.pdf), Livox Mid-360 (40/70 m, https://www.livoxtech.com/mid-360/specs) and Livox Avia (190/320 m, https://www.livoxtech.com/avia/specs)",
+        "level": "inferred"
+      },
+      "detection_at_max": {
+        "value": 0.9,
+        "source": "Ouster OS1 max ranges are specified at >90 % detection probability (https://cdn.shopify.com/s/files/1/0400/1752/6943/files/datasheet-rev7-v3p0-os1.pdf); assumed for this sensor",
+        "level": "inferred"
+      },
+      "sigma_floor_m": {
+        "value": 0.024,
+        "source": "https://isprs-archives.copernicus.org/articles/XL-3-W4/55/2016/ (Glennie et al. 2016: range RMSE 22-27 mm over three VLP-16 units; datasheet: up to +-3 cm typical)",
+        "level": "measured"
+      },
+      "sigma_ref": {
+        "value": {
+          "sigma_m": 0.038,
+          "range_m": 55.0,
+          "reflectivity": 0.1
+        },
+        "source": "sqrt(0.024^2 + 0.0296^2) at the inferred 10 % max range; weak-return excess sqrt(sigma^2 - floor^2) = 2.96 cm at the 10 % max range, as read from the Ouster OS1 rev7 precision plot (10 % target ~3 cm at 90 m, https://cdn.shopify.com/s/files/1/0400/1752/6943/files/datasheet-rev7-v3p0-os1.pdf); assumed for this pulsed 865-905 nm sensor",
+        "level": "inferred"
+      },
+      "range_resolution_m": {
+        "value": 0.002,
+        "source": "VLP-16 user manual: distance reported in 2 mm units (recalled; the datasheet gives no resolution)",
+        "level": "inferred"
+      },
+      "divergence_deg": {
+        "value": [
+          0.172,
+          0.086
+        ],
+        "source": "https://mrsdprojects.ri.cmu.edu/2022teami/wp-content/uploads/sites/62/2022/03/VLP-16-Puck.pdf (beam divergence ~3 mrad horizontal x 1.5 mrad vertical; read from a search excerpt of this copy)",
+        "level": "inferred"
+      },
+      "return_merge_m": {
+        "value": 0.5,
+        "source": "ars.world.render.lidar design: returns closer than about half the pulse length merge into one mixed point; pulse width not published",
+        "level": "designed"
+      },
+      "return_mode": {
+        "value": "strongest",
+        "source": "https://cdn.shopify.com/s/files/1/1750/5061/files/63-9229_Rev-H_Puck__Datasheet_Web.pdf (strongest / last / dual return modes; strongest is the default)",
+        "level": "inferred"
+      },
+      "detection_width": {
+        "value": 0.05,
+        "source": "ars.world.render.lidar design: log-range width of the detection fall-off; no published curve",
+        "level": "designed"
+      },
+      "beam_samples": {
+        "value": 5,
+        "source": "ars.world.render.lidar design: centre + 4 rays on the FWHM ellipse",
+        "level": "designed"
+      }
+    }
+  }
+}

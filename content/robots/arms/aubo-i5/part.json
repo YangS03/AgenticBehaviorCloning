@@ -1,0 +1,203 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/aubo-i5",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "AUBO i5 end-effector flange: four M6 threads and a 6 mm locating hole, ISO 9409-1-50-4-M6 pattern (https://www.aubo-cobot.com/public/assets/aubo/downloadsen/manualdl/AUBO-i5%20%26%20CB-M%20User%20Manual-V4.5.13-20230728.pdf section End-effector Flange, Fig. 6-8; cited in content/robots/assemblies/aubo-i5-ctag2f90d/mount.json)",
+        "level": "datasheet"
+      },
+      "frame": {
+        "site": "flange"
+      },
+      "provenance": {
+        "source": "content/robots/arms/aubo-i5 model site flange at the last link origin of the official description (distal face, +Z out; no geometry past it)",
+        "level": "model"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "AUBO i5 product page: https://www.aubo-cobot.com/public/i5-collaborative-robot",
+          "level": "datasheet"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 5.0,
+      "source": "AUBO i5 product page: https://www.aubo-cobot.com/public/i5-collaborative-robot",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 23.526874,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.2239999999999998,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "aubo",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.8865,
+      "source": "AUBO i5 product page: https://www.aubo-cobot.com/public/i5-collaborative-robot",
+      "level": "datasheet"
+    },
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/aubo-i5/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "aubo.i5",
+      "source": "https://www.aubo-cobot.com/public/i5-collaborative-robot",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "shoulder_joint_position": {
+      "joint": "shoulder_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8397,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (220 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 207,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "upperArm_joint_position": {
+      "joint": "upperArm_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8397,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (220 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 207,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "foreArm_joint_position": {
+      "joint": "foreArm_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8397,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (220 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 207,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "wrist1_joint_position": {
+      "joint": "wrist1_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0143,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (230 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 34,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "wrist2_joint_position": {
+      "joint": "wrist2_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0143,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (230 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 34,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "wrist3_joint_position": {
+      "joint": "wrist3_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0143,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (230 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 34,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    }
+  }
+}

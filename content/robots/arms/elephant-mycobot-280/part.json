@@ -1,0 +1,92 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/elephant-mycobot-280",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 0.25,
+      "source": "myCobot specifications: https://www.elephantrobotics.com/en/mycobot-280-pi-2023-en/",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.95999888,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 12,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.5919585850370652,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "elephant-robotics",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.28,
+      "source": "myCobot specifications: https://www.elephantrobotics.com/en/mycobot-280-pi-2023-en/",
+      "level": "datasheet"
+    },
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/elephant-mycobot-280/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "elephant-robotics.mycobot.280",
+      "source": "https://github.com/elephantrobotics/mycobot_ros",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper",
+    "desktop"
+  ]
+}

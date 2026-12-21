@@ -1,0 +1,57 @@
+<mujoco model="clearpath-dingo-d">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="panel0" file="panel0.obj" />
+    <mesh name="panel1" file="panel1.obj" />
+    <mesh name="panel2" file="panel2.obj" />
+    <mesh name="panel3" file="panel3.obj" />
+    <mesh name="panel4" file="panel4.obj" />
+    <mesh name="panel5" file="panel5.obj" />
+    <mesh name="panel6" file="panel6.obj" />
+    <mesh name="panel7" file="panel7.obj" />
+    <mesh name="panel8" file="panel8.obj" />
+    <mesh name="hull" file="chassis_collision.stl" />
+    <mesh name="wheelmesh" file="indoor.stl" />
+    <mesh name="hull_hull" file="chassis_collision_hull.stl" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <geom type="mesh" mesh="panel0" group="2" contype="0" conaffinity="0" rgba="0.07444718 0.07624598 0.08179339 1" />
+      <geom type="mesh" mesh="panel1" group="2" contype="0" conaffinity="0" rgba="0.07444718 0.07624598 0.08179339 1" />
+      <geom type="mesh" mesh="panel2" group="2" contype="0" conaffinity="0" rgba="0.07444718 0.07624598 0.08179339 1" />
+      <geom type="mesh" mesh="panel3" group="2" contype="0" conaffinity="0" rgba="0.07444718 0.07624598 0.08179339 1" />
+      <geom type="mesh" mesh="panel4" group="2" contype="0" conaffinity="0" rgba="0.07444718 0.07624598 0.08179339 1" />
+      <geom type="mesh" mesh="panel5" group="2" contype="0" conaffinity="0" rgba="1 0.9038274 0 1" />
+      <geom type="mesh" mesh="panel6" group="2" contype="0" conaffinity="0" rgba="0.07444718 0.07624598 0.08179339 1" />
+      <geom type="mesh" mesh="panel7" group="2" contype="0" conaffinity="0" rgba="1 0 0 1" />
+      <geom type="mesh" mesh="panel8" group="2" contype="0" conaffinity="0" rgba="1 1 1 1" />
+      <inertial mass="11.678" pos="0 0 0.0145" diaginertia="0.25878448 0.28704524 0.52247372" />
+      <geom mesh="hull_hull" type="mesh" pos="0 0 0.0145" contype="0" conaffinity="1" rgba="0 0 0 0" group="3" />
+      <body name="drive0" pos="0.0989838 0.22616 0.049">
+        <joint name="wheel0" axis="0 1 0" />
+        <inertial mass="0.111" pos="0 0 0" diaginertia="7.04470972e-05 0.0001332555 7.04470972e-05" />
+        <geom type="mesh" mesh="wheelmesh" rgba=".16 .17 .18 1" contype="0" conaffinity="0" group="2" />
+        <geom name="contact0" type="sphere" size="0.049" friction=".5 .001 .0001" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" />
+      </body>
+      <body name="drive1" pos="0.0989838 -0.22616 0.049">
+        <joint name="wheel1" axis="0 1 0" />
+        <inertial mass="0.111" pos="0 0 0" diaginertia="7.04470972e-05 0.0001332555 7.04470972e-05" />
+        <geom type="mesh" mesh="wheelmesh" rgba=".16 .17 .18 1" contype="0" conaffinity="0" group="2" />
+        <geom name="contact1" type="sphere" size="0.049" friction=".5 .001 .0001" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" />
+      </body>
+      <body name="caster" pos="-.244 0 .01">
+        <inertial mass=".1" pos="0 0 0" diaginertia=".000004 .000004 .000004" />
+        <geom name="contact2" type="sphere" size=".01" condim="1" priority="1" rgba=".17 .17 .18 1" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="14.406000000000002" ctrlrange="-26.5306122449 26.5306122449" forcerange="-0.294 0.294" />
+    <velocity name="motor1" joint="wheel1" kv="14.406000000000002" ctrlrange="-26.5306122449 26.5306122449" forcerange="-0.294 0.294" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

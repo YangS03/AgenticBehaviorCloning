@@ -1,0 +1,9 @@
+{
+  "schema": "ars.object-behavior.v1",
+  "state": [{"name": "slide_mm", "initial": 0}, {"name": "pushed_mm", "initial": 0}, {"name": "lever_deg", "initial": 0}],
+  "mechanisms": [{"id": "clamp", "type": "lock", "joint": "rest/slide", "hold_force": 40, "when": {"joint": "rest/clamp", "above": -0.3}},
+                 {"id": "lever", "type": "friction_hold", "joint": "rest/clamp", "hold_force": 0.15}],
+  "drives": [{"joint": "pusher/x", "ke": 2000, "kd": 60}, {"joint": "pusher/y", "ke": 2000, "kd": 60},
+             {"joint": "pusher/z", "ke": 2000, "kd": 60}],
+  "script": {"path": "behavior.py", "params": {"push_end_s": 1.6}}
+}

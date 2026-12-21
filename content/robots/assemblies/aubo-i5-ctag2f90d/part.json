@@ -1,0 +1,183 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/assemblies/aubo-i5-ctag2f90d",
+  "roles": [
+    "whole_robot",
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root of the assembled pack (the arm base)",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 24.411039623784163,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 12,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.4390200009755145,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "assembly_home"
+  },
+  "tags": {
+    "ars:vendor": "aubo",
+    "ars:morphology": "serial-6r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/assemblies/aubo-i5-ctag2f90d/part.json: morphology and roles",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "assembled: arm + ChangingTek CTAG2F90-D"
+  ],
+  "actuator_limits": {
+    "shoulder_joint_position": {
+      "joint": "shoulder_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8397,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (220 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 207,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "upperArm_joint_position": {
+      "joint": "upperArm_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8397,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (220 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 207,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "foreArm_joint_position": {
+      "joint": "foreArm_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.8397,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (220 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 207,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "wrist1_joint_position": {
+      "joint": "wrist1_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0143,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (230 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 34,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "wrist2_joint_position": {
+      "joint": "wrist2_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0143,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (230 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 34,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "wrist3_joint_position": {
+      "joint": "wrist3_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0143,
+        "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (230 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 34,
+        "source": "https://github.com/AuboRobot/aubo_description (47fa5e02, i5: start_stop peak torque of the joints; rated 133 and 13.5 N*m)",
+        "level": "model"
+      }
+    },
+    "gripper__Left_1_Joint_position": {
+      "joint": "gripper__Left_1_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.0145,
+        "source": "reseller page, 100 mm/s (https://www.robotshop.com/products/changingtek-90-d-2-finger-electric-gripper-collaborative) x 0.91 rad / 89.7 mm, the drive angle over the full opening",
+        "level": "derived"
+      },
+      "max_effort": {
+        "value": 2.6328,
+        "source": "force range of the pack: 25 N per finger (reseller page) measured on a 40 mm block, see README.md",
+        "level": "derived"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "arm": [
+      "arm_sh0",
+      "arm_sh1",
+      "arm_el0",
+      "arm_el1",
+      "arm_wr0",
+      "arm_wr1"
+    ],
+    "gripper": [
+      "arm_f1x"
+    ]
+  },
+  "channels": {
+    "arm": {
+      "actuators": [
+        "arm_sh0",
+        "arm_sh1",
+        "arm_el0",
+        "arm_el1",
+        "arm_wr0",
+        "arm_wr1"
+      ],
+      "meaning": "native joint position in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "arm_f1x"
+      ],
+      "meaning": "jaw angle in radians: -1.57 open, 0 closed Grip force: servo force = kp*(target - q), clipped at forcerange (existing 5.5 N m limit, this provenance physics_revision.jaw.torque_source); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    }
+  },
+  "tcp": {
+    "site": "hand"
+  }
+}

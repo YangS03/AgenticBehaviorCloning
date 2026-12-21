@@ -1,0 +1,256 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/enactic/openarm_mujoco/tree/1daab06716b779376dbe7f01fb0548f8b539bb35/v1",
+  "license": "Apache-2.0",
+  "source_root": "manifest directory",
+  "bimanual_mount": {
+    "pos": [
+      0,
+      0.03,
+      0.697
+    ],
+    "quat_wxyz": [
+      0.7071054825112363,
+      -0.7071080798594735,
+      0,
+      0
+    ],
+    "applied": "baked into root body openarm_left_mount; place both arm instances at the same torso origin",
+    "source": "https://github.com/enactic/openarm_mujoco/blob/1daab06716b779376dbe7f01fb0548f8b539bb35/v1/openarm_bimanual.xml",
+    "check": "J2 axes 305 mm apart, shoulder 697 mm high: https://docs.openarm.dev/1.0/hardware/"
+  },
+  "scope": "Partial: mirrored single-arm V1 instances with author +50 mm bicep and wide jaw mesh; no torso, exact printed-part mass or calibrated dataset base transform.",
+  "edits": [
+    "extract left arm; normalize root pose; preserve mirrored axes/limits/inertia/coupling",
+    "TCP at official hand_tcp; explicit home qpos; asset paths relative to vendor directory"
+  ],
+  "motor_peak_Nm": [
+    40,
+    40,
+    27,
+    27,
+    7,
+    7,
+    7
+  ],
+  "gripper_peak_N": 150.75,
+  "files": {
+    "enactic-openarm-v1-left/model.xml": "ae368691b265dd10c37f3edde6f255213d3fb27c8fc0d88a6832d48450a9613b"
+  },
+  "folding_modifications": {
+    "source": "upstream/folding-mods",
+    "bicep_extension_m": 0.05,
+    "bicep_added_mass_kg": 0.06,
+    "bicep_mass_method": "inferred thin PLA shell; COM/tensor from extended collision hull at assigned mass",
+    "jaw_alignment": {
+      "method": "inferred axis permutation and mounting-end bounding-box alignment, millimetres",
+      "matrix": [
+        [
+          0.0,
+          1.0,
+          0.0,
+          13.101
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          94.7333
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          686.4005
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "proximal_vertex_nn_median_mm": 2.7385959766659247,
+      "proximal_vertex_nn_max_mm": 7.7998613022991625
+    },
+    "jaw_density_kg_m3": 1250,
+    "jaw_mass_kg": 0.042194626676367884,
+    "jaw_inertia": "uniform closed STL volume at PLA density; solid-print assumption",
+    "status": "inferred mount and inertia; exact printer infill, camera masses and dataset base extrinsics are unavailable"
+  },
+  "storage": "Raw originals are committed under third_party/robot_library/enactic-openarm/upstream. references requires a clean separate .git checkout (world/assets/sources.py:33); used meshes are copied unchanged into this pack so search/provision retain their local_robot contract.",
+  "asset_origins": {
+    "link0_left.stl": "upstream/v1/meshes/collision/arm/link0_left.stl",
+    "link1_left.stl": "upstream/v1/meshes/collision/arm/link1_left.stl",
+    "link2_left.stl": "upstream/v1/meshes/collision/arm/link2_left.stl",
+    "extended_link3_collision.stl": "derived/extended_link3_collision.stl",
+    "link4.stl": "upstream/v1/meshes/collision/arm/link4.stl",
+    "link5_left.stl": "upstream/v1/meshes/collision/arm/link5_left.stl",
+    "link6_left.stl": "upstream/v1/meshes/collision/arm/link6_left.stl",
+    "link7_left.stl": "upstream/v1/meshes/collision/arm/link7_left.stl",
+    "hand.stl": "upstream/v1/meshes/collision/gripper/hand.stl",
+    "link0_0.obj": "upstream/v1/meshes/visual/arm/link0_0.obj",
+    "link0_1.obj": "upstream/v1/meshes/visual/arm/link0_1.obj",
+    "link1_0.obj": "upstream/v1/meshes/visual/arm/link1_0.obj",
+    "link1_2.obj": "upstream/v1/meshes/visual/arm/link1_2.obj",
+    "link1_3.obj": "upstream/v1/meshes/visual/arm/link1_3.obj",
+    "link2_0.obj": "upstream/v1/meshes/visual/arm/link2_0.obj",
+    "link2_1.obj": "upstream/v1/meshes/visual/arm/link2_1.obj",
+    "link2_2.obj": "upstream/v1/meshes/visual/arm/link2_2.obj",
+    "extended_link3_0.stl": "derived/extended_link3_0.stl",
+    "extended_link3_1.stl": "derived/extended_link3_1.stl",
+    "extended_link3_2.stl": "derived/extended_link3_2.stl",
+    "link4_0.obj": "upstream/v1/meshes/visual/arm/link4_0.obj",
+    "link4_1.obj": "upstream/v1/meshes/visual/arm/link4_1.obj",
+    "link4_2.obj": "upstream/v1/meshes/visual/arm/link4_2.obj",
+    "link5_0.obj": "upstream/v1/meshes/visual/arm/link5_0.obj",
+    "link5_1.obj": "upstream/v1/meshes/visual/arm/link5_1.obj",
+    "link5_2.obj": "upstream/v1/meshes/visual/arm/link5_2.obj",
+    "link6_0.obj": "upstream/v1/meshes/visual/arm/link6_0.obj",
+    "link6_1.obj": "upstream/v1/meshes/visual/arm/link6_1.obj",
+    "link7_0.obj": "upstream/v1/meshes/visual/arm/link7_0.obj",
+    "link7_1.obj": "upstream/v1/meshes/visual/arm/link7_1.obj",
+    "hand_0.obj": "upstream/v1/meshes/visual/gripper/hand_0.obj",
+    "hand_1.obj": "upstream/v1/meshes/visual/gripper/hand_1.obj",
+    "folding_jaw.stl": "derived/folding_jaw.stl"
+  },
+  "controller": {
+    "kp": [
+      240,
+      240,
+      240,
+      240,
+      24,
+      31,
+      25
+    ],
+    "kd": [
+      5,
+      5,
+      3,
+      5,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "gripper_kp_kd_motor": [
+      25,
+      0.3
+    ],
+    "gripper_m_per_motor_rad": 0.04201690497626037,
+    "gripper_linear": [
+      14160.933771076328,
+      169.93120525291593
+    ],
+    "gripper_force_limit": 166.59961041764055,
+    "gravity_feedforward": 0,
+    "source": "controller.json, which cites the source of every value; applied by tools/robots/apply_controller.py",
+    "gripper_source": "https://docs.openarm.dev/1.0/hardware/specifications/gripper/ (88 mm, 60 deg rotor, zero = closed); DM4310 peak 7 Nm https://docs.openarm.dev/1.0/hardware/specifications/motor/",
+    "home": "LeRobot calibration zero: arm hanging straight down, gripper open for the home key",
+    "model_values_before": {
+      "openarm_left_joint1": {
+        "kp": 240.0,
+        "kd": 5.0,
+        "torque_limit": 40.0,
+        "damping": 1.0,
+        "armature": 0.016,
+        "joint_friction": 0.1
+      },
+      "openarm_left_joint2": {
+        "kp": 240.0,
+        "kd": 5.0,
+        "torque_limit": 40.0,
+        "damping": 1.0,
+        "armature": 0.016,
+        "joint_friction": 0.1
+      },
+      "openarm_left_joint3": {
+        "kp": 240.0,
+        "kd": 3.0,
+        "torque_limit": 27.0,
+        "damping": 0.9,
+        "armature": 0.03,
+        "joint_friction": 0.1
+      },
+      "openarm_left_joint4": {
+        "kp": 240.0,
+        "kd": 5.0,
+        "torque_limit": 27.0,
+        "damping": 0.9,
+        "armature": 0.03,
+        "joint_friction": 0.1
+      },
+      "openarm_left_joint5": {
+        "kp": 24.0,
+        "kd": 0.3,
+        "torque_limit": 7.0,
+        "damping": 0.9,
+        "armature": 0.002,
+        "joint_friction": 0.1
+      },
+      "openarm_left_joint6": {
+        "kp": 31.0,
+        "kd": 0.3,
+        "torque_limit": 7.0,
+        "damping": 0.9,
+        "armature": 0.002,
+        "joint_friction": 0.1
+      },
+      "openarm_left_joint7": {
+        "kp": 25.0,
+        "kd": 0.3,
+        "torque_limit": 7.0,
+        "damping": 0.9,
+        "armature": 0.002,
+        "joint_friction": 0.1
+      },
+      "openarm_left_finger_joint1": {
+        "kp": 14160.9,
+        "kd": 169.93,
+        "torque_limit": 166.6,
+        "damping": 9.0,
+        "armature": 0.566
+      }
+    }
+  },
+  "references": [
+    {
+      "path": "../../../..",
+      "files": {
+        "content/robots/arms/enactic-openarm-v1-left/derived/extended_link3_0.stl": "37fdce9a90bd156f0bc6aecb7ab83c42533a378fc3df80099d6a318db43d80c7",
+        "content/robots/arms/enactic-openarm-v1-left/derived/extended_link3_1.stl": "7813e6aafbd2c70b358ba18a31039d97f7266b1a7399b16f40ab83728ffccb25",
+        "content/robots/arms/enactic-openarm-v1-left/derived/extended_link3_2.stl": "75b8365acd5a79269ad791440b18889ed82fd1e8033a36af11176cb92521f05e",
+        "content/robots/arms/enactic-openarm-v1-left/derived/extended_link3_collision.stl": "9aeb5dae78fca4bc320c22c557f31872219d57ca693a7226de439b089ad81d48",
+        "content/robots/arms/enactic-openarm-v1-left/derived/folding_jaw.stl": "276bd952026d31f5ac6f0e8ba5da303b3b5993ad0ed050f43306c4838e16c1ea",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/collision/arm/link0_left.stl": "d46bbffd498752f960c7c3c54ebc6ff91fe229ee45a99725894e5b689969a3a2",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/collision/arm/link1_left.stl": "77fc53bda3ed554ec61a697d2855668e3f23b1e87433e7436cc3e89a5fe4a8b7",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/collision/arm/link2_left.stl": "20649ef8b77c024e6e27678880db4c3ec901fdfe523797a561f68a9fd564dfd4",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/collision/arm/link4.stl": "b54883b8c7c96268a68a5879f95998a53ad0b0c4fe74325fad63a6caef669c73",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/collision/arm/link5_left.stl": "48216f1f626e55b8c14ce2740eda785cca780e55df660485f106457cc9062d29",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/collision/arm/link6_left.stl": "e772a07f3687d435efed2bfae564df0548d9c6072311a4c1460b722a47c1c9d5",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/collision/arm/link7_left.stl": "734a122a31db71993f75c84d681625460d24e77b3805a55de42fbfa28687d1c8",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/collision/gripper/hand.stl": "46d1d924227608ac9f975677a5e812d5e9af8dbf104da7037fd65de296196c90",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link0_0.obj": "c7f642d10a75a61864bfb39f8376997dedc320cec9320934a8511e7ad118a29c",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link0_1.obj": "efe36fab669e3819dc301c7e4c432fb5c63014488a607fcb73cfc7b29b7e0a06",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link1_0.obj": "e08c981dbef223934361c0458ef2fa7fecde3c5c4479faf200a0572c16149c04",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link1_2.obj": "719a6d848b139ccf38948e9418ccf2690bf3390ebc47a3544df52152d4192a6a",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link1_3.obj": "23b6fc806909bf2c0b066cc5907027a54f9b639612264bcdcc1b5e6bf97e7fca",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link2_0.obj": "b20d52bcd8a1f10e595f0782d2a827854771d38c1a25f6321a275a8f960ef10d",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link2_1.obj": "08bdbed44bf04d207fe1310f69d0aa7769b502acb4c4e31ea9e2f36ba1364e9d",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link2_2.obj": "520b5ac006c7cca7e5d29ca6232733ce78ec888200b2fc43d884ad8f86b890fb",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link4_0.obj": "d6c70b73c9112170b00773e8d0ba00e421a00c95d95ec1ffaca29c4421cfa88d",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link4_1.obj": "076c1569313d1b146cf870ba865a09605cdbf2a07ebe164be30787440cb7ba69",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link4_2.obj": "23b9e23a42b3e760b30d101c720641fe18f21ec82e938156806d21ca1cce2f67",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link5_0.obj": "53a5aaf252739b16afb0caeceff3770b61e9c28d0bf8e4b3c007cf725addd896",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link5_1.obj": "fb4dbfc63ca2f91e33728aab542c0dd4aa368cf13be55062b5b4f0089629452a",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link5_2.obj": "807d29516fd2d8fc74c4764f5048385780123ca58f2058f59738aa7214ab26f0",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link6_0.obj": "d089539cdcb06a40bb0ab4a184f523980a3fb130bba283ff425c2e4cf655dfd3",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link6_1.obj": "6e17ec2c8348cdcd9bfff84c253ae63401301ccfa55f87f13b408f54b8f7d419",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link7_0.obj": "e81e422fd6db8e6bc527a499eb4d81c4cdbc74cdcb2b154111e2a00003916e20",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/arm/link7_1.obj": "0a291f8f82eeb20641889571e579f30a191947948a148ade1fe54dc03dd7c269",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/gripper/hand_0.obj": "bc7861f38307909c4f06d264e94a5f5ed78017179d1729fa5e01757850bfe4b9",
+        "content/robots/arms/enactic-openarm-v1-left/meshes/v1/meshes/visual/gripper/hand_1.obj": "8c764345d91c14ebe83fb50bcc225bdf664e7ac48d545a6e599905b946c17fc4"
+      }
+    }
+  ]
+}

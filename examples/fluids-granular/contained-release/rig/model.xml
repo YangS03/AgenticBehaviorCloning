@@ -1,0 +1,20 @@
+<mujoco model="capsule">
+  <compiler angle="radian" fusestatic="false"/>
+  <default><geom type="box" rgba=".28 .55 .61 1"/></default>
+  <worldbody>
+    <body name="capsule" pos="0 0 .13">
+      <geom name="top" pos="0 0 .043" size=".028 .028 .003"/>
+      <geom name="left" pos="-.025 0 .02" size=".003 .028 .02"/>
+      <geom name="right" pos=".025 0 .02" size=".003 .028 .02"/>
+      <geom name="back" pos="0 .025 .02" size=".022 .003 .02"/>
+      <geom name="front" pos="0 -.025 .02" size=".022 .003 .02"/>
+      <body name="door" pos="0 0 -.003">
+        <joint name="slide" type="slide" axis="1 0 0" range="0 .075" damping="1"/>
+        <geom name="gate" size=".028 .028 .003" rgba=".86 .52 .16 1"/>
+      </body>
+    </body>
+    <body name="base"><geom name="tray" size=".16 .10 .005" rgba=".48 .48 .53 1"/></body>
+  </worldbody>
+  <actuator><position name="open_gate" joint="slide" kp="40" ctrlrange="0 .075"/></actuator>
+  <keyframe><key name="home"/></keyframe>
+</mujoco>

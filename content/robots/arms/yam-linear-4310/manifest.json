@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "id": "yam-linear-4310",
+  "source": "mujoco_menagerie",
+  "entry": "i2rt_yam/yam_linear_4310.xml",
+  "semantics": "semantics.json",
+  "semantics_sha256": "e2a3a7110d33bf8fd2a2574b82b633297e3b101af8dd5c63ebc462479a88d7a0",
+  "overrides": [
+    {
+      "kind": "actuator",
+      "name": "gripper",
+      "field": "ctrlrange",
+      "value": [
+        -0.055,
+        0.0975
+      ],
+      "reason": "joint range +- forcerange/kp = 100/2000, so a target past the joint stop squeezes with the full force limit (forcerange kept: MuJoCo Menagerie upstream forcerange); kp unchanged; an end already wider is kept. Before: ctrlrange = [-0.005, 0.0475]."
+    }
+  ]
+}

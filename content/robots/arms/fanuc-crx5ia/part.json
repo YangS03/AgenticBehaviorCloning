@@ -1,0 +1,203 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/fanuc-crx5ia",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "FANUC CRX-5iA tool flange pattern not published on the product page; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "attachment_site"
+      },
+      "provenance": {
+        "source": "content/robots/arms/fanuc-crx5ia Menagerie attachment_site (flange face, +Z out)",
+        "level": "model"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "FANUC CRX-5iA page: https://www.fanucamerica.com/products/robot/crx-5ia",
+          "level": "datasheet"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 5.0,
+      "source": "FANUC CRX-5iA page (5 kg, 994 mm): https://www.fanucamerica.com/products/robot/crx-5ia",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 23.229,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.3,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "fanuc",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.994,
+      "source": "FANUC CRX-5iA page: https://www.fanucamerica.com/products/robot/crx-5ia",
+      "level": "datasheet"
+    },
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/fanuc-crx5ia/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "fanuc.crx.crx-5ia",
+      "source": "https://www.fanucamerica.com/products/robot/crx-5ia",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "J1": {
+      "joint": "J1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.618,
+        "source": "https://crx.fanuc.eu/wp-content/uploads/2022/07/MDS-04892-FR.pdf (CRX-5iA data sheet: 150/150/180/225/225/225 deg/s) (150 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 160,
+        "source": "https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/urdf/crx5ia_urdf_macro.xacro (effort of the maker's description; the data sheet lists no joint torque)",
+        "level": "model"
+      }
+    },
+    "J2": {
+      "joint": "J2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.618,
+        "source": "https://crx.fanuc.eu/wp-content/uploads/2022/07/MDS-04892-FR.pdf (CRX-5iA data sheet: 150/150/180/225/225/225 deg/s) (150 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 160,
+        "source": "https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/urdf/crx5ia_urdf_macro.xacro (effort of the maker's description; the data sheet lists no joint torque)",
+        "level": "model"
+      }
+    },
+    "J3": {
+      "joint": "J3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://crx.fanuc.eu/wp-content/uploads/2022/07/MDS-04892-FR.pdf (CRX-5iA data sheet: 150/150/180/225/225/225 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 160,
+        "source": "https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/urdf/crx5ia_urdf_macro.xacro (effort of the maker's description; the data sheet lists no joint torque)",
+        "level": "model"
+      }
+    },
+    "J4": {
+      "joint": "J4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://crx.fanuc.eu/wp-content/uploads/2022/07/MDS-04892-FR.pdf (CRX-5iA data sheet: 150/150/180/225/225/225 deg/s) (225 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40,
+        "source": "https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/urdf/crx5ia_urdf_macro.xacro (effort of the maker's description; the data sheet lists no joint torque)",
+        "level": "model"
+      }
+    },
+    "J5": {
+      "joint": "J5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://crx.fanuc.eu/wp-content/uploads/2022/07/MDS-04892-FR.pdf (CRX-5iA data sheet: 150/150/180/225/225/225 deg/s) (225 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40,
+        "source": "https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/urdf/crx5ia_urdf_macro.xacro (effort of the maker's description; the data sheet lists no joint torque)",
+        "level": "model"
+      }
+    },
+    "J6": {
+      "joint": "J6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://crx.fanuc.eu/wp-content/uploads/2022/07/MDS-04892-FR.pdf (CRX-5iA data sheet: 150/150/180/225/225/225 deg/s) (225 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 40,
+        "source": "https://github.com/FANUC-CORPORATION/fanuc_description/blob/fb40c9803a826ba68c7c8e28ba904a25efa7fcd2/fanuc_crx_description/urdf/crx5ia_urdf_macro.xacro (effort of the maker's description; the data sheet lists no joint torque)",
+        "level": "model"
+      }
+    }
+  }
+}

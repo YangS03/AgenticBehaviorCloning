@@ -1,0 +1,119 @@
+{
+ "schema": "ars.robot-provenance.v1",
+ "status": "surrogate",
+ "source_root": "manifest directory",
+ "surrogate_of": "DLR EDAN: wheelchair-mounted 8-DoF arm (DLR LWR-III + extra base axis) with DLR/HIT Hand II (15 DoF)",
+ "differences": [
+  "arm is the KUKA LWR 4+ (commercial LWR-III derivative): same 0.3105/0.4/0.39/0.078 m link lengths, but the LWR-III wrist and the EDAN 8th base axis are not modelled",
+  "mount on the wheelchair is unknown (no published offsets): pack root = LWR base flange; rollout 050 EE frame assumed to be this base frame (unverified)",
+  "hand is a primitive box/capsule DLR/HIT Hand II: published finger segment lengths and masses, inferred palm size and finger layout, abduction fixed, thumb pre-opposed; one synergy actuator instead of 15 motors",
+  "hand-flange adapter (20 mm, 0.2 kg) and TCP placement inferred"
+ ],
+ "source_url": "https://github.com/CentroEPiaggio/kuka-lwr/tree/f9b638a3afe41e8bd6efc0a2e8b47b3d5e4c5f6c/lwr_description",
+ "license": "Unlicense (LICENSE); package.xml declares GPLv2",
+ "raw": "third_party/robot_library/kuka-lwr4plus/upstream",
+ "arm": {
+  "kinematics": "kuka_lwr.urdf.xacro joint origins/axes; limits +-170/120 deg; efforts 176/176/100/100/100/38/38 Nm (matches KUKA LWR 4+ datasheet)",
+  "mass_kg": 16.0,
+  "mass_source": "KUKA LWR 4+ specification: approx. 16 kg",
+  "inertia": "inferred: exact mesh volume of the upstream STL per link at uniform 1204.6 kg/m3 (sums to 16 kg); upstream placeholder inertials discarded",
+  "collision": "upstream URDF primitives (spheres/cylinders); base-link1 and link5-link7 contacts excluded (primitives overlap across the joint by construction)",
+  "control": "joint PD kp 1000 Nm/rad (inside the 0..5000 Nm/rad stiffness range of the upstream xacro), kv 40/40/20/20/10/4/2; inferred",
+  "gravity_compensation": "gravcomp=1 on all bodies: LWR joint/Cartesian impedance control includes model-based gravity compensation (Albu-Schaeffer et al., Industrial Robot 34(5) 2007, doi:10.1108/01439910710774386)"
+ },
+ "hand": {
+  "source": "Liu et al., IEEE ROMAN 2008 / IROS 2008 (DLR/HIT Hand II): base module 64.1 mm, phalanges 55/25/25 mm, finger 220 g, hand 1.5 kg, flexion 0..90 deg, distal coupled 1:1 to middle, 10 N fingertip force; https://www.dlr.de/en/rm/research/robotic-systems/hands/dlr-hit-hand-ii",
+  "synergy": "all 15 flexion joints equality-coupled to index_mcp (thumb at 0.6 so it closes against the fingers, inferred); actuator kp 20 Nm/rad, force limit 9 Nm = 5 fingers x (MCP+PIP+DIP torque for 10 N tip force), inferred",
+  "mass_split": "per finger 0.10/0.06/0.03/0.03 kg (base/proximal/middle/distal), palm 0.4 kg: inferred"
+ },
+ "rollout_050": {
+  "position_reachable_frames": "81/81",
+  "position_only_max_err_mm": 1.8221984889730962e-05,
+  "full_pose_within_5mm_2deg": 1.0,
+  "note": "EE state frame and TCP orientation convention of the dataset are not documented; one constant TCP rotation offset was fitted"
+ },
+ "files": {
+  "dlr-edan-surrogate/assets/base.STL": "cd7aff6ec117e7dd1b7c6d9bf17aa2f010b6e51e066e862472b2c9494251dc38",
+  "dlr-edan-surrogate/assets/link_1.STL": "7b4eab4215e9919cd6059f21b8395964d77c4f37baa3ab27d77bc8b09ecb751a",
+  "dlr-edan-surrogate/assets/link_2.STL": "563d8eded5a2bdc61633971179608f324dbeb98a5dc54deada3649119dee4983",
+  "dlr-edan-surrogate/assets/link_3.STL": "88b71f1ebd8f76154dec62f993844c2dc55fd29b46c8d154485dbbcb776a62cf",
+  "dlr-edan-surrogate/assets/link_4.STL": "e0aea020e2f52efe187ef786ff610753c38b5d7b1ee8e5b2f9fdd43421efab2e",
+  "dlr-edan-surrogate/assets/link_5.STL": "30f1116f52d81395fae9aaa960c1c8b16801299dcbe3dd2bfacb9c55d0c07e1d",
+  "dlr-edan-surrogate/assets/link_6.STL": "0e87b8b0b9abce8cf75382ce943115bb263bd68b5e07625779a1c63b20eef8dd",
+  "dlr-edan-surrogate/assets/link_7.STL": "c2d0a321a0f2c29e8b7e7846cb770d4ab94c9e8c649064fde49f2bba8446aaec",
+  "dlr-edan-surrogate/model.xml": "6dee05858b00f3e11c6e54723902b8becb97ab54ff16ad1adc5c1af8b16d1af3"
+ },
+ "grip_force": {
+  "rule": "forcerange = the force limit below; ctrlrange = joint range +- forcerange/kp, so a target past a joint stop saturates at forcerange (the real hand or gripper applies its force or current limit at any posture); kp unchanged; targets inside the joint range keep ctrl = joint position",
+  "root_cause": "hand synergy servo kp 20 N m/rad with the documented 9 N m limit but ctrlrange = joint range: squeeze <= 20 N m/rad x gap (needs 0.45 rad overtravel).",
+  "force": [
+   {
+    "match": ".*",
+    "keep": true,
+    "level": "existing documented forcerange (inferred in the pack)",
+    "source": "provenance hand.synergy / hand.source (DLR/HIT Hand II 10 N fingertip force, inferred 9 N m)"
+   }
+  ],
+  "actuators": [
+   {
+    "actuator": "hand_synergy",
+    "kp": 20.0,
+    "joint_range": [
+     0.0,
+     1.5708
+    ],
+    "forcerange_before": [
+     -9.0,
+     9.0
+    ],
+    "ctrlrange_before": [
+     0.0,
+     1.5708
+    ],
+    "forcerange": [
+     -9.0,
+     9.0
+    ],
+    "ctrlrange": [
+     -0.45,
+     2.0208
+    ]
+   }
+  ]
+ },
+ "look": {
+  "materials": {
+   "kuka_orange": {
+    "rgba": [
+     1.0,
+     0.42,
+     0.04,
+     1
+    ],
+    "metallic": 0.0,
+    "roughness": 0.35
+   },
+   "kuka_flange": {
+    "rgba": [
+     0.8,
+     0.81,
+     0.82,
+     1
+    ],
+    "metallic": 1.0,
+    "roughness": 0.35
+   }
+  },
+  "geoms": [
+   {
+    "mesh": "^link_7$",
+    "material": "kuka_flange"
+   },
+   {
+    "body": "^lwr_",
+    "material": "kuka_orange"
+   }
+  ],
+  "source": "surrogate geometry is the KUKA LWR 4+ (provenance surrogate_of/source_url), so it wears the LWR 4+ look: KUKA orange links (the same colour as content/robots/kuka-iiwa-14), aluminium flange; https://www.kuka.com/en-de/products/robotics-systems/industrial-robots/lbr-iiwa"
+ }
+}

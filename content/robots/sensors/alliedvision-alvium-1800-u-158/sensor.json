@@ -1,0 +1,131 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "alliedvision-alvium-1800-u-158",
+  "pack": "content/robots/sensors/alliedvision-alvium-1800-u-158",
+  "kind": "sensor.camera.rgb.pinhole",
+  "product": "alliedvision.alvium.1800_u_158",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        29,
+        29,
+        38
+      ],
+      "source": "https://www.alliedvision.com/en/products/area-scan-cameras/alvium/alvium-u/view/1128 (basis: width, height, depth)",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.065,
+      "source": "https://www.alliedvision.com/en/products/area-scan-cameras/alvium/alvium-u/view/1128 (basis:  camera body; the example lens mass is not included)",
+      "level": "datasheet"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          0.014507362,
+          -0.0,
+          0.0145
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            9.1270202408e-06,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.83774369956e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.83774369956e-05
+          ]
+        ]
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: mass over the generated volume (56.894 cm^3) at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "face": "bottom"
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: centre of the bottom face, +Z into the part",
+      "level": "designed"
+    },
+    "standard": null,
+    "interface": {
+      "value": "Front: 4 x M2, 2 mm deep, on 24 mm square. Top and bottom: 2 x M3 each, 2.5 mm deep.",
+      "source": "https://www.alliedvision.com/pdf/datasheet/1128?locale=en_US",
+      "level": "datasheet"
+    }
+  },
+  "default_stream": "color",
+  "streams": {
+    "color": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.0472,
+            0.0,
+            0.0145
+          ],
+          "quaternion": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        "source": "ars.world.robots.parts.sensors.procedural: lens axis at the front of the barrel (housing face without a barrel)",
+        "level": "inferred"
+      },
+      "fov_deg": {
+        "value": [
+          23.643,
+          null,
+          null
+        ],
+        "source": "https://www2.baslerweb.cn/media/downloads/documents/accessories_datasheets/lenses/Computar_Lens_M1214-MP2_F1.4_f12mm_data_sheet.pdf (basis: Rectilinear estimate at infinity: 2 * atan((1456 * 3.45 / 1000) / (2 * 12)) * 180 / pi. Uses full declared horizontal resolution. Distortion and focus breathing excluded.) (horizontal, vertical, diagonal)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 1456,
+          "height": 1088,
+          "fps": [],
+          "intrinsics": {
+            "fx": 3478.218692369817,
+            "fy": 3478.218692369817,
+            "cx": 727.5,
+            "cy": 543.5
+          },
+          "level": "inferred",
+          "source": "https://www2.baslerweb.cn/media/downloads/documents/accessories_datasheets/lenses/Computar_Lens_M1214-MP2_F1.4_f12mm_data_sheet.pdf (basis: Rectilinear estimate at infinity: 2 * atan((1456 * 3.45 / 1000) / (2 * 12)) * 180 / pi. Uses full declared horizontal resolution. Distortion and focus breathing excluded.) (HFOV, inferred); https://www.alliedvision.com/en/products/area-scan-cameras/alvium/alvium-u/view/1128 (basis: Sony IMX273 1/2.9\") (resolution, datasheet)",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 23.643 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the stated horizontal field of view; lens distortion and crop change the delivered value"
+        }
+      ]
+    }
+  },
+  "collision": {
+    "hulls": 2,
+    "inward_violation_mm": 0.0,
+    "outward_gap_upper_mm": 0.0,
+    "method": "procedural: every visual primitive is its own convex collision hull"
+  },
+  "properties": {
+    "geometry": {
+      "value": "procedural",
+      "source": "ars.world.robots.parts.sensors.procedural (ars.procedural-camera.v1, procedural.json)",
+      "level": "designed"
+    }
+  }
+}

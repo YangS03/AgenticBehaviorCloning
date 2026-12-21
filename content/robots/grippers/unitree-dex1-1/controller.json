@@ -1,0 +1,87 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Unitree Dex1-1",
+    "hardware": "Dex1-1",
+    "firmware": "xr_teleoperate 7e5026e, dex1_1_service ced3216"
+  },
+  "sources": {
+    "teleop": {
+      "url": "https://github.com/unitreerobotics/xr_teleoperate/tree/7e5026e",
+      "note": "gripper controller: kp 5.0, kd 0.05, motor travel 5.4 rad"
+    },
+    "service": {
+      "url": "https://github.com/unitreerobotics/dex1_1_service/tree/ced3216",
+      "note": "motor service: the same gains"
+    },
+    "product": {
+      "url": "https://www.unitree.com/Dex1-1/",
+      "note": "90 mm, 5-120 N, 50-375 mm/s"
+    }
+  },
+  "default_mode": "position",
+  "recommended_mode": {
+    "name": "position",
+    "reason": "the position gains the maker sends to the motor"
+  },
+  "simulated_as": "A position servo on the tendon opening (sum of both finger slides), cut at 120 N per finger; kd is the joint damping of each finger (360 N*s/m), which is the same friction on the opening.",
+  "modes": {
+    "position": {
+      "kind": "mit_pd",
+      "law": "motor torque = kp (q_target - q) - kd dq; no integral part",
+      "kp": {
+        "value": 18000,
+        "unit": "N/m",
+        "source": "teleop, service: 5 N*m/rad at the motor, divided by (0.09 m / 5.4 rad)^2",
+        "level": "derived",
+        "note": "force per finger over the opening width"
+      },
+      "kd": {
+        "value": 180,
+        "unit": "N*s/m",
+        "source": "teleop, service: 0.05 N*m*s/rad at the motor, divided by (0.09 m / 5.4 rad)^2",
+        "level": "derived",
+        "note": "on the opening width"
+      },
+      "force_range": {
+        "value": [
+          5,
+          120
+        ],
+        "unit": "N",
+        "source": "product",
+        "level": "datasheet",
+        "note": "per finger"
+      },
+      "speed_range": {
+        "value": [
+          0.05,
+          0.375
+        ],
+        "unit": "m/s",
+        "source": "product",
+        "level": "datasheet",
+        "note": "opening width per second"
+      },
+      "stroke": {
+        "value": 0.09,
+        "unit": "m",
+        "source": "product",
+        "level": "datasheet"
+      }
+    }
+  },
+  "not_modelled": [
+    "the teleoperation program keeps its target within 0.18 rad of the motor, which holds an object with about 54 N; the pack follows the target up to 120 N"
+  ],
+  "not_published": [
+    {
+      "what": "rotor inertia at the finger",
+      "instead": "2 kg per finger, estimated from a small pinion; below 1 kg the grasp oscillated with the former, stiffer gains"
+    },
+    {
+      "what": "torque per ampere, heat and thermal limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/hands/wuji-hand-left",
+  "roles": [
+    "hand"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "level": "inferred",
+        "source": "Wuji Hand: the wrist end fastens to Wuji's direct or impact-resistant adapter with M4x6 screws (upstream README.md Adapters; STEP in the vendor repo); no arm flange standard published; adapters are generated"
+      },
+      "frame": {
+        "site": "mount"
+      },
+      "provenance": {
+        "source": "mount site: derived by tools/robots/import_menagerie_hand.py from https://github.com/wuji-technology/wuji-hand-description/tree/bbc2f64eec834aae616eacc2db1f69016f860c2d (mjcf/left.xml); formula in provenance.json import.derived; interface: wrist end of the palm (palm_link frame origin side, z min of the palm geometry)",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 0.58,
+      "level": "listing",
+      "source": "https://www.mybotshop.de/Wuji-Robotic-Hand-v10_1 (net weight 0.58 kg); https://humanoid.guide/product/wuji-hand/ (skeleton < 600 g)"
+    },
+    "fingertip_force_N": {
+      "value": 15,
+      "level": "listing",
+      "source": "https://humanoid.guide/product/wuji-hand/ (about 15 N)"
+    },
+    "grasp.open_ctrl": {
+      "value": {
+        "left_finger1_joint1_actuator": 0.0475,
+        "left_finger1_joint2_actuator": 0.0,
+        "left_finger1_joint3_actuator": 0.0,
+        "left_finger1_joint4_actuator": 0.0,
+        "left_finger2_joint1_actuator": 0.0,
+        "left_finger2_joint2_actuator": 0.0,
+        "left_finger2_joint3_actuator": 0.0,
+        "left_finger2_joint4_actuator": 0.0,
+        "left_finger3_joint1_actuator": 0.0,
+        "left_finger3_joint2_actuator": 0.0,
+        "left_finger3_joint3_actuator": 0.0,
+        "left_finger3_joint4_actuator": 0.0,
+        "left_finger4_joint1_actuator": 0.0,
+        "left_finger4_joint2_actuator": 0.0,
+        "left_finger4_joint3_actuator": 0.0,
+        "left_finger4_joint4_actuator": 0.0,
+        "left_finger5_joint1_actuator": 0.0,
+        "left_finger5_joint2_actuator": 0.0,
+        "left_finger5_joint3_actuator": 0.0,
+        "left_finger5_joint4_actuator": 0.0
+      },
+      "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+      "level": "designed"
+    },
+    "grasp.closed_ctrl": {
+      "value": {
+        "left_finger1_joint1_actuator": 1.369675,
+        "left_finger1_joint2_actuator": 0.18262999999999996,
+        "left_finger1_joint3_actuator": 0.5489000000000002,
+        "left_finger1_joint4_actuator": 0.54345,
+        "left_finger2_joint1_actuator": 1.130375,
+        "left_finger2_joint2_actuator": 0.0,
+        "left_finger2_joint3_actuator": 1.041575,
+        "left_finger2_joint4_actuator": 1.0641749999999999,
+        "left_finger3_joint1_actuator": 1.1226000000000003,
+        "left_finger3_joint2_actuator": 0.0,
+        "left_finger3_joint3_actuator": 1.0447749999999998,
+        "left_finger3_joint4_actuator": 1.0637750000000001,
+        "left_finger4_joint1_actuator": 1.12965,
+        "left_finger4_joint2_actuator": 0.0,
+        "left_finger4_joint3_actuator": 1.0424,
+        "left_finger4_joint4_actuator": 1.0528250000000001,
+        "left_finger5_joint1_actuator": 1.12785,
+        "left_finger5_joint2_actuator": 0.0,
+        "left_finger5_joint3_actuator": 1.0425499999999999,
+        "left_finger5_joint4_actuator": 1.0626750000000003
+      },
+      "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+      "level": "designed"
+    },
+    "grasp.object": {
+      "value": {
+        "shape": "cylinder",
+        "radius_m": 0.02,
+        "half_height_m": 0.05,
+        "mass_kg": 0.1,
+        "friction": 1.0,
+        "contact": {
+          "priority": 1,
+          "solref": "0.004 1",
+          "solimp": "0.95 0.99 0.0005"
+        },
+        "in_palm_m": [
+          0.07,
+          0.045,
+          0.03
+        ]
+      },
+      "source": "designed rigid test cylinder standing on a pedestal of its own footprint (same object and contact as sharpa-wave-right); in_palm_m (palm frame) is a point of a sweep around the closed-grasp centre that met the shared playtest lift/slip/depth bounds",
+      "level": "designed"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "hand"
+    ],
+    "tcp_frames": [
+      {
+        "id": "palm",
+        "site": "palm",
+        "source": "palm point and axes derived by tools/robots/import_menagerie_hand.py from https://github.com/wuji-technology/wuji-hand-description/tree/bbc2f64eec834aae616eacc2db1f69016f860c2d (mjcf/left.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "thumb_tip",
+        "site": "thumb_tip",
+        "source": "point of left_finger1_link4 geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/wuji-technology/wuji-hand-description/tree/bbc2f64eec834aae616eacc2db1f69016f860c2d (mjcf/left.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "index_tip",
+        "site": "index_tip",
+        "source": "point of left_finger2_link4 geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/wuji-technology/wuji-hand-description/tree/bbc2f64eec834aae616eacc2db1f69016f860c2d (mjcf/left.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "middle_tip",
+        "site": "middle_tip",
+        "source": "point of left_finger3_link4 geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/wuji-technology/wuji-hand-description/tree/bbc2f64eec834aae616eacc2db1f69016f860c2d (mjcf/left.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "ring_tip",
+        "site": "ring_tip",
+        "source": "point of left_finger4_link4 geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/wuji-technology/wuji-hand-description/tree/bbc2f64eec834aae616eacc2db1f69016f860c2d (mjcf/left.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "little_tip",
+        "site": "little_tip",
+        "source": "point of left_finger5_link4 geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/wuji-technology/wuji-hand-description/tree/bbc2f64eec834aae616eacc2db1f69016f860c2d (mjcf/left.xml); formula in provenance.json import.derived",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "wuji",
+    "ars:gripper.type": "hand.dexterous",
+    "ars:finger_count": 5,
+    "ars:class": {
+      "value": "hand.dexterous",
+      "source": "content/robots/hands/wuji-hand-left/part.json: roles and fingers",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "wuji.hand",
+      "source": "https://github.com/wuji-technology/wuji-hand-description (Wuji Hand, first generation)",
+      "level": "model"
+    }
+  },
+  "labels": []
+}

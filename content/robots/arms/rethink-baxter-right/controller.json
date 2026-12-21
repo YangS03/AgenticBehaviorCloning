@@ -1,0 +1,151 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Rethink Baxter, right arm with the electric gripper",
+    "hardware": "7 series elastic joints",
+    "firmware": "Baxter SDK"
+  },
+  "sources": {
+    "hardware_page": {
+      "url": "http://web.archive.org/web/2020id_/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+      "note": "joint torque, speed, flexure stiffness and sensors"
+    },
+    "joint_command": {
+      "url": "https://github.com/RethinkRobotics/baxter_common/blob/master/baxter_core_msgs/msg/JointCommand.msg",
+      "note": "the four joint modes"
+    },
+    "springs_example": {
+      "url": "https://github.com/RethinkRobotics/baxter_examples/blob/master/cfg/JointSpringsExample.cfg",
+      "note": "joint springs example of the maker"
+    }
+  },
+  "groups": {
+    "arm": ["right_s0", "right_s1", "right_e0", "right_e1", "right_w0", "right_w1", "right_w2"],
+    "large": ["right_s0", "right_s1", "right_e0", "right_e1"],
+    "wrist": ["right_w0", "right_w1", "right_w2"],
+    "gripper": ["r_gripper_l_finger_joint"]
+  },
+  "default_mode": {
+    "arm": "position",
+    "gripper": "gripper"
+  },
+  "recommended_mode": {
+    "name": {
+      "arm": "position",
+      "gripper": "gripper"
+    },
+    "reason": "the position control of the robot; the gains are our choice, made from the springs in its joints"
+  },
+  "simulated_as": "MuJoCo position actuators as stiff as the series springs of the joints, cut to the torque limits; every link is weightless.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "large": 843,
+        "wrist": 250,
+        "gripper": 2000
+      },
+      "unit": "N*m/rad",
+      "source": "arm: stiffness of the series spring (hardware_page), the softest part between motor and link; gripper: pack model, N/m",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": {
+        "large": 84.3,
+        "wrist": 25,
+        "gripper": 20
+      },
+      "unit": "N*m*s/rad",
+      "source": "arm: kp times 0.1 s; gripper: pack model, N*s/m",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": {
+        "arm": 0.1
+      },
+      "unit": "kg*m^2",
+      "source": "as the UR arms of the library",
+      "level": "chosen",
+      "note": "arm only"
+    },
+    "viscous_friction": {
+      "value": 0.7,
+      "unit": "N*m*s/rad",
+      "source": "damping of the joints in the URDF of the maker",
+      "level": "chosen"
+    },
+    "torque": {
+      "value": {
+        "gripper": 40
+      },
+      "unit": "N*m",
+      "source": "pack model, in N",
+      "level": "chosen",
+      "note": "gripper only"
+    }
+  },
+  "modes": {
+    "position": {
+      "kind": "position_servo",
+      "law": "the controller holds the joint targets with its own position loop over the series springs; its gains are not published",
+      "note": "A small error can remain at rest: the maker tells users to correct the target; its tolerance is 0.5 degrees."
+    },
+    "raw position": {
+      "kind": "position_servo",
+      "law": "as position, without the limits of the controller on the way to the target"
+    },
+    "velocity": {
+      "kind": "velocity_servo",
+      "law": "the controller follows joint speed targets"
+    },
+    "torque": {
+      "kind": "torque",
+      "law": "joint torque command",
+      "note": "The joint springs example of the maker uses 10, 15, 5, 5, 3, 2, 1.5 N*m/rad (springs_example)."
+    },
+    "gripper": {
+      "kind": "gripper_force_speed",
+      "law": "the gripper moves to a position and holds with a set force"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "large": 2,
+        "wrist": 4
+      },
+      "unit": "rad/s",
+      "source": "hardware_page",
+      "level": "datasheet",
+      "note": "arm only"
+    },
+    "torque": {
+      "value": {
+        "large": 50,
+        "wrist": 15
+      },
+      "unit": "N*m",
+      "source": "hardware_page",
+      "level": "datasheet",
+      "note": "arm only; the URDF of the maker gives 100 for s1"
+    }
+  },
+  "not_modelled": ["the springs and the motors behind them as separate parts", "gripper modes", "the protective stop: the real arm stops when it is blocked or hit, the simulated arm keeps pushing up to its torque limit"],
+  "not_published": [
+    {
+      "what": "gains of the position loop",
+      "instead": "the stiffness of the series springs"
+    },
+    {
+      "what": "rotor inertia",
+      "instead": "0.1 kg*m^2"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    },
+    {
+      "what": "tracking delay",
+      "instead": "the delay that follows from kd / kp, 0.1 s"
+    }
+  ]
+}

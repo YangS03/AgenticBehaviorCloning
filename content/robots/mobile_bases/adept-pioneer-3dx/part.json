@@ -1,0 +1,174 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/adept-pioneer-3dx",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "https://github.com/irsl-sbu/amr-ros-config/tree/3fc4a79/description Mating pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          -0.045,
+          0,
+          0.236596
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/irsl-sbu/amr-ros-config/tree/3fc4a79/description top_plate joint and STL upper face.",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 9.0,
+      "source": "https://www.ic.unicamp.br/~edson/disciplinas/mc404/2018-2s/abef/labs/lab08/anexos/Pioneer3DX-P3DX-RevA.pdf",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 17.0,
+      "source": "https://www.ic.unicamp.br/~edson/disciplinas/mc404/2018-2s/abef/labs/lab08/anexos/Pioneer3DX-P3DX-RevA.pdf",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "differential",
+      "source": "https://www.ic.unicamp.br/~edson/disciplinas/mc404/2018-2s/abef/labs/lab08/anexos/Pioneer3DX-P3DX-RevA.pdf",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.445,
+        0.393
+      ],
+      "source": "https://www.ic.unicamp.br/~edson/disciplinas/mc404/2018-2s/abef/labs/lab08/anexos/Pioneer3DX-P3DX-RevA.pdf",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": 0.09122555,
+      "source": "https://github.com/irsl-sbu/amr-ros-config/tree/3fc4a79/description CAD tyre envelope.",
+      "level": "model"
+    },
+    "track_gauge_m": {
+      "value": 0.3,
+      "source": "https://github.com/irsl-sbu/amr-ros-config/tree/3fc4a79/description",
+      "level": "model"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Table 6.1 rubber on dry concrete, sliding coefficient used conservatively.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.2,
+      "source": "https://www.ic.unicamp.br/~edson/disciplinas/mc404/2018-2s/abef/labs/lab08/anexos/Pioneer3DX-P3DX-RevA.pdf",
+      "level": "datasheet"
+    },
+    "max_yaw_rad_s": {
+      "value": 5.235987755982989,
+      "source": "https://www.ic.unicamp.br/~edson/disciplinas/mc404/2018-2s/abef/labs/lab08/anexos/Pioneer3DX-P3DX-RevA.pdf",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 2.3792744816064264,
+      "source": "https://www.ic.unicamp.br/~edson/disciplinas/mc404/2018-2s/abef/labs/lab08/anexos/Pioneer3DX-P3DX-RevA.pdf Equivalent acceleration on rated 25% grade.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 0.9767278043348001,
+      "source": "Equivalent grade force at curb mass times rolling radius per drive.",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.0,
+          0.15
+        ],
+        [
+          -0.211,
+          0.0
+        ],
+        [
+          0.0,
+          -0.15
+        ]
+      ],
+      "source": "https://github.com/irsl-sbu/amr-ros-config/tree/3fc4a79/description Convex hull of nominal support contacts.",
+      "level": "model"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.0,
+          0.15
+        ],
+        [
+          0.0,
+          -0.15
+        ]
+      ],
+      "source": "https://github.com/irsl-sbu/amr-ros-config/tree/3fc4a79/description Compiled nominal tyre centres.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.12225289890652154,
+        0.14193835124358858,
+        0.2080109858014037
+      ],
+      "source": "https://github.com/irsl-sbu/amr-ros-config/tree/3fc4a79/description Corrected link inertias about the assembly COM.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 15.441590922680009,
+      "source": "Opposing drive forces times half-gauge divided by corrected yaw inertia.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/irsl-sbu/amr-ros-config/tree/3fc4a79/description",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          -0.045,
+          0,
+          0.236596
+        ],
+        "source": "https://github.com/irsl-sbu/amr-ros-config/tree/3fc4a79/description top_plate joint and STL upper face.",
+        "level": "model"
+      }
+    ]
+  }
+}

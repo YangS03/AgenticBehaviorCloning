@@ -1,0 +1,171 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Boston Dynamics Spot arm",
+    "hardware": "6 joints and one gripper joint",
+    "firmware": "Spot SDK, joint control"
+  },
+  "sources": {
+    "joint_control": {
+      "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/joint_control/README.md",
+      "note": "control law, 100 to 333 Hz"
+    },
+    "constants": {
+      "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/python/examples/joint_control/constants.py",
+      "note": "default gains"
+    },
+    "supplement": {
+      "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/joint_control/supplemental_data.md",
+      "note": "gear ratios, motor torques and the coupling of sh1"
+    },
+    "gripper": {
+      "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/protos/bosdyn/api/gripper_command.proto",
+      "note": "default torque 5.5 N*m"
+    },
+    "arm_command": {
+      "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/protos/bosdyn/api/arm_command.proto",
+      "note": "arm joint move"
+    },
+    "wiggle": {
+      "url": "https://github.com/boston-dynamics/spot-sdk/blob/master/python/examples/joint_control/wiggle_arm.py",
+      "note": "feed-forward that holds the arm"
+    }
+  },
+  "default_mode": "joint control",
+  "recommended_mode": {
+    "name": "joint control",
+    "reason": "the joint command of the robot with the gains from the code of the maker"
+  },
+  "simulated_as": "MuJoCo position actuators with the default gains of the SDK, cut to the torque limits; the arm is weightless.",
+  "simulation": {
+    "rotor_inertia": {
+      "value": {
+        "arm_f1x": 0.0064
+      },
+      "unit": "kg*m^2",
+      "source": "estimated: a rotor of 2e-6 kg*m^2 behind the gear of 56.55",
+      "level": "chosen",
+      "note": "gripper only; none on the arm"
+    }
+  },
+  "modes": {
+    "joint control": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward",
+      "kp": {
+        "value": {
+          "arm_sh0": 1020,
+          "arm_sh1": 255,
+          "arm_el0": 204,
+          "arm_el1": 102,
+          "arm_wr0": 102,
+          "arm_wr1": 102,
+          "arm_f1x": 16
+        },
+        "unit": "N*m/rad",
+        "source": "constants",
+        "level": "firmware"
+      },
+      "kd": {
+        "value": {
+          "arm_sh0": 10.2,
+          "arm_sh1": 15.3,
+          "arm_el0": 10.2,
+          "arm_el1": 2.04,
+          "arm_wr0": 2.04,
+          "arm_wr1": 2.04,
+          "arm_f1x": 0.32
+        },
+        "unit": "N*m*s/rad",
+        "source": "constants",
+        "level": "firmware"
+      },
+      "torque_feedforward": {
+        "value": "the user sends the torque that holds the arm",
+        "unit": "",
+        "source": "wiggle",
+        "level": "firmware"
+      }
+    },
+    "arm joint move": {
+      "kind": "position_servo",
+      "law": "the robot follows a joint path with its own loop with an integral part",
+      "integral": {
+        "value": true,
+        "unit": "",
+        "source": "arm_command",
+        "level": "firmware"
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 333,
+      "unit": "Hz",
+      "source": "joint_control",
+      "level": "datasheet"
+    },
+    "command_min_hz": {
+      "value": 100,
+      "unit": "Hz",
+      "source": "joint_control",
+      "level": "datasheet"
+    }
+  },
+  "limits": {
+    "torque": {
+      "value": {
+        "arm_sh0": 89.9,
+        "arm_sh1": 179.8,
+        "arm_el0": 89.9,
+        "arm_el1": 23.2,
+        "arm_wr0": 23.2,
+        "arm_wr1": 23.2,
+        "arm_f1x": 5.5
+      },
+      "unit": "N*m",
+      "source": "supplement: motor torque 0.89 or 0.23 N*m times the gear, twice for sh1, which two motors drive; gripper: default of the SDK",
+      "level": "derived",
+      "note": "the URDF of the maker gives 90.9, 181.8, 90.9, 30.3 and 15.32"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "host: the user sends the torque that holds the arm",
+      "unit": "",
+      "source": "wiggle",
+      "level": "firmware"
+    }
+  },
+  "motors": {
+    "gear_ratio": {
+      "value": {
+        "arm_sh0": 101,
+        "arm_sh1": 101,
+        "arm_el0": 101,
+        "arm_el1": 101,
+        "arm_wr0": 101,
+        "arm_wr1": 101,
+        "arm_f1x": 56.55
+      },
+      "unit": "1",
+      "source": "supplement",
+      "level": "datasheet"
+    }
+  },
+  "not_modelled": ["the moving body of the robot", "the protective stop: the real arm stops when it is blocked or hit, the simulated arm keeps pushing up to its torque limit"],
+  "not_published": [
+    {
+      "what": "rotor inertia",
+      "instead": "none on the arm joints"
+    },
+    {
+      "what": "joint speed limits",
+      "instead": "no speed limit"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/tianji-marvin-gripper",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S CCS-696 specifications): flange standard not published",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: bracket sits at identity in TCP_Link (the arm's flange frame); model root = that face, +z outward",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "stroke_m": {
+      "value": 0.08,
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Pro_V3_URDF/Marvin_pro_V3.0_M6_696_D405GA_TJgripper.tar.gz (Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: two finger slides, range 0..0.04 m each)",
+      "level": "model"
+    },
+    "grip_force_N": {
+      "value": 30.0,
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Pro_V3_URDF/Marvin_pro_V3.0_M6_696_D405GA_TJgripper.tar.gz (Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: 30 N per finger joint); squeeze force per finger",
+      "level": "model"
+    },
+    "open_ctrl": {
+      "value": 0.0,
+      "source": "Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: finger slide 0 = open",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 0.043,
+      "source": "closed stop 0.04 m plus actuator forcerange/kp (60/20000) so the servo reaches the full squeeze force",
+      "level": "designed"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tcp",
+        "site": "tcp",
+        "source": "midpoint of the official finger pad centres",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "tianji",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/tianji-marvin-gripper/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "tianji.marvin.gripper",
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Pro_V3_URDF/Marvin_pro_V3.0_M6_696_D405GA_TJgripper.tar.gz (TJgripper)",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "parallel-jaw",
+    "wrist-camera"
+  ],
+  "actuator_limits": {
+    "gripper": {
+      "joint": "finger_a_joint",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.2,
+        "source": "Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: unloaded finger speed bound = servo force / kv (60 N / 300 N s/m); Tianji publishes no gripper speed",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 30.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Pro_V3_URDF/Marvin_pro_V3.0_M6_696_D405GA_TJgripper.tar.gz (Marvin pro_V3.0_M6_696_D405GA_TJgripper/MJCF/Marvin_pro_V3_0_M6_696_D405GA_TJgripper.xml: actuatorfrcrange -30 30 on each finger joint)",
+        "level": "model"
+      },
+      "coordinate": "per-finger slide (0 open .. 0.04 m closed, official range); effort is the squeeze force (one finger's normal force)"
+    }
+  }
+}

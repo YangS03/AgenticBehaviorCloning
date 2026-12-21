@@ -1,0 +1,567 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_manipulators/galaxea-r1-pro-whole-nohand",
+  "roles": [
+    "whole_robot",
+    "support",
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "left_flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "galaxea:r1-pro-wrist",
+        "source": "content/robots/mobile_manipulators/galaxea-r1-pro-whole: left wrist mount interface",
+        "level": "model"
+      },
+      "frame": {
+        "site": "left_flange"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "Galaxea R1 Pro datasheet (5 kg per arm)",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/galaxea-r1-pro-whole: left_flange site on left_arm_link7, +Z outward toward end-effector",
+        "level": "model"
+      }
+    },
+    {
+      "id": "right_flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "galaxea:r1-pro-wrist",
+        "source": "content/robots/mobile_manipulators/galaxea-r1-pro-whole: right wrist mount interface",
+        "level": "model"
+      },
+      "frame": {
+        "site": "right_flange"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "Galaxea R1 Pro datasheet (5 kg per arm)",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/galaxea-r1-pro-whole: right_flange site on right_arm_link7, +Z outward toward end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "fixed",
+      "physics",
+      "planar3"
+    ]
+  },
+  "properties": {
+    "drive": {
+      "value": "swerve",
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf: 3-wheel steerable chassis",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "steerable_hub",
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.07,
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf: steer z=0.16415, hub dz=-0.09415",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.16897,
+          -0.28
+        ],
+        [
+          -0.32703,
+          0.0
+        ],
+        [
+          0.16897,
+          0.28
+        ]
+      ],
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf: 3 swerve steer centers",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.78,
+        0.68
+      ],
+      "source": "Galaxea R1 Pro datasheet",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 1.65,
+      "source": "Galaxea R1 Pro datasheet",
+      "level": "datasheet"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "Rubber tyre on floor",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 12.0,
+      "source": "Inferred 3-wheel whole-body drive torque",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "Galaxea R1 Pro datasheet (1.5 m/s)",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "source": "Galaxea R1 Pro spec",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.0,
+      "source": "Galaxea R1 Pro spec",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 2.0,
+      "source": "Galaxea R1 Pro spec",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 5.0,
+      "source": "Galaxea R1 Pro datasheet (5 kg per arm)",
+      "level": "datasheet"
+    },
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "Galaxea R1 Pro torque-controlled arms",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 92.12879318,
+      "source": "Exact sum of pinned userguide-galaxea/robot_descriptions@a19269bc r1pro_2026.urdf (92.831 kg CAD excl. battery; vendor spec 126 kg including battery per https://docs.galaxea-dynamics.com/R1Pro/en/docs/2026/ — 33.2 kg difference is the onboard battery pack and internal base power/compute hardware excluded from CAD URDF)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 24,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "velocity"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 2.4223896280798267,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "actuator_limits": {
+    "steer_motor_joint1": {
+      "joint": "steer_motor_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 50.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "wheel_motor_joint1": {
+      "joint": "wheel_motor_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 21.43,
+        "source": "Galaxea R1 Pro 1.5 m/s / 0.07 m wheel radius",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 12.0,
+        "source": "Inferred 3-wheel swerve drive torque for 92.8 kg whole body (r=0.07 m): 12 N*m/wheel yields 514 N thrust (~5.5 m/s^2 accel, above ROS2 1.0 m/s^2 controller cap; upstream URDF sets effort=0)",
+        "level": "inferred"
+      }
+    },
+    "steer_motor_joint2": {
+      "joint": "steer_motor_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 50.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "wheel_motor_joint2": {
+      "joint": "wheel_motor_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 21.43,
+        "source": "Galaxea R1 Pro 1.5 m/s / 0.07 m wheel radius",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 12.0,
+        "source": "Inferred 3-wheel swerve drive torque for 92.8 kg whole body (r=0.07 m): 12 N*m/wheel yields 514 N thrust (~5.5 m/s^2 accel, above ROS2 1.0 m/s^2 controller cap; upstream URDF sets effort=0)",
+        "level": "inferred"
+      }
+    },
+    "steer_motor_joint3": {
+      "joint": "steer_motor_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 50.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "wheel_motor_joint3": {
+      "joint": "wheel_motor_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 21.43,
+        "source": "Galaxea R1 Pro 1.5 m/s / 0.07 m wheel radius",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 12.0,
+        "source": "Inferred 3-wheel swerve drive torque for 92.8 kg whole body (r=0.07 m): 12 N*m/wheel yields 514 N thrust (~5.5 m/s^2 accel, above ROS2 1.0 m/s^2 controller cap; upstream URDF sets effort=0)",
+        "level": "inferred"
+      }
+    },
+    "torso_joint1": {
+      "joint": "torso_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.5,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "torso_joint2": {
+      "joint": "torso_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.5,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "torso_joint3": {
+      "joint": "torso_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.5,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "torso_joint4": {
+      "joint": "torso_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.5,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "left_arm_joint1": {
+      "joint": "left_arm_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 7.1209,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 55.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "left_arm_joint2": {
+      "joint": "left_arm_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 7.1209,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 55.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "left_arm_joint3": {
+      "joint": "left_arm_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 8.3776,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 25.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "left_arm_joint4": {
+      "joint": "left_arm_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 8.3776,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 25.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "left_arm_joint5": {
+      "joint": "left_arm_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 10.472,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "left_arm_joint6": {
+      "joint": "left_arm_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 10.472,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "left_arm_joint7": {
+      "joint": "left_arm_joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 10.472,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "right_arm_joint1": {
+      "joint": "right_arm_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 7.1209,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 55.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "right_arm_joint2": {
+      "joint": "right_arm_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 7.1209,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 55.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "right_arm_joint3": {
+      "joint": "right_arm_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 8.3776,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 25.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "right_arm_joint4": {
+      "joint": "right_arm_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 8.3776,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 25.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "right_arm_joint5": {
+      "joint": "right_arm_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 10.472,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "right_arm_joint6": {
+      "joint": "right_arm_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 10.472,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    },
+    "right_arm_joint7": {
+      "joint": "right_arm_joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 10.472,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+        "level": "model"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/blob/a19269bcff8c7924dbdf205184f2934f835d60b8/r1pro_description/r1pro_g1z_2026_description/urdf/r1pro_2026.urdf",
+      "level": "model"
+    },
+    "ars:vendor": "galaxea",
+    "ars:morphology": "bimanual-2x7r",
+    "ars:base.type": "wheeled"
+  },
+  "exposes": {
+    "channels": [
+      "base",
+      "torso",
+      "left_arm",
+      "right_arm"
+    ],
+    "home": "home"
+  },
+  "labels": [
+    "bare-flange"
+  ]
+}

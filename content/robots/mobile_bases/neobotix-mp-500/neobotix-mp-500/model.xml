@@ -1,0 +1,43 @@
+<mujoco model="neobotix-mp-500">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="MP-500-BODY" file="MP-500-BODY.obj" />
+    <mesh name="MP-500-WHEEL-LEFT" file="MP-500-WHEEL-LEFT.obj" />
+    <mesh name="MP-500-WHEEL-RIGHT" file="MP-500-WHEEL-RIGHT.obj" />
+    <mesh name="MP-500-WHEEL" file="MP-500-WHEEL.obj" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <geom type="mesh" mesh="MP-500-BODY" pos="0 0 0" rgba=".35 .39 .43 1" contype="0" conaffinity="0" group="2" />
+      <inertial mass="64.52914" pos="-0.1663127 0.0038372 0.21595" diaginertia="2.20159355659 3.17000760699 4.50476821258" />
+      <geom type="box" pos="-0.1663127 0.0038372 0.21595" size="0.3566873 0.2867118 0.14195" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" />
+      <body name="drive0" pos="0 0.25 0.13">
+        <joint name="wheel0" axis="0 1 0" />
+        <inertial mass="1.82362" pos="0 0 0" diaginertia="0.00880276570833 0.015409589 0.00880276570833" />
+        <geom type="mesh" mesh="MP-500-WHEEL-LEFT" pos="0 0 0" rgba=".16 .16 .16 1" contype="0" conaffinity="0" group="2" />
+        <geom name="contact0" type="sphere" size="0.13" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <body name="drive1" pos="0 -0.25 0.13">
+        <joint name="wheel1" axis="0 1 0" />
+        <inertial mass="1.82362" pos="0 0 0" diaginertia="0.00880276570833 0.015409589 0.00880276570833" />
+        <geom type="mesh" mesh="MP-500-WHEEL-RIGHT" pos="0 0 0" rgba=".16 .16 .16 1" contype="0" conaffinity="0" group="2" />
+        <geom name="contact1" type="sphere" size="0.13" friction=".7 .001 .0001" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      </body>
+      <body name="caster2" pos="-0.43 0 0.175">
+        <joint name="swivel2" axis="0 0 1" />
+        <geom type="mesh" mesh="MP-500-WHEEL" pos="0 0 0" rgba=".23 .25 .26 1" contype="0" conaffinity="0" group="2" />
+        <inertial mass="1.82362" pos="0.05913801 -3.46944695195e-18 -0.095" diaginertia="0.0046684672 0.0046684672 0.0046684672" />
+        <geom name="contact2" type="sphere" size="0.08" pos="0.05913801 -3.46944695195e-18 -0.095" condim="1" priority="1" group="3" rgba="0 0 0 0" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="591.5" ctrlrange="-3.5 3.5" forcerange="-10.92 10.92" />
+    <velocity name="motor1" joint="wheel1" kv="591.5" ctrlrange="-3.5 3.5" forcerange="-10.92 10.92" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

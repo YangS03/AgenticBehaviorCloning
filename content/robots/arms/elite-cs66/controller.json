@@ -1,0 +1,222 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Elite Robots CS66",
+    "hardware": "6-axis collaborative arm, 6 kg payload",
+    "firmware": "Elite_Robots_CS_SDK (EliteDriverConfig)"
+  },
+  "sources": {
+    "driver_config": {
+      "url": "https://github.com/Elite-Robots/Elite_Robots_CS_SDK/blob/main/doc/API/en/EliteDriverConfig.en.md",
+      "note": "settings of the servoj stream"
+    },
+    "joint_limits": {
+      "url": "https://github.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver/blob/3e9e8ca8c9a56b5a5965d15ba4ddd751addd7c33/eli_cs_robot_description/config/cs66/joint_limits.yaml",
+      "note": "max_effort; the file gives 3.142 rad/s for every joint, the data sheet the speeds used here"
+    },
+    "datasheet": {
+      "url": "https://bo5.onlinebiz.pt/moovall/_files/moovall-elite-robots-datasheet-cs66-YQRGN20250204154546.pdf",
+      "note": "CS66 data sheet: J1-J2 150, J3 180, J4-J6 230 deg/s"
+    }
+  },
+  "groups": {
+    "base_joints": ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint"],
+    "wrist": ["wrist_1_joint", "wrist_2_joint", "wrist_3_joint"]
+  },
+  "default_mode": "model_pd",
+  "recommended_mode": {
+    "name": "servoj",
+    "reason": "the servo programs stream joint targets to on this arm: it follows with a short delay and holds the target under load"
+  },
+  "simulated_as": "One MuJoCo actuator per joint. Without `controller_mode` it is the servo of the pack model (model_pd); a scene that chooses servoj gets the gains of that mode. Every link is weightless in every mode.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "base_joints": 2000,
+        "wrist": 500
+      },
+      "unit": "N*m/rad",
+      "source": "gains of the UR arms of the library; Elite publishes none in physical units",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": {
+        "base_joints": 200,
+        "wrist": 50
+      },
+      "unit": "N*m*s/rad",
+      "source": "kp times 0.1 s, the default lookahead time of servoj",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": 0.1,
+      "unit": "kg*m^2",
+      "source": "as the UR arms of the library",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it."
+    },
+    "servoj": {
+      "kind": "position_servo",
+      "law": "torque = kp (target - q) + ki integral(target - q) - kd speed, cut at limits.torque; the integral part at integral_limit",
+      "kp": {
+        "value": {
+          "shoulder_pan_joint": 8420.0,
+          "shoulder_lift_joint": 7910.0,
+          "elbow_joint": 1820.0,
+          "wrist_1_joint": 778.0,
+          "wrist_2_joint": 667.0,
+          "wrist_3_joint": 642.0
+        },
+        "unit": "N*m/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2)",
+        "level": "estimated",
+        "range": [160.0, 23000.0],
+        "note": "the maker publishes no gains of the inner loop; the range is a delay of 0.03 to 0.1 s"
+      },
+      "kd": {
+        "value": {
+          "shoulder_pan_joint": 421.0,
+          "shoulder_lift_joint": 395.0,
+          "elbow_joint": 91.2,
+          "wrist_1_joint": 38.9,
+          "wrist_2_joint": 33.3,
+          "wrist_3_joint": 32.1
+        },
+        "unit": "N*m*s/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2)",
+        "level": "estimated",
+        "range": [16.0, 700.0]
+      },
+      "ki": {
+        "value": {
+          "shoulder_pan_joint": 16800.0,
+          "shoulder_lift_joint": 15800.0,
+          "elbow_joint": 3650.0,
+          "wrist_1_joint": 1560.0,
+          "wrist_2_joint": 1330.0,
+          "wrist_3_joint": 1280.0
+        },
+        "unit": "N*m/(rad*s)",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2), kp / ki = 0.5 s",
+        "level": "estimated",
+        "range": [320.0, 47000.0],
+        "note": "whether the real loop has an integral part is not published; the arm holds its payload without a visible error"
+      },
+      "integral_limit": {
+        "value": {
+          "shoulder_pan_joint": 13.0,
+          "shoulder_lift_joint": 13.0,
+          "elbow_joint": 13.0,
+          "wrist_1_joint": 2.9,
+          "wrist_2_joint": 2.9,
+          "wrist_3_joint": 2.9
+        },
+        "unit": "N*m",
+        "source": "torque of a quarter of the rated payload (6 kg) at full reach (0.914 m), wrists at 0.2 m",
+        "level": "estimated",
+        "range": [0, 54.0],
+        "note": "bounded because the protective stop of the arm is not simulated: it limits what the integral part adds when the arm is blocked"
+      },
+      "holds_weight": {
+        "value": true,
+        "unit": "",
+        "source": "assumed: a holding arm does not sag; no page says how",
+        "level": "estimated"
+      },
+      "tracking_delay_s": {
+        "value": 0.05,
+        "unit": "s",
+        "source": "lag of comparable servo commands; not published",
+        "level": "estimated",
+        "range": [0.03, 0.1]
+      },
+      "lookahead_s": {
+        "value": 0.1,
+        "unit": "s",
+        "source": "driver_config",
+        "level": "firmware"
+      },
+      "lookahead_range": {
+        "value": [0.03, 0.2],
+        "unit": "s",
+        "source": "driver_config",
+        "level": "firmware"
+      },
+      "gain": {
+        "value": 300,
+        "unit": "1",
+        "source": "driver_config",
+        "level": "firmware"
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 125,
+      "unit": "Hz",
+      "source": "driver_config",
+      "level": "firmware"
+    },
+    "interpolation": {
+      "value": "the last command is extrapolated for at most 0.08 s",
+      "unit": "",
+      "source": "driver_config",
+      "level": "firmware"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "shoulder_pan_joint": 2.618,
+        "shoulder_lift_joint": 2.618,
+        "elbow_joint": 3.1416,
+        "wrist": 4.0143
+      },
+      "unit": "rad/s",
+      "source": "datasheet",
+      "level": "datasheet"
+    },
+    "torque": {
+      "value": {
+        "base_joints": 150,
+        "wrist": 28
+      },
+      "unit": "N*m",
+      "source": "joint_limits",
+      "level": "firmware"
+    }
+  },
+  "not_modelled": ["the smoothing of the servoj command", "the protective stop: the real arm stops when it is blocked or hit, the simulated arm keeps pushing up to its torque limit"],
+  "not_published": [
+    {
+      "what": "gains, integral part and rate of the joint position loop",
+      "instead": "estimated gains that give a delay of 0.05 s; an integral part bounded at integral_limit"
+    },
+    {
+      "what": "meaning of the servoj gain in physical units",
+      "instead": "nothing; the simulated servoj does not change with it"
+    },
+    {
+      "what": "joint acceleration (the file of the maker says: not publicly available)",
+      "instead": "no acceleration limit"
+    },
+    {
+      "what": "rotor inertia",
+      "instead": "0.1 kg*m^2"
+    },
+    {
+      "what": "how the controller holds the weight",
+      "instead": "every link is weightless (gravcomp 1)"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Flexiv Rizon 4s",
+    "hardware": "7 joints with torque sensors",
+    "firmware": "Flexiv RDK"
+  },
+  "sources": {
+    "rdk_mode": {
+      "url": "https://github.com/flexivrobotics/flexiv_rdk/blob/main/include/flexiv/rdk/mode.hpp",
+      "note": "the control modes"
+    },
+    "rdk_robot": {
+      "url": "https://github.com/flexivrobotics/flexiv_rdk/blob/main/include/flexiv/rdk/robot.hpp",
+      "note": "1 kHz real-time stream; damping ratio 0.3 to 0.8"
+    },
+    "rdk_data": {
+      "url": "https://github.com/flexivrobotics/flexiv_rdk/blob/main/include/flexiv/rdk/data.hpp",
+      "note": "K_q_nom, read from the connected robot; the reported states"
+    },
+    "rdk_releases": {
+      "url": "https://github.com/flexivrobotics/flexiv_rdk/releases",
+      "note": "1.3: K_x_nom; 1.5: rotation part; 1.9.1: friction compensation"
+    },
+    "joint_limits": {
+      "url": "https://github.com/flexivrobotics/flexiv_description/blob/main/config/Rizon4s/joint_limits.yaml",
+      "note": "torque and speed"
+    },
+    "ros2": {
+      "url": "https://github.com/flexivrobotics/flexiv_ros2/blob/HEAD/flexiv_hardware/README.md",
+      "note": "default acceleration limit"
+    }
+  },
+  "groups": {
+    "base_joints": ["joint1", "joint2"],
+    "elbow": ["joint3", "joint4"],
+    "wrist": ["joint5", "joint6", "joint7"]
+  },
+  "default_mode": "RT_JOINT_IMPEDANCE",
+  "recommended_mode": {
+    "name": "RT_JOINT_IMPEDANCE",
+    "reason": "the joint impedance of the robot; the stiffness is that of the MuJoCo Menagerie model, because the maker publishes none"
+  },
+  "simulated_as": "MuJoCo position actuators with the gains of MuJoCo Menagerie, cut to the torque limits of the maker; every link is weightless.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "joint1": 289,
+        "joint2": 673,
+        "joint3": 224,
+        "joint4": 373,
+        "joint5": 237,
+        "joint6": 232,
+        "joint7": 186
+      },
+      "unit": "N*m/rad",
+      "source": "model of MuJoCo Menagerie",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": {
+        "joint1": 61,
+        "joint2": 143,
+        "joint3": 36,
+        "joint4": 59,
+        "joint5": 13,
+        "joint6": 12,
+        "joint7": 9.9
+      },
+      "unit": "N*m*s/rad",
+      "source": "model of MuJoCo Menagerie",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": {
+        "base_joints": 3.17,
+        "elbow": 1.38,
+        "wrist": 0.13
+      },
+      "unit": "kg*m^2",
+      "source": "model of MuJoCo Menagerie",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "RT_JOINT_IMPEDANCE": {
+      "kind": "joint_impedance",
+      "law": "torque = K_q (q_target - q) + damping (dq_target - dq) + compensation, 0 to K_q_nom",
+      "damping_ratio": {
+        "value": 0.7,
+        "unit": "1",
+        "source": "rdk_robot",
+        "level": "firmware",
+        "note": "0.3 to 0.8"
+      },
+      "note": "K_q_nom is read from the connected robot. Enlight-L, another model of the maker, has 3000, 3000, 800, 800, 50, 25, 25 N*m/rad (ros2)."
+    },
+    "RT_JOINT_POSITION": {
+      "kind": "position_servo",
+      "law": "the controller follows the joint targets with its own position loop"
+    },
+    "RT_JOINT_TORQUE": {
+      "kind": "torque",
+      "law": "joint torque command plus compensation of gravity and friction"
+    },
+    "RT_CARTESIAN_MOTION_FORCE": {
+      "kind": "cartesian_impedance",
+      "law": "tool force = K_x times pose error plus damping, plus an integral part; or a force command on chosen axes",
+      "stiffness": {
+        "value": [10000, 10000, 10000, 1500, 1500, 1500],
+        "unit": "",
+        "source": "rdk_releases",
+        "level": "firmware",
+        "version": "RDK 1.5 and later",
+        "note": "nominal values of the Rizon 4 series; the rotation part was 3000 before"
+      },
+      "integral": {
+        "value": true,
+        "unit": "",
+        "source": "rdk_robot",
+        "level": "firmware",
+        "note": "off on an axis with a largest contact force"
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 1000,
+      "unit": "Hz",
+      "source": "rdk_robot",
+      "level": "firmware"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "base_joints": 2.0944,
+        "elbow": 2.4435,
+        "wrist": 4.8869
+      },
+      "unit": "rad/s",
+      "source": "joint_limits",
+      "level": "firmware"
+    },
+    "torque": {
+      "value": {
+        "base_joints": 123,
+        "elbow": 64,
+        "wrist": 39
+      },
+      "unit": "N*m",
+      "source": "joint_limits",
+      "level": "firmware"
+    },
+    "acceleration": {
+      "value": 5,
+      "unit": "rad/s^2",
+      "source": "ros2",
+      "level": "firmware",
+      "note": "default"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "device: gravity and friction; the share of the friction can be set",
+      "unit": "",
+      "source": "rdk_releases",
+      "level": "firmware"
+    }
+  },
+  "signals": {
+    "torque": {
+      "value": true,
+      "unit": "",
+      "source": "rdk_data",
+      "level": "firmware",
+      "note": "joint torque sensors and external torque"
+    },
+    "temperature": {
+      "value": true,
+      "unit": "",
+      "source": "rdk_data",
+      "level": "firmware"
+    }
+  },
+  "not_modelled": ["the integral part of the Cartesian mode", "the protective stop: the real arm stops when it is blocked or hit, the simulated arm keeps pushing up to its torque limit"],
+  "not_published": [
+    {
+      "what": "nominal joint stiffness K_q_nom",
+      "instead": "the gains of MuJoCo Menagerie"
+    },
+    {
+      "what": "rotor inertia",
+      "instead": "the values of MuJoCo Menagerie"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    },
+    {
+      "what": "tracking delay",
+      "instead": "the delay that follows from kd / kp, 0.05 to 0.2 s"
+    }
+  ]
+}

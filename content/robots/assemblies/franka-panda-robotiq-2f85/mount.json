@@ -1,0 +1,178 @@
+{
+  "flange": {
+    "value": {
+      "site": "attachment_site"
+    },
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/franka_emika_panda/panda_nohand.xml"
+  },
+  "position": {
+    "value": [
+      0,
+      0,
+      0.01
+    ],
+    "source": "content/robots/README.md: simulated adapter design"
+  },
+  "quaternion": {
+    "value": [
+      0,
+      0,
+      -0.3826834323650898,
+      0.9238795325112867
+    ],
+    "source": "DROID wrist-camera evidence: wrist mask IoU over 7 frames picks net gripper yaw 0 deg about Panda link7 z (0.536 vs 0.321 at +45 deg); this -45 deg cancels the +135 deg attachment frame and the 2F-85 base -90 deg"
+  },
+  "geometry": {
+    "value": [
+      {
+        "name": "adapter",
+        "type": "cylinder",
+        "size": [
+          0.0315,
+          0.005
+        ],
+        "pos": [
+          0,
+          0,
+          -0.005
+        ],
+        "density": 2700
+      }
+    ],
+    "source": "content/robots/README.md: simulated adapter design"
+  },
+  "tcp_body": {
+    "value": "base_mount",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml"
+  },
+  "tcp_position": {
+    "value": [
+      0,
+      0,
+      0.13447
+    ],
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml#L47-L52 (pad_box2 distal faces at q=0)"
+  },
+  "embedded_sensors": {
+    "value": {
+      "droid_wrist": {
+        "schema": "ars.sensor-spec.v1",
+        "body": "gripper__base_mount",
+        "streams": {
+          "color": {
+            "kind": "rgb",
+            "projection": "pinhole",
+            "site": "droid_wrist__optical_color",
+            "frame": {
+              "value": {
+                "position": [
+                  0.08148598723420974,
+                  0.03499575815664996,
+                  -0.001039324405135461
+                ],
+                "quaternion": [
+                  -0.07124340155094766,
+                  -0.15474111424548323,
+                  0.9247487511709749,
+                  0.34032236556717704
+                ]
+              },
+              "level": "inferred",
+              "source": "DROID PANDA-01 accepted calibration, wrist serial 17225336 relative to assembly_tcp"
+            },
+            "modes": [
+              {
+                "width": 1280,
+                "height": 720,
+                "fps": [
+                  15,
+                  30,
+                  60
+                ],
+                "intrinsics": {
+                  "fx": 694.837,
+                  "fy": 694.837,
+                  "cx": 646.617,
+                  "cy": 349.322
+                },
+                "level": "measured",
+                "source": "dataset:real2sim-droid-panda10 (DROID wrist ZED Mini serial 17225336 factory calibration; identical in all 10 episodes)",
+                "basis": "one unit, rectified left image at HD720"
+              },
+              {
+                "width": 672,
+                "height": 376,
+                "fps": [
+                  15,
+                  30,
+                  60,
+                  100
+                ],
+                "intrinsics": {
+                  "fx": 347.4185,
+                  "fy": 347.4185,
+                  "cx": 335.5,
+                  "cy": 187.5
+                },
+                "level": "inferred",
+                "source": "dataset:real2sim-droid-panda10 (DROID wrist ZED Mini serial 17225336 factory calibration; identical in all 10 episodes)",
+                "formula": "fx = fy = 0.5 x measured HD720 fx 694.837; cx = (W-1)/2, cy = (H-1)/2",
+                "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+              },
+              {
+                "width": 1920,
+                "height": 1080,
+                "fps": [
+                  15,
+                  30
+                ],
+                "intrinsics": {
+                  "fx": 1389.674,
+                  "fy": 1389.674,
+                  "cx": 959.5,
+                  "cy": 539.5
+                },
+                "level": "inferred",
+                "source": "dataset:real2sim-droid-panda10 (DROID wrist ZED Mini serial 17225336 factory calibration; identical in all 10 episodes)",
+                "formula": "fx = fy = 2.0 x measured HD720 fx 694.837; cx = (W-1)/2, cy = (H-1)/2",
+                "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+              },
+              {
+                "width": 2208,
+                "height": 1242,
+                "fps": [
+                  15
+                ],
+                "intrinsics": {
+                  "fx": 1389.674,
+                  "fy": 1389.674,
+                  "cx": 1103.5,
+                  "cy": 620.5
+                },
+                "level": "inferred",
+                "source": "dataset:real2sim-droid-panda10 (DROID wrist ZED Mini serial 17225336 factory calibration; identical in all 10 episodes)",
+                "formula": "fx = fy = 2.0 x measured HD720 fx 694.837; cx = (W-1)/2, cy = (H-1)/2",
+                "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+              }
+            ],
+            "fov_deg": {
+              "value": [
+                102,
+                57,
+                118
+              ],
+              "source": "https://support.stereolabs.com/hc/article_attachments/27901442262551 (basis: Current lens maximum FOV; mode crop and rectification change delivered FOV. Older 90x60x100 figures are not used.)",
+              "level": "datasheet"
+            },
+            "shutter": {
+              "value": "rolling",
+              "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+              "level": "datasheet"
+            }
+          }
+        }
+      }
+    },
+    "source": "DROID PANDA-01 wrist calibration, serial 17225336; body and optical site in assembled robot coordinates"
+  }
+}

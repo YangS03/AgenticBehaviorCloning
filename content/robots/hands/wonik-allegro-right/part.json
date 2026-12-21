@@ -1,0 +1,162 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/hands/wonik-allegro-right",
+  "roles": [
+    "hand"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "Allegro Hand V4: no official wrist bolt pattern found; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "mount"
+      },
+      "provenance": {
+        "source": "mount site: derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/wonik_allegro (wonik_allegro/right_hand.xml); formula in provenance.json import.derived; interface: wrist end of the palm (palm geometry to z=-0.095 m, fingers along palm +Z)",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 1.08,
+      "source": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4 (1.08 kg; sources disagree 1.08-1.5 kg)",
+      "level": "listing"
+    },
+    "payload_kg": {
+      "value": 5.0,
+      "source": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4 (5 kg payload)",
+      "level": "listing"
+    },
+    "grasp.open_ctrl": {
+      "value": {
+        "ffa0": 0.0,
+        "ffa1": 0.0,
+        "ffa2": 0.0,
+        "ffa3": 0.0,
+        "mfa0": 0.0,
+        "mfa1": 0.0,
+        "mfa2": 0.0,
+        "mfa3": 0.0,
+        "rfa0": 0.0,
+        "rfa1": 0.0,
+        "rfa2": 0.0,
+        "rfa3": 0.0,
+        "tha0": 0.263,
+        "tha1": 0.0,
+        "tha2": 0.0,
+        "tha3": 0.0
+      },
+      "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+      "level": "designed"
+    },
+    "grasp.closed_ctrl": {
+      "value": {
+        "ffa0": 0.0,
+        "ffa1": 1.1585,
+        "ffa2": 1.23825,
+        "ffa3": 1.15675,
+        "mfa0": 0.0,
+        "mfa1": 1.1585,
+        "mfa2": 1.23825,
+        "mfa3": 1.15675,
+        "rfa0": 0.0,
+        "rfa1": 1.1585,
+        "rfa2": 1.23825,
+        "rfa3": 1.15675,
+        "tha0": 1.396,
+        "tha1": 0.529,
+        "tha2": 1.0940999999999999,
+        "tha3": 1.1547
+      },
+      "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+      "level": "designed"
+    },
+    "grasp.object": {
+      "value": {
+        "shape": "cylinder",
+        "radius_m": 0.02,
+        "half_height_m": 0.05,
+        "mass_kg": 0.1,
+        "friction": 1.0,
+        "contact": {
+          "priority": 1,
+          "solref": "0.004 1",
+          "solimp": "0.95 0.99 0.0005"
+        },
+        "in_palm_m": [
+          0.0549,
+          0.0,
+          0.0291
+        ]
+      },
+      "source": "designed rigid test cylinder standing on a pedestal of its own footprint; its contact takes precedence over the hand's (priority 1) with solref 0.004 s (two 2 ms steps) and solimp 0.95 0.99 0.5 mm, so the measured depth is the geometry, not solver softness; in_palm_m (palm frame) is a point of a sweep of in_palm_m (+-15 mm, then +-6 mm in 3 mm steps), radius and approach axis around the closed-grasp centre (midpoint of the closed thumb tip and the mean closed finger tip) that met the shared playtest lift/slip/depth bounds",
+      "level": "designed"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the actuation checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "hand"
+    ],
+    "tcp_frames": [
+      {
+        "id": "palm",
+        "site": "palm",
+        "source": "palm point and axes derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/wonik_allegro (wonik_allegro/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "index_tip",
+        "site": "index_tip",
+        "source": "point of ff_tip geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/wonik_allegro (wonik_allegro/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "middle_tip",
+        "site": "middle_tip",
+        "source": "point of mf_tip geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/wonik_allegro (wonik_allegro/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "ring_tip",
+        "site": "ring_tip",
+        "source": "point of rf_tip geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/wonik_allegro (wonik_allegro/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "thumb_tip",
+        "site": "thumb_tip",
+        "source": "point of th_tip geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/wonik_allegro (wonik_allegro/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "wonik",
+    "ars:gripper.type": "hand.dexterous",
+    "ars:finger_count": 4,
+    "ars:class": {
+      "value": "hand.dexterous",
+      "source": "content/robots/hands/wonik-allegro-right/part.json: roles and fingers",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "wonik.allegro_hand",
+      "source": "https://www.allegrohand.com",
+      "level": "datasheet"
+    }
+  },
+  "labels": []
+}

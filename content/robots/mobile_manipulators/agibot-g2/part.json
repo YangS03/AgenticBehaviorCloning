@@ -1,0 +1,665 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_manipulators/agibot-g2",
+  "roles": [
+    "whole_robot",
+    "support",
+    "arm",
+    "gripper"
+  ],
+  "ports": [],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "fixed",
+      "physics",
+      "planar3"
+    ]
+  },
+  "properties": {
+    "drive": {
+      "value": "swerve",
+      "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf: 4-wheel steerable chassis",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "steerable_hub",
+      "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.07,
+      "source": "https://github.com/AgibotTech/genie_sim_robot_model/blob/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.body.urdf.xacro: 70 mm wheel radius",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.23,
+          -0.218
+        ],
+        [
+          -0.23,
+          -0.218
+        ],
+        [
+          -0.23,
+          0.218
+        ],
+        [
+          0.23,
+          0.218
+        ]
+      ],
+      "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf: 4 swerve wheel centers",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.76,
+        0.64
+      ],
+      "source": "AgiBot G2 datasheet (760 x 640 mm)",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 1.795,
+      "source": "AgiBot G2 datasheet (1225-1795 mm)",
+      "level": "datasheet"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "Rubber tyre on floor",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 12.0,
+      "source": "Scaled from agibot-g2-base 8 Nm for 191 kg whole body",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "AgiBot G2 datasheet (1.5 m/s)",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "source": "AgiBot G2 spec",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.0,
+      "source": "AgiBot G2 spec",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 2.0,
+      "source": "AgiBot G2 spec",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 5.0,
+      "source": "AgiBot G2 datasheet (5 kg per arm)",
+      "level": "datasheet"
+    },
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "AgiBot G2 full-joint torque-sensor gravity compensation",
+      "level": "datasheet"
+    },
+    "stroke_m": {
+      "value": 0.11,
+      "source": "AgiBot OmniPicker gripper stroke (~110 mm)",
+      "level": "datasheet"
+    },
+    "grip_force_N": {
+      "value": 30.0,
+      "source": "https://agibot.com/filepage/265.html (user manual V2025-02-12)",
+      "level": "datasheet"
+    },
+    "open_ctrl": {
+      "value": -0.7854,
+      "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 191.8355635,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 50,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "velocity"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 2.5112091999791555,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the drive checklist passes with every finer one"
+    }
+  },
+  "actuator_limits": {
+    "idx01_body_joint1": {
+      "joint": "idx01_body_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.21,
+        "source": "https://github.com/AgibotTech/genie_sim_robot_model/blob/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.body.urdf.xacro",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 220.0,
+        "source": "Inferred waist/torso pitch-lift torque (upstream G2_omnipicker_fixed_dual.urdf sets effort=0 / 50 N*m placeholder; sized to 220/180/120 N*m to support ~90 kg upper body at full reach against gravity)",
+        "level": "inferred"
+      }
+    },
+    "idx02_body_joint2": {
+      "joint": "idx02_body_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.21,
+        "source": "https://github.com/AgibotTech/genie_sim_robot_model/blob/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.body.urdf.xacro",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 220.0,
+        "source": "Inferred waist/torso pitch-lift torque (upstream G2_omnipicker_fixed_dual.urdf sets effort=0 / 50 N*m placeholder; sized to 220/180/120 N*m to support ~90 kg upper body at full reach against gravity)",
+        "level": "inferred"
+      }
+    },
+    "idx03_body_joint3": {
+      "joint": "idx03_body_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.21,
+        "source": "https://github.com/AgibotTech/genie_sim_robot_model/blob/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.body.urdf.xacro",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 180.0,
+        "source": "Inferred waist/torso pitch-lift torque (upstream G2_omnipicker_fixed_dual.urdf sets effort=0 / 50 N*m placeholder; sized to 220/180/120 N*m to support ~90 kg upper body at full reach against gravity)",
+        "level": "inferred"
+      }
+    },
+    "idx04_body_joint4": {
+      "joint": "idx04_body_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.21,
+        "source": "https://github.com/AgibotTech/genie_sim_robot_model/blob/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.body.urdf.xacro",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 120.0,
+        "source": "Inferred waist/torso pitch-lift torque (upstream G2_omnipicker_fixed_dual.urdf sets effort=0 / 50 N*m placeholder; sized to 220/180/120 N*m to support ~90 kg upper body at full reach against gravity)",
+        "level": "inferred"
+      }
+    },
+    "idx05_body_joint5": {
+      "joint": "idx05_body_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.21,
+        "source": "https://github.com/AgibotTech/genie_sim_robot_model/blob/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.body.urdf.xacro",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 120.0,
+        "source": "Inferred waist/torso pitch-lift torque (upstream G2_omnipicker_fixed_dual.urdf sets effort=0 / 50 N*m placeholder; sized to 220/180/120 N*m to support ~90 kg upper body at full reach against gravity)",
+        "level": "inferred"
+      }
+    },
+    "idx21_arm_l_joint1": {
+      "joint": "idx21_arm_l_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 108.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx22_arm_l_joint2": {
+      "joint": "idx22_arm_l_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 108.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx23_arm_l_joint3": {
+      "joint": "idx23_arm_l_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx24_arm_l_joint4": {
+      "joint": "idx24_arm_l_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx25_arm_l_joint5": {
+      "joint": "idx25_arm_l_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx26_arm_l_joint6": {
+      "joint": "idx26_arm_l_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx27_arm_l_joint7": {
+      "joint": "idx27_arm_l_joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx31_gripper_l_inner_joint1": {
+      "joint": "idx31_gripper_l_inner_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.122,
+        "source": "https://agibot.com/filepage/265.html (user manual V2025-02-12: 0.7 s to close or open, over 0.7854 rad)",
+        "level": "derived"
+      },
+      "max_effort": {
+        "value": 4.3,
+        "source": "https://agibot.com/filepage/265.html (user manual V2025-02-12: 30 N per finger, at the finger pad of this model)",
+        "level": "derived"
+      }
+    },
+    "idx61_arm_r_joint1": {
+      "joint": "idx61_arm_r_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 108.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx62_arm_r_joint2": {
+      "joint": "idx62_arm_r_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 108.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx63_arm_r_joint3": {
+      "joint": "idx63_arm_r_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx64_arm_r_joint4": {
+      "joint": "idx64_arm_r_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx65_arm_r_joint5": {
+      "joint": "idx65_arm_r_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx66_arm_r_joint6": {
+      "joint": "idx66_arm_r_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx67_arm_r_joint7": {
+      "joint": "idx67_arm_r_joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx71_gripper_r_inner_joint1": {
+      "joint": "idx71_gripper_r_inner_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.122,
+        "source": "https://agibot.com/filepage/265.html (user manual V2025-02-12: 0.7 s to close or open, over 0.7854 rad)",
+        "level": "derived"
+      },
+      "max_effort": {
+        "value": 4.3,
+        "source": "https://agibot.com/filepage/265.html (user manual V2025-02-12: 30 N per finger, at the finger pad of this model)",
+        "level": "derived"
+      }
+    },
+    "idx11_head_joint1": {
+      "joint": "idx11_head_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.5,
+        "source": "https://github.com/AgibotTech/genie_sim_robot_model/blob/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.body.urdf.xacro",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 20.0,
+        "source": "Inferred 20 N*m head pan/tilt/roll servo torque (upstream G2.body.urdf.xacro sets effort=0; sufficient for ~3 kg head assembly with >5x static margin)",
+        "level": "inferred"
+      }
+    },
+    "idx12_head_joint2": {
+      "joint": "idx12_head_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.5,
+        "source": "https://github.com/AgibotTech/genie_sim_robot_model/blob/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.body.urdf.xacro",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 20.0,
+        "source": "Inferred 20 N*m head pan/tilt/roll servo torque (upstream G2.body.urdf.xacro sets effort=0; sufficient for ~3 kg head assembly with >5x static margin)",
+        "level": "inferred"
+      }
+    },
+    "idx13_head_joint3": {
+      "joint": "idx13_head_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.5,
+        "source": "https://github.com/AgibotTech/genie_sim_robot_model/blob/fb6de335f6a293605204a17608cf0b22b1fef6de/robots/genie/g2/xacro/G2.body.urdf.xacro",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 20.0,
+        "source": "Inferred 20 N*m head pan/tilt/roll servo torque (upstream G2.body.urdf.xacro sets effort=0; sufficient for ~3 kg head assembly with >5x static margin)",
+        "level": "inferred"
+      }
+    },
+    "idx111_chassis_lwheel_front_joint1": {
+      "joint": "idx111_chassis_lwheel_front_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.08,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 15.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx112_chassis_lwheel_front_joint2": {
+      "joint": "idx112_chassis_lwheel_front_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.9,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 12.0,
+        "source": "Inferred 4-wheel swerve drive torque for 191.8 kg whole body (r=0.07 m): 12 N*m/wheel yields 686 N total thrust (~3.6 m/s^2 accel, scaled from agibot-g2-base 8 N*m for bare base)",
+        "level": "inferred"
+      }
+    },
+    "idx131_chassis_rwheel_front_joint1": {
+      "joint": "idx131_chassis_rwheel_front_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.08,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 15.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx132_chassis_rwheel_front_joint2": {
+      "joint": "idx132_chassis_rwheel_front_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.9,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 12.0,
+        "source": "Inferred 4-wheel swerve drive torque for 191.8 kg whole body (r=0.07 m): 12 N*m/wheel yields 686 N total thrust (~3.6 m/s^2 accel, scaled from agibot-g2-base 8 N*m for bare base)",
+        "level": "inferred"
+      }
+    },
+    "idx141_chassis_rwheel_rear_joint1": {
+      "joint": "idx141_chassis_rwheel_rear_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.08,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 15.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx142_chassis_rwheel_rear_joint2": {
+      "joint": "idx142_chassis_rwheel_rear_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.9,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 12.0,
+        "source": "Inferred 4-wheel swerve drive torque for 191.8 kg whole body (r=0.07 m): 12 N*m/wheel yields 686 N total thrust (~3.6 m/s^2 accel, scaled from agibot-g2-base 8 N*m for bare base)",
+        "level": "inferred"
+      }
+    },
+    "idx121_chassis_lwheel_rear_joint1": {
+      "joint": "idx121_chassis_lwheel_rear_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.08,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 15.0,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      }
+    },
+    "idx122_chassis_lwheel_rear_joint2": {
+      "joint": "idx122_chassis_lwheel_rear_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.9,
+        "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 12.0,
+        "source": "Inferred 4-wheel swerve drive torque for 191.8 kg whole body (r=0.07 m): 12 N*m/wheel yields 686 N total thrust (~3.6 m/s^2 accel, scaled from agibot-g2-base 8 N*m for bare base)",
+        "level": "inferred"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/AgibotTech/genie_sim/blob/6ca11c75/source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf",
+      "level": "model"
+    },
+    "ars:vendor": "agibot",
+    "ars:morphology": "bimanual-2x7r",
+    "ars:base.type": "wheeled",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2
+  },
+  "exposes": {
+    "channels": [
+      "base",
+      "torso",
+      "head",
+      "left_arm",
+      "right_arm",
+      "left_gripper",
+      "right_gripper"
+    ],
+    "home": "home"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/elite-cs66",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "Elite CS66 tool flange pattern: no readable public datasheet; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "flange_tcp"
+      },
+      "provenance": {
+        "source": "content/robots/arms/elite-cs66 model site flange_tcp on the ROS-Industrial tool0 frame of the official description (flange face, +Z out)",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    },
+    "mass_kg": {
+      "value": 19.14027,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.1984284369805203,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "elite-robots",
+    "ars:morphology": "serial-6r",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/elite-cs66/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "elite-robots.cs.cs66",
+      "source": "https://github.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "shoulder_pan_joint_motor": {
+      "joint": "shoulder_pan_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.618,
+        "source": "https://bo5.onlinebiz.pt/moovall/_files/moovall-elite-robots-datasheet-cs66-YQRGN20250204154546.pdf (Elite Robots CS66 datasheet, joints speed: J1-J2 150, J3 180, J4-J6 230 deg/s) (150 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "https://github.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver/blob/3e9e8ca8c9a56b5a5965d15ba4ddd751addd7c33/eli_cs_robot_description/config/cs66/joint_limits.yaml (max_effort)",
+        "level": "datasheet"
+      }
+    },
+    "shoulder_lift_joint_motor": {
+      "joint": "shoulder_lift_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.618,
+        "source": "https://bo5.onlinebiz.pt/moovall/_files/moovall-elite-robots-datasheet-cs66-YQRGN20250204154546.pdf (Elite Robots CS66 datasheet, joints speed: J1-J2 150, J3 180, J4-J6 230 deg/s) (150 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "https://github.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver/blob/3e9e8ca8c9a56b5a5965d15ba4ddd751addd7c33/eli_cs_robot_description/config/cs66/joint_limits.yaml (max_effort)",
+        "level": "datasheet"
+      }
+    },
+    "elbow_joint_motor": {
+      "joint": "elbow_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://bo5.onlinebiz.pt/moovall/_files/moovall-elite-robots-datasheet-cs66-YQRGN20250204154546.pdf (Elite Robots CS66 datasheet, joints speed: J1-J2 150, J3 180, J4-J6 230 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "https://github.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver/blob/3e9e8ca8c9a56b5a5965d15ba4ddd751addd7c33/eli_cs_robot_description/config/cs66/joint_limits.yaml (max_effort)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_1_joint_motor": {
+      "joint": "wrist_1_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0143,
+        "source": "https://bo5.onlinebiz.pt/moovall/_files/moovall-elite-robots-datasheet-cs66-YQRGN20250204154546.pdf (Elite Robots CS66 datasheet, joints speed: J1-J2 150, J3 180, J4-J6 230 deg/s) (230 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "https://github.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver/blob/3e9e8ca8c9a56b5a5965d15ba4ddd751addd7c33/eli_cs_robot_description/config/cs66/joint_limits.yaml (max_effort)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_2_joint_motor": {
+      "joint": "wrist_2_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0143,
+        "source": "https://bo5.onlinebiz.pt/moovall/_files/moovall-elite-robots-datasheet-cs66-YQRGN20250204154546.pdf (Elite Robots CS66 datasheet, joints speed: J1-J2 150, J3 180, J4-J6 230 deg/s) (230 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "https://github.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver/blob/3e9e8ca8c9a56b5a5965d15ba4ddd751addd7c33/eli_cs_robot_description/config/cs66/joint_limits.yaml (max_effort)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_3_joint_motor": {
+      "joint": "wrist_3_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0143,
+        "source": "https://bo5.onlinebiz.pt/moovall/_files/moovall-elite-robots-datasheet-cs66-YQRGN20250204154546.pdf (Elite Robots CS66 datasheet, joints speed: J1-J2 150, J3 180, J4-J6 230 deg/s) (230 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "https://github.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver/blob/3e9e8ca8c9a56b5a5965d15ba4ddd751addd7c33/eli_cs_robot_description/config/cs66/joint_limits.yaml (max_effort)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

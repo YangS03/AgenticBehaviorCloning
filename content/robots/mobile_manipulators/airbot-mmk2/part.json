@@ -1,0 +1,475 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_manipulators/airbot-mmk2",
+  "roles": [
+    "whole_robot",
+    "support",
+    "arm",
+    "gripper"
+  ],
+  "ports": [],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "fixed",
+      "physics",
+      "planar3"
+    ]
+  },
+  "properties": {
+    "drive": {
+      "value": "differential",
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2: 2-wheel differential AGV + 4 passive casters",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "fixed_rubber",
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2: rubber drive tyres + passive casters",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.082,
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2: wheel hub height 0.082 m",
+      "level": "model"
+    },
+    "track_width_m": {
+      "value": 0.3265,
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2: lft/rgt_wheel_link y=+-0.16325 m",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.13045,
+          -0.09
+        ],
+        [
+          -0.15755,
+          -0.1
+        ],
+        [
+          -0.15755,
+          0.1
+        ],
+        [
+          0.13045,
+          0.09
+        ]
+      ],
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2: 4 caster wheels + mid drive wheels",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.56,
+        0.5
+      ],
+      "source": "https://airbots.online/ AIRBOT Play & MMK2 specifications (<=77 kg, 1.5 kg/arm payload, 1.2 m/s, 0.91 m lift)",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 1.8,
+      "source": "https://airbots.online/ AIRBOT Play & MMK2 specifications (<=77 kg, 1.5 kg/arm payload, 1.2 m/s, 0.91 m lift)",
+      "level": "datasheet"
+    },
+    "traction_mu": {
+      "value": 0.8,
+      "source": "Rubber tyre on floor",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 25.0,
+      "source": "Calibrated differential drive wheel torque limit for 73.5 kg robot",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.2,
+      "source": "https://airbots.online/ AIRBOT Play & MMK2 specifications (<=77 kg, 1.5 kg/arm payload, 1.2 m/s, 0.91 m lift)",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 0.8,
+      "source": "https://airbots.online/ AIRBOT Play & MMK2 specifications (<=77 kg, 1.5 kg/arm payload, 1.2 m/s, 0.91 m lift)",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.5,
+      "source": "https://airbots.online/ AIRBOT Play & MMK2 specifications (<=77 kg, 1.5 kg/arm payload, 1.2 m/s, 0.91 m lift)",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 1.5,
+      "source": "https://airbots.online/ AIRBOT Play & MMK2 specifications (<=77 kg, 1.5 kg/arm payload, 1.2 m/s, 0.91 m lift)",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 1.5,
+      "source": "https://airbots.online/ AIRBOT Play & MMK2 specifications (<=77 kg, 1.5 kg/arm payload, 1.2 m/s, 0.91 m lift)",
+      "level": "datasheet"
+    },
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "https://airbots.online/ AIRBOT Play & MMK2 specifications (<=77 kg, 1.5 kg/arm payload, 1.2 m/s, 0.91 m lift)",
+      "level": "inferred"
+    },
+    "stroke_m": {
+      "value": 0.08,
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2: dual fingers 40 mm each = 80 mm stroke",
+      "level": "model"
+    },
+    "grip_force_N": {
+      "value": 40.0,
+      "source": "Calibrated AIRBOT G2 parallel gripper squeezing force",
+      "level": "inferred"
+    },
+    "open_ctrl": {
+      "value": -0.04,
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 74.081395,
+      "source": "Derived link-level mass budget (74.081 kg <= 77 kg spec, https://docs.discover-robotics.com/document/en/airbot-mmk2/quick-start/introduction.html): 8.581 kg upstream DISCOVERSE explicit links + 2x0.750 kg arm bases (from AIRBOT Play 3.5-3.78 kg/arm spec) + 8.000 kg slide carriage + 56.000 kg AGV base/battery/4 casters/1.35 m mast (inertias computed via solid-box & parallel-axis theorem from mesh bounding boxes)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 21,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "velocity"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 2.4069332155720295,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.00125,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "actuator_limits": {
+    "lft_wheel_vel": {
+      "joint": "lft_wheel_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 14.6,
+        "source": "Derived from AIRBOT MMK2 max speed 1.2 m/s / 0.082 m wheel radius = 14.63 rad/s (https://docs.discover-robotics.com/document/en/airbot-mmk2/quick-start/introduction.html)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 25.0,
+        "source": "Inferred 2-wheel diff-drive torque for 74.1 kg robot (r=0.082 m): 25 N*m/wheel yields 610 N thrust (~8.2 m/s^2 peak, covering 1.2 m/s spec with ramp margin; upstream DISCOVERSE omits torque limits)",
+        "level": "inferred"
+      }
+    },
+    "rgt_wheel_vel": {
+      "joint": "rgt_wheel_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 14.6,
+        "source": "Derived from AIRBOT MMK2 max speed 1.2 m/s / 0.082 m wheel radius = 14.63 rad/s (https://docs.discover-robotics.com/document/en/airbot-mmk2/quick-start/introduction.html)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 25.0,
+        "source": "Inferred 2-wheel diff-drive torque for 74.1 kg robot (r=0.082 m): 25 N*m/wheel yields 610 N thrust (~8.2 m/s^2 peak, covering 1.2 m/s spec with ramp margin; upstream DISCOVERSE omits torque limits)",
+        "level": "inferred"
+      }
+    },
+    "slide_act": {
+      "joint": "slide_joint",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.25,
+        "source": "Inferred lift carriage speed 0.25 m/s (0.91 m travel in ~3.6 s; upstream DISCOVERSE omits lift velocity)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 300.0,
+        "source": "Inferred vertical lift force 300 N: static load of slide (8.0 kg) + dual arms (6.9 kg) + head (0.85 kg) + 3.0 kg dual payload = 18.75 kg (184 N gravity), giving 1.6x dynamic margin",
+        "level": "inferred"
+      }
+    },
+    "head_yaw_act": {
+      "joint": "head_yaw_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred head pan/tilt speed cap 3.14 rad/s (upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 5.0,
+        "source": "Inferred 5 N*m head pan/tilt servo torque for 0.85 kg head assembly (upstream DISCOVERSE omits effort limit)",
+        "level": "inferred"
+      }
+    },
+    "head_pitch_act": {
+      "joint": "head_pitch_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred head pan/tilt speed cap 3.14 rad/s (upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 5.0,
+        "source": "Inferred 5 N*m head pan/tilt servo torque for 0.85 kg head assembly (upstream DISCOVERSE omits effort limit)",
+        "level": "inferred"
+      }
+    },
+    "lft_joint1": {
+      "joint": "lft_arm_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 24.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "lft_joint2": {
+      "joint": "lft_arm_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 24.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "lft_joint3": {
+      "joint": "lft_arm_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 24.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "lft_joint4": {
+      "joint": "lft_arm_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 8.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "lft_joint5": {
+      "joint": "lft_arm_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 8.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "lft_joint6": {
+      "joint": "lft_arm_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 8.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "lft_gripper": {
+      "joint": "lft_finger_left_joint",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.15,
+        "source": "Inferred G2 jaw speed 0.15 m/s (80 mm stroke in ~0.27 s; upstream omits velocity)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "Inferred AIRBOT G2 gripper jaw force 40 N/jaw (recalibrated from unphysical upstream 1 N placeholder to support 1.5 kg/arm rated payload at mu>=0.4)",
+        "level": "inferred"
+      }
+    },
+    "rgt_joint1": {
+      "joint": "rgt_arm_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 24.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "rgt_joint2": {
+      "joint": "rgt_arm_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 24.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "rgt_joint3": {
+      "joint": "rgt_arm_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 24.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "rgt_joint4": {
+      "joint": "rgt_arm_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 8.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "rgt_joint5": {
+      "joint": "rgt_arm_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 8.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "rgt_joint6": {
+      "joint": "rgt_arm_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred AIRBOT Play joint velocity cap 3.14 rad/s (180 deg/s; upstream DISCOVERSE omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 8.0,
+        "source": "Recalibrated AIRBOT Play 6-DoF arm joint torques (J1-J3 24 N*m, J4-J6 8 N*m) from 1.5 kg rated payload / 0.65 m reach spec (https://docs.discover-robotics.com/document/en/airbot-play/; replaces upstream DISCOVERSE placeholder)",
+        "level": "inferred"
+      }
+    },
+    "rgt_gripper": {
+      "joint": "rgt_finger_left_joint",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.15,
+        "source": "Inferred G2 jaw speed 0.15 m/s (80 mm stroke in ~0.27 s; upstream omits velocity)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 40.0,
+        "source": "Inferred AIRBOT G2 gripper jaw force 40 N/jaw (recalibrated from unphysical upstream 1 N placeholder to support 1.5 kg/arm rated payload at mu>=0.4)",
+        "level": "inferred"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/TJU-RCAC/DISCOVERSE/tree/d67f47c084aba0e0cf422a8725235f8b9238655a/models/mjcf/mobile_chassis/mmk2",
+      "level": "model"
+    },
+    "ars:vendor": "airbot",
+    "ars:morphology": "bimanual-2x6r",
+    "ars:base.type": "wheeled",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2
+  },
+  "exposes": {
+    "channels": [
+      "base",
+      "torso",
+      "head",
+      "left_arm",
+      "right_arm",
+      "left_gripper",
+      "right_gripper"
+    ],
+    "home": "home"
+  }
+}

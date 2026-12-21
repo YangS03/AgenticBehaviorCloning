@@ -1,0 +1,344 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/agilex-nero",
+  "control_hz": 100.0,
+  "checklist": "playtest",
+  "checklist_inputs_sha256": "572bff254e19437f99ad603d9b667e38b42cd7eca2f77db80471590b7d4ea188",
+  "engines": {
+    "mujoco": "3.15.0",
+    "newton": "1.7.0",
+    "warp-lang": "1.18.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.0005,
+    0.001,
+    0.00125,
+    0.0016666666666666668,
+    0.0025,
+    0.005
+  ],
+  "verified_timestep_s": 0.005,
+  "failing_at_finest": [
+    "actuation.health",
+    "sweep"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.0005,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.006395608703682279,
+          "fault": null,
+          "failed": [
+            "penetration 6.4 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 5.17879548027853e-15,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 2.032798036084534e-07,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 6.4 mm > 3 mm (['arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link1', 'arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link2'], gripper)",
+            "self-collision 6.7 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 6.033490945719895e-15,
+            "rotation_deg": 0.0
+          },
+          "stretched": {
+            "displacement_m": 0.0,
+            "rotation_deg": 3.4150945850063755e-06
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.001,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.006695803306141942,
+          "fault": null,
+          "failed": [
+            "penetration 6.7 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 2.3148154223442477e-15,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 1.2957763592407054e-07,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 6.7 mm > 3 mm (['arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link1', 'arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link2'], gripper)",
+            "self-collision 7.3 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 3.588233473063311e-15,
+            "rotation_deg": 0.0
+          },
+          "stretched": {
+            "displacement_m": 0.0,
+            "rotation_deg": 0.0
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.00125,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.004881374265565847,
+          "fault": null,
+          "failed": [
+            "penetration 4.9 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 1.1294115127741915e-14,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 5.655614504046479e-08,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 4.9 mm > 3 mm (['arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link1', 'arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link2'], gripper)",
+            "self-collision 5.6 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 8.092014785728115e-15,
+            "rotation_deg": 0.0
+          },
+          "stretched": {
+            "displacement_m": 0.0,
+            "rotation_deg": 1.7075472925031877e-06
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0016666666666666668,
+      "substeps": 6,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.004925516860126845,
+          "fault": null,
+          "failed": [
+            "penetration 4.9 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 1.3951933048188702e-14,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 9.019827278695613e-09,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 5.5 mm > 3 mm (['arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link1', 'arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link2'], gripper)",
+            "self-collision 7.7 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 9.345028624423215e-15,
+            "rotation_deg": 2.4148365394514667e-06
+          },
+          "stretched": {
+            "displacement_m": 0.0,
+            "rotation_deg": 0.0
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 4,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.007776367296541133,
+          "fault": null,
+          "failed": [
+            "penetration 7.8 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 1.013933629146359e-15,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 1.5207215814298406e-07,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 7.8 mm > 3 mm (['arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link1', 'arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link2'], gripper)",
+            "self-collision 5.7 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 9.46243556494721e-15,
+            "rotation_deg": 1.7075472925031877e-06
+          },
+          "stretched": {
+            "displacement_m": 5.054362718309999e-14,
+            "rotation_deg": 0.0
+          },
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 2,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.005691614137064036,
+          "fault": null,
+          "failed": [
+            "penetration 5.7 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 2.902059131385774e-15,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 3.254252102649784e-05,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "penetration 15.0 mm > 3 mm (['arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link1', 'arm_agilex-nero_worldbody_urdf_world_base_link_link1_link2_link3_link4_link5_link6_link7_flange_link_gripper_base_gripper_link2'], gripper)",
+            "self-collision 20.4 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 1.5494202051219953e-14,
+            "rotation_deg": 1.7075472925031877e-06
+          },
+          "stretched": {
+            "displacement_m": 3.5791523040051267e-07,
+            "rotation_deg": 3.4150945850063755e-06
+          },
+          "failed": []
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

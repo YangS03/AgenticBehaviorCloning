@@ -1,0 +1,376 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Kinova Gen3, 6 joints",
+    "hardware": "built after 2022-09",
+    "firmware": "User Guide R07"
+  },
+  "sources": {
+    "guide": {
+      "url": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+      "note": "User Guide R07 (2022): control modes, actuator limits and thresholds"
+    }
+  },
+  "groups": {
+    "large": [
+      "joint_1",
+      "joint_2",
+      "joint_3"
+    ],
+    "small": [
+      "joint_4",
+      "joint_5",
+      "joint_6"
+    ]
+  },
+  "default_mode": "model_pd",
+  "recommended_mode": {
+    "name": "position",
+    "reason": "the position mode of the real controller: its integral part holds the arm at the target under load"
+  },
+  "simulated_as": "One MuJoCo actuator per joint. Without `controller_mode` it is the servo of the pack model (model_pd); a scene that chooses another mode with kp and kd gets the gains of that mode. Gravity is compensated in every mode; the control stack keeps the target below the joint speed. The torque limit is the soft limit of the maker, not the peak of the actuator.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "joint_1": 2000.0,
+        "joint_2": 2000.0,
+        "joint_3": 2000.0,
+        "joint_4": 500.0,
+        "joint_5": 500.0,
+        "joint_6": 500.0
+      },
+      "unit": "N*m/rad",
+      "source": "gain of the pack model; not published by the maker",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": {
+        "joint_1": 80.0,
+        "joint_2": 80.0,
+        "joint_3": 80.0,
+        "joint_4": 20.0,
+        "joint_5": 20.0,
+        "joint_6": 20.0
+      },
+      "unit": "N*m*s/rad",
+      "source": "gain of the pack model; not published by the maker",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": {
+        "joint_1": 0.1,
+        "joint_2": 0.1,
+        "joint_3": 0.1,
+        "joint_4": 0.03,
+        "joint_5": 0.03,
+        "joint_6": 0.03
+      },
+      "unit": "kg*m^2",
+      "source": "value of the pack model",
+      "level": "chosen"
+    },
+    "joint_friction": {
+      "value": 0.0,
+      "unit": "N*m",
+      "source": "value of the pack model",
+      "level": "chosen"
+    },
+    "viscous_friction": {
+      "value": 1.0,
+      "unit": "N*m*s/rad",
+      "source": "value of the pack model",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it."
+    },
+    "position": {
+      "kind": "position_servo",
+      "law": "torque = kp (target - q) + ki integral(target - q) - kd speed, cut at the torque limit; the integral part at integral_limit",
+      "kp": {
+        "value": {
+          "joint_1": 2420.0,
+          "joint_2": 2430.0,
+          "joint_3": 572.0,
+          "joint_4": 278.0,
+          "joint_5": 275.0,
+          "joint_6": 196.0
+        },
+        "unit": "N*m/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+        "level": "estimated",
+        "range": [
+          49.0,
+          6800.0
+        ],
+        "note": "the maker publishes no gains; the range is a delay of 0.03 to 0.1 s"
+      },
+      "kd": {
+        "value": {
+          "joint_1": 120.0,
+          "joint_2": 120.0,
+          "joint_3": 27.6,
+          "joint_4": 12.9,
+          "joint_5": 12.8,
+          "joint_6": 8.82
+        },
+        "unit": "N*m*s/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+        "level": "estimated",
+        "range": [
+          4.4,
+          200.0
+        ]
+      },
+      "ki": {
+        "value": {
+          "joint_1": 4840.0,
+          "joint_2": 4850.0,
+          "joint_3": 1140.0,
+          "joint_4": 557.0,
+          "joint_5": 551.0,
+          "joint_6": 393.0
+        },
+        "unit": "N*m/(rad*s)",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2), kp / ki = 0.5 s",
+        "level": "estimated",
+        "range": [
+          98.0,
+          13000.0
+        ]
+      },
+      "integral_limit": {
+        "value": {
+          "joint_1": 8.73,
+          "joint_2": 8.73,
+          "joint_3": 8.73,
+          "joint_4": 1.96,
+          "joint_5": 1.96,
+          "joint_6": 1.96
+        },
+        "unit": "N*m",
+        "source": "torque of a quarter of the rated payload (4 kg) at full reach (0.89 m), last three joints at 0.2 m",
+        "level": "estimated",
+        "range": [
+          0,
+          34.9
+        ],
+        "note": "bounded because the protective stop of the arm is not simulated: it limits what the integral part adds when the arm is blocked"
+      },
+      "integral": {
+        "value": true,
+        "unit": "",
+        "source": "the arm keeps its repeatability with the rated payload in the hand, which a servo without an integral part or a load model would not",
+        "level": "derived"
+      },
+      "holds_weight": {
+        "value": true,
+        "unit": "",
+        "source": "guide",
+        "level": "datasheet"
+      },
+      "tracking_delay_s": {
+        "value": 0.05,
+        "unit": "s",
+        "source": "usual for a streamed position servo of this class of arm; not published",
+        "level": "estimated",
+        "range": [
+          0.03,
+          0.1
+        ]
+      },
+      "note": "on the arm: the drive follows with its own loops"
+    },
+    "velocity": {
+      "kind": "velocity_servo",
+      "law": "the actuator follows a joint speed"
+    },
+    "torque": {
+      "kind": "torque",
+      "law": "torque = commanded torque, closed with the torque sensor of the joint"
+    },
+    "current": {
+      "kind": "torque",
+      "law": "motor current = commanded current"
+    },
+    "admittance": {
+      "kind": "cartesian_impedance",
+      "law": "the arm gives way to forces the torque sensors measure; the maker publishes no numbers"
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 1000,
+      "unit": "Hz",
+      "source": "guide",
+      "level": "datasheet",
+      "note": "low-level servoing; 40 Hz for the high-level interface"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "large": 1.3963,
+        "small": 1.2218
+      },
+      "unit": "rad/s",
+      "source": "guide: table of the 7-joint arm, taken over by actuator size",
+      "level": "derived"
+    },
+    "torque": {
+      "value": {
+        "large": 39,
+        "small": 9
+      },
+      "unit": "N*m",
+      "source": "guide: table of the 7-joint arm, taken over by actuator size",
+      "level": "derived",
+      "note": "soft limits; 32 N*m on the large joints before 2022-09"
+    },
+    "acceleration": {
+      "value": {
+        "large": 5.2,
+        "small": 10
+      },
+      "unit": "rad/s^2",
+      "source": "guide: table of the 7-joint arm, taken over by actuator size",
+      "level": "derived",
+      "note": "hard limit; the trajectory planner uses 1.0 on the large joints"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "device",
+      "unit": "",
+      "source": "guide",
+      "level": "datasheet"
+    }
+  },
+  "motors": {
+    "gear_ratio": {
+      "value": 100,
+      "unit": "1",
+      "source": "guide",
+      "level": "datasheet"
+    },
+    "rated_torque": {
+      "value": {
+        "large": 39,
+        "small": 13
+      },
+      "unit": "N*m",
+      "source": "guide: table of the 7-joint arm, taken over by actuator size",
+      "level": "derived"
+    },
+    "peak_torque": {
+      "value": {
+        "large": 54,
+        "small": 34
+      },
+      "unit": "N*m",
+      "source": "guide: table of the 7-joint arm, taken over by actuator size",
+      "level": "derived"
+    },
+    "max_current": {
+      "value": {
+        "large": 12,
+        "small": 8
+      },
+      "unit": "A",
+      "source": "guide: table of the 7-joint arm, taken over by actuator size",
+      "level": "derived"
+    }
+  },
+  "thermal": {
+    "sensor": {
+      "value": "motor phases, one more in the core of the actuator",
+      "unit": "",
+      "source": "guide",
+      "level": "datasheet"
+    }
+  },
+  "protection": {
+    "warning": {
+      "value": 60,
+      "unit": "degC",
+      "source": "guide",
+      "level": "datasheet",
+      "note": "core: 80"
+    },
+    "fault": {
+      "value": 75,
+      "unit": "degC",
+      "source": "guide",
+      "level": "datasheet",
+      "note": "hard limit 80; core: fault 90, hard limit 100"
+    },
+    "overcurrent": {
+      "value": "warning at 10 A (large) and 6 A (small), fault at 11 A and 7 A",
+      "unit": "",
+      "source": "guide",
+      "level": "datasheet"
+    },
+    "overcurrent_limit": {
+      "value": {
+        "large": 11,
+        "small": 7
+      },
+      "unit": "A",
+      "source": "guide: table of the 7-joint arm, taken over by actuator size",
+      "level": "derived"
+    },
+    "supply_range": {
+      "value": [
+        16,
+        31
+      ],
+      "unit": "V",
+      "source": "guide",
+      "level": "datasheet"
+    }
+  },
+  "signals": {
+    "current": {
+      "value": true,
+      "unit": "",
+      "source": "guide",
+      "level": "datasheet"
+    },
+    "temperature": {
+      "value": true,
+      "unit": "",
+      "source": "guide",
+      "level": "datasheet"
+    },
+    "torque": {
+      "value": true,
+      "unit": "",
+      "source": "guide",
+      "level": "datasheet",
+      "note": "torque sensor in every joint"
+    }
+  },
+  "not_modelled": [
+    "the stop on a torque fault: 104.5 N*m on the large and 51.3 N*m on the small joints",
+    "the acceleration limit",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "gains, integral part and tracking delay of the joint position loop",
+      "instead": "estimated gains that give a delay of 0.05 s; an integral part bounded at integral_limit"
+    },
+    {
+      "what": "temperature at which a fault clears",
+      "instead": "nothing: it is not simulated"
+    },
+    {
+      "what": "rotor inertia",
+      "instead": "chosen values, see simulation"
+    }
+  ]
+}

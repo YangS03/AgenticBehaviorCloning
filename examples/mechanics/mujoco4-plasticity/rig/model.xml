@@ -1,0 +1,87 @@
+<mujoco model="plastic-vs-elastic-wire">
+  <!-- Two cantilever wires of 6 hinged links, rotational springs 2 N m/rad. Left (orange): MuJoCo 4 springyield
+       5 deg, so a joint bent further than 5 deg moves its spring rest with it (perfect plasticity). Right (blue): the
+       same wire, purely elastic. A position-servo presser pushes each tip down, then lifts. See README.md. -->
+  <compiler angle="degree"/>
+  <default>
+    <geom contype="0" conaffinity="0"/>
+    <default class="wire"><geom type="capsule" size=".006" mass=".01" contype="1" conaffinity="1" friction=".3"/></default>
+    <default class="contact"><geom contype="1" conaffinity="1" friction=".3"/></default>
+  </default>
+  <asset>
+    <material name="frame" rgba=".35 .37 .40 1"/>
+    <material name="plastic" rgba=".85 .45 .15 1"/>
+    <material name="elastic" rgba=".20 .45 .80 1"/>
+    <material name="pad" rgba=".15 .15 .17 1"/>
+  </asset>
+  <worldbody>
+    <body name="stand">
+      <geom name="base" type="box" pos=".15 0 .01" size=".3 .3 .01" material="frame"/>
+      <geom name="post" type="box" pos="-.03 0 .26" size=".03 .25 .25" material="frame"/>
+      <geom name="beam" type="box" pos=".2 0 .8" size=".25 .02 .015" material="frame"/>
+      <body name="plastic_0" pos="0 -0.12 .5">
+        <joint name="plastic_j0" type="hinge" axis="0 1 0" stiffness="2" damping=".02" springyield="5"/>
+        <geom name="plastic_g0" class="wire" fromto="0 0 0 0.06 0 0" material="plastic"/>
+        <body name="plastic_1" pos="0.06 0 0">
+          <joint name="plastic_j1" type="hinge" axis="0 1 0" stiffness="2" damping=".02" springyield="5"/>
+          <geom name="plastic_g1" class="wire" fromto="0 0 0 0.06 0 0" material="plastic"/>
+          <body name="plastic_2" pos="0.06 0 0">
+            <joint name="plastic_j2" type="hinge" axis="0 1 0" stiffness="2" damping=".02" springyield="5"/>
+            <geom name="plastic_g2" class="wire" fromto="0 0 0 0.06 0 0" material="plastic"/>
+            <body name="plastic_3" pos="0.06 0 0">
+              <joint name="plastic_j3" type="hinge" axis="0 1 0" stiffness="2" damping=".02" springyield="5"/>
+              <geom name="plastic_g3" class="wire" fromto="0 0 0 0.06 0 0" material="plastic"/>
+              <body name="plastic_4" pos="0.06 0 0">
+                <joint name="plastic_j4" type="hinge" axis="0 1 0" stiffness="2" damping=".02" springyield="5"/>
+                <geom name="plastic_g4" class="wire" fromto="0 0 0 0.06 0 0" material="plastic"/>
+                <body name="plastic_5" pos="0.06 0 0">
+                  <joint name="plastic_j5" type="hinge" axis="0 1 0" stiffness="2" damping=".02" springyield="5"/>
+                  <geom name="plastic_g5" class="wire" fromto="0 0 0 0.06 0 0" material="plastic"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="elastic_0" pos="0 0.12 .5">
+        <joint name="elastic_j0" type="hinge" axis="0 1 0" stiffness="2" damping=".02"/>
+        <geom name="elastic_g0" class="wire" fromto="0 0 0 0.06 0 0" material="elastic"/>
+        <body name="elastic_1" pos="0.06 0 0">
+          <joint name="elastic_j1" type="hinge" axis="0 1 0" stiffness="2" damping=".02"/>
+          <geom name="elastic_g1" class="wire" fromto="0 0 0 0.06 0 0" material="elastic"/>
+          <body name="elastic_2" pos="0.06 0 0">
+            <joint name="elastic_j2" type="hinge" axis="0 1 0" stiffness="2" damping=".02"/>
+            <geom name="elastic_g2" class="wire" fromto="0 0 0 0.06 0 0" material="elastic"/>
+            <body name="elastic_3" pos="0.06 0 0">
+              <joint name="elastic_j3" type="hinge" axis="0 1 0" stiffness="2" damping=".02"/>
+              <geom name="elastic_g3" class="wire" fromto="0 0 0 0.06 0 0" material="elastic"/>
+              <body name="elastic_4" pos="0.06 0 0">
+                <joint name="elastic_j4" type="hinge" axis="0 1 0" stiffness="2" damping=".02"/>
+                <geom name="elastic_g4" class="wire" fromto="0 0 0 0.06 0 0" material="elastic"/>
+                <body name="elastic_5" pos="0.06 0 0">
+                  <joint name="elastic_j5" type="hinge" axis="0 1 0" stiffness="2" damping=".02"/>
+                  <geom name="elastic_g5" class="wire" fromto="0 0 0 0.06 0 0" material="elastic"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="press_plastic" pos="0.330 -0.12 .58">
+        <joint name="press_plastic_slide" type="slide" axis="0 0 1" range="-.2 0" damping="5"/>
+        <geom name="press_plastic_rod" type="cylinder" fromto="0 0 0 0 0 .2" size=".006" material="frame"/>
+        <geom name="press_plastic_pad" type="box" size=".02 .02 .01" pos="0 0 -.01" class="contact" mass=".3" material="pad"/>
+      </body>
+      <body name="press_elastic" pos="0.330 0.12 .58">
+        <joint name="press_elastic_slide" type="slide" axis="0 0 1" range="-.2 0" damping="5"/>
+        <geom name="press_elastic_rod" type="cylinder" fromto="0 0 0 0 0 .2" size=".006" material="frame"/>
+        <geom name="press_elastic_pad" type="box" size=".02 .02 .01" pos="0 0 -.01" class="contact" mass=".3" material="pad"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="press_plastic" joint="press_plastic_slide" kp="400" kv="40" ctrlrange="-.2 0"/>
+    <position name="press_elastic" joint="press_elastic_slide" kp="400" kv="40" ctrlrange="-.2 0"/>
+  </actuator>
+  <keyframe><key name="home"/></keyframe>
+</mujoco>

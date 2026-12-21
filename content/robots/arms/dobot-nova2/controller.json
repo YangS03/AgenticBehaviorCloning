@@ -1,0 +1,197 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Dobot Nova 2",
+    "hardware": "6-axis collaborative arm",
+    "firmware": "TCP/IP remote control interface V4.6.6"
+  },
+  "sources": {
+    "tcp_guide": {
+      "url": "https://a.storyblok.com/f/298593/x/ce7fbaa06a/dobot-tcp_ip-remote-control-interface-guide-v4-6-6_20260527_en.pdf",
+      "note": "TCP/IP remote control interface guide V4.6.6, command ServoJ"
+    },
+    "product_page": {
+      "url": "https://www.dobot-robots.com/products/nova-series/nova2.html",
+      "note": "joint speed 135 deg/s"
+    }
+  },
+  "groups": {
+    "base_joints": ["joint1", "joint2", "joint3"],
+    "wrist": ["joint4", "joint5", "joint6"]
+  },
+  "default_mode": "model_pd",
+  "recommended_mode": {
+    "name": "ServoJ",
+    "reason": "the servo programs stream joint targets to on this arm: it follows with a short delay and holds the target under load"
+  },
+  "simulated_as": "One MuJoCo actuator per joint. Without `controller_mode` it is the servo of the pack model (model_pd); a scene that chooses ServoJ gets the gains of that mode. Every link is weightless in every mode.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "base_joints": 2000,
+        "wrist": 500
+      },
+      "unit": "N*m/rad",
+      "source": "gains of the UR arms of the library; Dobot publishes none in physical units",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": {
+        "base_joints": 200,
+        "wrist": 50
+      },
+      "unit": "N*m*s/rad",
+      "source": "kp times 0.1 s, the lookahead time of comparable servo commands",
+      "level": "chosen"
+    },
+    "torque": {
+      "value": 100,
+      "unit": "N*m",
+      "source": "effort in the URDF of the maker, https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4; the same number for every joint, so not a real limit",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": 0.1,
+      "unit": "kg*m^2",
+      "source": "as the UR arms of the library",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it."
+    },
+    "ServoJ": {
+      "kind": "position_servo",
+      "law": "torque = kp (target - q) + ki integral(target - q) - kd speed, cut at limits.torque; the integral part at integral_limit",
+      "note": "In the real command `gain` acts like P and `aheadtime` like D, both without a unit.",
+      "kp": {
+        "value": {
+          "joint1": 1990.0,
+          "joint2": 1930.0,
+          "joint3": 493.0,
+          "joint4": 738.0,
+          "joint5": 653.0,
+          "joint6": 641.0
+        },
+        "unit": "N*m/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2)",
+        "level": "estimated",
+        "range": [120.0, 5500.0],
+        "note": "the maker publishes no gains of the inner loop; the range is a delay of 0.03 to 0.1 s"
+      },
+      "kd": {
+        "value": {
+          "joint1": 99.5,
+          "joint2": 96.4,
+          "joint3": 24.7,
+          "joint4": 36.9,
+          "joint5": 32.6,
+          "joint6": 32.0
+        },
+        "unit": "N*m*s/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2)",
+        "level": "estimated",
+        "range": [12.0, 170.0]
+      },
+      "ki": {
+        "value": {
+          "joint1": 3980.0,
+          "joint2": 3850.0,
+          "joint3": 986.0,
+          "joint4": 1480.0,
+          "joint5": 1310.0,
+          "joint6": 1280.0
+        },
+        "unit": "N*m/(rad*s)",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2), kp / ki = 0.5 s",
+        "level": "estimated",
+        "range": [250.0, 11000.0],
+        "note": "whether the real loop has an integral part is not published; the arm holds its payload without a visible error"
+      },
+      "integral_limit": {
+        "value": {
+          "joint1": 3.1,
+          "joint2": 3.1,
+          "joint3": 3.1,
+          "joint4": 0.98,
+          "joint5": 0.98,
+          "joint6": 0.98
+        },
+        "unit": "N*m",
+        "source": "torque of a quarter of the rated payload (2 kg) at full reach (0.625 m), wrists at 0.2 m",
+        "level": "estimated",
+        "range": [0, 12.0],
+        "note": "bounded because the protective stop of the arm is not simulated: it limits what the integral part adds when the arm is blocked"
+      },
+      "holds_weight": {
+        "value": true,
+        "unit": "",
+        "source": "assumed: a holding arm does not sag; no page says how",
+        "level": "estimated"
+      },
+      "tracking_delay_s": {
+        "value": 0.05,
+        "unit": "s",
+        "source": "lag of comparable servo commands; not published",
+        "level": "estimated",
+        "range": [0.03, 0.1]
+      },
+      "gain": {
+        "value": 500,
+        "unit": "1",
+        "source": "tcp_guide",
+        "level": "datasheet",
+        "note": "default; a second setting, aheadtime, is 50 (20 to 100)"
+      },
+      "gain_range": {
+        "value": [200, 1000],
+        "unit": "1",
+        "source": "tcp_guide",
+        "level": "datasheet"
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 250,
+      "unit": "Hz",
+      "source": "tcp_guide: shortest time parameter 0.004 s",
+      "level": "derived",
+      "note": "the guide recommends 33 Hz; the default time parameter is 0.1 s"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": 2.3562,
+      "unit": "rad/s",
+      "source": "product_page",
+      "level": "datasheet"
+    }
+  },
+  "not_modelled": ["the smoothing of the ServoJ command", "the protective stop: the real arm stops when it is blocked or hit, the simulated arm keeps pushing up to its torque limit"],
+  "not_published": [
+    {
+      "what": "gains, integral part and rate of the joint position loop",
+      "instead": "estimated gains that give a delay of 0.05 s; an integral part bounded at integral_limit"
+    },
+    {
+      "what": "joint torque limits",
+      "instead": "100 N*m on every joint, from the URDF of the maker"
+    },
+    {
+      "what": "rotor inertia",
+      "instead": "0.1 kg*m^2"
+    },
+    {
+      "what": "how the controller holds the weight",
+      "instead": "every link is weightless (gravcomp 1)"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

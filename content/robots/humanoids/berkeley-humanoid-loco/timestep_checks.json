@@ -1,0 +1,277 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/berkeley-humanoid-loco",
+  "control_hz": 50.0,
+  "checklist": "locomotion",
+  "checklist_inputs_sha256": "e49e29876ab4d13eb1eae995ec41b4259ecde25d3677b0fa904f1b50c4ec2287",
+  "engines": {
+    "mujoco": "3.15.0",
+    "newton": "1.7.0",
+    "warp-lang": "1.18.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.001,
+    0.002,
+    0.0025,
+    0.0033333333333333335,
+    0.005,
+    0.01
+  ],
+  "verified_timestep_s": 0.002,
+  "failing_at_finest": [],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.001,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "locomotion.stand.lin",
+          "value": 0.001230012344946429,
+          "threshold": 0.03,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.stand.yaw",
+          "value": 0.0005978635029168799,
+          "threshold": 0.05235987755982989,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vx",
+          "measured": 0.4495496014914132,
+          "target": 0.5,
+          "value": 0.05045039850858679,
+          "threshold": 0.2,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vy",
+          "measured": 0.07213894804431548,
+          "target": 0.0,
+          "value": 0.07213894804431548,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.yaw",
+          "measured": 0.06308881373901386,
+          "target": 0.0,
+          "value": 0.06308881373901386,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.turn.vx",
+          "measured": 0.07565459366114083,
+          "target": 0.0,
+          "value": 0.07565459366114083,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.turn.vy",
+          "measured": 0.07792743201992165,
+          "target": 0.0,
+          "value": 0.07792743201992165,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.turn.yaw",
+          "measured": 0.9663403713703156,
+          "target": 1.0,
+          "value": 0.03365962862968441,
+          "threshold": 0.30000000000000004,
+          "passed": true,
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.002,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "locomotion.stand.lin",
+          "value": 0.0012275043534560293,
+          "threshold": 0.03,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.stand.yaw",
+          "value": 0.000512549277045764,
+          "threshold": 0.05235987755982989,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vx",
+          "measured": 0.45492822707209657,
+          "target": 0.5,
+          "value": 0.04507177292790343,
+          "threshold": 0.2,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vy",
+          "measured": 0.07210319049325459,
+          "target": 0.0,
+          "value": 0.07210319049325459,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.yaw",
+          "measured": 0.023498238197062163,
+          "target": 0.0,
+          "value": 0.023498238197062163,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.turn.vx",
+          "measured": 0.07701230474474262,
+          "target": 0.0,
+          "value": 0.07701230474474262,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.turn.vy",
+          "measured": 0.0803391665861754,
+          "target": 0.0,
+          "value": 0.0803391665861754,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.turn.yaw",
+          "measured": 0.9615422928333283,
+          "target": 1.0,
+          "value": 0.03845770716667174,
+          "threshold": 0.30000000000000004,
+          "passed": true,
+          "failed": []
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 8,
+      "passed": false,
+      "regressions": [
+        "locomotion.stand.lin",
+        "locomotion.stand.yaw",
+        "locomotion.turn.vx",
+        "locomotion.turn.vy",
+        "locomotion.turn.yaw",
+        "locomotion.walk.vx",
+        "locomotion.walk.vy",
+        "locomotion.walk.yaw"
+      ],
+      "rows": [
+        {
+          "check": "checklist",
+          "passed": false,
+          "failed": [
+            "ValueError: part: its locomotion policy needs mujoco_integrator='euler', a physics step of at most 0.002 s and solver_iterations of at least 20; the scene has 'euler', 0.0025 s and 20"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0033333333333333335,
+      "substeps": 6,
+      "passed": false,
+      "regressions": [
+        "locomotion.stand.lin",
+        "locomotion.stand.yaw",
+        "locomotion.turn.vx",
+        "locomotion.turn.vy",
+        "locomotion.turn.yaw",
+        "locomotion.walk.vx",
+        "locomotion.walk.vy",
+        "locomotion.walk.yaw"
+      ],
+      "rows": [
+        {
+          "check": "checklist",
+          "passed": false,
+          "failed": [
+            "ValueError: part: its locomotion policy needs mujoco_integrator='euler', a physics step of at most 0.002 s and solver_iterations of at least 20; the scene has 'euler', 0.00333333 s and 20"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 4,
+      "passed": false,
+      "regressions": [
+        "locomotion.stand.lin",
+        "locomotion.stand.yaw",
+        "locomotion.turn.vx",
+        "locomotion.turn.vy",
+        "locomotion.turn.yaw",
+        "locomotion.walk.vx",
+        "locomotion.walk.vy",
+        "locomotion.walk.yaw"
+      ],
+      "rows": [
+        {
+          "check": "checklist",
+          "passed": false,
+          "failed": [
+            "ValueError: part: its locomotion policy needs mujoco_integrator='euler', a physics step of at most 0.002 s and solver_iterations of at least 20; the scene has 'euler', 0.005 s and 20"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.01,
+      "substeps": 2,
+      "passed": false,
+      "regressions": [
+        "locomotion.stand.lin",
+        "locomotion.stand.yaw",
+        "locomotion.turn.vx",
+        "locomotion.turn.vy",
+        "locomotion.turn.yaw",
+        "locomotion.walk.vx",
+        "locomotion.walk.vy",
+        "locomotion.walk.yaw"
+      ],
+      "rows": [
+        {
+          "check": "checklist",
+          "passed": false,
+          "failed": [
+            "ValueError: part: its locomotion policy needs mujoco_integrator='euler', a physics step of at most 0.002 s and solver_iterations of at least 20; the scene has 'euler', 0.01 s and 20"
+          ]
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/arms/so101",
+  "control_hz": 100.0,
+  "checklist": "playtest",
+  "checklist_inputs_sha256": "26cafc4ee8ad2ff6079b65a38f70e2f3f1bfdd974988146952939f07a01a15a7",
+  "engines": {
+    "mujoco": "4.1.0",
+    "newton": "1.9.0rc1",
+    "warp-lang": "1.19.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.0005,
+    0.001,
+    0.00125,
+    0.0016666666666666668,
+    0.0025,
+    0.005
+  ],
+  "verified_timestep_s": 0.005,
+  "failing_at_finest": [
+    "actuation.rest",
+    "actuation.return",
+    "grasp",
+    "hold"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.0005,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00030280613719620977,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.011142073208019743,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.0035414800717446524,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.014250917473982857,
+            "rotation_deg": 3.5331350767378287
+          },
+          "stretched": {
+            "displacement_m": 0.0010400210574476973,
+            "rotation_deg": 0.48796090776234896
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '70ac568e14ee4fcda2e1d12d92cf509e', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-10', 'sequence': 9, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-10', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'elbow_flex': 0.005, 'shoulder_lift': 0.005, 'shoulder_pan': 0.005, 'wrist_flex': 0.005, 'wrist_roll': 0.005}, 'steps': 156, 'targets': {'elbow_flex': 0.3824216245850666, 'shoulder_lift': -0.6666676526546936, 'shoulder_pan': -2.2829297129679782e-08, 'wrist_flex': 1.0148562109646773, 'wrist_roll': 1.5199999441873526}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 1190}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: elbow_flex is 0.07359 rad from its target', 'steps_advanced': 267, 'targets_written': 156, 'initial_q': {'shoulder_pan': 0.00268066069111228, 'shoulder_lift': -0.5878936648368835, 'elbow_flex': 1.1200073957443237, 'wrist_flex': 0.23749898374080658, 'wrist_roll': 1.5214934349060059}, 'final_target': {'shoulder_pan': -2.2829297129679782e-08, 'shoulder_lift': -0.6666676526546936, 'elbow_flex': 0.3824216245850666, 'wrist_flex': 1.0148562109646773, 'wrist_roll': 1.5199999441873526}, 'final_q': {'shoulder_pan': 0.0012954616686329246, 'shoulder_lift': -0.6092356443405151, 'elbow_flex': 0.4560132324695587, 'wrist_flex': 1.033168077468872, 'wrist_roll': 1.5217382907867432}, 'tracking_error': {'shoulder_pan': -0.0012954844979300541, 'shoulder_lift': -0.057432008314178495, 'elbow_flex': -0.0735916078844921, 'wrist_flex': -0.018311866504194807, 'wrist_roll': -0.001738346599390539}, 'units': {'shoulder_pan': 'rad', 'shoulder_lift': 'rad', 'elbow_flex': 'rad', 'wrist_flex': 'rad', 'wrist_roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'shoulder_pan': True, 'shoulder_lift': True, 'elbow_flex': True, 'wrist_flex': True, 'wrist_roll': True}}, 'history_version': 9, 'after': {'generation': 0, 'step': 1457}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000009.json', 'sha256': '439dcad9b6c830a4f2b631915f68c8d2d04ac9a260de88d5faf583bfab8f12f0', 'identity': {'task_id': 'robot-playtest', 'run_id': '70ac568e14ee4fcda2e1d12d92cf509e', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 9, 'request_id': 'playtest-10', 'generation': 0, 'world_id': 0, 'step': 1457, 'time_s': 14.57, 'config_sha256': 'a82f2a973dd433c88c7accc98b65a3149dfd5a5d6bb74c72e806235176bbc562'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.001,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00031462011935948344,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.011161540256658222,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.003537158240835885,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.01426622487108325,
+            "rotation_deg": 3.5365952924354227
+          },
+          "stretched": {
+            "displacement_m": 0.0010395303552016804,
+            "rotation_deg": 0.4876574444918629
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': 'f091ea44e94a4500b6b282ba915d18ab', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-10', 'sequence': 9, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-10', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'elbow_flex': 0.005, 'shoulder_lift': 0.005, 'shoulder_pan': 0.005, 'wrist_flex': 0.005, 'wrist_roll': 0.005}, 'steps': 156, 'targets': {'elbow_flex': 0.38242162458506807, 'shoulder_lift': -0.6666676526546952, 'shoulder_pan': -2.28292969694347e-08, 'wrist_flex': 1.0148562109646768, 'wrist_roll': 1.519999944187352}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 1190}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: elbow_flex is 0.07357 rad from its target', 'steps_advanced': 267, 'targets_written': 156, 'initial_q': {'shoulder_pan': 0.0024270638823509216, 'shoulder_lift': -0.5882130265235901, 'elbow_flex': 1.11990487575531, 'wrist_flex': 0.2374664545059204, 'wrist_roll': 1.5213885307312012}, 'final_target': {'shoulder_pan': -2.28292969694347e-08, 'shoulder_lift': -0.6666676526546952, 'elbow_flex': 0.38242162458506807, 'wrist_flex': 1.0148562109646768, 'wrist_roll': 1.519999944187352}, 'final_q': {'shoulder_pan': 0.0011197874555364251, 'shoulder_lift': -0.6092289686203003, 'elbow_flex': 0.4559948444366455, 'wrist_flex': 1.033189296722412, 'wrist_roll': 1.5217117071151733}, 'tracking_error': {'shoulder_pan': -0.0011198102848333944, 'shoulder_lift': -0.05743868403439489, 'elbow_flex': -0.07357321985157744, 'wrist_flex': -0.01833308575773529, 'wrist_roll': -0.0017117629278213808}, 'units': {'shoulder_pan': 'rad', 'shoulder_lift': 'rad', 'elbow_flex': 'rad', 'wrist_flex': 'rad', 'wrist_roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'shoulder_pan': True, 'shoulder_lift': True, 'elbow_flex': True, 'wrist_flex': True, 'wrist_roll': True}}, 'history_version': 9, 'after': {'generation': 0, 'step': 1457}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000009.json', 'sha256': '8341991068b4c67b2e9a305747c4741adbcd1c5444decc1ea0c30b3eb143519f', 'identity': {'task_id': 'robot-playtest', 'run_id': 'f091ea44e94a4500b6b282ba915d18ab', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 9, 'request_id': 'playtest-10', 'generation': 0, 'world_id': 0, 'step': 1457, 'time_s': 14.57, 'config_sha256': '80768b5c486171f062e6fbdb017066405a61e6b8aa978616c53891d106be668d'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.00125,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00030428335821089836,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.011171226839004416,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.003533445012029297,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.01427384499338213,
+            "rotation_deg": 3.5383191487529277
+          },
+          "stretched": {
+            "displacement_m": 0.0010385675583156754,
+            "rotation_deg": 0.4872671661943382
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': 'cfc461c33cf34233b79956bf4ab8f9ee', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-10', 'sequence': 9, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-10', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'elbow_flex': 0.005, 'shoulder_lift': 0.005, 'shoulder_pan': 0.005, 'wrist_flex': 0.005, 'wrist_roll': 0.005}, 'steps': 156, 'targets': {'elbow_flex': 0.3824216245850672, 'shoulder_lift': -0.6666676526546941, 'shoulder_pan': -2.282929679308244e-08, 'wrist_flex': 1.0148562109646768, 'wrist_roll': 1.5199999441873526}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 1190}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: elbow_flex is 0.07356 rad from its target', 'steps_advanced': 267, 'targets_written': 156, 'initial_q': {'shoulder_pan': 0.002653722185641527, 'shoulder_lift': -0.5880691409111023, 'elbow_flex': 1.1197364330291748, 'wrist_flex': 0.23753732442855835, 'wrist_roll': 1.521366000175476}, 'final_target': {'shoulder_pan': -2.282929679308244e-08, 'shoulder_lift': -0.6666676526546941, 'elbow_flex': 0.3824216245850672, 'wrist_flex': 1.0148562109646768, 'wrist_roll': 1.5199999441873526}, 'final_q': {'shoulder_pan': 0.0012250547297298908, 'shoulder_lift': -0.6092307567596436, 'elbow_flex': 0.455980509519577, 'wrist_flex': 1.0331971645355225, 'wrist_roll': 1.5216926336288452}, 'tracking_error': {'shoulder_pan': -0.0012250775590266839, 'shoulder_lift': -0.05743689589505052, 'elbow_flex': -0.07355888493450985, 'wrist_flex': -0.01834095357084564, 'wrist_roll': -0.0016926894414925897}, 'units': {'shoulder_pan': 'rad', 'shoulder_lift': 'rad', 'elbow_flex': 'rad', 'wrist_flex': 'rad', 'wrist_roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'shoulder_pan': True, 'shoulder_lift': True, 'elbow_flex': True, 'wrist_flex': True, 'wrist_roll': True}}, 'history_version': 9, 'after': {'generation': 0, 'step': 1457}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000009.json', 'sha256': 'e91b2063e50e790c13f1f8ea2a127fffd0153d64294a73b93146da27c4a67bc3', 'identity': {'task_id': 'robot-playtest', 'run_id': 'cfc461c33cf34233b79956bf4ab8f9ee', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 9, 'request_id': 'playtest-10', 'generation': 0, 'world_id': 0, 'step': 1457, 'time_s': 14.57, 'config_sha256': '58ddd1e998b9be3176493687de4018c00ac5e85e6958f5784392ccf6345f715e'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0016666666666666668,
+      "substeps": 6,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00032821772813491424,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.011187312892222872,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.0035304387357309353,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.014286479270043072,
+            "rotation_deg": 3.541177533207339
+          },
+          "stretched": {
+            "displacement_m": 0.0010362079003734621,
+            "rotation_deg": 0.4854906973833117
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '14e772768a9e4b73ad80b5ad9b4478fd', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-10', 'sequence': 9, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-10', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'elbow_flex': 0.005, 'shoulder_lift': 0.005, 'shoulder_pan': 0.005, 'wrist_flex': 0.005, 'wrist_roll': 0.005}, 'steps': 156, 'targets': {'elbow_flex': 0.3824216245850677, 'shoulder_lift': -0.6666676526546942, 'shoulder_pan': -2.2829296920808234e-08, 'wrist_flex': 1.0148562109646766, 'wrist_roll': 1.5199999441873524}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 1190}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: elbow_flex is 0.07353 rad from its target', 'steps_advanced': 267, 'targets_written': 156, 'initial_q': {'shoulder_pan': 0.0025927030947059393, 'shoulder_lift': -0.5884612202644348, 'elbow_flex': 1.1196341514587402, 'wrist_flex': 0.23751786351203918, 'wrist_roll': 1.5213419198989868}, 'final_target': {'shoulder_pan': -2.2829296920808234e-08, 'shoulder_lift': -0.6666676526546942, 'elbow_flex': 0.3824216245850677, 'wrist_flex': 1.0148562109646766, 'wrist_roll': 1.5199999441873524}, 'final_q': {'shoulder_pan': 0.0012011086801066995, 'shoulder_lift': -0.609233558177948, 'elbow_flex': 0.4559551477432251, 'wrist_flex': 1.0332072973251343, 'wrist_roll': 1.5216768980026245}, 'tracking_error': {'shoulder_pan': -0.0012011315094036202, 'shoulder_lift': -0.05743409447674619, 'elbow_flex': -0.07353352315815742, 'wrist_flex': -0.01835108636045768, 'wrist_roll': -0.0016769538152721086}, 'units': {'shoulder_pan': 'rad', 'shoulder_lift': 'rad', 'elbow_flex': 'rad', 'wrist_flex': 'rad', 'wrist_roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'shoulder_pan': True, 'shoulder_lift': True, 'elbow_flex': True, 'wrist_flex': True, 'wrist_roll': True}}, 'history_version': 9, 'after': {'generation': 0, 'step': 1457}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000009.json', 'sha256': 'd0672c1b3cc8fdd63b8e4ab281f623c568ad24aa1712308f23cf1dbfbe062856', 'identity': {'task_id': 'robot-playtest', 'run_id': '14e772768a9e4b73ad80b5ad9b4478fd', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 9, 'request_id': 'playtest-10', 'generation': 0, 'world_id': 0, 'step': 1457, 'time_s': 14.57, 'config_sha256': '3d99db5177043475df0b0ba8e3b8e627c7a972a04c018fcdd2bb7e5c8e054fd5'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 4,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.000286425275646009,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.011219205578817976,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.003519201697168605,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.01431154931634543,
+            "rotation_deg": 3.5468548605633505
+          },
+          "stretched": {
+            "displacement_m": 0.001033110375206299,
+            "rotation_deg": 0.48295971337574406
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '58a737ae35ae479297b9bda23c1cefeb', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-10', 'sequence': 9, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-10', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'elbow_flex': 0.005, 'shoulder_lift': 0.005, 'shoulder_pan': 0.005, 'wrist_flex': 0.005, 'wrist_roll': 0.005}, 'steps': 156, 'targets': {'elbow_flex': 0.38242162458506723, 'shoulder_lift': -0.666667652654694, 'shoulder_pan': -2.282929717007309e-08, 'wrist_flex': 1.0148562109646768, 'wrist_roll': 1.5199999441873522}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 1190}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: elbow_flex is 0.07347 rad from its target', 'steps_advanced': 267, 'targets_written': 156, 'initial_q': {'shoulder_pan': 0.002543185604736209, 'shoulder_lift': -0.5892350673675537, 'elbow_flex': 1.119599461555481, 'wrist_flex': 0.23760133981704712, 'wrist_roll': 1.5212786197662354}, 'final_target': {'shoulder_pan': -2.282929717007309e-08, 'shoulder_lift': -0.666667652654694, 'elbow_flex': 0.38242162458506723, 'wrist_flex': 1.0148562109646768, 'wrist_roll': 1.5199999441873522}, 'final_q': {'shoulder_pan': 0.0011829040013253689, 'shoulder_lift': -0.6092548370361328, 'elbow_flex': 0.45589083433151245, 'wrist_flex': 1.0332138538360596, 'wrist_roll': 1.521662950515747}, 'tracking_error': {'shoulder_pan': -0.001182926830622539, 'shoulder_lift': -0.05741281561856115, 'elbow_flex': -0.07346920974644522, 'wrist_flex': -0.01835764287138275, 'wrist_roll': -0.0016630063283948893}, 'units': {'shoulder_pan': 'rad', 'shoulder_lift': 'rad', 'elbow_flex': 'rad', 'wrist_flex': 'rad', 'wrist_roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'shoulder_pan': True, 'shoulder_lift': True, 'elbow_flex': True, 'wrist_flex': True, 'wrist_roll': True}}, 'history_version': 9, 'after': {'generation': 0, 'step': 1457}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000009.json', 'sha256': 'f1f7425eca720b37c089b4bde6c3cb58c775b1af02760762a0a8fe38cce87571', 'identity': {'task_id': 'robot-playtest', 'run_id': '58a737ae35ae479297b9bda23c1cefeb', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 9, 'request_id': 'playtest-10', 'generation': 0, 'world_id': 0, 'step': 1457, 'time_s': 14.57, 'config_sha256': '87ee214eb16d7f2f3887ad6213f6357e0f366ab8f0f7a70b1b31290628f7dae8'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 2,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 7.931551165520363e-05,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 0.011313096550521455,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 0.003492185001615499,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "home": {
+            "displacement_m": 0.014385279918769795,
+            "rotation_deg": 3.5635888627688956
+          },
+          "stretched": {
+            "displacement_m": 0.0010261108097778002,
+            "rotation_deg": 0.47559879296024815
+          },
+          "failed": [
+            "hold did not pass"
+          ]
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '4099127df26245f5bf10424a9ba2cd94', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-10', 'sequence': 9, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-10', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'elbow_flex': 0.005, 'shoulder_lift': 0.005, 'shoulder_pan': 0.005, 'wrist_flex': 0.005, 'wrist_roll': 0.005}, 'steps': 156, 'targets': {'elbow_flex': 0.3824216245850676, 'shoulder_lift': -0.6666676526546941, 'shoulder_pan': -2.282929670605489e-08, 'wrist_flex': 1.0148562109646764, 'wrist_roll': 1.5199999441873524}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 1191}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: elbow_flex is 0.07333 rad from its target', 'steps_advanced': 267, 'targets_written': 156, 'initial_q': {'shoulder_pan': 0.0008886532159522176, 'shoulder_lift': -0.5888509750366211, 'elbow_flex': 1.1198936700820923, 'wrist_flex': 0.2374202460050583, 'wrist_roll': 1.5212202072143555}, 'final_target': {'shoulder_pan': -2.282929670605489e-08, 'shoulder_lift': -0.6666676526546941, 'elbow_flex': 0.3824216245850676, 'wrist_flex': 1.0148562109646764, 'wrist_roll': 1.5199999441873524}, 'final_q': {'shoulder_pan': 0.0004193010972812772, 'shoulder_lift': -0.6092690229415894, 'elbow_flex': 0.4557558596134186, 'wrist_flex': 1.0332703590393066, 'wrist_roll': 1.5216389894485474}, 'tracking_error': {'shoulder_pan': -0.0004193239265779832, 'shoulder_lift': -0.05739862971310472, 'elbow_flex': -0.07333423502835096, 'wrist_flex': -0.018414148074630265, 'wrist_roll': -0.0016390452611949602}, 'units': {'shoulder_pan': 'rad', 'shoulder_lift': 'rad', 'elbow_flex': 'rad', 'wrist_flex': 'rad', 'wrist_roll': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'shoulder_pan': True, 'shoulder_lift': True, 'elbow_flex': True, 'wrist_flex': True, 'wrist_roll': True}}, 'history_version': 9, 'after': {'generation': 0, 'step': 1458}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000009.json', 'sha256': '619b8af6006a7d051d0c19a40884d5838aa348ff9c8954da442736c1a9b43579', 'identity': {'task_id': 'robot-playtest', 'run_id': '4099127df26245f5bf10424a9ba2cd94', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 9, 'request_id': 'playtest-10', 'generation': 0, 'world_id': 0, 'step': 1458, 'time_s': 14.58, 'config_sha256': '6dfb142fb4d88b53d82082e2867a59ed390eb0ef5e73f4aad6f8d33734fd2420'}}"
+          ]
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

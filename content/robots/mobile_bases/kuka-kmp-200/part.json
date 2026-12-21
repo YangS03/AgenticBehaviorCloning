@@ -1,0 +1,169 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/kuka-kmp-200",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Vendor frame does not specify a bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.363,
+          -0.184,
+          0.6155
+        ]
+      },
+      "provenance": {
+        "level": "model",
+        "source": "https://github.com/stoic-roboticist/kmriiwa_ws_devel/tree/582c2477ec29c9eb68bd826c64f2ec1f76feb4a6/src/kmr_bringup base link to iiwa mounting frame atop three housing layers"
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 397.0,
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 198.0,
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf Gross less bare vehicle mass.",
+      "level": "inferred"
+    },
+    "footprint_m": {
+      "value": [
+        1.08,
+        0.63
+      ],
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.7,
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "mecanum",
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf",
+      "level": "datasheet"
+    },
+    "wheel_type": {
+      "value": "mecanum",
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": 0.125,
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf pp.72-74",
+      "level": "datasheet"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.28,
+          0.1825
+        ],
+        [
+          -0.28,
+          0.1825
+        ],
+        [
+          -0.28,
+          -0.1825
+        ],
+        [
+          0.28,
+          -0.1825
+        ]
+      ],
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf pp.72-74 Wheelbase and track.",
+      "level": "datasheet"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        52.11311264760594,
+        58.474533557668884,
+        21.741792339667423
+      ],
+      "source": "https://github.com/stoic-roboticist/kmriiwa_ws_devel/tree/582c2477ec29c9eb68bd826c64f2ec1f76feb4a6/src/kmr_bringup Aggregate rescaled housing tensor and module inertias.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 0.56,
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf pp.72-74 Scalar cap across both directions.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 0.5,
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf pp.72-74",
+      "level": "datasheet"
+    },
+    "max_yaw_rad_s": {
+      "value": 0.51,
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf pp.72-74",
+      "level": "datasheet"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 1.081081081081081,
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf pp.72-74 Tangential acceleration over mecanum yaw arm.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.5,
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf pp.72-74 Midpoint of prescribed friction interval 0.3 to 0.7.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 18.59375,
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf pp.72-74 Gross mass times braking deceleration times radius/4.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://ballardintl.com/wp-content/uploads/2025/06/KMR-iiwa-omniMove-Spec-Sheet.pdf",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0.363,
+          -0.184,
+          0.6155
+        ],
+        "level": "model",
+        "source": "https://github.com/stoic-roboticist/kmriiwa_ws_devel/tree/582c2477ec29c9eb68bd826c64f2ec1f76feb4a6/src/kmr_bringup base link to iiwa mounting frame atop three housing layers"
+      }
+    ]
+  }
+}

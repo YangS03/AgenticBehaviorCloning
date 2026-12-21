@@ -1,0 +1,183 @@
+{
+  "joint_groups": {
+    "arm": [
+      "joint_1",
+      "joint_2",
+      "joint_3",
+      "joint_4",
+      "joint_5",
+      "joint_6",
+      "joint_7"
+    ],
+    "gripper": [
+      "gripper__right_driver_joint",
+      "gripper__right_coupler_joint",
+      "gripper__right_spring_link_joint",
+      "gripper__right_follower_joint",
+      "gripper__left_driver_joint",
+      "gripper__left_coupler_joint",
+      "gripper__left_spring_link_joint",
+      "gripper__left_follower_joint"
+    ]
+  },
+  "home": "assembly_home",
+  "channels": {
+    "arm": {
+      "actuators": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6",
+        "joint_7"
+      ],
+      "meaning": "native joint position in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "gripper__fingers_actuator"
+      ],
+      "meaning": "gripper closure in source actuator units"
+    }
+  },
+  "tcp": {
+    "site": "assembly_tcp"
+  },
+  "tcp_frames": {
+    "default": {
+      "site": "assembly_tcp",
+      "joints": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6",
+        "joint_7"
+      ],
+      "actuators": [
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5",
+        "joint_6",
+        "joint_7"
+      ],
+      "gripper": [
+        "gripper__fingers_actuator"
+      ]
+    }
+  },
+  "embedded_sensors": {
+    "wrist": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "bracelet_link",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "modes": [
+            {
+              "width": 640,
+              "height": 480,
+              "fps": [
+                15,
+                30
+              ],
+              "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+              "level": "derived",
+              "formula": "Centred square-pixel pinhole from 65 degree diagonal FOV: f = hypot(W,H)/(2*tan(DFOV/2)).",
+              "intrinsics": {
+                "fx": 627.8742308469962,
+                "fy": 627.8742308469962,
+                "cx": 319.5,
+                "cy": 239.5
+              }
+            },
+            {
+              "width": 320,
+              "height": 240,
+              "fps": [
+                15,
+                30
+              ],
+              "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+              "level": "derived",
+              "formula": "Centred square-pixel pinhole from 65 degree diagonal FOV: f = hypot(W,H)/(2*tan(DFOV/2)).",
+              "intrinsics": {
+                "fx": 313.9371154234981,
+                "fy": 313.9371154234981,
+                "cx": 159.5,
+                "cy": 119.5
+              }
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "fps": [
+                15,
+                30
+              ],
+              "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+              "level": "derived",
+              "formula": "Centred square-pixel pinhole from 60 degree diagonal FOV: f = hypot(W,H)/(2*tan(DFOV/2)).",
+              "intrinsics": {
+                "fx": 1271.8490476467719,
+                "fy": 1271.8490476467719,
+                "cx": 639.5,
+                "cy": 359.5
+              }
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "fps": [
+                15,
+                30
+              ],
+              "source": "https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+              "level": "derived",
+              "formula": "Centred square-pixel pinhole from 47 degree diagonal FOV: f = hypot(W,H)/(2*tan(DFOV/2)).",
+              "intrinsics": {
+                "fx": 2533.169818683544,
+                "fy": 2533.169818683544,
+                "cx": 959.5,
+                "cy": 539.5
+              }
+            }
+          ],
+          "site": "wrist__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                -0.05639,
+                -0.058475
+              ],
+              "quaternion": [
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "level": "inferred",
+            "source": "kinova-gen3/model.xml camera wrist"
+          }
+        }
+      }
+    }
+  },
+  "gripper_tips": {
+    "gripper": {
+      "left_tip": {
+        "site": "gripper__ars_gripper_left_tip"
+      },
+      "right_tip": {
+        "site": "gripper__ars_gripper_right_tip"
+      }
+    }
+  }
+}

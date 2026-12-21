@@ -1,0 +1,168 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/hands/tetheria-aero-hand-open-right",
+  "roles": [
+    "hand"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "Aero Hand Open: mount plate pattern not published; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "mount"
+      },
+      "provenance": {
+        "source": "mount site: derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/tetheria_aero_hand_open (tetheria_aero_hand_open/right_hand.xml); formula in provenance.json import.derived; interface: tetheria_mount plate at the wrist end, fingers along +X",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 0.4,
+      "source": "https://tetheria.github.io/aero-hand-open: under 400 g (upper bound)",
+      "level": "datasheet"
+    },
+    "grasp.open_ctrl": {
+      "value": {
+        "right_index_A_tendon": 0.10744611413562727,
+        "right_middle_A_tendon": 0.10814301272252902,
+        "right_ring_A_tendon": 0.1074421769518718,
+        "right_pinky_A_tendon": 0.10929023001100685,
+        "right_thumb_A_cmc_abd": 0.0,
+        "right_th1_A_tendon": 0.038356368209985836,
+        "right_th2_A_tendon": 0.10986920572365148
+      },
+      "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+      "level": "designed"
+    },
+    "grasp.closed_ctrl": {
+      "value": {
+        "right_index_A_tendon": 0.05852,
+        "right_middle_A_tendon": 0.05852,
+        "right_ring_A_tendon": 0.05852,
+        "right_pinky_A_tendon": 0.05852,
+        "right_thumb_A_cmc_abd": 1.565,
+        "right_th1_A_tendon": 0.026152,
+        "right_th2_A_tendon": 0.081568
+      },
+      "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+      "level": "designed"
+    },
+    "grasp.object": {
+      "value": {
+        "shape": "cylinder",
+        "radius_m": 0.025,
+        "half_height_m": 0.05,
+        "mass_kg": 0.1,
+        "friction": 1.0,
+        "contact": {
+          "priority": 1,
+          "solref": "0.004 1",
+          "solimp": "0.95 0.99 0.0005"
+        },
+        "in_palm_m": [
+          0.0504,
+          -0.0048,
+          -0.0093
+        ]
+      },
+      "source": "designed rigid test cylinder standing on a pedestal of its own footprint; its contact takes precedence over the hand's (priority 1) with solref 0.004 s (two 2 ms steps) and solimp 0.95 0.99 0.5 mm, so the measured depth is the geometry, not solver softness; in_palm_m (palm frame) is a point of a sweep of in_palm_m (+-15 mm, then +-6 mm in 3 mm steps), radius and approach axis around the closed-grasp centre (midpoint of the closed thumb tip and the mean closed finger tip) that met the shared playtest lift/slip/depth bounds",
+      "level": "designed"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the actuation checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "hand"
+    ],
+    "tcp_frames": [
+      {
+        "id": "palm",
+        "site": "palm",
+        "source": "palm point and axes derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/tetheria_aero_hand_open (tetheria_aero_hand_open/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "index_tip",
+        "site": "if_tip",
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/tetheria_aero_hand_open (tetheria_aero_hand_open/right_hand.xml): site if_tip",
+        "level": "model"
+      },
+      {
+        "id": "middle_tip",
+        "site": "mf_tip",
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/tetheria_aero_hand_open (tetheria_aero_hand_open/right_hand.xml): site mf_tip",
+        "level": "model"
+      },
+      {
+        "id": "ring_tip",
+        "site": "rf_tip",
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/tetheria_aero_hand_open (tetheria_aero_hand_open/right_hand.xml): site rf_tip",
+        "level": "model"
+      },
+      {
+        "id": "little_tip",
+        "site": "pf_tip",
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/tetheria_aero_hand_open (tetheria_aero_hand_open/right_hand.xml): site pf_tip",
+        "level": "model"
+      },
+      {
+        "id": "thumb_tip",
+        "site": "th_tip",
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/tetheria_aero_hand_open (tetheria_aero_hand_open/right_hand.xml): site th_tip",
+        "level": "model"
+      },
+      {
+        "id": "grasp_site",
+        "site": "grasp_site",
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/tetheria_aero_hand_open (tetheria_aero_hand_open/right_hand.xml): site grasp_site",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "tetheria",
+    "ars:gripper.type": "hand.dexterous",
+    "ars:finger_count": 5,
+    "ars:class": {
+      "value": "hand.dexterous",
+      "source": "content/robots/hands/tetheria-aero-hand-open-right/part.json: roles and fingers",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "tetheria.aero_hand_open",
+      "source": "https://tetheria.github.io/aero-hand-open",
+      "level": "datasheet"
+    }
+  },
+  "labels": [],
+  "actuator_limits": {
+    "right_thumb_A_cmc_abd": {
+      "joint": "right_thumb_cmc_abd",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 11.6,
+        "source": "Feetech HL-3606 listing, 111 rpm without load: https://openelab.io/products/feetech-hl3606-ttl-servo-motor",
+        "level": "listing"
+      },
+      "max_effort": {
+        "value": 0.41,
+        "source": "torque setting 700 of 1000, driven 1:1 (https://github.com/TetherIA/aero-hand-open/tree/7bb2f23) x 0.59 N*m stall (https://openelab.io/products/feetech-hl3606-ttl-servo-motor)",
+        "level": "derived"
+      }
+    }
+  }
+}

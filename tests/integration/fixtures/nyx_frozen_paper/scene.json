@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "bodies": [
+    {
+      "name": "desk",
+      "position": [0.0, 0.07, 0.8],
+      "half_extents": [0.075, 0.21, 0.06],
+      "density": 1000.0,
+      "kinematic": true
+    }
+  ],
+  "objects": [],
+  "robots": [],
+  "solver": "mujoco",
+  "control_hz": 120,
+  "substeps": 4,
+  "solver_iterations": 60,
+  "ground_height": 0.0,
+  "lighting": {
+    "key_light": false,
+    "lights": [
+      {
+        "type": "point",
+        "position": [-0.22, 0.23, 1.03],
+        "range": 2.8,
+        "color": [1.0, 0.78, 0.45],
+        "intensity_cd": 14.0
+      },
+      {
+        "type": "point",
+        "position": [-1.05, 0.25, 1.48],
+        "range": 6.5,
+        "color": [0.9, 0.96, 1.0],
+        "intensity_cd": 28.0
+      },
+      {
+        "type": "point",
+        "position": [0.24, -0.5, 2.25],
+        "range": 7.0,
+        "color": [1.0, 0.94, 0.86],
+        "intensity_cd": 24.0
+      }
+    ],
+    "view": {
+      "tone_mapper": "ACES_1_3",
+      "exposure_ev": -0.65
+    }
+  },
+  "cloth_uipc": {
+    "cloths": [
+      {
+        "name": "paper",
+        "preset": "paper_80gsm",
+        "gsm": 80.0,
+        "position": [-0.105, -0.06, 0.861],
+        "size": [0.21, 0.12],
+        "cells": [24, 14],
+        "triangulation": "alternating",
+        "color": [0.91, 0.88, 0.82],
+        "back_color": [0.87, 0.84, 0.78]
+      }
+    ],
+    "colliders": [
+      {
+        "body": "desk",
+        "friction": 2.2
+      }
+    ],
+    "cloth_friction": 0.35,
+    "d_hat": 0.0008,
+    "proxy_stiffness": 2000.0,
+    "max_dt": 0.008333333333333333,
+    "tolerance": "tight"
+  },
+  "writing": {
+    "surfaces": [
+      {
+        "name": "letter_canvas",
+        "target": "paper",
+        "target_kind": "cloth_uipc",
+        "resolution": 256,
+        "base_color": [0.91, 0.88, 0.82],
+        "back_color": [0.87, 0.84, 0.78],
+        "tools": [],
+        "absorbent": {
+          "preset": "paper",
+          "liquids": [
+            "water"
+          ],
+          "darken": 0.38,
+          "bending_soften_min": 0.06,
+          "wicking_m2_s": 3.5e-05,
+          "ink_bleed_m2_s": 5.5e-05,
+          "absorb_rate_s": 18.0,
+          "capacity_ml_per_m2": 120.0,
+          "back_bleed": 0.45,
+          "contact_radius_m": 0.015,
+          "soften_step": 0.3
+        }
+      }
+    ]
+  },
+  "particles": [
+    {
+      "name": "water",
+      "material": "water",
+      "fill": {
+        "volume_ml": 25.0,
+        "region": [
+          [-0.03, -0.02, 0.885],
+          [0.03, 0.02, 0.92]
+        ]
+      }
+    }
+  ],
+  "particle_options": {
+    "coupling": "two_way"
+  }
+}

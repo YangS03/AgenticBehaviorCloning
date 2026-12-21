@@ -1,0 +1,467 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "references": [
+    {
+      "path": "../../../../third_party/mujoco_menagerie",
+      "files": {
+        "shadow_hand/CHANGELOG.md": "05e6df12323c6975d6f069b609e78eeb330ae36914abdecfef51e4e71ad936f3",
+        "shadow_hand/LICENSE": "d42cae9a0f292b7a713597ba26e1e1e23d50df906c488f0d36fd3538af200bc1",
+        "shadow_hand/README.md": "451943a22b2312a3152a55e9ec47fd449e89e3c674ccd8c763364e61cfe3f137",
+        "shadow_hand/assets/f_distal_pst.obj": "350fcd33bc8ead915c0f646c8303d6b7554ad50ce546a128671d8d1fc75d5807",
+        "shadow_hand/assets/f_knuckle.obj": "e997543c6c635fa80d152655869fe1d5bc1000a55f7fb648544a8755f068a075",
+        "shadow_hand/assets/f_middle.obj": "8e78001a2ff735088cd71e009498ac73e4f966a6055d3bc864db049eacdbda11",
+        "shadow_hand/assets/f_proximal.obj": "ec7741fb5a9ee379faec68091de1086ade627b46a73f0a32b3cc09fec72524e3",
+        "shadow_hand/assets/forearm_0.obj": "4d175854bbd3c93627eb6b9f09296efd4e133cd72885b9bc57c82f902c8c94c4",
+        "shadow_hand/assets/forearm_1.obj": "6ada902a47f61f000fb14cbb8245e2093ff32e3e6b43deea790fe5d034864774",
+        "shadow_hand/assets/forearm_collision.obj": "38328466d52194888812a15da0dd3d5a1ef786a005121338f6a5a8ce3057602d",
+        "shadow_hand/assets/lf_metacarpal.obj": "71d5317a6c0a5dcf6070791981f2a4720919d0419d0c17b400aef91343ce6baa",
+        "shadow_hand/assets/palm.obj": "614cf65374fafaceb713f4ee711692be6a3a0a7851ff2e720925f3a858cb3882",
+        "shadow_hand/assets/th_distal_pst.obj": "ca87b937114face76a91810f2ee60ea4fc217b57ffa9a7a7f166169a3ebf7da1",
+        "shadow_hand/assets/th_middle.obj": "a83bd4451f98d88c6c43ca0bbba30b6fd95b205da13adf9aff5a56c5aff3b4a8",
+        "shadow_hand/assets/th_proximal.obj": "71ffd5329c80a0cef890da0ff490b8e04200ff53154e5b416ce0be24a6a1b256",
+        "shadow_hand/assets/wrist.obj": "fc5620e4d9ea46d9526f0b40f8586bb5607e8ca763e5e23dab907a1baaf4890d",
+        "shadow_hand/right_hand.xml": "ac14d09dd12b62c3ca62233d0ac646101cc718146dda76e26d0b993a91abf399"
+      }
+    }
+  ],
+  "license": "Apache-2.0 (Menagerie model, third_party/mujoco_menagerie/shadow_hand/LICENSE)",
+  "import": {
+    "tool": "tools/robots/import_menagerie_hand.py",
+    "spec": "hand.json",
+    "derived": {
+      "mount_face": "face of rh_forearm weld-group geometry farthest against the wrist axis [0, 0, 1] (body frame), centred on the bounding box of the geometry within 2 mm of it; contact radius 67.5 mm",
+      "palm": "halfway from the proximal face centre of the rh_palm weld group to the mean non-thumb finger base, on the palm surface (geometry farthest along the palm normal within 15 mm of that point); +Z palm normal, +X wrist axis",
+      "palm_normal": "mean non-thumb fingertip displacement from the open synergy (home) to the held closed synergy (gravity off, 1.5 s), perpendicular to the wrist axis; fingertip travel (m) {'thumb': 0.11895133972006565, 'index': 0.14353512461137927, 'middle': 0.14350327055706685, 'ring': 0.14420201357742113, 'little': 0.14421974894328385}",
+      "fingertips_in_mount_frame_m": {
+        "thumb": [
+          0.018459028389441346,
+          0.1134466065678598,
+          0.34504985422760104
+        ],
+        "index": [
+          0.004119963486043695,
+          0.033005390265074534,
+          0.44371985603612335
+        ],
+        "middle": [
+          0.004148647319218613,
+          0.011005408964225347,
+          0.44771985603612335
+        ],
+        "ring": [
+          0.004177331152393531,
+          -0.010994572336623843,
+          0.44371985603612335
+        ],
+        "little": [
+          0.004206014985568449,
+          -0.03299455363747304,
+          0.4352198560361234
+        ]
+      },
+      "mount_contact_radius_m": 0.06754739063873852
+    }
+  },
+  "conversion": "Menagerie 6da8b971 shadow_hand/right_hand.xml unchanged except: meshes referenced in the submodule, home key, palm/metacarpal-proximal contact excludes (exclude), mount/palm/fingertip sites",
+  "files": {
+    "shadow-hand-e-right/model.xml": "957ba2a9e2f3bdf7b4cc6884d0fec5369036b58f3c761352e49418de0e8de499"
+  },
+  "grip_force": {
+    "rule": "forcerange = the force limit below; ctrlrange = joint range +- forcerange/kp, so a target past a joint stop saturates at forcerange (the real hand or gripper applies its force or current limit at any posture); kp unchanged; targets inside the joint range keep ctrl = joint position",
+    "root_cause": "Menagerie servos with Menagerie forcerange 1-10 N m but ctrlrange = joint range: squeeze <= kp x gap (needs 0.6-7.5 rad overtravel); the coupled J0 tendon servos are not joint servos and keep their range.",
+    "force": [
+      {
+        "match": ".*",
+        "keep": true,
+        "level": "existing upstream forcerange (MuJoCo Menagerie shadow_hand)",
+        "source": "MuJoCo Menagerie shadow_hand right_hand actuator forcerange; vendor spec PDF https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf (not downloaded)"
+      }
+    ],
+    "actuators": [
+      {
+        "actuator": "rh_A_WRJ2",
+        "kp": 10.0,
+        "joint_range": [
+          -0.523599,
+          0.174533
+        ],
+        "forcerange_before": [
+          -10.0,
+          10.0
+        ],
+        "ctrlrange_before": [
+          -0.523599,
+          0.174533
+        ],
+        "forcerange": [
+          -10.0,
+          10.0
+        ],
+        "ctrlrange": [
+          -1.523599,
+          1.174533
+        ]
+      },
+      {
+        "actuator": "rh_A_WRJ1",
+        "kp": 8.0,
+        "joint_range": [
+          -0.698132,
+          0.488692
+        ],
+        "forcerange_before": [
+          -5.0,
+          5.0
+        ],
+        "ctrlrange_before": [
+          -0.698132,
+          0.488692
+        ],
+        "forcerange": [
+          -5.0,
+          5.0
+        ],
+        "ctrlrange": [
+          -1.323132,
+          1.113692
+        ]
+      },
+      {
+        "actuator": "rh_A_THJ5",
+        "kp": 0.4,
+        "joint_range": [
+          -1.0472,
+          1.0472
+        ],
+        "forcerange_before": [
+          -3.0,
+          3.0
+        ],
+        "ctrlrange_before": [
+          -1.0472,
+          1.0472
+        ],
+        "forcerange": [
+          -3.0,
+          3.0
+        ],
+        "ctrlrange": [
+          -8.5472,
+          8.5472
+        ]
+      },
+      {
+        "actuator": "rh_A_THJ4",
+        "kp": 1.0,
+        "joint_range": [
+          0.0,
+          1.22173
+        ],
+        "forcerange_before": [
+          -2.0,
+          2.0
+        ],
+        "ctrlrange_before": [
+          0.0,
+          1.22173
+        ],
+        "forcerange": [
+          -2.0,
+          2.0
+        ],
+        "ctrlrange": [
+          -2.0,
+          3.22173
+        ]
+      },
+      {
+        "actuator": "rh_A_THJ3",
+        "kp": 0.5,
+        "joint_range": [
+          -0.20944,
+          0.20944
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.20944,
+          0.20944
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -2.20944,
+          2.20944
+        ]
+      },
+      {
+        "actuator": "rh_A_THJ2",
+        "kp": 1.5,
+        "joint_range": [
+          -0.698132,
+          0.698132
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.698132,
+          0.698132
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.3647987,
+          1.3647987
+        ]
+      },
+      {
+        "actuator": "rh_A_THJ1",
+        "kp": 1.0,
+        "joint_range": [
+          -0.261799,
+          1.5708
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.261799,
+          1.5708
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.261799,
+          2.5708
+        ]
+      },
+      {
+        "actuator": "rh_A_FFJ4",
+        "kp": 1.0,
+        "joint_range": [
+          -0.349066,
+          0.349066
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.349066,
+          0.349066
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.349066,
+          1.349066
+        ]
+      },
+      {
+        "actuator": "rh_A_FFJ3",
+        "kp": 1.0,
+        "joint_range": [
+          -0.261799,
+          1.5708
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.261799,
+          1.5708
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.261799,
+          2.5708
+        ]
+      },
+      {
+        "actuator": "rh_A_MFJ4",
+        "kp": 1.0,
+        "joint_range": [
+          -0.349066,
+          0.349066
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.349066,
+          0.349066
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.349066,
+          1.349066
+        ]
+      },
+      {
+        "actuator": "rh_A_MFJ3",
+        "kp": 1.0,
+        "joint_range": [
+          -0.261799,
+          1.5708
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.261799,
+          1.5708
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.261799,
+          2.5708
+        ]
+      },
+      {
+        "actuator": "rh_A_RFJ4",
+        "kp": 1.0,
+        "joint_range": [
+          -0.349066,
+          0.349066
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.349066,
+          0.349066
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.349066,
+          1.349066
+        ]
+      },
+      {
+        "actuator": "rh_A_RFJ3",
+        "kp": 1.0,
+        "joint_range": [
+          -0.261799,
+          1.5708
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.261799,
+          1.5708
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.261799,
+          2.5708
+        ]
+      },
+      {
+        "actuator": "rh_A_LFJ5",
+        "kp": 1.0,
+        "joint_range": [
+          0.0,
+          0.785398
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          0.0,
+          0.785398
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.0,
+          1.785398
+        ]
+      },
+      {
+        "actuator": "rh_A_LFJ4",
+        "kp": 1.0,
+        "joint_range": [
+          -0.349066,
+          0.349066
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.349066,
+          0.349066
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.349066,
+          1.349066
+        ]
+      },
+      {
+        "actuator": "rh_A_LFJ3",
+        "kp": 1.0,
+        "joint_range": [
+          -0.261799,
+          1.5708
+        ],
+        "forcerange_before": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange_before": [
+          -0.261799,
+          1.5708
+        ],
+        "forcerange": [
+          -1.0,
+          1.0
+        ],
+        "ctrlrange": [
+          -1.261799,
+          2.5708
+        ]
+      }
+    ]
+  }
+}

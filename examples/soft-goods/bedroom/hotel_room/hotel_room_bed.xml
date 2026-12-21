@@ -1,0 +1,120 @@
+<mujoco model="hotel_room">
+  <compiler angle="degree" meshdir="meshes" />
+  <asset>
+    <mesh name="curtain_track" file="curtain_track.obj" />
+    <mesh name="curtain_sheer" file="curtain_sheer.obj" />
+    <mesh name="curtain_drape" file="curtain_drape.obj" />
+    <mesh name="duvet" file="duvet.obj" />
+    <mesh name="pillow" file="pillow.obj" />
+    <mesh name="cushion" file="cushion.obj" />
+    <mesh name="armchair" file="armchair.obj" />
+    <mesh name="armchair_legs" file="armchair_legs.obj" />
+    <mesh name="pendant_long" file="pendant_long.obj" />
+    <mesh name="pendant_short" file="pendant_short.obj" />
+    <mesh name="pendant_bulb" file="pendant_bulb.obj" />
+    <mesh name="ceiling_downlight" file="ceiling_downlight.obj" />
+    <mesh name="desk_lamp" file="desk_lamp.obj" />
+    <mesh name="bedside_lamp" file="bedside_lamp.obj" />
+    <mesh name="hotel_phone" file="hotel_phone.obj" />
+    <mesh name="alarm_clock" file="alarm_clock.obj" />
+    <mesh name="desk_book" file="desk_book.obj" />
+    <mesh name="bedside_book" file="desk_book.obj" scale="0.65 0.65 0.65" />
+    <mesh name="mug" file="mug.obj" />
+    <mesh name="headboard" file="headboard.obj" />
+    <mesh name="bed_base" file="bed_base.obj" />
+    <mesh name="mattress" file="mattress.obj" />
+    <mesh name="wardrobe_upper" file="wardrobe_upper.obj" />
+    <mesh name="wardrobe_door" file="wardrobe_door.obj" />
+    <mesh name="wardrobe_side_r" file="wardrobe_side_r.obj" />
+    <mesh name="nightstand" file="nightstand.obj" />
+    <mesh name="wardrobe_back" file="wardrobe_back.obj" />
+    <mesh name="wardrobe_side_l" file="wardrobe_side_l.obj" />
+    <mesh name="desk_top" file="desk_top.obj" />
+    <mesh name="desk_leg" file="desk_leg.obj" />
+    <mesh name="tv_bezel" file="tv_bezel.obj" />
+    <mesh name="mirror" file="mirror.obj" />
+    <mesh name="art_frame" file="art_frame.obj" />
+    <mesh name="outlet_plate" file="outlet_plate.obj" />
+    <mesh name="thermostat" file="thermostat.obj" />
+    <mesh name="bench_leg" file="bench_leg.obj" />
+    <mesh name="bench_apron" file="bench_apron.obj" />
+  </asset>
+  <worldbody>
+    <!-- Architectural room shell: carpet floor, plaster ceiling, recessed window cove & walls -->
+    <geom name="floor_carpet" type="box" pos="0.0 0.325 -0.02" size="1.95 2.15 0.02" contype="0" conaffinity="0" group="1" />
+    <geom name="ceiling_main" type="box" pos="0.16 0.325 2.68" size="1.75 2.15 0.03" contype="0" conaffinity="0" group="1" />
+    <geom name="ceiling_cove_top" type="box" pos="-1.72 0.325 2.75" size="0.22 2.15 0.02" contype="0" conaffinity="0" group="1" />
+    <geom name="ceiling_cove_lip" type="box" pos="-1.54 0.00 2.61" size="0.02 1.82 0.07" contype="0" conaffinity="0" group="1" />
+    <geom name="cove_led_strip" type="box" pos="-1.59 0.00 2.67" size="0.018 1.78 0.012" contype="0" conaffinity="0" group="1" />
+
+    <!-- Walls: diamond-lattice taupe wallpaper -->
+    <geom name="wall_back" type="box" pos="0.0 2.38 1.325" size="1.90 0.03 1.35" contype="0" conaffinity="0" group="1" />
+    <geom name="wall_right" type="box" pos="1.88 0.325 1.325" size="0.03 2.10 1.35" contype="0" conaffinity="0" group="1" />
+    <geom name="wall_front" type="box" pos="0.0 -1.75 1.325" size="1.90 0.03 1.35" contype="0" conaffinity="0" group="1" />
+    <geom name="wall_left_rear" type="box" pos="-1.88 1.85 1.325" size="0.03 0.52 1.35" contype="0" conaffinity="0" group="1" />
+    <geom name="wall_left_front" type="box" pos="-1.88 -1.25 1.325" size="0.03 0.52 1.35" contype="0" conaffinity="0" group="1" />
+    <geom name="wall_left_sill" type="box" pos="-1.86 0.30 0.06" size="0.06 1.08 0.06" contype="0" conaffinity="0" group="1" />
+    <geom name="window_glow" type="box" pos="-1.94 0.30 1.32" size="0.02 1.12 1.26" contype="0" conaffinity="0" group="1" />
+    <geom name="baseboard_back" type="box" pos="0.375 2.345 0.045" size="1.475 0.005 0.045" contype="0" conaffinity="0" group="1" />
+    <geom name="baseboard_right" type="box" pos="1.845 0.325 0.045" size="0.005 2.05 0.045" contype="0" conaffinity="0" group="1" />
+
+    <!-- Ceiling curtain track (flush at ceiling_cove_top z=2.73) + hanging pleated curtains (z=0.02..2.715) -->
+    <geom name="chrome_curtain_track" type="mesh" mesh="curtain_track" pos="0.0 0.0 0.0" contype="0" conaffinity="0" group="1" />
+    <geom name="sheer_curtain" type="mesh" mesh="curtain_sheer" pos="-1.76 0.30 0.020" contype="0" conaffinity="0" group="1" />
+    <geom name="drape_rear" type="mesh" mesh="curtain_drape" pos="-1.66 1.46 0.020" contype="0" conaffinity="0" group="1" />
+    <geom name="drape_front" type="mesh" mesh="curtain_drape" pos="-1.66 -0.82 0.020" contype="0" conaffinity="0" group="1" />
+
+    <!-- Built-in dark espresso-wenge wardrobe & grounded bedside nightstand cabinet -->
+    <geom name="wenge_nightstand" type="mesh" mesh="nightstand" pos="-1.46 2.094 0.0" contype="0" conaffinity="0" group="1" />
+    <geom name="wenge_wardrobe_back" type="mesh" mesh="wardrobe_back" pos="-1.46 2.332 0.465" contype="0" conaffinity="0" group="1" />
+    <geom name="wengeyz_wardrobe_side" type="mesh" mesh="wardrobe_side_l" pos="-1.792 2.082 0.465" contype="0" conaffinity="0" group="1" />
+    <geom name="wenge_wardrobe_upper" type="mesh" mesh="wardrobe_upper" pos="-1.46 2.100 0.960" contype="0" conaffinity="0" group="1" />
+    <geom name="wengeyz_wardrobe_side_r" type="mesh" mesh="wardrobe_side_r" pos="-1.104 2.089 0.960" contype="0" conaffinity="0" group="1" />
+    <geom name="wenge_wardrobe_door_l" type="mesh" mesh="wardrobe_door" pos="-1.635 1.839 0.964" contype="0" conaffinity="0" group="1" />
+    <geom name="wenge_wardrobe_door_r" type="mesh" mesh="wardrobe_door" pos="-1.285 1.839 0.964" contype="0" conaffinity="0" group="1" />
+
+    <!-- Bedside items (USDCraft telephone, alarm clock, gooseneck reading lamp + SimReady bedside book) -->
+    <geom name="phone_desk" type="mesh" mesh="hotel_phone" pos="-1.24 2.03 0.465" euler="0 0 12" contype="0" conaffinity="0" group="1" />
+    <geom name="chrome_alarm_clock" type="mesh" mesh="alarm_clock" pos="-1.46 2.10 0.465" euler="0 0 -10" contype="0" conaffinity="0" group="1" />
+    <geom name="coaster_book" type="mesh" mesh="bedside_book" pos="-1.64 2.00 0.465" euler="0 0 8" contype="0" conaffinity="0" group="1" />
+    <geom name="bedlamp_reading" type="mesh" mesh="bedside_lamp" pos="-1.22 2.314 0.78" contype="0" conaffinity="0" group="1" />
+
+    <!-- Frameless wall mirror above dark espresso headboard -->
+    <geom name="mirror_glass" type="mesh" mesh="mirror" pos="0.10 2.350 2.00" contype="0" conaffinity="0" group="1" />
+
+    <!-- Hotel Bed: wenge headboard, bed base, rounded mattress, sculpted duvet & Poly Haven CC0 pillows/cushions -->
+    <geom name="wenge_headboard" type="mesh" mesh="headboard" pos="0.10 2.295 0.0" contype="0" conaffinity="0" group="1" />
+    <geom name="wenge_bed_base" type="mesh" mesh="bed_base" pos="0.10 1.350 0.0" contype="0" conaffinity="0" group="1" />
+    <geom name="mattress_white" type="mesh" mesh="mattress" pos="0.10 1.350 0.260" contype="0" conaffinity="0" group="1" />
+
+    <!-- Right wall: wenge hotel desk, TV, outlets, USDCraft articulated desk lamp, SimReady book & mug, art -->
+    <geom name="wenge_desk_leg_f" type="mesh" mesh="desk_leg" pos="1.58 0.20 0.0" contype="0" conaffinity="0" group="1" />
+    <geom name="wenge_desk_leg_r" type="mesh" mesh="desk_leg" pos="1.58 1.60 0.0" contype="0" conaffinity="0" group="1" />
+    <geom name="wenge_desk_top" type="mesh" mesh="desk_top" pos="1.565 0.90 0.708" contype="0" conaffinity="0" group="1" />
+    <geom name="tv_bezel" type="mesh" mesh="tv_bezel" pos="1.850 0.92 1.48" contype="0" conaffinity="0" group="1" />
+    <geom name="tv_screen" type="box" pos="1.812 0.92 1.48" size="0.002 0.475 0.275" contype="0" conaffinity="0" group="1" />
+    <geom name="outlet_plate" type="mesh" mesh="outlet_plate" pos="1.850 0.92 0.87" contype="0" conaffinity="0" group="1" />
+    <geom name="chrome_desk_lamp" type="mesh" mesh="desk_lamp" pos="1.60 0.42 0.752" euler="0 0 -110" contype="0" conaffinity="0" group="1" />
+    <geom name="desk_notepad" type="mesh" mesh="desk_book" pos="1.55 0.80 0.752" euler="0 0 8" contype="0" conaffinity="0" group="1" />
+    <geom name="desk_mug" type="mesh" mesh="mug" pos="1.56 1.24 0.752" contype="0" conaffinity="0" group="1" />
+    <geom name="art_frame" type="mesh" mesh="art_frame" pos="1.850 -0.58 1.52" contype="0" conaffinity="0" group="1" />
+    <geom name="art_canvas" type="box" pos="1.842 -0.58 1.52" size="0.004 0.308 0.418" contype="0" conaffinity="0" group="1" />
+    <geom name="thermostat_body" type="mesh" mesh="thermostat" pos="1.850 -0.08 1.62" contype="0" conaffinity="0" group="1" />
+
+    <!-- Iconic chartreuse curved tub armchair (Blender 4.5 sculpted shell + 4 tapered wenge legs flush at z=0) -->
+    <geom name="armchair_shell" type="mesh" mesh="armchair" pos="-1.22 -0.18 0.0" euler="0 0 -42" contype="0" conaffinity="0" group="1" />
+    <geom name="wenge_armchair_legs" type="mesh" mesh="armchair_legs" pos="-1.22 -0.18 0.0" euler="0 0 -42" contype="0" conaffinity="0" group="1" />
+
+    <!-- Two glossy-black teardrop pendant lamps + SimReady recessed ceiling downlight (mounted flush at z=2.65) -->
+    <geom name="pendant_shade1" type="mesh" mesh="pendant_long" pos="-1.08 -0.68 2.650" contype="0" conaffinity="0" group="1" />
+    <geom name="pendant_bulb1" type="mesh" mesh="pendant_bulb" pos="-1.08 -0.68 1.885" contype="0" conaffinity="0" group="1" />
+    <geom name="pendant_shade2" type="mesh" mesh="pendant_short" pos="-0.86 -0.50 2.650" contype="0" conaffinity="0" group="1" />
+    <geom name="pendant_bulb2" type="mesh" mesh="pendant_bulb" pos="-0.86 -0.50 2.045" contype="0" conaffinity="0" group="1" />
+    <geom name="chrome_downlight" type="mesh" mesh="ceiling_downlight" pos="-0.42 -0.60 2.650" contype="0" conaffinity="0" group="1" />
+
+    <!-- Physics colliders (group=3: invisible to renderers; exact mattress top Z=0.480 & headboard front Y=2.250) -->
+    <geom name="mattress_col" type="box" pos="0.10 1.350 0.370" size="0.970 0.870 0.110" contype="1" conaffinity="1" group="3" friction="0.72 0.005 0.0001" />
+    <geom name="bed_base_col" type="box" pos="0.10 1.350 0.130" size="1.000 0.900 0.130" contype="1" conaffinity="1" group="3" friction="0.72 0.005 0.0001" />
+    <geom name="headboard_col" type="box" pos="0.10 2.295 0.680" size="1.140 0.045 0.680" contype="1" conaffinity="1" group="3" friction="0.72 0.005 0.0001" />
+  </worldbody>
+</mujoco>

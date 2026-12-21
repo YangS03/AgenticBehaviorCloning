@@ -1,0 +1,44 @@
+{
+ "schema": "ars.rl-task.v3",
+ "task": {
+  "horizon_steps": 2000,
+  "decimation": 10,
+  "action": {
+   "schema": "ars.agent-policy.v1",
+   "robot": "robot",
+   "action_space": "joint",
+   "joint": {},
+   "arm": {"mode": "ee_delta", "clip": false}
+  },
+  "observation": {
+   "actor": {
+    "tags": ["proprio"],
+    "privileged": ["world"],
+    "fields": ["joints.q", "joints.qd", "tcp.pose", "goal.subjects", "goal.error", "prev_action", "action.reference"]
+   },
+   "critic": {
+    "tags": ["proprio", "world"],
+    "fields": ["joints.q", "joints.qd", "tcp.pose", "goal.subjects", "goal.error", "prev_action", "action.reference"]
+   }
+  },
+  "reward": {"kind": "terms", "terms": {"success": 100.0, "progress": 1.0, "time": 0.01, "reach": 0.0}, "fault": "truncate"},
+  "statistics": {
+   "object_hull": {"radius_m": 0.008, "axis_m": [-0.025, 0.025]},
+   "stages": ["reach", "touch", "tip_up", "rise_centre", "descend_close", "lift", "carry", "enter", "insert", "release"]
+  }
+ },
+ "init_state": {
+  "sampler": {"kind": "sgs"}
+ },
+ "method": {
+  "kind": "ppo",
+  "budget": {"iterations": null, "gpu_hours": null, "worlds": 2048},
+  "config": {
+   "max_action_std": 2.0,
+   "min_action_std": 0.001,
+   "policy": {"noise_std_type": "heteroscedastic", "init_noise_std": 1.0},
+   "algorithm": {"learning_rate": 0.0003},
+   "save_interval": 50
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "ars.task.v1",
+  "name": "granular_pour_dose",
+  "scene": "scene.json",
+  "scene_sha256": "8c1e51d4891411002da996b04c8573425dcf162f29ad4d4f200c5856682bcfde",
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "hold_for",
+        "seconds": 0.5,
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "liquid_volume",
+                "subject": "rice",
+                "container": "rig/receiver",
+                "lower": 40,
+                "upper": 70
+              },
+              {
+                "kind": "object_link_axis",
+                "subject": "rig/cup",
+                "axis": 2,
+                "index": 2,
+                "lower": 0.98,
+                "upper": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "liquid_volume",
+            "subject": "rice",
+            "container": "spilled",
+            "lower": 0,
+            "upper": 5
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 300,
+  "seed": 0,
+  "instructions": [
+    "Pour between 40 mL and 70 mL of rice into the receiver, return the cup upright, and hold that state for 0.5 s while spilling at most 5 mL at any time."
+  ],
+  "terminate_on_success": true
+}

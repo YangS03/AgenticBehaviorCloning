@@ -1,0 +1,30 @@
+{
+  "tcp": "chain",
+  "rated_payload_kg": {
+    "value": 1.5,
+    "source": "AgileX PiPER specifications: https://global.agilex.ai/products/piper (content/robots/arms/agilex-piper/part.json payload_kg)"
+  },
+  "grasp_objects": [],
+  "grasp_position_m": {
+    "value": [
+      0.96,
+      0.0,
+      0.1
+    ],
+    "source": "half the root arm chain length 1.911 m (content/robots/arms/ur10e/part.json chain_length_m), 0.1 m above the table (the ars.world.robots.parts.facets.playtest_config rule)"
+  },
+  "gripper": {
+    "stroke_m": {
+      "value": 0.07,
+      "source": "mujoco_menagerie agilex_piper/piper.xml: joint7 range 0..0.035 m, joint8 mirrored by the joint equality (2 x 0.035 m); sweep and hold never grasp"
+    },
+    "open": {
+      "value": 0.035,
+      "source": "mujoco_menagerie agilex_piper/piper.xml: gripper actuator ctrlrange inherits joint7 range 0..0.035 m (upper end)"
+    },
+    "closed": {
+      "value": 0.0,
+      "source": "mujoco_menagerie agilex_piper/piper.xml: gripper actuator ctrlrange inherits joint7 range 0..0.035 m (lower end)"
+    }
+  }
+}

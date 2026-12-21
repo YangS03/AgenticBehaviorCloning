@@ -1,0 +1,272 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/agilex-bunker-pro-2",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "Vendor mounting drawing does not verify a mating bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2 Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "rail_left",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "Vendor mounting drawing does not verify a mating bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0.115,
+          0.016
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2 Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "rail_right",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "Vendor mounting drawing does not verify a mating bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          -0.115,
+          0.016
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2 Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 1430.3303759483103,
+        "source": "https://global.agilex.ai/products/bunker-pro-all-terrain-tracked-ugv Steady full-load climb requires (curb + payload) g sin(25 deg). Conservative tractive effort; losses and peak motor torque unknown.",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 411.21998521649755,
+        "source": "Opposed belt forces times half measured belt gauge; ideal pre-scrub moment.",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 0.6745011839604818,
+        "source": "Replay pole from full-speed acceleration time v/a.",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 225,
+      "source": "https://global.agilex.ai/products/bunker-pro-all-terrain-tracked-ugv",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 120,
+      "source": "https://global.agilex.ai/products/bunker-pro-all-terrain-tracked-ugv",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        1.0673341155052185,
+        0.7885000109672546
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2",
+      "level": "model"
+    },
+    "height_m": {
+      "value": 0.45525955222547054,
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        4.681134591050922,
+        16.327001631733054,
+        16.992577304135224
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2 CAD COM diagonal rescaled by datasheet/CAD mass; full tensor in MJCF.",
+      "level": "inferred"
+    },
+    "drive": {
+      "value": "tracked",
+      "source": "https://global.agilex.ai/products/bunker-pro-all-terrain-tracked-ugv",
+      "level": "datasheet"
+    },
+    "wheel_type": {
+      "value": "differential_belt",
+      "source": "https://global.agilex.ai/products/bunker-pro-all-terrain-tracked-ugv",
+      "level": "datasheet"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          -0.3202895522117615,
+          -0.36250001192092896
+        ],
+        [
+          0.22327205538749695,
+          -0.36250001192092896
+        ],
+        [
+          0.22327205538749695,
+          0.36250001192092896
+        ],
+        [
+          -0.3202895522117615,
+          0.36250001192092896
+        ]
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2 Rectangle enclosing both tread patches within 2 mm of the lowest mesh vertex.",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.2875000014901161,
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2 Mean of inner and outer tread edge distances to sagittal plane.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "https://global.agilex.ai/products/bunker-pro-all-terrain-tracked-ugv",
+      "level": "datasheet"
+    },
+    "max_yaw_rad_s": {
+      "value": 1,
+      "source": "https://static.generation-robots.com/media/agilex-bunker-pro-2.0-user-manual.pdf CAN command 0x111 angular field limit.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Table 6.1 rubber sliding on dry concrete; exceeds full-load climb lower bound 0.466.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 6.357023893103602,
+      "source": "min(tractive effort / curb mass, traction_mu * g)",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 24.19997731105953,
+      "source": "Opposed belt moment divided by corrected yaw inertia at COM.",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          1,
+          0,
+          -0.2875000014901161
+        ],
+        [
+          1,
+          0,
+          0.2875000014901161
+        ]
+      ],
+      "source": "Differential belt speeds vx +/- half gauge * yaw rate. Unit-radius equivalent encoder, 1 rad corresponds to 1 m of belt travel.",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 1.5,
+      "source": "https://global.agilex.ai/products/bunker-pro-all-terrain-tracked-ugv Unit-radius equivalent belt encoder at rated speed.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://global.agilex.ai/products/bunker-pro-all-terrain-tracked-ugv",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2 Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      },
+      {
+        "id": "rail_left",
+        "body": "chassis",
+        "position": [
+          0,
+          0.115,
+          0.016
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2 Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      },
+      {
+        "id": "rail_right",
+        "body": "chassis",
+        "position": [
+          0,
+          -0.115,
+          0.016
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_pro2 Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

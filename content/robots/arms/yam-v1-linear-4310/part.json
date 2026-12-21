@@ -1,0 +1,181 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/yam-v1-linear-4310",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 4.061150729584594,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 8,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "i2rt",
+    "ars:morphology": "serial-6r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/yam-v1-linear-4310/part.json: morphology and roles",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "built-in gripper"
+  ],
+  "actuator_limits": {
+    "joint1": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.445,
+        "source": "DM4340 no-load speed, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4340 peak 27 N*m, no-load 52 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "DM4340 peak torque, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4340 peak 27 N*m, no-load 52 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      }
+    },
+    "joint2": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.445,
+        "source": "DM4340 no-load speed, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4340 peak 27 N*m, no-load 52 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "DM4340 peak torque, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4340 peak 27 N*m, no-load 52 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      }
+    },
+    "joint3": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.445,
+        "source": "DM4340 no-load speed, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4340 peak 27 N*m, no-load 52 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "DM4340 peak torque, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4340 peak 27 N*m, no-load 52 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      }
+    },
+    "joint4": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.944,
+        "source": "DM4310 no-load speed, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4310 V1.1 peak 7 N*m, no-load 200 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "DM4310 peak torque, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4310 V1.1 peak 7 N*m, no-load 200 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      }
+    },
+    "joint5": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.944,
+        "source": "DM4310 no-load speed, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4310 V1.1 peak 7 N*m, no-load 200 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "DM4310 peak torque, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4310 V1.1 peak 7 N*m, no-load 200 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      }
+    },
+    "joint6": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 20.944,
+        "source": "DM4310 no-load speed, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4310 V1.1 peak 7 N*m, no-load 200 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "DM4310 peak torque, https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM4310 V1.1 peak 7 N*m, no-load 200 rpm); motor per joint: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18",
+        "level": "datasheet"
+      }
+    },
+    "gripper": {
+      "joint": "left_finger",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.153,
+        "source": "DM4310 no-load 200 rpm (https://docs.openarm.dev/1.0/hardware/specifications/motor/) x 0.048 m per finger / 6.57 motor rad (https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/linear_4310.yml#L46-L61); i2rt publishes no closing speed",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "limit_gripper_force 50 N per pad (https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/get_robot.py#L610), x2 on the per-finger slide that carries both pads",
+        "level": "datasheet"
+      },
+      "coordinate": "left_finger slide (travel of one finger; right finger mirrored by the equality); effort is the sum of both pad normal forces"
+    }
+  },
+  "controllers": {
+    "motor": "controller.json"
+  }
+}

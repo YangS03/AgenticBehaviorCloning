@@ -1,0 +1,84 @@
+<mujoco model="kuka-youbot-base">
+  <compiler angle="radian" meshdir="assets" autolimits="true" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="chassis_dae0_0" file="materials/chassis_dae0_0.obj" inertia="shell" /><material name="mat_chassis_dae0_0" rgba="1 0.41 0.14 1" metallic="0" roughness="0.5" /><mesh name="chassis_dae0_1" file="materials/chassis_dae0_1.obj" inertia="shell" /><material name="mat_chassis_dae0_1" rgba="0.91139 0.91139 0.91139 1" metallic="0" roughness="0.5" /><mesh name="chassis_dae0_2" file="materials/chassis_dae0_2.obj" inertia="shell" /><material name="mat_chassis_dae0_2" rgba="0.28819 0.28819 0.28819 1" metallic="0" roughness="0.5" /></asset>
+  <worldbody>
+    <body name="chassis" pos="0 0 0.0815">
+      <freejoint name="floating_chassis" />
+      <inertial pos="0 0 0" mass="15.714285714285715" diaginertia="0.18280952381 0.43855952381 0.595178571429" />
+      <geom type="mesh" mesh="chassis_dae0_0" contype="0" conaffinity="0" group="2" material="mat_chassis_dae0_0" /><geom type="mesh" mesh="chassis_dae0_1" contype="0" conaffinity="0" group="2" material="mat_chassis_dae0_1" /><geom type="mesh" mesh="chassis_dae0_2" contype="0" conaffinity="0" group="2" material="mat_chassis_dae0_2" /><geom name="hull" type="box" size="0.285 0.18 0.05" pos="0 0 0" group="3" rgba="0 0 0 0" />
+      <body name="suspension0" pos="0.235 0.15 -0.034">
+        <joint name="susp0" type="slide" axis="0 0 1" stiffness="20652.631578947367" damping="642.6917080365572" />
+        <body name="hub0">
+          <joint name="spin0" axis="0 1 0" />
+          <geom type="cylinder" size="0.0475 0.02375" euler="1.57079632679 0 0" rgba=".90 .34 .06 1" group="2" contype="0" conaffinity="0" />
+          <body name="roller_body0">
+            <joint name="roller0" axis="0.707106781187 -0.707106781187 0" />
+            <geom name="contact0" type="sphere" size="0.0475" friction="1 .005 .0001" group="3" rgba="0 0 0 0" />
+            <inertial mass="0.5357142857142857" pos="0 0 0" diaginertia="0.000402901785714 0.000604352678571 0.000402901785714" />
+          </body>
+          <inertial mass="0.26785714285714285" pos="0 0 0" diaginertia="0.000201450892857 0.000302176339286 0.000201450892857" />
+        </body>
+        <inertial mass="0.26785714285714285" pos="0 0 0" diaginertia="0.000201450892857 0.000302176339286 0.000201450892857" />
+      </body>
+      <body name="suspension1" pos="0.235 -0.15 -0.034">
+        <joint name="susp1" type="slide" axis="0 0 1" stiffness="20652.631578947367" damping="642.6917080365572" />
+        <body name="hub1">
+          <joint name="spin1" axis="0 1 0" />
+          <geom type="cylinder" size="0.0475 0.02375" euler="1.57079632679 0 0" rgba=".90 .34 .06 1" group="2" contype="0" conaffinity="0" />
+          <body name="roller_body1">
+            <joint name="roller1" axis="0.707106781187 0.707106781187 0" />
+            <geom name="contact1" type="sphere" size="0.0475" friction="1 .005 .0001" group="3" rgba="0 0 0 0" />
+            <inertial mass="0.5357142857142857" pos="0 0 0" diaginertia="0.000402901785714 0.000604352678571 0.000402901785714" />
+          </body>
+          <inertial mass="0.26785714285714285" pos="0 0 0" diaginertia="0.000201450892857 0.000302176339286 0.000201450892857" />
+        </body>
+        <inertial mass="0.26785714285714285" pos="0 0 0" diaginertia="0.000201450892857 0.000302176339286 0.000201450892857" />
+      </body>
+      <body name="suspension2" pos="-0.235 0.15 -0.034">
+        <joint name="susp2" type="slide" axis="0 0 1" stiffness="20652.631578947367" damping="642.6917080365572" />
+        <body name="hub2">
+          <joint name="spin2" axis="0 1 0" />
+          <geom type="cylinder" size="0.0475 0.02375" euler="1.57079632679 0 0" rgba=".90 .34 .06 1" group="2" contype="0" conaffinity="0" />
+          <body name="roller_body2">
+            <joint name="roller2" axis="0.707106781187 0.707106781187 0" />
+            <geom name="contact2" type="sphere" size="0.0475" friction="1 .005 .0001" group="3" rgba="0 0 0 0" />
+            <inertial mass="0.5357142857142857" pos="0 0 0" diaginertia="0.000402901785714 0.000604352678571 0.000402901785714" />
+          </body>
+          <inertial mass="0.26785714285714285" pos="0 0 0" diaginertia="0.000201450892857 0.000302176339286 0.000201450892857" />
+        </body>
+        <inertial mass="0.26785714285714285" pos="0 0 0" diaginertia="0.000201450892857 0.000302176339286 0.000201450892857" />
+      </body>
+      <body name="suspension3" pos="-0.235 -0.15 -0.034">
+        <joint name="susp3" type="slide" axis="0 0 1" stiffness="20652.631578947367" damping="642.6917080365572" />
+        <body name="hub3">
+          <joint name="spin3" axis="0 1 0" />
+          <geom type="cylinder" size="0.0475 0.02375" euler="1.57079632679 0 0" rgba=".90 .34 .06 1" group="2" contype="0" conaffinity="0" />
+          <body name="roller_body3">
+            <joint name="roller3" axis="0.707106781187 -0.707106781187 0" />
+            <geom name="contact3" type="sphere" size="0.0475" friction="1 .005 .0001" group="3" rgba="0 0 0 0" />
+            <inertial mass="0.5357142857142857" pos="0 0 0" diaginertia="0.000402901785714 0.000604352678571 0.000402901785714" />
+          </body>
+          <inertial mass="0.26785714285714285" pos="0 0 0" diaginertia="0.000201450892857 0.000302176339286 0.000201450892857" />
+        </body>
+        <inertial mass="0.26785714285714285" pos="0 0 0" diaginertia="0.000201450892857 0.000302176339286 0.000201450892857" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="spin0" kv="0.36251829156437054" ctrlrange="-10 10" forcerange="-30 30" />
+    <velocity name="motor1" joint="spin1" kv="0.36251829156437054" ctrlrange="-10 10" forcerange="-30 30" />
+    <velocity name="motor2" joint="spin2" kv="0.36251829156437054" ctrlrange="-10 10" forcerange="-30 30" />
+    <velocity name="motor3" joint="spin3" kv="0.36251829156437054" ctrlrange="-10 10" forcerange="-30 30" />
+  </actuator>
+  <contact>
+    <exclude body1="chassis" body2="roller_body0" />
+    <exclude body1="chassis" body2="roller_body1" />
+    <exclude body1="chassis" body2="roller_body2" />
+    <exclude body1="chassis" body2="roller_body3" />
+  </contact>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

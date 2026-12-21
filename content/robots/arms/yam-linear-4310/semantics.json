@@ -1,0 +1,130 @@
+{
+  "joint_groups": {
+    "arm": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ]
+  },
+  "tcp": {
+    "site": "grasp_site"
+  },
+  "home": "home",
+  "channels": {
+    "arm": {
+      "actuators": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6"
+      ],
+      "meaning": "joint position in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "gripper"
+      ],
+      "meaning": "native actuator input; not normalized opening Grip force: servo force = kp*(target - q), clipped at forcerange (existing limit kept: gripper 100); ctrlrange extends forcerange/kp past each joint stop (manifest ctrlrange override), so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    }
+  },
+  "embedded_sensors": {
+    "wrist_cam": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "wrist_camera",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "site": "wrist_cam__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                -1.0
+              ]
+            },
+            "level": "inferred",
+            "source": "i2rt_yam/yam_linear_4310.xml camera wrist_cam"
+          },
+          "modes": [
+            {
+              "width": 1280,
+              "height": 720,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 710.7920094906834,
+                "fy": 710.7920094906834,
+                "cx": 639.5,
+                "cy": 359.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 84 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            }
+          ],
+          "fov_deg": {
+            "value": [
+              84,
+              58,
+              92
+            ],
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+            "level": "datasheet"
+          },
+          "shutter": {
+            "value": "global",
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+            "level": "datasheet"
+          }
+        }
+      }
+    }
+  },
+  "gripper_tips": {
+    "gripper": {
+      "left_tip": {
+        "body": "left_finger",
+        "position": [
+          -0.072868,
+          0.023915,
+          -0.045439
+        ],
+        "quaternion": [
+          0.0,
+          -2e-06,
+          1.0,
+          6.4e-05
+        ]
+      },
+      "right_tip": {
+        "body": "right_finger",
+        "position": [
+          -0.023881,
+          -0.072868,
+          -0.045439
+        ],
+        "quaternion": [
+          -2e-06,
+          -1e-06,
+          -0.70706,
+          0.707154
+        ]
+      }
+    }
+  }
+}

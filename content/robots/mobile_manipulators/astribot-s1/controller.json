@@ -1,0 +1,122 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Astribot S1",
+    "hardware": "cable-driven arms",
+    "firmware": "not stated"
+  },
+  "sources": {
+    "brochure": {
+      "url": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf",
+      "note": "product brochure"
+    }
+  },
+  "groups": {
+    "torso": ["astribot_torso_joint_1", "astribot_torso_joint_2", "astribot_torso_joint_3", "astribot_torso_joint_4"],
+    "head": ["astribot_head_joint_1", "astribot_head_joint_2"],
+    "shoulder": [
+      "astribot_arm_left_joint_1",
+      "astribot_arm_left_joint_2",
+      "astribot_arm_left_joint_3",
+      "astribot_arm_right_joint_1",
+      "astribot_arm_right_joint_2",
+      "astribot_arm_right_joint_3"
+    ],
+    "elbow": [
+      "astribot_arm_left_joint_4",
+      "astribot_arm_left_joint_5",
+      "astribot_arm_right_joint_4",
+      "astribot_arm_right_joint_5"
+    ],
+    "wrist": [
+      "astribot_arm_left_joint_6",
+      "astribot_arm_left_joint_7",
+      "astribot_arm_right_joint_6",
+      "astribot_arm_right_joint_7"
+    ],
+    "gripper": ["astribot_gripper_left_joint_L1", "astribot_gripper_right_joint_L1"]
+  },
+  "default_mode": "joint position",
+  "recommended_mode": {
+    "name": "joint position",
+    "reason": "the position control of the robot; the gains are our choice, because the maker publishes none"
+  },
+  "simulated_as": "MuJoCo position actuators with a chosen stiffness and damping, cut at the joint torque of the brochure; the model carries its own weight.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "shoulder": 450.0,
+        "elbow": 300.0,
+        "wrist": 100.0
+      },
+      "unit": "N*m/rad",
+      "source": "soft position servo of the pack; the maker publishes no gains",
+      "level": "chosen",
+      "note": "arms only"
+    },
+    "kd": {
+      "value": {
+        "shoulder": 160.0,
+        "elbow": 110.0,
+        "wrist": 35.0
+      },
+      "unit": "N*m*s/rad",
+      "source": "soft position servo of the pack; the maker publishes no gains",
+      "level": "chosen",
+      "note": "arms only"
+    }
+  },
+  "modes": {
+    "joint position": {
+      "kind": "position_servo",
+      "law": "not published"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "shoulder": 8.7266,
+        "elbow": 13.963,
+        "wrist": 20.944
+      },
+      "unit": "rad/s",
+      "source": "brochure: 500, 800 and 1200 deg/s",
+      "level": "datasheet",
+      "note": "arms only: the brochure gives no values for torso, head and gripper"
+    },
+    "torque": {
+      "value": {
+        "shoulder": 200,
+        "elbow": 66,
+        "wrist": 18
+      },
+      "unit": "N*m",
+      "source": "brochure",
+      "level": "datasheet",
+      "note": "arms only: the brochure gives no values for torso, head and gripper"
+    }
+  },
+  "base": {
+    "forward_speed": {
+      "value": 1.67,
+      "unit": "m/s",
+      "source": "brochure",
+      "level": "datasheet"
+    }
+  },
+  "not_modelled": ["the stretch of the cables"],
+  "not_published": [
+    {
+      "what": "control law, gains and rates",
+      "instead": "the stiffness and damping in `simulation`"
+    },
+    {
+      "what": "limits of torso, head and gripper",
+      "instead": "torques of the vendor description, inferred speeds in part.json"
+    },
+    {
+      "what": "electrical and thermal data",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

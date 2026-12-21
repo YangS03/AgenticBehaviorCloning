@@ -1,0 +1,133 @@
+{
+  "schema": "ars.robot-facets.v1",
+  "version": 3,
+  "facets": {
+    "ars:vendor": {
+      "type": "string",
+      "since": 1
+    },
+    "ars:morphology": {
+      "type": "string",
+      "since": 1,
+      "examples": [
+        "serial-6r",
+        "serial-7r",
+        "planar-2r",
+        "bimanual-2x6r",
+        "scara",
+        "biped",
+        "wheeled-diff"
+      ]
+    },
+    "ars:reach_m": {
+      "type": "number",
+      "unit": "m",
+      "since": 1
+    },
+    "ars:gripper.type": {
+      "type": "enum",
+      "values": [
+        "parallel",
+        "suction",
+        "hand",
+        "tool"
+      ],
+      "hierarchy": {
+        "parallel.two_finger": "parallel",
+        "parallel.three_finger": "parallel",
+        "suction.single": "suction",
+        "hand.dexterous": "hand"
+      },
+      "open": true,
+      "since": 1
+    },
+    "ars:finger_count": {
+      "type": "integer",
+      "since": 1
+    },
+    "ars:arm_count": {
+      "type": "integer",
+      "derived": "composite:sum(arm_count)",
+      "since": 3
+    },
+    "ars:base.type": {
+      "type": "enum",
+      "values": [
+        "fixed",
+        "planar3",
+        "floating6",
+        "wheeled",
+        "legged"
+      ],
+      "since": 1
+    },
+    "ars:data.datasets": {
+      "type": "list<string>",
+      "since": 1
+    },
+    "ars:dof": {
+      "type": "integer",
+      "derived": "ir:count(joints hinge|slide)",
+      "since": 1
+    },
+    "ars:mass_kg": {
+      "type": "number",
+      "unit": "kg",
+      "derived": "ir:sum(bodies.mass)",
+      "since": 1
+    },
+    "ars:fixture.kind": {
+      "type": "enum",
+      "values": [
+        "pedestal",
+        "column",
+        "lifting_column",
+        "torso_frame",
+        "table_clamp",
+        "gantry",
+        "wall_mount",
+        "ceiling_mount",
+        "mobile_base_adapter"
+      ],
+      "since": 2
+    },
+    "ars:fixture.height_m": {
+      "type": "number",
+      "unit": "m",
+      "since": 2
+    },
+    "ars:fixture.stroke_m": {
+      "type": "number",
+      "unit": "m",
+      "since": 2
+    },
+    "ars:fixture.first_mode_hz": {
+      "type": "number",
+      "unit": "Hz",
+      "derived": "checks:fixture.first_mode_Hz",
+      "since": 2,
+      "deprecated": true
+    },
+    "ars:class": {
+      "type": "string",
+      "since": 3
+    },
+    "ars:product": {
+      "type": "string",
+      "since": 3
+    },
+    "ars:ee_count": {
+      "type": "integer",
+      "derived": "composite:sum(ee_count)",
+      "since": 3
+    },
+    "ars:payload_kg": {
+      "type": "number",
+      "unit": "kg",
+      "since": 3
+    }
+  },
+  "aliases": {
+    "ars:ee.type": "ars:gripper.type"
+  }
+}

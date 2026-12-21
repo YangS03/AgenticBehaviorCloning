@@ -1,0 +1,22 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/google-deepmind/mujoco_playground/blob/1cd954fb9d7b9f26ed730d110787b270ac39ddef/mujoco_playground/_src/locomotion/go1/xmls/go1_mjx_feetonly.xml",
+  "licence": "Model: MuJoCo Menagerie unitree_go1 (BSD-3-Clause, third_party/mujoco_menagerie/unitree_go1/LICENSE); feet-only collision variant and policy: MuJoCo Playground (Apache-2.0).",
+  "conversion": "go1_mjx_feetonly.xml at mujoco_playground 1cd954f with meshes from the Menagerie submodule, the home keyframe of scene_mjx_feetonly_flat_terrain.xml, the free joint named floating_base; removed: light, cameras, head site, sensors (the drive reads the state, not MJCF sensors) and the MJX solver settings (iterations 1, ls_iterations 5, eulerdamp disabled: the ARS scene sets solver options). Gains, armature, damping, friction loss, joint ranges, inertias and the foot spheres are unchanged. The feet-only variant switches every other collision geom off; here they collide with the world (contype 0, conaffinity 1: never with each other, as in training) so the body has collision coverage: the thigh and calf capsules as authored, the trunk and hips as one box each at the visual mesh bounds (the Playground trunk box and hip cylinders covered under half the trunk mesh). Coverage gaps: docs/known-gaps/robot-collision-coverage.json.",
+  "files": {
+    "unitree-go1-loco/model.xml": "96e729409bc474ed7fbe5f55b7654170f5c34453d9441b6ff811547838a0f952"
+  },
+  "references": [
+    {
+      "path": "../../../../third_party/mujoco_menagerie",
+      "files": {
+        "unitree_go1/assets/calf.stl": "ad3685e132454fd64e4ca3e5089f0d812fb53958e95c14913a22e3193e9e9ed8",
+        "unitree_go1/assets/hip.stl": "b6599b9dd2751ebd87449203223f5683a6c235268b76fcc443e00e0d974a06c0",
+        "unitree_go1/assets/thigh.stl": "bbf7c0a441323088c59276dbec8a32e708a1c61f42d30a6f6775176366ea23f8",
+        "unitree_go1/assets/thigh_mirror.stl": "1a90b89de47a57cb12a2d703f6b008a6ace8a1890a381c27723296fd0d00b9d8",
+        "unitree_go1/assets/trunk.stl": "051a57995dc6f892fc9bc53cd94e9a894f3dc209fd646e94d55d764150013970"
+      }
+    }
+  ],
+  "license": "Apache-2.0 (google-deepmind/mujoco_playground); BSD-3-Clause (google-deepmind/mujoco_menagerie/unitree_go1)"
+}

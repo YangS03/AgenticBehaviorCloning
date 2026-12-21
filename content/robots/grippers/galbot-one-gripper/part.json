@@ -1,0 +1,109 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/galbot-one-gripper",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "galbot:g1-wrist",
+        "source": "content/robots/mobile_manipulators/galbot-one-golf: stock wrist interface",
+        "level": "model"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/galbot-one-golf: root origin sits on left_arm_link7 flange face, +Z into end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "stroke_m": {
+      "value": 0.123,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: measured inner pad gap 124.9 mm (q=0) to 1.9 mm (q=1.703)",
+      "level": "model"
+    },
+    "grip_force_N": {
+      "value": 50.0,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf: gripper actuator effort 50 N*m URDF / 5 N*m MJCF (inferred jaw force)",
+      "level": "inferred"
+    },
+    "open_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: left/right_gripper_joint ctrl=0 open (125 mm)",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 1.703,
+      "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml: left/right_gripper_joint ctrl=1.703 closed",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 0.1545074,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tcp",
+        "site": "tcp",
+        "source": "content/robots/mobile_manipulators/galbot-one-golf: tcp_left",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "actuator_limits": {
+    "left_gripper_joint": {
+      "joint": "left_gripper_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.5,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/urdf/galbot_one_golf.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 5.0,
+        "source": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description/tree/2d496b053f0d4e9e2688f59fac66022f447226be/mjcf/galbot_one_golf.xml",
+        "level": "model"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/galbot-one-gripper/part.json",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "parallel-jaw"
+  ]
+}

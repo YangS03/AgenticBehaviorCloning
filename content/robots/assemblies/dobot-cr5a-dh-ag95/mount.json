@@ -1,0 +1,56 @@
+{
+  "flange": {
+    "value": {
+      "site": "flange"
+    },
+    "source": "https://github.com/Dobot-Arm/DOBOT_6Axis_ROS2_V4 (last arm link origin)"
+  },
+  "position": {
+    "value": [
+      0,
+      0,
+      0.0135
+    ],
+    "source": "ISO 9409-1-50-4-M6 tool flange fixed with M6x12 screws and a 6 mm pin through the AG-95 standard flange plate (https://funduinoshop.com/media/pdf/99/df/20/AG-95-Gripper-User-Guide.pdf Fig. 2.1); plate thickness is not dimensioned there, so the 10 mm library adapter design is used (inferred); the AG-95 base lowest vertex is 3.5 mm below its origin."
+  },
+  "quaternion": {
+    "value": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "source": "inferred: gripper base x/y aligned with the flange x/y; https://huggingface.co/datasets/Dobot-Official/CR5A-Pick_Orange (CR5A + AG95, no mounting yaw given); no vendor photo fixes the yaw about the flange axis"
+  },
+  "geometry": {
+    "value": [
+      {
+        "name": "adapter",
+        "type": "cylinder",
+        "size": [
+          0.0315,
+          0.005
+        ],
+        "pos": [
+          0,
+          0,
+          -0.0085
+        ],
+        "density": 2700
+      }
+    ],
+    "source": "content/robots/README.md: simulated adapter design (r 31.5 mm = ISO 9409-1-50 63 mm flange, 10 mm thick), plate spans flange z 0-10 mm"
+  },
+  "tcp_body": {
+    "value": "gripper_base_link",
+    "source": "gripper base frame of the official ROS description"
+  },
+  "tcp_position": {
+    "value": [
+      0.0,
+      3e-05,
+      0.18414
+    ],
+    "source": "centre of the fingertip distal faces at the open stroke, measured on the official meshes (content/robots/README.md TCP convention)"
+  }
+}

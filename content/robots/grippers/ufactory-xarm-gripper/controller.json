@@ -1,0 +1,84 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "UFACTORY xArm Gripper G1",
+    "hardware": "G1, 24 V",
+    "firmware": "xArm user manual"
+  },
+  "sources": {
+    "manual": {
+      "url": "https://www.manualslib.com/manual/3211390/Ufactory-Xarm.html",
+      "note": "xArm user manual, chapter gripper: 84 mm, 30 N, 24 V, 1.5 A peak"
+    },
+    "pack": {
+      "url": "",
+      "note": "README.md of this pack: calibration on a 50 mm block"
+    }
+  },
+  "default_mode": "position",
+  "recommended_mode": {
+    "name": "position",
+    "reason": "the only command the device takes: a position and a speed, held with a fixed largest force; its speed is not published, so the simulation has no speed limit"
+  },
+  "simulated_as": "A position servo on drive_joint, cut at the drive torque that presses each finger with 30 N. The gripper declares no speed limit, because none is published in mm/s.",
+  "simulation": {
+    "kp": {
+      "value": 30,
+      "unit": "N*m/rad",
+      "source": "not published",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": 15,
+      "unit": "N*m*s/rad",
+      "source": "not published; closes the full stroke in about 1.5 s",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": 0.1,
+      "unit": "kg*m^2",
+      "source": "not published; 1e-5 kg*m^2 at a gear of 100, removes an oscillation at 5 ms",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "position": {
+      "kind": "gripper_force_speed",
+      "law": "the gripper moves to the set position at the set speed and holds with its fixed largest force",
+      "force_range": {
+        "value": [
+          null,
+          30
+        ],
+        "unit": "N",
+        "source": "manual",
+        "level": "datasheet",
+        "note": "largest force, taken per finger; it cannot be set"
+      },
+      "stroke": {
+        "value": 0.084,
+        "unit": "m",
+        "source": "manual",
+        "level": "datasheet"
+      }
+    }
+  },
+  "limits": {
+    "torque": {
+      "value": 3.17,
+      "unit": "N*m",
+      "source": "manual: 30 N per finger; pack: measured on a 50 mm block",
+      "level": "derived"
+    }
+  },
+  "not_published": [
+    {
+      "what": "finger speed in mm/s (the SDK takes motor r/min without a gear ratio)",
+      "instead": "no speed limit in part.json; the servo damping slows the closing"
+    },
+    {
+      "what": "gains, motor and gear data",
+      "instead": "the servo gains above; motors are not simulated"
+    }
+  ]
+}

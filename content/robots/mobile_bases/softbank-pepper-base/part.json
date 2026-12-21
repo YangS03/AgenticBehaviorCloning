@@ -1,0 +1,222 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/softbank-pepper-base",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Adapter bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "Tibia",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "provenance": {
+        "level": "inferred",
+        "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf Neutral KneePitch attachment; an interposed bracket is inferred."
+      }
+    }
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 17.4,
+        "source": "Sum of three wheel effort bounds / wheel radius.",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 3.064156825049009,
+        "source": "Sum of hub efforts times their individual yaw levers.",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 0.136418522650196,
+        "source": "https://doc.aldebaran.com/2-8/naoqi/motion/control-walk.html Acceleration divided by 2 pi times speed.",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 16.52396688567164,
+      "source": "https://www.softbankrobotics.com.cn/index_files/pdf/Hardware_Parameters_en.pdf Scale the 16.34234 kg CAD lower assembly by 29 kg whole-system specification / 28.68124 kg complete URDF. The three-wheel housing ends at KneePitch.",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 12.33889999999995,
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf Demonstrated native upper-body load, excluding wheels and tibia.",
+      "level": "inferred"
+    },
+    "drive": {
+      "value": "omni",
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "radial_omni",
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.4304085,
+        0.4743524
+      ],
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf",
+      "level": "model"
+    },
+    "height_m": {
+      "value": 0.38454747,
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.09,
+          -0.155
+        ],
+        [
+          0.09,
+          0.155
+        ],
+        [
+          -0.17,
+          0.0
+        ]
+      ],
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.07,
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf",
+      "level": "model"
+    },
+    "wheel_torque_Nm": {
+      "value": 0.40599999999999997,
+      "source": "https://doc.aldebaran.com/2-8/naoqi/motion/control-walk.html Twice mean per-hub tractive effort for the complete system at configured acceleration, matching the three-wheel radial geometry.",
+      "level": "inferred"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.2374362121556694,
+        0.22620928618102867,
+        0.26715675790136023
+      ],
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf Aggregate corrected component tensors at neutral.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "OpenStax University Physics vol. 1 table 6.1 rubber sliding on dry concrete.",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.1699999999994015,
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf Minimum absolute rolling yaw lever.",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          12.56672874578104,
+          -6.79403865775149,
+          -2.559306434793695
+        ],
+        [
+          -12.56672874578104,
+          -6.79403865775149,
+          -2.559306434793695
+        ],
+        [
+          -3.790842561932471e-05,
+          14.285714285663989,
+          -2.4285714285628783
+        ]
+      ],
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf Radial axles, tangent rolling directions projected at each hub.",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 9.999999999999998,
+      "source": "https://doc.aldebaran.com/2-8/naoqi/motion/control-walk.html Conservative simultaneous translation / yaw rim-rate envelope.",
+      "level": "inferred"
+    },
+    "wheel_mode": {
+      "value": "pending",
+      "source": "The three native wheel joints are fixed, with no rated wheel actuator or roller joint. Use force-limited planar dynamics with three radial rolling constraints.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 0.35,
+      "source": "https://doc.aldebaran.com/2-8/naoqi/motion/control-walk.html Configured default.",
+      "level": "model"
+    },
+    "max_accel_m_s2": {
+      "value": 0.3,
+      "source": "https://doc.aldebaran.com/2-8/naoqi/motion/control-walk.html Configured default.",
+      "level": "model"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.0,
+      "source": "https://doc.aldebaran.com/2-8/naoqi/motion/control-walk.html Configured default.",
+      "level": "model"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 0.75,
+      "source": "https://doc.aldebaran.com/2-8/naoqi/motion/control-walk.html Configured default.",
+      "level": "model"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "Tibia",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "level": "inferred",
+        "source": "https://github.com/jrl-umi3218/pepper_description/tree/b953b44c39935dc4c9d4cffa15e733850a33e5df/urdf/pepper.urdf Neutral KneePitch attachment; an interposed bracket is inferred."
+      }
+    ]
+  }
+}

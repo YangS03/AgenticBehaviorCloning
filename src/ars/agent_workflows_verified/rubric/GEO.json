@@ -1,0 +1,44 @@
+{
+ "area": "GEO",
+ "title": "Geometry",
+ "items": [
+  {
+   "id": "GEO-03",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "scan",
+   "task_relevant_only": false,
+   "thresholds": [
+    "GEO-03"
+   ],
+   "checker": "checks.scan:run",
+   "text": "Every object's camera-visible surface reaches F-score at least GEO-03.fscore_min against the scan at GEO-03.tau_m.",
+   "domain": "camera-visible object surfaces within the scan object region",
+   "measure": "F-score at tau against the scan",
+   "threshold_source": "GEO-03 tau_m 0.02 m, fscore_min 0.8",
+   "impact": "appearance",
+   "rework_cost": "retrial",
+   "evidence": "W:inputs;S:objects;MJCF:geom"
+  },
+  {
+   "id": "GEO-04",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "GEO-04"
+   ],
+   "checker": "checks.scan:run",
+   "text": "Every object tagged support=floor has its bottom within GEO-04.gap_max_m above the floor and at most GEO-04.penetration_max_m into it.",
+   "domain": "objects tagged support=floor",
+   "measure": "bottom gap to and depth into the floor",
+   "threshold_source": "GEO-04 gap_max_m 0.01 m, penetration_max_m 0.002 m",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "O:support;S:ground_height;MJCF:geom"
+  }
+ ]
+}

@@ -1,0 +1,1014 @@
+{
+  "_help": [
+    "Copy to <pack>/controller.json, delete every _help key and every row you have no source for.",
+    "Never invent a number: a value nobody published or measured goes to not_published.",
+    "value: one value for all joints, or an object {joint or group: value, \"*\": all others}.",
+    "source: a key of sources, or a full citation. level: datasheet = published by the maker (document or web page); firmware = read from the device, its firmware, SDK or official code; measured = measured on the real device; derived = computed from other rows; the source says how; fitted = fitted to recordings of the real device; estimated = our estimate or a value of a similar motor; chosen = a choice of the pack model, not a fact of the device (only in `simulation`).",
+    "Optional in every row: range [low, high] (required for fitted and estimated), version, note.",
+    "Check with: ars robots controller <pack>/manifest.json; write the README section with --write."
+  ],
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "_help": "which hardware and firmware the numbers hold for",
+    "name": "",
+    "hardware": "",
+    "firmware": ""
+  },
+  "sources": {
+    "_help": "short key -> where the numbers come from; use a fixed version or commit",
+    "manual": {
+      "url": "https://",
+      "note": "title, version, page"
+    }
+  },
+  "groups": {
+    "_help": "names for joints that share values, only if useful",
+    "finger_1": [
+      "joint_a",
+      "joint_b"
+    ]
+  },
+  "neighbours": [
+    [
+      "joint_a",
+      "joint_b"
+    ]
+  ],
+  "default_mode": "MODE",
+  "policy_mode": "MODE",
+  "recommended_mode": {
+    "_help": "our advice for new scenes: the mode of the real robot; other modes with the work they are better for",
+    "name": "MODE",
+    "reason": "",
+    "other": [
+      {
+        "mode": "MODE",
+        "when": "contact tasks"
+      }
+    ]
+  },
+  "simulated_as": "one or two sentences: how the pack model represents this controller",
+  "simulation": {
+    "_help": "only what the pack model does differently from the device rows, or what the maker does not publish; level chosen",
+    "kp": {
+      "_help": "position gain the pack uses. Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "N*m/rad",
+      "source": "",
+      "level": ""
+    },
+    "kd": {
+      "_help": "speed gain the pack uses. Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "N*m*s/rad",
+      "source": "",
+      "level": ""
+    },
+    "ki": {
+      "_help": "integral gain of the position loop. Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "N*m/(rad*s)",
+      "source": "",
+      "level": ""
+    },
+    "integral_limit": {
+      "_help": "largest torque of the integral part. Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "N*m",
+      "source": "",
+      "level": ""
+    },
+    "viscous_friction": {
+      "_help": "friction that grows with speed (joint damping). Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "N*m*s/rad",
+      "source": "",
+      "level": ""
+    },
+    "torque": {
+      "_help": "joint torque at which the default mode cuts (actuator force range); what the motor alone could give is motors.peak_torque. Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "N*m",
+      "source": "",
+      "level": ""
+    },
+    "rotor_inertia": {
+      "_help": "rotor inertia at the joint (armature). Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "kg*m^2",
+      "source": "",
+      "level": ""
+    },
+    "joint_friction": {
+      "_help": "dry friction of the joint (frictionloss). Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "N*m",
+      "source": "",
+      "level": ""
+    }
+  },
+  "modes": {
+    "_help": "every mode the device offers, by its real name; kind is one of mit_pd, position_servo, velocity_servo, torque, joint_impedance, cartesian_impedance, register_servo, gripper_force_speed, base_velocity",
+    "MODE": {
+      "kind": "mit_pd",
+      "law": "the control law as a formula",
+      "kp": {
+        "_help": "position gain the pack uses. Used by the simulation: yes, in model.xml.",
+        "value": null,
+        "unit": "N*m/rad",
+        "source": "",
+        "level": ""
+      },
+      "kd": {
+        "_help": "speed gain the pack uses. Used by the simulation: yes, in model.xml.",
+        "value": null,
+        "unit": "N*m*s/rad",
+        "source": "",
+        "level": ""
+      },
+      "ki": {
+        "_help": "integral gain of the position loop. Used by the simulation: yes, in model.xml.",
+        "value": null,
+        "unit": "N*m/(rad*s)",
+        "source": "",
+        "level": ""
+      },
+      "integral_limit": {
+        "_help": "largest torque of the integral part. Used by the simulation: yes, in model.xml.",
+        "value": null,
+        "unit": "N*m",
+        "source": "",
+        "level": ""
+      },
+      "viscous_friction": {
+        "_help": "joint damping of the model in this mode, when it differs from the default: a pack model may hold a speed limit or a stabiliser there. Used by the simulation: yes, in model.xml.",
+        "value": null,
+        "unit": "N*m*s/rad",
+        "source": "",
+        "level": ""
+      },
+      "torque": {
+        "_help": "largest actuator torque in this mode, when it differs from limits.torque. Used by the simulation: yes, in model.xml.",
+        "value": null,
+        "unit": "N*m",
+        "source": "",
+        "level": ""
+      },
+      "holds_weight": {
+        "_help": "the controller holds the weight of the links and of the tool in this mode: the model gets full gravity compensation from the first joint of the mode on, also where the pack model has none. Used by the simulation: yes.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "kp_power_on": {
+        "_help": "position gain after power on. Used by the simulation: no.",
+        "value": null,
+        "unit": "N*m/rad",
+        "source": "",
+        "level": ""
+      },
+      "kd_power_on": {
+        "_help": "speed gain after power on. Used by the simulation: no.",
+        "value": null,
+        "unit": "N*m*s/rad",
+        "source": "",
+        "level": ""
+      },
+      "kp_range": {
+        "_help": "position gains the device accepts. Used by the simulation: no.",
+        "value": null,
+        "unit": "N*m/rad",
+        "source": "",
+        "level": ""
+      },
+      "kd_range": {
+        "_help": "speed gains the device accepts. Used by the simulation: no.",
+        "value": null,
+        "unit": "N*m*s/rad",
+        "source": "",
+        "level": ""
+      },
+      "kp_start": {
+        "_help": "position gains the maker proposes to start tuning from. Used by the simulation: no.",
+        "value": null,
+        "unit": "N*m/rad",
+        "source": "",
+        "level": ""
+      },
+      "kd_start": {
+        "_help": "speed gains the maker proposes to start tuning from. Used by the simulation: no.",
+        "value": null,
+        "unit": "N*m*s/rad",
+        "source": "",
+        "level": ""
+      },
+      "target_speed": {
+        "_help": "the speed target of the law: zero or commanded. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "torque_feedforward": {
+        "_help": "the feed-forward torque of the law. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "integral": {
+        "_help": "the loop has an integral part and pushes to the limit when blocked. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "bandwidth_hz": {
+        "_help": "bandwidth of the position loop. Used by the simulation: no.",
+        "value": null,
+        "unit": "Hz",
+        "source": "",
+        "level": ""
+      },
+      "tracking_delay_s": {
+        "_help": "time the joint lags behind the target. Used by the simulation: no.",
+        "value": null,
+        "unit": "s",
+        "source": "",
+        "level": ""
+      },
+      "steady_state_error": {
+        "_help": "position error at rest. Used by the simulation: no.",
+        "value": null,
+        "unit": "rad",
+        "source": "",
+        "level": ""
+      },
+      "command_low_pass_hz": {
+        "_help": "cutoff of the filter on the position command. Used by the simulation: no.",
+        "value": null,
+        "unit": "Hz",
+        "source": "",
+        "level": ""
+      },
+      "lookahead_s": {
+        "_help": "lookahead time of a servo command. Used by the simulation: no.",
+        "value": null,
+        "unit": "s",
+        "source": "",
+        "level": ""
+      },
+      "lookahead_range": {
+        "_help": "lookahead times the device accepts. Used by the simulation: no.",
+        "value": null,
+        "unit": "s",
+        "source": "",
+        "level": ""
+      },
+      "gain": {
+        "_help": "gain setting without a physical unit; its meaning is not published. Used by the simulation: no.",
+        "value": null,
+        "unit": "1",
+        "source": "",
+        "level": ""
+      },
+      "gain_range": {
+        "_help": "gain settings the device accepts. Used by the simulation: no.",
+        "value": null,
+        "unit": "1",
+        "source": "",
+        "level": ""
+      },
+      "profile_speed": {
+        "_help": "speed of the profile the drive makes from a target; 0 = no profile. Used by the simulation: no.",
+        "value": null,
+        "unit": "rad/s",
+        "source": "",
+        "level": ""
+      },
+      "profile_acceleration": {
+        "_help": "acceleration of that profile. Used by the simulation: no.",
+        "value": null,
+        "unit": "rad/s^2",
+        "source": "",
+        "level": ""
+      },
+      "stiffness": {
+        "_help": "Cartesian stiffness: 3 x N/m, 3 x N*m/rad. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "damping": {
+        "_help": "Cartesian damping: 3 x N*s/m, 3 x N*m*s/rad. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "damping_ratio": {
+        "_help": "damping ratio, when the device takes this and not kd. Used by the simulation: no.",
+        "value": null,
+        "unit": "1",
+        "source": "",
+        "level": ""
+      },
+      "wrench_limit": {
+        "_help": "Cartesian limits: 3 x N, 3 x N*m. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "registers": {
+        "_help": "raw drive settings as [name, value]; kp, kd and ki are the same numbers in physical units, level derived, with the conversion as source. Say in the note which registers it leaves out. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "torque_fraction": {
+        "_help": "part of the torque limit the maker proposes for this mode. Used by the simulation: no.",
+        "value": null,
+        "unit": "1",
+        "source": "",
+        "level": ""
+      },
+      "force_range": {
+        "_help": "gripper force that can be set. Used by the simulation: no.",
+        "value": null,
+        "unit": "N",
+        "source": "",
+        "level": ""
+      },
+      "speed_range": {
+        "_help": "gripper speed that can be set. Used by the simulation: no.",
+        "value": null,
+        "unit": "m/s",
+        "source": "",
+        "level": ""
+      },
+      "contact_force": {
+        "_help": "force at which the gripper counts something as an object. Used by the simulation: no.",
+        "value": null,
+        "unit": "N",
+        "source": "",
+        "level": ""
+      },
+      "width_tolerance": {
+        "_help": "widths around the wanted one that count as a successful grasp. Used by the simulation: no.",
+        "value": null,
+        "unit": "m",
+        "source": "",
+        "level": ""
+      },
+      "stroke": {
+        "_help": "gripper stroke. Used by the simulation: no.",
+        "value": null,
+        "unit": "m",
+        "source": "",
+        "level": ""
+      },
+      "stops_on_contact": {
+        "_help": "the gripper stops when it feels an object. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "holds_force_after_stop": {
+        "_help": "and keeps pressing then. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "self_locking": {
+        "_help": "it cannot be pushed open without power. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "coupling": {
+        "_help": "how its joints move together. Used by the simulation: no.",
+        "value": null,
+        "unit": "",
+        "source": "",
+        "level": ""
+      },
+      "profiles": {
+        "_help": "gain sets the maker names, relative to kp, kd and limits.torque",
+        "NAME": {
+          "use": "what the maker proposes it for",
+          "kp_factor": {
+            "_help": "times kp. Used by the simulation: no.",
+            "value": null,
+            "unit": "1",
+            "source": "",
+            "level": ""
+          },
+          "kd_factor": {
+            "_help": "times kd. Used by the simulation: no.",
+            "value": null,
+            "unit": "1",
+            "source": "",
+            "level": ""
+          },
+          "torque_fraction": {
+            "_help": "part of limits.torque set as the torque limit. Used by the simulation: no.",
+            "value": null,
+            "unit": "1",
+            "source": "",
+            "level": ""
+          }
+        }
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "_help": "highest command rate the device accepts. Used by the simulation: no.",
+      "value": null,
+      "unit": "Hz",
+      "source": "",
+      "level": ""
+    },
+    "command_min_hz": {
+      "_help": "lowest command rate that keeps the device running. Used by the simulation: no.",
+      "value": null,
+      "unit": "Hz",
+      "source": "",
+      "level": ""
+    },
+    "inner_loop_hz": {
+      "_help": "rate of the control loop inside the drive. Used by the simulation: no.",
+      "value": null,
+      "unit": "Hz",
+      "source": "",
+      "level": ""
+    },
+    "feedback_hz": {
+      "_help": "rate of the state feedback. Used by the simulation: no.",
+      "value": null,
+      "unit": "Hz",
+      "source": "",
+      "level": ""
+    },
+    "latency_s": {
+      "_help": "command to motor delay. Used by the simulation: no.",
+      "value": null,
+      "unit": "s",
+      "source": "",
+      "level": ""
+    },
+    "interpolation": {
+      "_help": "what the device does between two commands. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "command_filter": {
+      "_help": "filter on the command: type and cutoff. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "command_resolution": {
+      "_help": "quantisation of the command. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "feedback_resolution": {
+      "_help": "quantisation of the feedback. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "watchdog_s": {
+      "_help": "time without a command after which the device acts by itself. Used by the simulation: no.",
+      "value": null,
+      "unit": "s",
+      "source": "",
+      "level": ""
+    },
+    "watchdog_action": {
+      "_help": "what it does then: hold, zero torque or damping. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    }
+  },
+  "limits": {
+    "speed": {
+      "_help": "largest joint speed without load (part.json max_speed). Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "rad/s",
+      "source": "",
+      "level": ""
+    },
+    "torque": {
+      "_help": "joint torque at which the default mode cuts (actuator force range); what the motor alone could give is motors.peak_torque. Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "N*m",
+      "source": "",
+      "level": ""
+    },
+    "torque_continuous": {
+      "_help": "torque limit of the gain set the maker names for long holding. It is a setting, not the rated continuous torque of the motor: that is motors.rated_torque. Used by the simulation: no.",
+      "value": null,
+      "unit": "N*m",
+      "source": "",
+      "level": ""
+    },
+    "torque_rate": {
+      "_help": "largest change of the torque command. Used by the simulation: no.",
+      "value": null,
+      "unit": "N*m/s",
+      "source": "",
+      "level": ""
+    },
+    "acceleration": {
+      "_help": "acceleration limit inside the drive. Used by the simulation: no.",
+      "value": null,
+      "unit": "rad/s^2",
+      "source": "",
+      "level": ""
+    },
+    "jerk": {
+      "_help": "jerk limit inside the drive. Used by the simulation: no.",
+      "value": null,
+      "unit": "rad/s^3",
+      "source": "",
+      "level": ""
+    },
+    "command_speed": {
+      "_help": "largest speed of the target; the device or its SDK moves a faster target slower. Used by the simulation: no.",
+      "value": null,
+      "unit": "rad/s",
+      "source": "",
+      "level": ""
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "_help": "who holds the weight: device, host or nobody. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "gravity_factor": {
+      "_help": "factor on the gravity torque the controller adds. Used by the simulation: yes.",
+      "value": null,
+      "unit": "1",
+      "source": "",
+      "level": ""
+    },
+    "coulomb_friction": {
+      "_help": "friction torque the controller compensates. Used by the simulation: no.",
+      "value": null,
+      "unit": "N*m",
+      "source": "",
+      "level": ""
+    },
+    "viscous_friction": {
+      "_help": "speed-dependent friction the controller compensates. Used by the simulation: no.",
+      "value": null,
+      "unit": "N*m*s/rad",
+      "source": "",
+      "level": ""
+    },
+    "payload": {
+      "_help": "payload setting. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    }
+  },
+  "motors": {
+    "type": {
+      "_help": "motor type or part number. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "gear_ratio": {
+      "_help": "motor turns per joint turn. Used by the simulation: no.",
+      "value": null,
+      "unit": "1",
+      "source": "",
+      "level": ""
+    },
+    "torque_per_ampere": {
+      "_help": "joint torque per ampere of motor current (after the gear). Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "N*m/A",
+      "source": "",
+      "level": ""
+    },
+    "max_current": {
+      "_help": "largest current the firmware lets through. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "A",
+      "source": "",
+      "level": ""
+    },
+    "continuous_current": {
+      "_help": "limits.torque_continuous as a current: the setting for long holding, not the rated current of the motor (rated_current). Used by the simulation: no.",
+      "value": null,
+      "unit": "A",
+      "source": "",
+      "level": ""
+    },
+    "rated_torque": {
+      "_help": "rated continuous torque of the motor data sheet, at the joint. Used by the simulation: no.",
+      "value": null,
+      "unit": "N*m",
+      "source": "",
+      "level": ""
+    },
+    "rated_current": {
+      "_help": "rated continuous current of the motor data sheet. Used by the simulation: no.",
+      "value": null,
+      "unit": "A",
+      "source": "",
+      "level": ""
+    },
+    "peak_torque": {
+      "_help": "peak or stall torque of the motor data sheet, at the joint. Used by the simulation: no.",
+      "value": null,
+      "unit": "N*m",
+      "source": "",
+      "level": ""
+    },
+    "peak_current": {
+      "_help": "peak or stall current of the motor data sheet. Used by the simulation: no.",
+      "value": null,
+      "unit": "A",
+      "source": "",
+      "level": ""
+    },
+    "no_load_speed": {
+      "_help": "no-load speed of the motor data sheet, at the joint. Used by the simulation: no.",
+      "value": null,
+      "unit": "rad/s",
+      "source": "",
+      "level": ""
+    },
+    "resistance": {
+      "_help": "heat per current squared: winding and driver together. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "ohm",
+      "source": "",
+      "level": ""
+    },
+    "supply_voltage": {
+      "_help": "supply voltage the speeds hold for. Used by the simulation: no.",
+      "value": null,
+      "unit": "V",
+      "source": "",
+      "level": ""
+    },
+    "rotor_inertia": {
+      "_help": "rotor inertia at the joint (armature). Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "kg*m^2",
+      "source": "",
+      "level": ""
+    },
+    "joint_friction": {
+      "_help": "dry friction of the joint (frictionloss). Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "N*m",
+      "source": "",
+      "level": ""
+    },
+    "viscous_friction": {
+      "_help": "friction that grows with speed (joint damping). Used by the simulation: yes, in model.xml.",
+      "value": null,
+      "unit": "N*m*s/rad",
+      "source": "",
+      "level": ""
+    }
+  },
+  "thermal": {
+    "sensor": {
+      "_help": "where the reported temperature is measured. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "idle_temperature": {
+      "_help": "steady temperature when switched on and without load; the start temperature of a scene. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "degC",
+      "source": "",
+      "level": ""
+    },
+    "ambient": {
+      "_help": "room temperature the idle temperature holds for. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "degC",
+      "source": "",
+      "level": ""
+    },
+    "heat_capacity": {
+      "_help": "heat that warms one joint by one degree. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "J/K",
+      "source": "",
+      "level": ""
+    },
+    "to_body": {
+      "_help": "thermal resistance from the joint to the body it sits in. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "K/W",
+      "source": "",
+      "level": ""
+    },
+    "neighbour_share": {
+      "_help": "part of the heat of a joint that goes straight into each neighbour. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "1",
+      "source": "",
+      "level": ""
+    },
+    "body_heat_capacity": {
+      "_help": "heat that warms the shared body by one degree. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "J/K",
+      "source": "",
+      "level": ""
+    },
+    "body_to_ambient": {
+      "_help": "thermal resistance from the shared body to the room. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "K/W",
+      "source": "",
+      "level": ""
+    },
+    "winding_heat_capacity": {
+      "_help": "the same for the copper alone. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "J/K",
+      "source": "",
+      "level": ""
+    },
+    "winding_to_joint": {
+      "_help": "thermal resistance from the copper to the sensor. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "K/W",
+      "source": "",
+      "level": ""
+    },
+    "continuous_power": {
+      "_help": "input power the whole device can carry for ever. Used by the simulation: no.",
+      "value": null,
+      "unit": "W",
+      "source": "",
+      "level": ""
+    },
+    "idle_power": {
+      "_help": "input power without load. Used by the simulation: no.",
+      "value": null,
+      "unit": "W",
+      "source": "",
+      "level": ""
+    }
+  },
+  "protection": {
+    "warning": {
+      "_help": "the device warns above this. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "degC",
+      "source": "",
+      "level": ""
+    },
+    "warning_clear": {
+      "_help": "and stops warning below this. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "degC",
+      "source": "",
+      "level": ""
+    },
+    "derating_start": {
+      "_help": "above this the allowed current falls linearly. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "degC",
+      "source": "",
+      "level": ""
+    },
+    "derating_end": {
+      "_help": "down to derated_current here. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "degC",
+      "source": "",
+      "level": ""
+    },
+    "derated_current": {
+      "_help": "current that is left at derating_end and above. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "A",
+      "source": "",
+      "level": ""
+    },
+    "fault": {
+      "_help": "the joint stops above this. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "degC",
+      "source": "",
+      "level": ""
+    },
+    "fault_clear": {
+      "_help": "the fault clears below this. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "degC",
+      "source": "",
+      "level": ""
+    },
+    "enable_after_fault": {
+      "_help": "true: the user must enable the joint again after a fault. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "overcurrent": {
+      "_help": "the overcurrent rule. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "overcurrent_limit": {
+      "_help": "motor current that trips it. Used by the simulation: no.",
+      "value": null,
+      "unit": "A",
+      "source": "",
+      "level": ""
+    },
+    "supply_range": {
+      "_help": "supply voltages outside of which the device stops. Used by the simulation: no.",
+      "value": null,
+      "unit": "V",
+      "source": "",
+      "level": ""
+    },
+    "collision_torque": {
+      "_help": "the device stops when the joint torque is this far from the expected one. Used by the simulation: no.",
+      "value": null,
+      "unit": "N*m",
+      "source": "",
+      "level": ""
+    }
+  },
+  "base": {
+    "forward_speed": {
+      "_help": "largest forward speed of a mobile base. Used by the simulation: no.",
+      "value": null,
+      "unit": "m/s",
+      "source": "",
+      "level": ""
+    },
+    "side_speed": {
+      "_help": "largest sideways speed; 0 for a base that cannot. Used by the simulation: no.",
+      "value": null,
+      "unit": "m/s",
+      "source": "",
+      "level": ""
+    },
+    "turn_speed": {
+      "_help": "largest turning speed. Used by the simulation: no.",
+      "value": null,
+      "unit": "rad/s",
+      "source": "",
+      "level": ""
+    },
+    "forward_acceleration": {
+      "_help": "limit of the forward acceleration. Used by the simulation: no.",
+      "value": null,
+      "unit": "m/s^2",
+      "source": "",
+      "level": ""
+    },
+    "side_acceleration": {
+      "_help": "limit of the sideways acceleration. Used by the simulation: no.",
+      "value": null,
+      "unit": "m/s^2",
+      "source": "",
+      "level": ""
+    },
+    "turn_acceleration": {
+      "_help": "limit of the turning acceleration. Used by the simulation: no.",
+      "value": null,
+      "unit": "rad/s^2",
+      "source": "",
+      "level": ""
+    },
+    "wheel_radius": {
+      "_help": "wheel radius the drive computes with. Used by the simulation: no.",
+      "value": null,
+      "unit": "m",
+      "source": "",
+      "level": ""
+    },
+    "wheel_distance": {
+      "_help": "distance of the left and right wheels the drive computes with. Used by the simulation: no.",
+      "value": null,
+      "unit": "m",
+      "source": "",
+      "level": ""
+    }
+  },
+  "signals": {
+    "current": {
+      "_help": "the device reports the motor current. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "temperature": {
+      "_help": "the device reports a temperature per joint. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "current_limited": {
+      "_help": "the device reports that the current limit cuts the torque. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "enabled": {
+      "_help": "the device reports whether a joint is enabled. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "error_code": {
+      "_help": "the device reports error codes. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "rate_hz": {
+      "_help": "rate of these signals. Used by the simulation: yes, with motor_model on.",
+      "value": null,
+      "unit": "Hz",
+      "source": "",
+      "level": ""
+    },
+    "torque": {
+      "_help": "the device reports a joint torque. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    },
+    "torque_error": {
+      "_help": "how wrong the reported torque can be. Used by the simulation: no.",
+      "value": null,
+      "unit": "",
+      "source": "",
+      "level": ""
+    }
+  },
+  "codes": [
+    {
+      "_help": "only codes the device really sends; simulated: true when the motor model raises it",
+      "code": 0,
+      "name": "",
+      "severity": "warning",
+      "text": "",
+      "recovery": "",
+      "simulated": false,
+      "source": ""
+    }
+  ],
+  "not_modelled": [
+    "what the simulation leaves out"
+  ],
+  "not_published": [
+    {
+      "what": "a value the maker does not publish",
+      "instead": "what the simulation does"
+    }
+  ]
+}

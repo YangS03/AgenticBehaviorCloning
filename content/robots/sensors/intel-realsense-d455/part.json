@@ -1,0 +1,63 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/sensors/intel-realsense-d455",
+  "roles": [
+    "camera",
+    "sensor"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.sensor_mount",
+      "standard": {
+        "value": "unc-1/4-20",
+        "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (Bottom 1/4-20; two rear M4 threads)",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root = vendor mount frame mount (https://raw.githubusercontent.com/realsenseai/realsense-ros/ros2-master/realsense2_description/urdf/_d455.urdf.xacro)",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.116,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "intel",
+    "ars:class": {
+      "value": "sensor.camera.rgbd.active_ir_stereo",
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "level": "datasheet"
+    },
+    "ars:product": {
+      "value": "intel.realsense.d455",
+      "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "sensor part: bind with ars_robot_bind_sensor"
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "ROBOTIS OpenMANIPULATOR-X",
+    "hardware": "5 x XM430-W350 at 12 V",
+    "firmware": "ros2_control configuration 9d66eee"
+  },
+  "sources": {
+    "config": {
+      "url": "https://github.com/ROBOTIS-GIT/open_manipulator/blob/9d66eee9d563c30df8776dff8681d80279d877e1/open_manipulator_description/ros2_control/open_manipulator_x_position.ros2_control.xacro",
+      "note": "registers the ROS 2 driver of the maker writes"
+    },
+    "law": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "note": "control table of the X series: position gain / 128, PWM limit 885"
+    },
+    "XM430-W350": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "note": "stall torque 4.1 N*m, no-load speed 46 rpm at 12 V"
+    },
+    "bam": {
+      "url": "https://github.com/Rhoban/bam/tree/main/bam/params",
+      "note": "model m1 identified on real XL330 and MX-64 servos"
+    },
+    "manual": {
+      "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+      "note": "gripper stroke"
+    }
+  },
+  "default_mode": {
+    "arm": "position (operating mode 3)",
+    "gripper": "current-based position (operating mode 5)"
+  },
+  "recommended_mode": {
+    "name": {
+      "arm": "position (operating mode 3)",
+      "gripper": "current-based position (operating mode 5)"
+    },
+    "reason": "the position servo of the robot with the gains of its drives; it sags under load as the real one does"
+  },
+  "simulated_as": "MuJoCo position actuators: kp from the position register, force limit = stall torque, and the back-EMF of the motor as joint damping, so a joint reaches no more than its no-load speed. No gravity compensation: like the real arm it sags under its weight and a load.",
+  "modes": {
+    "position (operating mode 3)": {
+      "kind": "register_servo",
+      "law": "PWM = P/128 x position error in encoder ticks (4096 per turn), at most 100 % (885); motor voltage = PWM x supply. No current or torque loop, so the torque falls with the speed (back-EMF)",
+      "kp": {
+        "value": {
+          "Joint1": 18.8756,
+          "Joint2": 18.8756,
+          "Joint3": 18.8756,
+          "Joint4": 18.8756
+        },
+        "unit": "N*m/rad",
+        "source": "law: P/128 x 651.9 ticks/rad / 885 x stall torque (XM430-W350)",
+        "level": "derived",
+        "note": "the gripper has its own mode"
+      },
+      "kd": {
+        "value": {
+          "Joint1": 0,
+          "Joint2": 0,
+          "Joint3": 0,
+          "Joint4": 0
+        },
+        "unit": "N*m*s/rad",
+        "source": "law: the back-EMF is motors.viscous_friction, the D register is left out",
+        "level": "derived",
+        "note": "the gripper has its own mode"
+      },
+      "registers": {
+        "value": [
+          [
+            "Position P Gain",
+            800
+          ],
+          [
+            "Position I Gain",
+            100
+          ],
+          [
+            "Position D Gain",
+            100
+          ],
+          [
+            "Profile Velocity",
+            20
+          ],
+          [
+            "Profile Acceleration",
+            10
+          ]
+        ],
+        "unit": "",
+        "source": "config",
+        "level": "firmware",
+        "note": "kp and kd leave out I and D"
+      },
+      "integral": {
+        "value": true,
+        "unit": "",
+        "source": "config",
+        "level": "firmware",
+        "note": "Position I Gain 100: the real arm removes its sag slowly; the pack model has no integral part and keeps it"
+      },
+      "profile_speed": {
+        "value": 0.48,
+        "unit": "rad/s",
+        "source": "config: Profile Velocity 20 x 0.229 rpm",
+        "level": "firmware",
+        "note": "the driver of the maker moves every joint at most this fast; the pack model does not"
+      },
+      "profile_acceleration": {
+        "value": 3.74,
+        "unit": "rad/s^2",
+        "source": "config: Profile Acceleration 10 x 214.577 rev/min^2",
+        "level": "firmware"
+      }
+    },
+    "current-based position (operating mode 5)": {
+      "kind": "gripper_force_speed",
+      "law": "position servo whose motor current is cut at Goal Current",
+      "registers": {
+        "value": [
+          [
+            "Goal Current",
+            200
+          ],
+          [
+            "Profile Velocity",
+            20
+          ],
+          [
+            "Profile Acceleration",
+            10
+          ]
+        ],
+        "unit": "",
+        "source": "config",
+        "level": "firmware",
+        "note": "200 x 2.69 mA = 0.538 A"
+      },
+      "stroke": {
+        "value": 0.055,
+        "unit": "m",
+        "source": "manual: 20 to 75 mm between the fingers",
+        "level": "datasheet"
+      },
+      "holds_force_after_stop": {
+        "value": true,
+        "unit": "",
+        "source": "config",
+        "level": "firmware"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "Joint1": 4.817,
+        "Joint2": 4.817,
+        "Joint3": 4.817,
+        "Joint4": 4.817,
+        "Gripper": 0.0554
+      },
+      "unit": "rad/s",
+      "source": "XM430-W350",
+      "level": "datasheet",
+      "note": "no-load speed; the gripper in m/s: 46 rpm x 11.49 mm per rad (config)"
+    },
+    "torque": {
+      "value": {
+        "Joint1": 4.1,
+        "Joint2": 4.1,
+        "Joint3": 4.1,
+        "Joint4": 4.1,
+        "Gripper": 83.5
+      },
+      "unit": "N*m",
+      "source": "XM430-W350",
+      "level": "datasheet",
+      "note": "stall torque; the gripper in N on both fingers: 0.538 A x 4.1 N*m / 2.3 A / 11.49 mm per rad"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "nobody: the servo holds the weight with its position error",
+      "unit": "",
+      "source": "law",
+      "level": "datasheet"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": {
+        "Joint1": "XM430-W350",
+        "Joint2": "XM430-W350",
+        "Joint3": "XM430-W350",
+        "Joint4": "XM430-W350"
+      },
+      "unit": "",
+      "source": "config",
+      "level": "firmware",
+      "note": "the gripper has its own mode"
+    },
+    "peak_torque": {
+      "value": {
+        "Joint1": 4.1,
+        "Joint2": 4.1,
+        "Joint3": 4.1,
+        "Joint4": 4.1
+      },
+      "unit": "N*m",
+      "source": "XM430-W350",
+      "level": "datasheet",
+      "note": "stall torque"
+    },
+    "peak_current": {
+      "value": {
+        "Joint1": 2.3,
+        "Joint2": 2.3,
+        "Joint3": 2.3,
+        "Joint4": 2.3
+      },
+      "unit": "A",
+      "source": "XM430-W350",
+      "level": "datasheet",
+      "note": "stall current"
+    },
+    "no_load_speed": {
+      "value": {
+        "Joint1": 4.817,
+        "Joint2": 4.817,
+        "Joint3": 4.817,
+        "Joint4": 4.817
+      },
+      "unit": "rad/s",
+      "source": "XM430-W350",
+      "level": "datasheet",
+      "note": "the gripper has its own mode"
+    },
+    "rotor_inertia": {
+      "value": {
+        "Joint1": 0.012,
+        "Joint2": 0.012,
+        "Joint3": 0.012,
+        "Joint4": 0.012
+      },
+      "unit": "kg*m^2",
+      "source": "bam: XM430 as the measured MX-64 (same size class)",
+      "level": "estimated",
+      "range": [
+        0.0016,
+        0.06
+      ],
+      "note": "the gripper has its own mode"
+    },
+    "joint_friction": {
+      "value": {
+        "Joint1": 0.09,
+        "Joint2": 0.09,
+        "Joint3": 0.09,
+        "Joint4": 0.09
+      },
+      "unit": "N*m",
+      "source": "bam: XM430 as the measured MX-64 (same size class)",
+      "level": "estimated",
+      "range": [
+        0.019,
+        0.4
+      ],
+      "note": "the gripper has its own mode"
+    },
+    "viscous_friction": {
+      "value": {
+        "Joint1": 0.8511,
+        "Joint2": 0.8511,
+        "Joint3": 0.8511,
+        "Joint4": 0.8511
+      },
+      "unit": "N*m*s/rad",
+      "source": "XM430-W350: stall torque / no-load speed (back-EMF of the motor)",
+      "level": "derived",
+      "note": "the gripper has its own mode"
+    }
+  },
+  "not_modelled": [
+    "the speed profile of the arm",
+    "the I and D registers",
+    "the overload protection: a real servo switches its torque off when it is blocked too long",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "gripper force; sample time of the integral part",
+      "instead": "force from the current limit; no integral part"
+    },
+    {
+      "what": "rotor inertia and friction of the joints",
+      "instead": "values of measured servos of the same family"
+    },
+    {
+      "what": "heat model and derating of the servos",
+      "instead": "motor heat is not simulated"
+    }
+  ],
+  "groups": {
+    "arm": [
+      "Joint1",
+      "Joint2",
+      "Joint3",
+      "Joint4"
+    ],
+    "gripper": [
+      "Gripper"
+    ]
+  },
+  "simulation": {
+    "kp": {
+      "value": {
+        "gripper": 10000
+      },
+      "unit": "N/m",
+      "source": "servo of the pack model",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "kd": {
+      "value": {
+        "gripper": 72.574
+      },
+      "unit": "N*s/m",
+      "source": "critically damped servo of the pack model",
+      "level": "chosen",
+      "note": "gripper only"
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 100,
+      "unit": "Hz",
+      "source": "config",
+      "level": "firmware"
+    }
+  }
+}

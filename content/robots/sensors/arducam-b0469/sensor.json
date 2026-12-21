@@ -1,0 +1,131 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "arducam-b0469",
+  "pack": "content/robots/sensors/arducam-b0469",
+  "kind": "sensor.camera.rgb.pinhole",
+  "product": "arducam.b0469",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        38,
+        38,
+        1.6
+      ],
+      "source": "https://cdn.arducam.com/downloads/datasheet/B0469_OV2710_2MP_USB2.0_Camera_Datasheet.pdf (38 x 38 mm board); thickness 1.6 mm as stated for the sibling Arducam B0621 board (https://www.arducam.com/arducam-12mp-4kat25fps-usb2-0-uvc-wide-angle-camera-module-for-windows-linux-and-android.html)",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 0.007726,
+      "source": "ars.world.robots.parts.sensors.procedural: density_kg_m3 x generated volume (assumed effective density of a populated FR-4 board with a plastic M12 holder and lens (FR-4 laminate about 1850 kg/m^3, PA/ABS holders 1050-1150 kg/m^3); no cited camera mass)",
+      "level": "inferred"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          0.0,
+          0.0,
+          0.006311422
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            7.8112262217e-07,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            7.8112262217e-07,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            9.38803096386e-07
+          ]
+        ]
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: mass over the generated volume (5.150 cm^3) at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "face": "back"
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: centre of the back face, +Z into the part",
+      "level": "designed"
+    },
+    "standard": null,
+    "interface": {
+      "value": "Two sets of four corner holes on 34 mm and 28 mm squares. Bore diameters unspecified.",
+      "source": "https://www.asmec.co.jp/file.upload/images/Gid2056Pdf_B0469_OV2710_2MP_USB2.0_Camera_Datasheet.pdf#page=4",
+      "level": "datasheet"
+    }
+  },
+  "default_stream": "color",
+  "streams": {
+    "color": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.0,
+            0.0,
+            0.01999
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.707106781187,
+            0.707106781187
+          ]
+        },
+        "source": "ars.world.robots.parts.sensors.procedural: lens axis at the front of the barrel (housing face without a barrel)",
+        "level": "inferred"
+      },
+      "fov_deg": {
+        "value": [
+          90,
+          null,
+          null
+        ],
+        "source": "https://cdn.arducam.com/downloads/datasheet/B0469_OV2710_2MP_USB2.0_Camera_Datasheet.pdf (horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "modes": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "fps": [],
+          "intrinsics": {
+            "fx": 960.0000000000001,
+            "fy": 960.0000000000001,
+            "cx": 959.5,
+            "cy": 539.5
+          },
+          "level": "inferred",
+          "source": "https://cdn.arducam.com/downloads/datasheet/B0469_OV2710_2MP_USB2.0_Camera_Datasheet.pdf (HFOV, datasheet); https://cdn.arducam.com/downloads/datasheet/B0469_OV2710_2MP_USB2.0_Camera_Datasheet.pdf (basis: OmniVision OV2710 1/2.7\") (resolution, datasheet)",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 90 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the stated horizontal field of view; lens distortion and crop change the delivered value"
+        }
+      ]
+    }
+  },
+  "collision": {
+    "hulls": 2,
+    "inward_violation_mm": 0.0,
+    "outward_gap_upper_mm": 0.0,
+    "method": "procedural: every visual primitive is its own convex collision hull"
+  },
+  "properties": {
+    "geometry": {
+      "value": "procedural",
+      "source": "ars.world.robots.parts.sensors.procedural (ars.procedural-camera.v1, procedural.json)",
+      "level": "designed"
+    }
+  }
+}

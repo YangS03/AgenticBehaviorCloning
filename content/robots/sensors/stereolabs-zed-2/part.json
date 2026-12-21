@@ -1,0 +1,66 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/sensors/stereolabs-zed-2",
+  "roles": [
+    "camera",
+    "sensor"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.sensor_mount",
+      "standard": {
+        "value": "unc-1/4-20",
+        "source": "https://docs.clearpathrobotics.com/assets/files/clearpath_robotics_023611-TDS1-4397f62e823823822ebb46c234e19834.pdf (1/4-20 bottom and M3 mounting holes)",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root = vendor mount frame camera_camera_link (https://github.com/stereolabs/zed-ros2-description/blob/main/urdf/zed_macro.urdf.xacro)",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.166,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "stereolabs",
+    "ars:class": {
+      "value": "sensor.camera.stereo.passive",
+      "source": "https://docs.clearpathrobotics.com/assets/files/clearpath_robotics_023611-TDS1-4397f62e823823822ebb46c234e19834.pdf",
+      "level": "datasheet"
+    },
+    "ars:product": {
+      "value": "stereolabs.zed.2",
+      "source": "https://docs.clearpathrobotics.com/assets/files/clearpath_robotics_023611-TDS1-4397f62e823823822ebb46c234e19834.pdf",
+      "level": "datasheet"
+    },
+    "ars:data.datasets": [
+      "droid"
+    ]
+  },
+  "labels": [
+    "sensor part: bind with ars_robot_bind_sensor"
+  ]
+}

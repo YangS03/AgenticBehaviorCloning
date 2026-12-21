@@ -1,0 +1,454 @@
+<mujoco model="ur10e">
+  <compiler angle="radian" autolimits="true" />
+
+  <option integrator="implicitfast" impratio="10" cone="elliptic" />
+
+  <default>
+    <default class="ur10e">
+      <material specular="0.5" shininess="0.25" />
+      <joint axis="0 1 0" range="-6.28319 6.28319" armature="0.1" />
+      <position ctrlrange="-6.2831 6.2831" />
+      <general biastype="affine" ctrlrange="-6.2831 6.2831" gainprm="5000" biasprm="0 -5000 -500" />
+      <default class="size4">
+        <joint damping="10" />
+        <general forcerange="-330 330" />
+      </default>
+      <default class="size3">
+        <joint damping="5" />
+        <general forcerange="-150 150" />
+        <default class="size3_limited">
+          <joint range="-3.1415 3.1415" />
+          <general ctrlrange="-3.1415 3.1415" />
+        </default>
+      </default>
+      <default class="size2">
+        <joint damping="2" />
+        <general forcerange="-56 56" />
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom type="capsule" group="3" />
+        <default class="eef_collision">
+          <geom type="cylinder" />
+        </default>
+      </default>
+      <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4" />
+    </default>
+  <default class="hand__main">
+    <default class="hand__sharpa">
+      <position inheritrange="1.0" />
+      <site size="0.0025 0.005 0.005" group="5" rgba="1 0 0 1" />
+      <default class="hand__visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" material="hand__silver" />
+        <default class="hand__elastomer_visual">
+          <geom material="hand__green" />
+        </default>
+      </default>
+      <default class="hand__collision">
+        <geom type="mesh" group="3" density="0" solref="0.008 1" rgba="0.2 0.6 0.2 0.25" condim="4" friction="1.0 0.01 0.001" />
+        <default class="hand__elastomer_collision">
+          <geom solref="0.06 0.9" />
+        </default>
+      </default>
+      <default class="hand__CMC_joint">
+        <joint actuatorfrcrange="-3.3 3.3" armature="0.0032" damping="4.2e-05" frictionloss="0.132" />
+      </default>
+      <default class="hand__PCMC_joint">
+        <joint actuatorfrcrange="-0.5285 0.5285" armature="0.00012" damping="4.2e-05" frictionloss="0.012" />
+      </default>
+      <default class="hand__MCP_joint">
+        <joint actuatorfrcrange="-1.864 1.864" armature="0.00265" damping="2.38e-05" frictionloss="0.07456" />
+      </default>
+      <default class="hand__PIP_joint">
+        <joint actuatorfrcrange="-0.638 0.638" armature="0.0006" damping="4.06e-06" frictionloss="0.01276" />
+      </default>
+      <default class="hand__DIP_joint">
+        <joint actuatorfrcrange="-0.189369 0.189369" armature="0.00042" damping="1.21e-06" frictionloss="0.00378738" />
+      </default>
+    </default>
+  </default>
+  </default>
+
+  <asset>
+    <material class="ur10e" name="black" rgba="0.033 0.033 0.033 1" />
+    <material class="ur10e" name="jointgray" rgba="0.278 0.278 0.278 1" />
+    <material class="ur10e" name="linkgray" rgba="0.82 0.82 0.82 1" />
+    <material class="ur10e" name="urblue" rgba="0.49 0.678 0.8 1" />
+
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/base_0.obj" name="base_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/base_1.obj" name="base_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/shoulder_0.obj" name="shoulder_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/shoulder_1.obj" name="shoulder_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/shoulder_2.obj" name="shoulder_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/upperarm_0.obj" name="upperarm_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/upperarm_1.obj" name="upperarm_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/upperarm_2.obj" name="upperarm_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/upperarm_3.obj" name="upperarm_3" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/forearm_0.obj" name="forearm_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/forearm_1.obj" name="forearm_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/forearm_2.obj" name="forearm_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/forearm_3.obj" name="forearm_3" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist1_0.obj" name="wrist1_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist1_1.obj" name="wrist1_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist1_2.obj" name="wrist1_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist2_0.obj" name="wrist2_0" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist2_1.obj" name="wrist2_1" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist2_2.obj" name="wrist2_2" />
+    <mesh file="../../../../../third_party/mujoco_menagerie/universal_robots_ur10e/assets/wrist3.obj" name="wrist3" />
+  <material name="hand__sharpa_shell" rgba="0.8 0.8 0.8 1" metallic="1" roughness="0.4" />
+    <material name="hand__sharpa_elastomer" rgba="0.7 0.7 0.69 1" metallic="0" roughness="0.85" />
+    <material name="hand__silver" rgba="0.79 0.82 0.93 1" />
+    <material name="hand__green" rgba="0.2 1 0.2 1" />
+    <mesh name="hand__left_hand_C_MC_visual" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_hand_C_MC_visual.STL" />
+    <mesh name="hand__left_hand_C_MC" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_hand_C_MC.STL" />
+    <mesh name="hand__left_thumb_CMC_VL" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_thumb_CMC_VL.STL" />
+    <mesh name="hand__left_thumb_MC_visual" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_thumb_MC_visual.STL" />
+    <mesh name="hand__left_thumb_MC" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_thumb_MC.STL" />
+    <mesh name="hand__left_thumb_MCP_VL_visual" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_thumb_MCP_VL_visual.STL" />
+    <mesh name="hand__left_thumb_PP_visual" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_thumb_PP_visual.STL" />
+    <mesh name="hand__left_thumb_PP" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_thumb_PP.STL" />
+    <mesh name="hand__DP_Visual_HB1_TH" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/DP_Visual_HB1_TH.STL" />
+    <mesh name="hand__DP_HB1_TH" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/DP_HB1_TH.STL" />
+    <mesh name="hand__elastomer_HB1_TH" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/elastomer_HB1_TH.STL" />
+    <mesh name="hand__left_MCP_VL_visual" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_MCP_VL_visual.STL" />
+    <mesh name="hand__MCP_VL" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/MCP_VL.STL" />
+    <mesh name="hand__left_PP_visual" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_PP_visual.STL" />
+    <mesh name="hand__left_PP" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_PP.STL" />
+    <mesh name="hand__left_MP_visual" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_MP_visual.STL" />
+    <mesh name="hand__left_MP" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_MP.STL" />
+    <mesh name="hand__DP_visual_HB1_4F" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/DP_visual_HB1_4F.STL" />
+    <mesh name="hand__DP_HB1_4F" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/DP_HB1_4F.STL" />
+    <mesh name="hand__elastomer_HB1_4F" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/elastomer_HB1_4F.STL" />
+    <mesh name="hand__left_pinky_MC_visual" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_pinky_MC_visual.STL" />
+    <mesh name="hand__left_pinky_MC" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/left_pinky_MC.STL" />
+    <mesh name="hand__palm000" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm000.obj" />
+    <mesh name="hand__palm001" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm001.obj" />
+    <mesh name="hand__palm002" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm002.obj" />
+    <mesh name="hand__palm003" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm003.obj" />
+    <mesh name="hand__palm004" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm004.obj" />
+    <mesh name="hand__palm005" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm005.obj" />
+    <mesh name="hand__palm006" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm006.obj" />
+    <mesh name="hand__palm007" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm007.obj" />
+    <mesh name="hand__palm008" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm008.obj" />
+    <mesh name="hand__palm009" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm009.obj" />
+    <mesh name="hand__palm010" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm010.obj" />
+    <mesh name="hand__palm011" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm011.obj" />
+    <mesh name="hand__palm012" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm012.obj" />
+    <mesh name="hand__palm013" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm013.obj" />
+    <mesh name="hand__palm014" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm014.obj" />
+    <mesh name="hand__palm015" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm015.obj" />
+    <mesh name="hand__palm016" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm016.obj" />
+    <mesh name="hand__palm017" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm017.obj" />
+    <mesh name="hand__palm018" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm018.obj" />
+    <mesh name="hand__palm019" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm019.obj" />
+    <mesh name="hand__palm020" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm020.obj" />
+    <mesh name="hand__palm021" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm021.obj" />
+    <mesh name="hand__palm022" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm022.obj" />
+    <mesh name="hand__palm023" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm023.obj" />
+    <mesh name="hand__palm024" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm024.obj" />
+    <mesh name="hand__palm025" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm025.obj" />
+    <mesh name="hand__palm026" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm026.obj" />
+    <mesh name="hand__palm027" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm027.obj" />
+    <mesh name="hand__palm028" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm028.obj" />
+    <mesh name="hand__palm029" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm029.obj" />
+    <mesh name="hand__palm030" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm030.obj" />
+    <mesh name="hand__palm031" file="../../../../../third_party/mujoco_menagerie/sharpa_wave/assets/left/palm/palm031.obj" />
+  </asset>
+
+  <worldbody>
+    <body name="base" quat="0 0 0 -1" childclass="ur10e">
+      <inertial mass="4.0" pos="0 0 0" diaginertia="0.0061063308908 0.0061063308908 0.01125" />
+      <geom mesh="base_0" material="black" class="visual" name="ars_material_geom_0" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom mesh="base_1" material="jointgray" class="visual" name="ars_material_geom_1" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <body name="shoulder_link" pos="0 0 0.181" gravcomp="1">
+        <inertial pos="0 0 0" mass="7.778" diaginertia="0.0314743 0.0314743 0.0218756" />
+        <joint name="shoulder_pan_joint" class="size4" axis="0 0 1" />
+        <geom mesh="shoulder_0" material="urblue" class="visual" name="ars_material_geom_2" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom mesh="shoulder_1" material="black" class="visual" name="ars_material_geom_3" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom mesh="shoulder_2" material="jointgray" class="visual" name="ars_material_geom_4" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="collision" size="0.078 0.05" pos="0 0 -0.02" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="upper_arm_link" pos="0 0.176 0" quat="1 0 1 0" gravcomp="1">
+          <inertial pos="0 0 0.3065" mass="12.93" diaginertia="0.423074 0.423074 0.0363656" />
+          <joint name="shoulder_lift_joint" class="size4" />
+          <geom mesh="upperarm_0" material="black" class="visual" name="ars_material_geom_6" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom mesh="upperarm_1" material="jointgray" class="visual" name="ars_material_geom_7" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom mesh="upperarm_2" material="urblue" class="visual" name="ars_material_geom_8" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom mesh="upperarm_3" material="linkgray" class="visual" name="ars_material_geom_9" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" pos="0 -0.05 0" quat="1 1 0 0" size="0.078 0.08" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom class="collision" size="0.06 0.3" pos="0 0 0.3" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="forearm_link" pos="0 -0.137 0.613" gravcomp="1">
+            <inertial pos="0 0 0.2855" mass="3.87" diaginertia="0.11059 0.11059 0.0108844" />
+            <joint name="elbow_joint" class="size3_limited" />
+            <geom mesh="forearm_0" material="urblue" class="visual" name="ars_material_geom_12" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom mesh="forearm_1" material="black" class="visual" name="ars_material_geom_13" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom mesh="forearm_2" material="jointgray" class="visual" name="ars_material_geom_14" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom mesh="forearm_3" material="linkgray" class="visual" name="ars_material_geom_15" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" pos="0 0.08 0" quat="1 1 0 0" size="0.058 0.065" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom class="collision" size="0.043 0.28" pos="0 0 0.29" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="wrist_1_link" pos="0 0 0.571" quat="1 0 1 0" gravcomp="1">
+              <inertial pos="0 0.135 0" quat="0.5 0.5 -0.5 0.5" mass="1.96" diaginertia="0.0055125 0.00510825 0.00510825" />
+              <joint name="wrist_1_joint" class="size2" />
+              <geom mesh="wrist1_0" material="black" class="visual" name="ars_material_geom_18" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom mesh="wrist1_1" material="urblue" class="visual" name="ars_material_geom_19" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom mesh="wrist1_2" material="jointgray" class="visual" name="ars_material_geom_20" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="collision" pos="0 0.06 0" quat="1 1 0 0" size="0.05 0.07" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <body name="wrist_2_link" pos="0 0.135 0" gravcomp="1">
+                <inertial pos="0 0 0.12" quat="0.5 0.5 -0.5 0.5" mass="1.96" diaginertia="0.0055125 0.00510825 0.00510825" />
+                <joint name="wrist_2_joint" axis="0 0 1" class="size2" />
+                <geom mesh="wrist2_0" material="black" class="visual" name="ars_material_geom_22" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom mesh="wrist2_1" material="urblue" class="visual" name="ars_material_geom_23" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom mesh="wrist2_2" material="jointgray" class="visual" name="ars_material_geom_24" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" size="0.046 0.065" pos="0 0 0.05" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="collision" pos="0 0.028 0.12" quat="1 1 0 0" size="0.046 0.043" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <body name="wrist_3_link" pos="0 0 0.12" gravcomp="1">
+                  <inertial pos="0 0.092 0" quat="0 1 -1 0" mass="0.202" diaginertia="0.000204525 0.000144346 0.000144346" />
+                  <joint name="wrist_3_joint" class="size2" />
+                  <geom material="linkgray" mesh="wrist3" class="visual" name="ars_material_geom_27" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <geom class="eef_collision" pos="0 0.097 0" quat="1 1 0 0" size="0.046 0.02" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                  <site name="attachment_site" pos="0 0.1 0" quat="-1 1 0 0" />
+                <body name="assembly_adapter" pos="-0.00051392899668849332 0.14956222871977887 -0.00027079898708170646" quat="-0.70700832913208855 0.70700832913208878 0.011799260055284552 0.011799260055284548" childclass="main" gravcomp="1.0"><geom name="flange_plate" type="box" size="0.028000000000000001 0.028000000000000001 0.0050000000000000001" pos="0.00052267900500000016 -0.00025349903900000003 -0.027866916730000007" mass="0.08467200000000003" rgba="0.62 0.64000000000000001 0.68000000000000005 1" quat="0.99986076776934085 0 0 0.016686673596150531" /><geom name="hub" type="box" size="0.025000000000000001 0.025000000000000001 0.0050000000000000001" pos="0.00052267900500000016 -0.00025349903900000003 -0.017866916730000005" mass="0.0675" rgba="0.62 0.64000000000000001 0.68000000000000005 1" quat="0.99986076776934085 0 0 0.016686673596150531" /><geom name="hand_plate" type="box" size="0.0275 0.033000000000000002 0.0040000000000000001" pos="0.00052267900500000016 -0.00025349903900000003 -0.0088669167300000021" mass="0.078408" rgba="0.62 0.64000000000000001 0.68000000000000005 1" quat="0.99986076776934085 0 0 0.016686673596150531" /><body name="hand__left_hand_C_MC" childclass="hand__sharpa" gravcomp="1.0">
+      <geom name="hand__left_hand_C_MC_visual" class="hand__visual" mass="0.72045" mesh="hand__left_hand_C_MC_visual" material="hand__sharpa_shell" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm000_collision" class="hand__collision" mesh="hand__palm000" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm001_collision" class="hand__collision" mesh="hand__palm001" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm002_collision" class="hand__collision" mesh="hand__palm002" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm003_collision" class="hand__collision" mesh="hand__palm003" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm004_collision" class="hand__collision" mesh="hand__palm004" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm005_collision" class="hand__collision" mesh="hand__palm005" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm006_collision" class="hand__collision" mesh="hand__palm006" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm007_collision" class="hand__collision" mesh="hand__palm007" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm008_collision" class="hand__collision" mesh="hand__palm008" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm009_collision" class="hand__collision" mesh="hand__palm009" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm010_collision" class="hand__collision" mesh="hand__palm010" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm011_collision" class="hand__collision" mesh="hand__palm011" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm012_collision" class="hand__collision" mesh="hand__palm012" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm013_collision" class="hand__collision" mesh="hand__palm013" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm014_collision" class="hand__collision" mesh="hand__palm014" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm015_collision" class="hand__collision" mesh="hand__palm015" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm016_collision" class="hand__collision" mesh="hand__palm016" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm017_collision" class="hand__collision" mesh="hand__palm017" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm018_collision" class="hand__collision" mesh="hand__palm018" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm019_collision" class="hand__collision" mesh="hand__palm019" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm020_collision" class="hand__collision" mesh="hand__palm020" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm021_collision" class="hand__collision" mesh="hand__palm021" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm022_collision" class="hand__collision" mesh="hand__palm022" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm023_collision" class="hand__collision" mesh="hand__palm023" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm024_collision" class="hand__collision" mesh="hand__palm024" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm025_collision" class="hand__collision" mesh="hand__palm025" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm026_collision" class="hand__collision" mesh="hand__palm026" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm027_collision" class="hand__collision" mesh="hand__palm027" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm028_collision" class="hand__collision" mesh="hand__palm028" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm029_collision" class="hand__collision" mesh="hand__palm029" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm030_collision" class="hand__collision" mesh="hand__palm030" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <geom name="hand__palm031_collision" class="hand__collision" mesh="hand__palm031" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+      <site name="hand__wrist_site" pos="0 0 0" />
+      <body name="hand__left_thumb_CMC_VL" pos="0.01 -0.026 0.0214" quat="0.707105 0 0 -0.707108" gravcomp="1.0">
+        <inertial pos="-0.00065 -0.0002 0" quat="0.557664 0.434754 -0.557664 0.434754" mass="0.0025" diaginertia="2.6e-07 2.12661e-07 1.34339e-07" />
+        <joint name="hand__left_thumb_CMC_FE" class="hand__CMC_joint" pos="0 0 0" axis="0 0 1" range="-0.1745 1.9199" />
+        <geom class="hand__visual" mesh="hand__left_thumb_CMC_VL" material="hand__sharpa_shell" name="hand__ars_material_geom_33" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom name="hand__left_thumb_CMC_VL_fit" size="0.0120419 0.00625" pos="0.000957197 0.000412167 1.20218e-10" type="cylinder" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="hand__left_thumb_MC" pos="0 -0.005 0" quat="0.65328 0.653282 -0.270598 0.270599" gravcomp="1.0">
+          <inertial pos="0.03643 -0.01024 -0.00517" quat="0.154462 0.683763 0.151259 0.696943" mass="0.13587" diaginertia="4.69153e-05 4.29066e-05 1.92101e-05" />
+          <joint name="hand__left_thumb_CMC_AA" class="hand__CMC_joint" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" />
+          <geom class="hand__visual" mesh="hand__left_thumb_MC_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom name="hand__left_thumb_MC_fit" size="0.0207081 0.0169273" pos="0.0397656 -0.0106861 -0.0110947" quat="0.707107 0 0.707107 0" type="capsule" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="hand__left_thumb_MCP_VL" pos="0.065 -0.006 -0.010392" quat="0.965926 -0.25882 0 0" gravcomp="1.0">
+            <joint name="hand__left_thumb_MCP_FE" class="hand__MCP_joint" pos="0 0 0" axis="0 0 1" range="-0.5236 1.3963" />
+            <geom class="hand__visual" mass="8e-05" mesh="hand__left_thumb_MCP_VL_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_37" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="hand__left_thumb_PP" quat="0.707105 0.707108 0 0" gravcomp="1.0">
+              <inertial pos="0.021256 -0.00095 0.00092" quat="0.511613 0.44358 0.554609 0.483631" mass="0.03078" diaginertia="6.08344e-06 5.91207e-06 1.22148e-06" />
+              <joint name="hand__left_thumb_MCP_AA" class="hand__MCP_joint" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" />
+              <geom class="hand__visual" mesh="hand__left_thumb_PP_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_38" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom name="hand__left_thumb_PP_fit" size="0.011707 0.0137066" pos="0.0237179 -8.06477e-10 0.0012143" quat="0.707107 0 0.707107 0" type="capsule" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <body name="hand__left_thumb_DP" pos="0.039 0 0" quat="0.707105 -0.707108 0 0" gravcomp="1.0">
+                <inertial pos="0.00823663 -0.00178196 -0.00099988" quat="-0.255956 0.713878 -0.187417 0.624291" mass="0.00998" diaginertia="1.09014e-06 1.041e-06 2.95174e-07" />
+                <joint name="hand__left_thumb_IP" class="hand__PIP_joint" pos="0 0 0" axis="0 0 1" range="0 1.7453" />
+                <geom class="hand__visual" mesh="hand__DP_Visual_HB1_TH" material="hand__sharpa_shell" name="hand__ars_material_geom_40" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="hand__visual" quat="0.5 0.5 -0.5 0.5" material="hand__sharpa_elastomer" mesh="hand__elastomer_HB1_TH" name="hand__ars_material_geom_41" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom name="hand__left_thumb_fingertip_collision" class="hand__elastomer_collision" size="0.00943065 0.00677499" pos="0.0163733 -0.00176519 2.7474e-08" quat="0.508797 0.508797 0.491045 0.491045" type="capsule" condim="6" priority="1" margin="0" solref="0.0040000000000000001 1" solimp="0.86660000000000004 0.98999999999999999 0.0050000000000000001 0.5 2" friction="1 0.00333333333 0.0005" />
+                <site name="hand__left_thumb_fingertip" pos="0.0276109 0 0" quat="0.5 0.5 0.5 0.5" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hand__left_index_MCP_VL" pos="0.001 -0.0303 0.0959" quat="0.499998 -0.500002 -0.5 -0.5" gravcomp="1.0">
+        <inertial pos="-0.0092 -0.0013 0" quat="0.479506 0.519686 -0.479506 0.519686" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+        <joint name="hand__left_index_MCP_FE" class="hand__MCP_joint" pos="0 0 0" axis="0 0 1" range="-0.174533 1.5708" />
+        <geom class="hand__visual" mesh="hand__left_MCP_VL_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_43" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom name="hand__left_index_MCP_VL_fit" size="0.0125535 0.0057" pos="0.00165159 0.00045 1.0897e-10" type="cylinder" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="hand__left_index_PP" quat="0.707105 0.707108 0 0" gravcomp="1.0">
+          <inertial pos="0.027 -0.00055 -0.00068" quat="0.502719 0.479286 0.512565 0.504813" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+          <joint name="hand__left_index_MCP_AA" class="hand__MCP_joint" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" />
+          <geom class="hand__visual" mesh="hand__left_PP_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_45" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom name="hand__left_index_PP_fit" size="0.0104766 0.0172474" pos="0.0305371 8.5591e-06 0.000140714" quat="0.707107 0 0.707107 0" type="capsule" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="hand__left_index_MP" pos="0.047 0 0" quat="0.707105 -0.707108 0 0" gravcomp="1.0">
+            <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+            <joint name="hand__left_index_PIP" class="hand__PIP_joint" pos="0 0 0" axis="0 0 1" range="0 1.7453" />
+            <geom class="hand__visual" mesh="hand__left_MP_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_47" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom name="hand__left_index_MP_fit" size="0.0104174 0.0147236" pos="0.0147146 -0.00118535 -4.70523e-07" quat="0.707107 0 0.707107 0" type="capsule" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="hand__left_index_DP" pos="0.0315 0 0" gravcomp="1.0">
+              <inertial pos="0.0124856 -0.00257344 -0.000107634" quat="-0.0491898 0.71664 -0.0584115 0.69325" mass="0.00465" diaginertia="3.15145e-07 3.09574e-07 1.34852e-07" />
+              <joint name="hand__left_index_DIP" class="hand__DIP_joint" pos="0 0 0" axis="0 0 1" range="0 1.3963" />
+              <geom class="hand__visual" mesh="hand__DP_visual_HB1_4F" material="hand__sharpa_shell" name="hand__ars_material_geom_49" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="hand__visual" quat="0.5 0.5 -0.5 0.5" material="hand__sharpa_elastomer" mesh="hand__elastomer_HB1_4F" name="hand__ars_material_geom_50" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom name="hand__left_index_fingertip_collision" class="hand__elastomer_collision" size="0.00806303 0.00535098" pos="0.0139214 -0.00086892 -1.32248e-06" quat="-0.0228873 0.706736 0.0228873 0.706736" type="capsule" condim="6" priority="1" margin="0" solref="0.0040000000000000001 1" solimp="0.86660000000000004 0.98999999999999999 0.0050000000000000001 0.5 2" friction="1 0.00333333333 0.0005" />
+              <site name="hand__left_index_fingertip" pos="0.0260093 0 0" quat="0.5 0.5 0.5 0.5" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hand__left_middle_MCP_VL" pos="0 -0.01 0.0989" quat="0.499998 -0.500002 -0.5 -0.5" gravcomp="1.0">
+        <inertial pos="-0.0092 -0.0013 0" quat="0.479506 0.519686 -0.479506 0.519686" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+        <joint name="hand__left_middle_MCP_FE" class="hand__MCP_joint" pos="0 0 0" axis="0 0 1" range="-0.174533 1.5708" />
+        <geom class="hand__visual" mesh="hand__left_MCP_VL_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_52" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom name="hand__left_middle_MCP_VL_fit" size="0.0125535 0.0057" pos="0.00165159 0.00045 1.0897e-10" type="cylinder" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="hand__left_middle_PP" quat="0.707105 0.707108 0 0" gravcomp="1.0">
+          <inertial pos="0.027 -0.00055 -0.00068" quat="0.502719 0.479286 0.512565 0.504813" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+          <joint name="hand__left_middle_MCP_AA" class="hand__MCP_joint" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" />
+          <geom class="hand__visual" mesh="hand__left_PP_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_54" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom name="hand__left_middle_PP_fit" size="0.00934798 0.0172474" pos="0.0305371 8.5591e-06 0.000140714" quat="0.707107 0 0.707107 0" type="capsule" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="hand__left_middle_MP" pos="0.047 0 0" quat="0.707105 -0.707108 0 0" gravcomp="1.0">
+            <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+            <joint name="hand__left_middle_PIP" class="hand__PIP_joint" pos="0 0 0" axis="0 0 1" range="0 1.7453" />
+            <geom class="hand__visual" mesh="hand__left_MP_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_56" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom name="hand__left_middle_MP_fit" size="0.00940724 0.0147236" pos="0.0147146 -0.00118535 -4.70523e-07" quat="0.707107 0 0.707107 0" type="capsule" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="hand__left_middle_DP" pos="0.0315 0 0" gravcomp="1.0">
+              <inertial pos="0.0124856 -0.00257344 -0.000107634" quat="-0.0491898 0.71664 -0.0584115 0.69325" mass="0.00465" diaginertia="3.15145e-07 3.09574e-07 1.34852e-07" />
+              <joint name="hand__left_middle_DIP" class="hand__DIP_joint" pos="0 0 0" axis="0 0 1" range="0 1.3963" />
+              <geom class="hand__visual" mesh="hand__DP_visual_HB1_4F" material="hand__sharpa_shell" name="hand__ars_material_geom_58" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="hand__visual" quat="0.5 0.5 -0.5 0.5" material="hand__sharpa_elastomer" mesh="hand__elastomer_HB1_4F" name="hand__ars_material_geom_59" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom name="hand__left_middle_fingertip_collision" class="hand__elastomer_collision" size="0.00806303 0.00535098" pos="0.0139214 -0.00086892 -1.32248e-06" quat="-0.0228873 0.706736 0.0228873 0.706736" type="capsule" condim="6" priority="1" margin="0" solref="0.0040000000000000001 1" solimp="0.86660000000000004 0.98999999999999999 0.0050000000000000001 0.5 2" friction="1 0.00333333333 0.0005" />
+              <site name="hand__left_middle_fingertip" pos="0.0260093 0 0" quat="0.5 0.5 0.5 0.5" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hand__left_ring_MCP_VL" pos="0.0015 0.0103 0.0929" quat="0.499998 -0.500002 -0.5 -0.5" gravcomp="1.0">
+        <inertial pos="-0.0092 -0.0013 0" quat="0.479506 0.519686 -0.479506 0.519686" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+        <joint name="hand__left_ring_MCP_FE" class="hand__MCP_joint" pos="0 0 0" axis="0 0 1" range="-0.174533 1.5708" />
+        <geom class="hand__visual" mesh="hand__left_MCP_VL_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_61" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom name="hand__left_ring_MCP_VL_fit" size="0.0125535 0.0057" pos="0.00165159 0.00045 1.0897e-10" type="cylinder" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="hand__left_ring_PP" quat="0.707105 0.707108 0 0" gravcomp="1.0">
+          <inertial pos="0.027 -0.00055 -0.00068" quat="0.502719 0.479286 0.512565 0.504813" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+          <joint name="hand__left_ring_MCP_AA" class="hand__MCP_joint" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" />
+          <geom class="hand__visual" mesh="hand__left_PP_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_63" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom name="hand__left_ring_PP_fit" size="0.00970157 0.0172474" pos="0.0305371 8.5591e-06 0.000140714" quat="0.707107 0 0.707107 0" type="capsule" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="hand__left_ring_MP" pos="0.047 0 0" quat="0.707105 -0.707108 0 0" gravcomp="1.0">
+            <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+            <joint name="hand__left_ring_PIP" class="hand__PIP_joint" pos="0 0 0" axis="0 0 1" range="0 1.7453" />
+            <geom class="hand__visual" mesh="hand__left_MP_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_65" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom name="hand__left_ring_MP_fit" size="0.0104481 0.0147236" pos="0.0147146 -0.00118535 -4.70523e-07" quat="0.707107 0 0.707107 0" type="capsule" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="hand__left_ring_DP" pos="0.0315 0 0" gravcomp="1.0">
+              <inertial pos="0.0124856 -0.00257344 -0.000107634" quat="-0.0491898 0.71664 -0.0584115 0.69325" mass="0.00465" diaginertia="3.15145e-07 3.09574e-07 1.34852e-07" />
+              <joint name="hand__left_ring_DIP" class="hand__DIP_joint" pos="0 0 0" axis="0 0 1" range="0 1.3963" />
+              <geom class="hand__visual" mesh="hand__DP_visual_HB1_4F" material="hand__sharpa_shell" name="hand__ars_material_geom_67" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom class="hand__visual" quat="0.499998 0.5 -0.5 0.500002" material="hand__sharpa_elastomer" mesh="hand__elastomer_HB1_4F" name="hand__ars_material_geom_68" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom name="hand__left_ring_fingertip_collision" class="hand__elastomer_collision" size="0.00806303 0.00535098" pos="0.0139214 -0.00086892 -1.32248e-06" quat="-0.0228873 0.706736 0.0228873 0.706736" type="capsule" condim="6" priority="1" margin="0" solref="0.0040000000000000001 1" solimp="0.86660000000000004 0.98999999999999999 0.0050000000000000001 0.5 2" friction="1 0.00333333333 0.0005" />
+              <site name="hand__left_ring_fingertip" pos="0.0260093 1.04037e-07 1.04037e-07" quat="0.5 0.499998 0.5 0.500002" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hand__left_pinky_MC" pos="0.01136 0.0263 0.0869" quat="1.34924e-11 3.67321e-06 -1 -3.67321e-06" gravcomp="1.0">
+        <joint name="hand__left_pinky_CMC" class="hand__PCMC_joint" pos="0 0 0" axis="0 0 1" range="0 0.2618" />
+        <geom class="hand__visual" mass="0.12541" mesh="hand__left_pinky_MC_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_70" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <geom class="hand__collision" mesh="hand__left_pinky_MC" name="hand__ars_material_geom_71" solref="0.0080000000000000002 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+        <body name="hand__left_pinky_MCP_VL" pos="0.00836 0.0048 0" quat="0.499998 -0.5 0.5 0.500002" gravcomp="1.0">
+          <inertial pos="-0.0092 -0.0013 0" quat="0.479506 0.519686 -0.479506 0.519686" mass="0.00221" diaginertia="2.23e-07 1.77435e-07 1.09965e-07" />
+          <joint name="hand__left_pinky_MCP_FE" class="hand__MCP_joint" pos="0 0 0" axis="0 0 1" range="-0.174533 1.5708" />
+          <geom class="hand__visual" mesh="hand__left_MCP_VL_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_72" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <geom name="hand__left_pinky_MCP_VL_fit" size="0.0125535 0.0057" pos="0.00165159 0.00045 1.0897e-10" type="cylinder" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+          <body name="hand__left_pinky_PP" quat="0.707105 0.707108 0 0" gravcomp="1.0">
+            <inertial pos="0.027 -0.00055 -0.00068" quat="0.502719 0.479286 0.512565 0.504813" mass="0.04741" diaginertia="1.14061e-05 1.10467e-05 2.15425e-06" />
+            <joint name="hand__left_pinky_MCP_AA" class="hand__MCP_joint" pos="0 0 0" axis="0 0 1" range="-0.3491 0.3491" />
+            <geom class="hand__visual" mesh="hand__left_PP_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_74" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <geom name="hand__left_pinky_PP_fit" size="0.0106522 0.0172474" pos="0.0305371 8.5591e-06 0.000140714" quat="0.707107 0 0.707107 0" type="capsule" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+            <body name="hand__left_pinky_MP" pos="0.047 0 0" quat="0.707105 -0.707108 0 0" gravcomp="1.0">
+              <inertial pos="0.01212 -0.00116 0.00058" quat="-0.0266408 0.732558 -0.0189273 0.67992" mass="0.01824" diaginertia="2.00683e-06 1.9229e-06 5.68878e-07" />
+              <joint name="hand__left_pinky_PIP" class="hand__PIP_joint" pos="0 0 0" axis="0 0 1" range="0 1.7453" />
+              <geom class="hand__visual" mesh="hand__left_MP_visual" material="hand__sharpa_shell" name="hand__ars_material_geom_76" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <geom name="hand__left_pinky_MP_fit" size="0.00990499 0.0147236" pos="0.0147146 -0.00118535 -4.70523e-07" quat="0.707107 0 0.707107 0" type="capsule" group="3" rgba="0.2 0.6 0.2 0.35" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+              <body name="hand__left_pinky_DP" pos="0.0315 0 0" gravcomp="1.0">
+                <inertial pos="0.0124856 -0.00257344 -0.000107634" quat="-0.0491898 0.71664 -0.0584115 0.69325" mass="0.00465" diaginertia="3.15145e-07 3.09574e-07 1.34852e-07" />
+                <joint name="hand__left_pinky_DIP" class="hand__DIP_joint" pos="0 0 0" axis="0 0 1" range="0 1.3963" />
+                <geom class="hand__visual" mesh="hand__DP_visual_HB1_4F" material="hand__sharpa_shell" name="hand__ars_material_geom_78" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom class="hand__visual" quat="0.5 0.5 -0.5 0.5" material="hand__sharpa_elastomer" mesh="hand__elastomer_HB1_4F" name="hand__ars_material_geom_79" solref="0.02 1" solimp="0.90000000000000002 0.94999999999999996 0.001 0.5 2" />
+                <geom name="hand__left_pinky_fingertip_collision" class="hand__elastomer_collision" size="0.00806303 0.00535098" pos="0.0139214 -0.00086892 -1.32248e-06" quat="-0.0228873 0.706736 0.0228873 0.706736" type="capsule" condim="6" priority="1" margin="0" solref="0.0040000000000000001 1" solimp="0.86660000000000004 0.98999999999999999 0.0050000000000000001 0.5 2" friction="1 0.00333333333 0.0005" />
+                <site name="hand__left_pinky_fingertip" pos="0.0260093 0 0" quat="0.5 0.5 0.5 0.5" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <site name="hand__mount" pos="0.000522679005 -0.000253499039 -0.00486691673" size="0.004" group="4" rgba="1 0.5 0 0.5" quat="0.999860768 0 0 0.0166866736" />
+      <site name="hand__palm" pos="0.0199964555 1.18091074e-05 0.0443915416" size="0.004" group="4" rgba="1 0.5 0 0.5" quat="-0.0117992601 0.707008329 0.0117992601 0.707008329" />
+    </body>
+  </body></body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general class="size4" name="shoulder_pan" joint="shoulder_pan_joint" />
+    <general class="size4" name="shoulder_lift" joint="shoulder_lift_joint" />
+    <general class="size3_limited" name="elbow" joint="elbow_joint" />
+    <general class="size2" name="wrist_1" joint="wrist_1_joint" />
+    <general class="size2" name="wrist_2" joint="wrist_2_joint" />
+    <general class="size2" name="wrist_3" joint="wrist_3_joint" />
+  <position class="hand__sharpa" name="hand__left_thumb_CMC_FE" joint="hand__left_thumb_CMC_FE" kp="6.95" dampratio="0.9" forcerange="-3.3 3.3" ctrlrange="-0.649320144 2.39472014" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_thumb_CMC_AA" joint="hand__left_thumb_CMC_AA" kp="13.2" dampratio="0.9" forcerange="-3.3 3.3" ctrlrange="-0.5991 0.5991" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_thumb_MCP_FE" joint="hand__left_thumb_MCP_FE" kp="4.76" dampratio="0.9" forcerange="-1.864 1.864" ctrlrange="-0.915196639 1.78789664" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_thumb_MCP_AA" joint="hand__left_thumb_MCP_AA" kp="6.62" dampratio="0.9" forcerange="-1.864 1.864" ctrlrange="-0.630670997 0.630670997" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_thumb_IP" joint="hand__left_thumb_IP" kp="0.9" dampratio="0.9" forcerange="-0.638 0.638" ctrlrange="-0.708888889 2.45418889" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_index_MCP_FE" joint="hand__left_index_MCP_FE" kp="4.76" dampratio="0.9" forcerange="-1.864 1.864" ctrlrange="-0.566129639 1.96239664" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_index_MCP_AA" joint="hand__left_index_MCP_AA" kp="6.62" dampratio="0.9" forcerange="-1.864 1.864" ctrlrange="-0.630670997 0.630670997" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_index_PIP" joint="hand__left_index_PIP" kp="0.9" dampratio="0.9" forcerange="-0.638 0.638" ctrlrange="-0.708888889 2.45418889" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_index_DIP" joint="hand__left_index_DIP" kp="0.9" dampratio="0.9" forcerange="-0.189369 0.189369" ctrlrange="-0.21041 1.60671" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_middle_MCP_FE" joint="hand__left_middle_MCP_FE" kp="4.76" dampratio="0.9" forcerange="-1.864 1.864" ctrlrange="-0.566129639 1.96239664" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_middle_MCP_AA" joint="hand__left_middle_MCP_AA" kp="6.62" dampratio="0.9" forcerange="-1.864 1.864" ctrlrange="-0.630670997 0.630670997" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_middle_PIP" joint="hand__left_middle_PIP" kp="0.9" dampratio="0.9" forcerange="-0.638 0.638" ctrlrange="-0.708888889 2.45418889" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_middle_DIP" joint="hand__left_middle_DIP" kp="0.9" dampratio="0.9" forcerange="-0.189369 0.189369" ctrlrange="-0.21041 1.60671" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_ring_MCP_FE" joint="hand__left_ring_MCP_FE" kp="4.76" dampratio="0.9" forcerange="-1.864 1.864" ctrlrange="-0.566129639 1.96239664" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_ring_MCP_AA" joint="hand__left_ring_MCP_AA" kp="6.62" dampratio="0.9" forcerange="-1.864 1.864" ctrlrange="-0.630670997 0.630670997" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_ring_PIP" joint="hand__left_ring_PIP" kp="0.9" dampratio="0.9" forcerange="-0.638 0.638" ctrlrange="-0.708888889 2.45418889" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_ring_DIP" joint="hand__left_ring_DIP" kp="0.9" dampratio="0.9" forcerange="-0.189369 0.189369" ctrlrange="-0.21041 1.60671" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_pinky_CMC" joint="hand__left_pinky_CMC" kp="1.38" dampratio="0.9" forcerange="-0.5285 0.5285" ctrlrange="-0.382971014 0.644771014" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_pinky_MCP_FE" joint="hand__left_pinky_MCP_FE" kp="4.76" dampratio="0.9" forcerange="-1.864 1.864" ctrlrange="-0.566129639 1.96239664" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_pinky_MCP_AA" joint="hand__left_pinky_MCP_AA" kp="6.62" dampratio="0.9" forcerange="-1.864 1.864" ctrlrange="-0.630670997 0.630670997" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_pinky_PIP" joint="hand__left_pinky_PIP" kp="0.9" dampratio="0.9" forcerange="-0.638 0.638" ctrlrange="-0.708888889 2.45418889" inheritrange="0" />
+    <position class="hand__sharpa" name="hand__left_pinky_DIP" joint="hand__left_pinky_DIP" kp="0.9" dampratio="0.9" forcerange="-0.189369 0.189369" ctrlrange="-0.21041 1.60671" inheritrange="0" />
+  </actuator>
+
+  <contact><exclude body1="hand__left_hand_C_MC" body2="hand__left_thumb_CMC_VL" />
+    <exclude body1="hand__left_hand_C_MC" body2="hand__left_thumb_MC" />
+    <exclude body1="hand__left_hand_C_MC" body2="hand__left_index_MCP_VL" />
+    <exclude body1="hand__left_hand_C_MC" body2="hand__left_middle_MCP_VL" />
+    <exclude body1="hand__left_hand_C_MC" body2="hand__left_ring_MCP_VL" />
+    <exclude body1="hand__left_hand_C_MC" body2="hand__left_pinky_MC" />
+    <exclude body1="hand__left_hand_C_MC" body2="hand__left_pinky_MCP_VL" />
+    <exclude body1="hand__left_thumb_CMC_VL" body2="hand__left_thumb_MC" />
+    <exclude body1="hand__left_thumb_MC" body2="hand__left_thumb_PP" />
+    <exclude body1="hand__left_thumb_PP" body2="hand__left_thumb_DP" />
+    <exclude body1="hand__left_index_MCP_VL" body2="hand__left_index_PP" />
+    <exclude body1="hand__left_index_MCP_VL" body2="hand__left_middle_MCP_VL" />
+    <exclude body1="hand__left_index_PP" body2="hand__left_index_MP" />
+    <exclude body1="hand__left_index_MP" body2="hand__left_index_DP" />
+    <exclude body1="hand__left_middle_MCP_VL" body2="hand__left_middle_PP" />
+    <exclude body1="hand__left_middle_MCP_VL" body2="hand__left_ring_MCP_VL" />
+    <exclude body1="hand__left_middle_PP" body2="hand__left_middle_MP" />
+    <exclude body1="hand__left_middle_MP" body2="hand__left_middle_DP" />
+    <exclude body1="hand__left_ring_MCP_VL" body2="hand__left_ring_PP" />
+    <exclude body1="hand__left_ring_MCP_VL" body2="hand__left_pinky_MCP_VL" />
+    <exclude body1="hand__left_ring_PP" body2="hand__left_ring_MP" />
+    <exclude body1="hand__left_ring_MP" body2="hand__left_ring_DP" />
+    <exclude body1="hand__left_pinky_MC" body2="hand__left_pinky_MCP_VL" />
+    <exclude body1="hand__left_pinky_MCP_VL" body2="hand__left_pinky_PP" />
+    <exclude body1="hand__left_pinky_PP" body2="hand__left_pinky_MP" />
+    <exclude body1="hand__left_pinky_MP" body2="hand__left_pinky_DP" />
+  </contact><keyframe><key name="assembly_home" qpos="-1.5708 -1.5708 1.5708 -1.5708 -1.5708 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" qvel="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" ctrl="-1.5708 -1.5708 1.5708 -1.5708 -1.5708 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" /></keyframe></mujoco>

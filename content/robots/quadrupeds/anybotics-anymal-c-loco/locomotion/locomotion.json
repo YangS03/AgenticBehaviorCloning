@@ -1,0 +1,82 @@
+{
+  "schema": "ars.locomotion-policy.v1",
+  "policy": "policy.pt",
+  "source": {
+    "onnx": "policy.onnx",
+    "onnx_sha256": "8b570d4b78a17cdb2eb672e52dfe468317cea31e5bc0ec5ed61884063f9f5f88",
+    "url": "https://github.com/newton-physics/newton-assets/blob/50157c6f6a19a179d7205586a6609da84f01665c/anybotics_anymal_c/rl_policies/mjw_anymal.onnx",
+    "licence": "Apache-2.0",
+    "trained_by": "Isaac Lab velocity task on Newton's MuJoCo-Warp backend, per https://github.com/newton-physics/newton/pull/535 (no training config published); runtime contract from https://github.com/newton-physics/newton/blob/v1.7.0/newton/examples/robot/example_robot_policy.py and anybotics_anymal_c/rl_policies/anymal.yaml",
+    "conversion": "python tools/robots/policy_to_torchscript.py policy.onnx policy.pt (onnx2torch 1.5.15, torch 2.7.1; max |TorchScript - ONNX| 1.9e-6)"
+  },
+  "joint_names": [
+    "LF_HAA",
+    "LF_HFE",
+    "LF_KFE",
+    "LH_HAA",
+    "LH_HFE",
+    "LH_KFE",
+    "RF_HAA",
+    "RF_HFE",
+    "RF_KFE",
+    "RH_HAA",
+    "RH_HFE",
+    "RH_KFE"
+  ],
+  "actuators": [
+    "LF_HAA",
+    "LF_HFE",
+    "LF_KFE",
+    "LH_HAA",
+    "LH_HFE",
+    "LH_KFE",
+    "RF_HAA",
+    "RF_HFE",
+    "RF_KFE",
+    "RH_HAA",
+    "RH_HFE",
+    "RH_KFE"
+  ],
+  "default_joint_pos": [
+    0.0,
+    0.4,
+    -0.8,
+    0.0,
+    -0.4,
+    0.8,
+    0.0,
+    0.4,
+    -0.8,
+    0.0,
+    -0.4,
+    0.8
+  ],
+  "action_scale": 0.5,
+  "policy_dt_s": 0.02,
+  "integrator": "euler",
+  "max_timestep_s": 0.004,
+  "min_solver_iterations": 20,
+  "imu_site": "imu",
+  "observation": [
+    "base_linvel",
+    "base_gyro",
+    "projected_gravity",
+    "command",
+    "joint_pos",
+    "joint_vel",
+    "last_action"
+  ],
+  "command_names": [
+    "vx_m_s",
+    "vy_m_s",
+    "wz_rad_s"
+  ],
+  "settled": {
+    "lin_m_s": 0.01,
+    "ang_deg_s": 1.0
+  },
+  "base_move_tolerance": {
+    "pos_m": 0.05,
+    "yaw_deg": 5.0
+  }
+}

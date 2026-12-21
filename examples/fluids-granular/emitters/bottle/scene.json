@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "bodies": [],
+  "control_hz": 60,
+  "substeps": 8,
+  "contact_gap": 0.0,
+  "robots": [
+    {
+      "name": "rig",
+      "pack": "manifest.json",
+      "source_root": "."
+    }
+  ],
+  "particles": [
+    {
+      "name": "emit_shampoo",
+      "material": "shampoo",
+      "fill": {
+        "volume_ml": 12,
+        "emitter": {
+          "body": "rig/bottle",
+          "pos": [
+            0,
+            0,
+            -0.005
+          ],
+          "radius_m": 0.0026,
+          "flow_ml_s": 32,
+          "joints": [
+            "rig/squeeze_l",
+            "rig/squeeze_r"
+          ],
+          "closed": 0.0005,
+          "full": 0.0016,
+          "target_body": "rig/plate",
+          "target": [
+            [
+              -0.035,
+              -0.025,
+              -0.004
+            ],
+            [
+              0.035,
+              0.025,
+              0.013
+            ]
+          ]
+        }
+      },
+      "color": [
+        0.15,
+        0.83,
+        0.65
+      ]
+    }
+  ],
+  "particle_options": {
+    "containers": [],
+    "max_particles": 40000,
+    "min_rtf": 0.01,
+    "max_speed_mps": 2.5,
+    "coupling": "two_way"
+  },
+  "camera_rig": {
+    "schema": "ars.camera-rig.v1",
+    "cameras": [
+      {
+        "id": "bottle",
+        "model": "pinhole",
+        "width": 1280,
+        "height": 720,
+        "intrinsics": {
+          "fx": 900,
+          "fy": 900,
+          "cx": 639.5,
+          "cy": 359.5
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.25,
+            -0.32,
+            0.3
+          ],
+          "quaternion": [
+            0.8028128865948522,
+            0.27642071199575996,
+            -0.17198663645026444,
+            -0.49950340937727605
+          ]
+        }
+      }
+    ]
+  }
+}

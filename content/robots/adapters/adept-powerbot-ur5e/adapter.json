@@ -1,0 +1,904 @@
+{
+ "schema": "ars.robot-mount-adapter.v1",
+ "id": "adept-powerbot-ur5e",
+ "parent": {
+  "pack": "content/robots/mobile_bases/adept-powerbot",
+  "port": "top_plate"
+ },
+ "child": {
+  "pack": "content/robots/arms/ur5e",
+  "port": "base"
+ },
+ "params": {
+  "height_m": {
+   "default": 0.3,
+   "min": 0.2,
+   "max": 0.45,
+   "unit": "m",
+   "why": "top plate top above the deck; default puts the UR5e base 0.78 m above the floor (table height, deck 0.48 m); range = the Vention UR pedestal heights that pass the task reach and deflection checks"
+  },
+  "x_m": {
+   "default": 0.0,
+   "min": -0.1,
+   "max": 0.1,
+   "unit": "m",
+   "why": "pedestal centre along the deck (0 = front edge of the support polygon, 0.35 m behind the deck front edge); bounded by the foot plate staying on the deck and the task reach"
+  },
+  "y_m": {
+   "default": 0.0,
+   "min": -0.1,
+   "max": 0.1,
+   "unit": "m",
+   "why": "pedestal centre across the deck; bounded by the foot plate staying on the 0.53 m wide deck"
+  },
+  "yaw_deg": {
+   "default": 0.0,
+   "min": -180.0,
+   "max": 180.0,
+   "unit": "deg",
+   "why": "UR5e base turn about the pedestal axis; the 4-hole 45 deg pattern re-drills in the top plate"
+  }
+ },
+ "values": {
+  "height_m": 0.3,
+  "x_m": 0.0,
+  "y_m": 0.0,
+  "yaw_deg": 0.0
+ },
+ "mount": {
+  "offset_m": [
+   0.0,
+   0.0,
+   0.3
+  ],
+  "yaw_deg": 0.0,
+  "source": "designed: pedestal top at height_m over (x_m, y_m), base turned yaw_deg (PARAMS)"
+ },
+ "geometry": [
+  {
+   "name": "tower_foot",
+   "type": "box",
+   "size": [
+    0.16,
+    0.16,
+    0.005
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.005
+   ],
+   "mass": 2.7648,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_top",
+   "type": "box",
+   "size": [
+    0.125,
+    0.125,
+    0.0075
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.2925
+   ],
+   "mass": 2.53125,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_post0",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.13749999999999998
+   ],
+   "pos": [
+    0.1,
+    0.1,
+    0.1475
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.47574999999999995,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_foot_bracket0_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.06,
+    0.1,
+    0.012
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_foot_bracket0_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.078,
+    0.1,
+    0.03
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_top_bracket0_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.06,
+    0.1,
+    0.283
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_top_bracket0_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.078,
+    0.1,
+    0.26499999999999996
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_post1",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.13749999999999998
+   ],
+   "pos": [
+    -0.1,
+    0.1,
+    0.1475
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.47574999999999995,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_foot_bracket1_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    -0.06,
+    0.1,
+    0.012
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_foot_bracket1_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    -0.078,
+    0.1,
+    0.03
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_top_bracket1_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    -0.06,
+    0.1,
+    0.283
+   ],
+   "quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_top_bracket1_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    -0.078,
+    0.1,
+    0.26499999999999996
+   ],
+   "quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_post2",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.13749999999999998
+   ],
+   "pos": [
+    -0.1,
+    -0.1,
+    0.1475
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.47574999999999995,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_foot_bracket2_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    -0.06,
+    -0.1,
+    0.012
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_foot_bracket2_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    -0.078,
+    -0.1,
+    0.03
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_top_bracket2_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    -0.06,
+    -0.1,
+    0.283
+   ],
+   "quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_top_bracket2_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    -0.078,
+    -0.1,
+    0.26499999999999996
+   ],
+   "quat": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_post3",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.13749999999999998
+   ],
+   "pos": [
+    0.1,
+    -0.1,
+    0.1475
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.47574999999999995,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_foot_bracket3_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.06,
+    -0.1,
+    0.012
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_foot_bracket3_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.078,
+    -0.1,
+    0.03
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_top_bracket3_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.06,
+    -0.1,
+    0.283
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "tower_top_bracket3_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.078,
+    -0.1,
+    0.26499999999999996
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "tower_foot",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.01,
+   "size_m": [
+    0.32,
+    0.32
+   ],
+   "top_m": 0.01,
+   "holes": [
+    [
+     -0.14,
+     -0.14,
+     0.009
+    ],
+    [
+     -0.14,
+     0.14,
+     0.009
+    ],
+    [
+     0.14,
+     -0.14,
+     0.009
+    ],
+    [
+     0.14,
+     0.14,
+     0.009
+    ]
+   ],
+   "side": "parent"
+  },
+  {
+   "name": "tower_top",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.015,
+   "size_m": [
+    0.25,
+    0.25
+   ],
+   "top_m": 0.3,
+   "holes": [
+    [
+     0.046669047558312145,
+     0.04666904755831214,
+     0.0085
+    ],
+    [
+     -0.04666904755831214,
+     0.046669047558312145,
+     0.0085
+    ],
+    [
+     -0.04666904755831215,
+     -0.04666904755831214,
+     0.0085
+    ],
+    [
+     0.046669047558312124,
+     -0.04666904755831215,
+     0.0085
+    ]
+   ],
+   "side": "child"
+  },
+  {
+   "name": "tower_post0",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "post",
+   "start": [
+    0.1,
+    0.1,
+    0.01
+   ],
+   "end": [
+    0.1,
+    0.1,
+    0.285
+   ],
+   "length_m": 0.27499999999999997
+  },
+  {
+   "name": "tower_foot_bracket0",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.08,
+    0.1,
+    0.01
+   ]
+  },
+  {
+   "name": "tower_top_bracket0",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.08,
+    0.1,
+    0.285
+   ]
+  },
+  {
+   "name": "tower_post1",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "post",
+   "start": [
+    -0.1,
+    0.1,
+    0.01
+   ],
+   "end": [
+    -0.1,
+    0.1,
+    0.285
+   ],
+   "length_m": 0.27499999999999997
+  },
+  {
+   "name": "tower_foot_bracket1",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    -0.08,
+    0.1,
+    0.01
+   ]
+  },
+  {
+   "name": "tower_top_bracket1",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    -0.08,
+    0.1,
+    0.285
+   ]
+  },
+  {
+   "name": "tower_post2",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "post",
+   "start": [
+    -0.1,
+    -0.1,
+    0.01
+   ],
+   "end": [
+    -0.1,
+    -0.1,
+    0.285
+   ],
+   "length_m": 0.27499999999999997
+  },
+  {
+   "name": "tower_foot_bracket2",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    -0.08,
+    -0.1,
+    0.01
+   ]
+  },
+  {
+   "name": "tower_top_bracket2",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    -0.08,
+    -0.1,
+    0.285
+   ]
+  },
+  {
+   "name": "tower_post3",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "post",
+   "start": [
+    0.1,
+    -0.1,
+    0.01
+   ],
+   "end": [
+    0.1,
+    -0.1,
+    0.285
+   ],
+   "length_m": 0.27499999999999997
+  },
+  {
+   "name": "tower_foot_bracket3",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.08,
+    -0.1,
+    0.01
+   ]
+  },
+  {
+   "name": "tower_top_bracket3",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.08,
+    -0.1,
+    0.285
+   ]
+  }
+ ],
+ "mass_kg": 7.475530000000002,
+ "com_m": [
+  -9.911145646565153e-20,
+  1.2059917214686454e-19,
+  0.1438945365746642
+ ],
+ "task": null,
+ "references": [
+  {
+   "url": "https://vention.com/designs/ur5-base-for-mir-75500",
+   "copied": "UR5 on a mobile base: extrusion pedestal with a 225 x 225 x 22 mm UR plate, gussets to the base top (25.9 kg)"
+  },
+  {
+   "url": "https://vention.io/designs/289095",
+   "copied": "UR5e pedestal practice: four-post extrusion column with top and foot plates"
+  },
+  {
+   "url": "https://www.universal-robots.com/manuals/EN/HTML/SW5_24/Content/GeneratedImages/PDFs/drillInstruction_eseries_UR5_1.png",
+   "copied": "UR5e base holes: 4 x 8.4 mm on 132 mm at 45 deg"
+  },
+  {
+   "url": "https://uk.misumi-ec.com/pdf/fa/2014/P2_0629-0630_F40_EN.pdf",
+   "copied": "HFS8-4040 section: 1.73 kg/m, I = 10.4e4 mm^4"
+  }
+ ],
+ "licence": "Pages read only, no files downloaded; dimensions re-drawn here. Vention / UR material (c) their owners; catalogue values used as data.",
+ "notes": "Parent holes: 4 x M8 on 280 x 280 mm through the PowerBot accessory deck (designed; the pack names the PowerBot manual, pattern unverified).",
+ "section": {
+  "HFS8-4040": {
+   "area_m2": 0.00064,
+   "inertia_m4": 1.04e-07,
+   "source": "MiSUMi HFS8 series 40 x 40 catalogue table: mass 1.73 kg/m, area 640 mm^2, Ix = Iy = 10.4 x 10^4 mm^4: https://uk.misumi-ec.com/pdf/fa/2014/P2_0629-0630_F40_EN.pdf",
+   "level": "datasheet"
+  }
+ },
+ "modulus": {
+  "aluminium": 69000000000.0,
+  "steel": 200000000000.0,
+  "source": "Young modulus: aluminium 6063-T5 69 GPa, structural steel 200 GPa (handbook values, e.g. ASM / EN 1993-1-1 3.2.6)"
+ },
+ "review": {
+  "verdict": "accept",
+  "reviewer": null,
+  "date": null
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "ars.task.v1",
+  "name": "liquid_pour",
+  "scene": "scene.json",
+  "scene_sha256": "d997dcb62c565feb6758eb183f6cc2fde2d653d6cd8085fac7f5a11f29ecfdba",
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "hold_for",
+        "seconds": 0.5,
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "liquid_volume",
+                "subject": "water",
+                "container": "rig/receiver",
+                "lower": 96,
+                "upper": 1000
+              },
+              {
+                "kind": "liquid_volume",
+                "subject": "water",
+                "container": "rig/cup",
+                "lower": 0,
+                "upper": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "liquid_volume",
+            "subject": "water",
+            "container": "spilled",
+            "lower": 0,
+            "upper": 6
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 240,
+  "seed": 0,
+  "instructions": [
+    "Tilt the cup about its rim hinge so that at least 96 mL of its 120 mL of water settles in the receiver and at most 6 mL stays in the cup, held for 0.5 s, while spilling at most 6 mL at any time."
+  ],
+  "terminate_on_success": true
+}

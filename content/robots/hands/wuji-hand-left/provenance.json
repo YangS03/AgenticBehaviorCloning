@@ -1,0 +1,569 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "references": [
+    {
+      "path": "meshes",
+      "files": {
+        "meshes/left/left_finger1_link1.STL": "71f3bd91df6067111ddc798b9f5c0102712b5f4a2a34f69bb34ba447c583f067",
+        "meshes/left/left_finger1_link2.STL": "ecdc1b1a4ca270b877c7b90a05c8108efbb8b3f8fa3163dc08d97772aa6e7b81",
+        "meshes/left/left_finger1_link3.STL": "7b94ff3af239009e6a3a1b57a16b9a7df5c886d0d23887b9f665ce69d5b44560",
+        "meshes/left/left_finger1_link4.STL": "d3c08be539c3df633031c671b463534bc01e368f2d591699a929e2fe6750e613",
+        "meshes/left/left_finger1_tip_link.STL": "68b6d3e45b27dd726f2dfab091960502b31e72ee6ce09b58023a5cfd80e06861",
+        "meshes/left/left_finger2_link1.STL": "f69537b263ba1341b628a7773536465dc3fee1aaaa473f7a81275d0d27a872a0",
+        "meshes/left/left_finger2_link2.STL": "deaa715c050523f31d6a56319c7c8eb82d37bcfb510021b5a85c771dd39d3de2",
+        "meshes/left/left_finger2_link3.STL": "4d41d5f4b5886b05a70ef83b21c9a0e4c3ef91952274bcc51adc75e1f04ce462",
+        "meshes/left/left_finger2_link4.STL": "45f39cc7afe3d8a486eb993bf9fb6382476b186d654c4c618330452357c05ec8",
+        "meshes/left/left_finger2_tip_link.STL": "444f21c1f33dc62101463cf2dfabdd6869a0500e72243cc08ec15cbf53480671",
+        "meshes/left/left_finger3_link1.STL": "958c98295aa56b586a710442d82279c89c8cd44c2de2e7e9793b6df770ace3d1",
+        "meshes/left/left_finger3_link2.STL": "62da611f79b2db7185a24549f6d6478916fad44c3fc248ef5c75fd1a60f66500",
+        "meshes/left/left_finger3_link3.STL": "0879ef856c78f9d6046080d7c917086f8a493b00e983455299c04a240a52cc53",
+        "meshes/left/left_finger3_link4.STL": "16d7079e439fe3b263f8477e5b2c8b5e73ebb3078efb4e75478c8f04b03e2c88",
+        "meshes/left/left_finger3_tip_link.STL": "56cd77fddaa7eb902037efe5eb87b7b839a3155c3e27e7857b018d66b8013c5e",
+        "meshes/left/left_finger4_link1.STL": "5d94d100a6a5cbc4a5ea8b5ae5ff4299bcd30b5486de7472fb74697fefc4569b",
+        "meshes/left/left_finger4_link2.STL": "a8673481e8c690507eea8a60d64d51cb44dcef813127eafaf09c023abf5f4498",
+        "meshes/left/left_finger4_link3.STL": "54b3d014dfad129439d853be4f933b59fe4d81652ebba3a97d44ecd75961140a",
+        "meshes/left/left_finger4_link4.STL": "c7e9629db69ab4b7bb8acb72687f1ff67fb1c760b8b2c05d3e93059d3a53aeb0",
+        "meshes/left/left_finger4_tip_link.STL": "0c4a000431a05bcd3599a55d2c27987ca27cb61d9de85b4a57f1c2bfba3b0292",
+        "meshes/left/left_finger5_link1.STL": "550a218785599fb609229ba897acdf2eacd3f6a9424879886af658257d0aade5",
+        "meshes/left/left_finger5_link2.STL": "1baa1b69a20abac1f34233ae5f2f75ebae825f7a83d9ef0725a6be54d86e043f",
+        "meshes/left/left_finger5_link3.STL": "056f0b85d4e4577488cfad3ae9deaa041d1dfa28c959795b0d560de2114ab793",
+        "meshes/left/left_finger5_link4.STL": "c8cfde6c45b252a758c1c5088327a424bea05ef4b4fce1fc68ec63f981b95a0b",
+        "meshes/left/left_finger5_tip_link.STL": "8af31892809e9b8125fdda8c1c3e52769dcdd9c92e9f44e3d626acd6323275a8",
+        "meshes/left/left_palm_link.STL": "23ce67ed4cdbbb6c8bfa7830f4ea9ce2906772b10a71a81e9eb439c90df7560d"
+      }
+    }
+  ],
+  "license": "MIT (Copyright (c) 2025 Wuji Technology; upstream/LICENSE)",
+  "import": {
+    "tool": "tools/robots/import_menagerie_hand.py",
+    "spec": "hand.json",
+    "derived": {
+      "mount_face": "face of left_palm_link weld-group geometry farthest against the wrist axis [0, 0, 1] (body frame), centred on the bounding box of the geometry within 2 mm of it; contact radius 19.7 mm",
+      "palm": "halfway from the proximal face centre of the left_palm_link weld group to the mean non-thumb finger base, on the palm surface (geometry farthest along the palm normal within 15 mm of that point); +Z palm normal, +X wrist axis",
+      "palm_normal": "mean non-thumb fingertip displacement from the open synergy (home) to the held closed synergy (gravity off, 1.5 s), perpendicular to the wrist axis; fingertip travel (m) {'thumb': 0.13147609079115152, 'index': 0.1444631421019367, 'middle': 0.14423417407151756, 'ring': 0.14957371193346022, 'little': 0.15004654836009065}",
+      "fingertips_in_mount_frame_m": {
+        "thumb": [
+          0.018150074510246562,
+          -0.12572837091114628,
+          0.07560409059262284
+        ],
+        "index": [
+          -0.015250065120594493,
+          -0.043972306222899826,
+          0.20560479288789751
+        ],
+        "middle": [
+          -0.025944259583749244,
+          -0.00799987310339239,
+          0.20363147401673792
+        ],
+        "ring": [
+          -0.023554770568516344,
+          0.023498062684166772,
+          0.19815355021755984
+        ],
+        "little": [
+          -0.01741209217441142,
+          0.05646323752834574,
+          0.18633274671056319
+        ]
+      },
+      "mount_contact_radius_m": 0.019690332917779236
+    }
+  },
+  "conversion": "Wuji wuji-hand-description bbc2f64e mjcf/left.xml (files unchanged in upstream/); option replaced by implicitfast; proximal phalanx (link2) collision geoms moved to contact bit 1; servo ctrlrange widened past the stops (grip_force); home key, mount/palm/fingertip sites; visual materials from hand.json look (vendor product photos)",
+  "upstream": {
+    "url": "https://github.com/wuji-technology/wuji-hand-description/tree/bbc2f64eec834aae616eacc2db1f69016f860c2d",
+    "commit": "bbc2f64eec834aae616eacc2db1f69016f860c2d"
+  },
+  "grip_force": {
+    "rule": "#446 method for the hand joint position servos: forcerange = the force limit below; ctrlrange = joint range +- forcerange/kp, so a target past a joint stop saturates at forcerange; kp unchanged; targets inside the joint range keep ctrl = joint position; applied by tools/robots/import_menagerie_hand.py grip_force after the synergies",
+    "source": "upstream MJCF: vendor forcerange of each position actuator (equal to the joint actuatorfrcrange), kept",
+    "level": "model",
+    "actuators": [
+      {
+        "actuator": "left_finger1_joint1_actuator",
+        "kp": 0.40844710645048043,
+        "joint_range": [
+          0.0475,
+          1.6033
+        ],
+        "forcerange_before": [
+          -0.4452,
+          0.4452
+        ],
+        "ctrlrange_before": [
+          0.0475,
+          1.603
+        ],
+        "forcerange": [
+          -0.4452,
+          0.4452
+        ],
+        "ctrlrange": [
+          -1.04248201,
+          2.69328201
+        ]
+      },
+      {
+        "actuator": "left_finger1_joint2_actuator",
+        "kp": 0.6858601063643346,
+        "joint_range": [
+          -0.1387,
+          0.9324
+        ],
+        "forcerange_before": [
+          -0.4259,
+          0.4259
+        ],
+        "ctrlrange_before": [
+          -0.1387,
+          0.9324
+        ],
+        "forcerange": [
+          -0.4259,
+          0.4259
+        ],
+        "ctrlrange": [
+          -0.759672114,
+          1.55337211
+        ]
+      },
+      {
+        "actuator": "left_finger1_joint3_actuator",
+        "kp": 0.2391112196099482,
+        "joint_range": [
+          -0.4642,
+          1.5623
+        ],
+        "forcerange_before": [
+          -0.1888,
+          0.1888
+        ],
+        "ctrlrange_before": [
+          -0.4642,
+          1.562
+        ],
+        "forcerange": [
+          -0.1888,
+          0.1888
+        ],
+        "ctrlrange": [
+          -1.25379072,
+          2.35189072
+        ]
+      },
+      {
+        "actuator": "left_finger1_joint4_actuator",
+        "kp": 0.20736128319711747,
+        "joint_range": [
+          -0.4699,
+          1.5568
+        ],
+        "forcerange_before": [
+          -0.1468,
+          0.1468
+        ],
+        "ctrlrange_before": [
+          -0.4699,
+          1.5568
+        ],
+        "forcerange": [
+          -0.1468,
+          0.1468
+        ],
+        "ctrlrange": [
+          -1.17784315,
+          2.26474315
+        ]
+      },
+      {
+        "actuator": "left_finger2_joint1_actuator",
+        "kp": 0.37352218155860073,
+        "joint_range": [
+          -0.1585,
+          1.5604
+        ],
+        "forcerange_before": [
+          -0.6188,
+          0.6188
+        ],
+        "ctrlrange_before": [
+          -0.1585,
+          1.56
+        ],
+        "forcerange": [
+          -0.6188,
+          0.6188
+        ],
+        "ctrlrange": [
+          -1.81516199,
+          3.21706199
+        ]
+      },
+      {
+        "actuator": "left_finger2_joint2_actuator",
+        "kp": 0.45592448909027794,
+        "joint_range": [
+          -0.37,
+          0.37
+        ],
+        "forcerange_before": [
+          -0.1822,
+          0.1822
+        ],
+        "ctrlrange_before": [
+          -0.37,
+          0.37
+        ],
+        "forcerange": [
+          -0.1822,
+          0.1822
+        ],
+        "ctrlrange": [
+          -0.769627579,
+          0.769627579
+        ]
+      },
+      {
+        "actuator": "left_finger2_joint3_actuator",
+        "kp": 0.24368366649522863,
+        "joint_range": [
+          -0.4777,
+          1.5485
+        ],
+        "forcerange_before": [
+          -0.2251,
+          0.2251
+        ],
+        "ctrlrange_before": [
+          -0.4777,
+          1.548
+        ],
+        "forcerange": [
+          -0.2251,
+          0.2251
+        ],
+        "ctrlrange": [
+          -1.40143856,
+          2.47223856
+        ]
+      },
+      {
+        "actuator": "left_finger2_joint4_actuator",
+        "kp": 0.18026971340925335,
+        "joint_range": [
+          -0.4683,
+          1.5753
+        ],
+        "forcerange_before": [
+          -0.217,
+          0.217
+        ],
+        "ctrlrange_before": [
+          -0.4683,
+          1.575
+        ],
+        "forcerange": [
+          -0.217,
+          0.217
+        ],
+        "ctrlrange": [
+          -1.67205184,
+          2.77905184
+        ]
+      },
+      {
+        "actuator": "left_finger3_joint1_actuator",
+        "kp": 0.3687093483646485,
+        "joint_range": [
+          -0.1644,
+          1.5516
+        ],
+        "forcerange_before": [
+          -0.6494,
+          0.6494
+        ],
+        "ctrlrange_before": [
+          -0.1644,
+          1.5516
+        ],
+        "forcerange": [
+          -0.6494,
+          0.6494
+        ],
+        "ctrlrange": [
+          -1.92567891,
+          3.31287891
+        ]
+      },
+      {
+        "actuator": "left_finger3_joint2_actuator",
+        "kp": 0.4164253443634641,
+        "joint_range": [
+          -0.37,
+          0.37
+        ],
+        "forcerange_before": [
+          -0.1827,
+          0.1827
+        ],
+        "ctrlrange_before": [
+          -0.37,
+          0.37
+        ],
+        "forcerange": [
+          -0.1827,
+          0.1827
+        ],
+        "ctrlrange": [
+          -0.808734103,
+          0.808734103
+        ]
+      },
+      {
+        "actuator": "left_finger3_joint3_actuator",
+        "kp": 0.22218607502059182,
+        "joint_range": [
+          -0.4739,
+          1.5512
+        ],
+        "forcerange_before": [
+          -0.2078,
+          0.2078
+        ],
+        "ctrlrange_before": [
+          -0.4739,
+          1.551
+        ],
+        "forcerange": [
+          -0.2078,
+          0.2078
+        ],
+        "ctrlrange": [
+          -1.40915213,
+          2.48645213
+        ]
+      },
+      {
+        "actuator": "left_finger3_joint4_actuator",
+        "kp": 0.19427606072023446,
+        "joint_range": [
+          -0.4684,
+          1.5745
+        ],
+        "forcerange_before": [
+          -0.2018,
+          0.2018
+        ],
+        "ctrlrange_before": [
+          -0.4684,
+          1.5745
+        ],
+        "forcerange": [
+          -0.2018,
+          0.2018
+        ],
+        "ctrlrange": [
+          -1.50712808,
+          2.61322808
+        ]
+      },
+      {
+        "actuator": "left_finger4_joint1_actuator",
+        "kp": 0.35718151495111794,
+        "joint_range": [
+          -0.1554,
+          1.5585
+        ],
+        "forcerange_before": [
+          -0.6389,
+          0.6389
+        ],
+        "ctrlrange_before": [
+          -0.1554,
+          1.558
+        ],
+        "forcerange": [
+          -0.6389,
+          0.6389
+        ],
+        "ctrlrange": [
+          -1.94412638,
+          3.34722638
+        ]
+      },
+      {
+        "actuator": "left_finger4_joint2_actuator",
+        "kp": 0.42977315313086895,
+        "joint_range": [
+          -0.37,
+          0.37
+        ],
+        "forcerange_before": [
+          -0.1832,
+          0.1832
+        ],
+        "ctrlrange_before": [
+          -0.37,
+          0.37
+        ],
+        "forcerange": [
+          -0.1832,
+          0.1832
+        ],
+        "ctrlrange": [
+          -0.796271391,
+          0.796271391
+        ]
+      },
+      {
+        "actuator": "left_finger4_joint3_actuator",
+        "kp": 0.24930151196247122,
+        "joint_range": [
+          -0.4765,
+          1.5487
+        ],
+        "forcerange_before": [
+          -0.2249,
+          0.2249
+        ],
+        "ctrlrange_before": [
+          -0.4765,
+          1.5487
+        ],
+        "forcerange": [
+          -0.2249,
+          0.2249
+        ],
+        "ctrlrange": [
+          -1.37862048,
+          2.45082048
+        ]
+      },
+      {
+        "actuator": "left_finger4_joint4_actuator",
+        "kp": 0.2285032688178066,
+        "joint_range": [
+          -0.4777,
+          1.5634
+        ],
+        "forcerange_before": [
+          -0.2044,
+          0.2044
+        ],
+        "ctrlrange_before": [
+          -0.4777,
+          1.563
+        ],
+        "forcerange": [
+          -0.2044,
+          0.2044
+        ],
+        "ctrlrange": [
+          -1.37221674,
+          2.45791674
+        ]
+      },
+      {
+        "actuator": "left_finger5_joint1_actuator",
+        "kp": 0.3655325975433942,
+        "joint_range": [
+          -0.1626,
+          1.5585
+        ],
+        "forcerange_before": [
+          -0.6441,
+          0.6441
+        ],
+        "ctrlrange_before": [
+          -0.1626,
+          1.558
+        ],
+        "forcerange": [
+          -0.6441,
+          0.6441
+        ],
+        "ctrlrange": [
+          -1.92468635,
+          3.32058635
+        ]
+      },
+      {
+        "actuator": "left_finger5_joint2_actuator",
+        "kp": 0.41393113081120425,
+        "joint_range": [
+          -0.37,
+          0.37
+        ],
+        "forcerange_before": [
+          -0.1798,
+          0.1798
+        ],
+        "ctrlrange_before": [
+          -0.37,
+          0.37
+        ],
+        "forcerange": [
+          -0.1798,
+          0.1798
+        ],
+        "ctrlrange": [
+          -0.804371775,
+          0.804371775
+        ]
+      },
+      {
+        "actuator": "left_finger5_joint3_actuator",
+        "kp": 0.22729367621965954,
+        "joint_range": [
+          -0.4768,
+          1.549
+        ],
+        "forcerange_before": [
+          -0.2384,
+          0.2384
+        ],
+        "ctrlrange_before": [
+          -0.4768,
+          1.549
+        ],
+        "forcerange": [
+          -0.2384,
+          0.2384
+        ],
+        "ctrlrange": [
+          -1.52566332,
+          2.59786332
+        ]
+      },
+      {
+        "actuator": "left_finger5_joint4_actuator",
+        "kp": 0.1964723550341816,
+        "joint_range": [
+          -0.4683,
+          1.5735
+        ],
+        "forcerange_before": [
+          -0.1866,
+          0.1866
+        ],
+        "ctrlrange_before": [
+          -0.4683,
+          1.573
+        ],
+        "forcerange": [
+          -0.1866,
+          0.1866
+        ],
+        "ctrlrange": [
+          -1.41805194,
+          2.52325194
+        ]
+      }
+    ]
+  },
+  "files": {
+    "wuji-hand-left/model.xml": "0f9e82f7453f9c2fa312285ce22642c7b60412df6f4a3d016e2db09bb874d6f2"
+  }
+}

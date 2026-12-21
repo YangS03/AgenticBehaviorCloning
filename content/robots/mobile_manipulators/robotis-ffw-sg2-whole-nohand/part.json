@@ -1,0 +1,553 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_manipulators/robotis-ffw-sg2-whole-nohand",
+  "roles": [
+    "whole_robot",
+    "support",
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "left_flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "robotis:ffw-sg2-wrist",
+        "source": "content/robots/mobile_manipulators/robotis-ffw-sg2-whole: left wrist mount interface",
+        "level": "model"
+      },
+      "frame": {
+        "site": "left_flange"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 3.0,
+          "source": "ROBOTIS AI Worker spec (3 kg per arm)",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/robotis-ffw-sg2-whole: left_flange site on arm_l_link7, +Z outward toward end-effector",
+        "level": "model"
+      }
+    },
+    {
+      "id": "right_flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "robotis:ffw-sg2-wrist",
+        "source": "content/robots/mobile_manipulators/robotis-ffw-sg2-whole: right wrist mount interface",
+        "level": "model"
+      },
+      "frame": {
+        "site": "right_flange"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 3.0,
+          "source": "ROBOTIS AI Worker spec (3 kg per arm)",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/robotis-ffw-sg2-whole: right_flange site on arm_r_link7, +Z outward toward end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "fixed",
+      "physics",
+      "planar3"
+    ]
+  },
+  "properties": {
+    "drive": {
+      "value": "swerve",
+      "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml: 3-wheel steerable swerve",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "steerable_hub",
+      "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.0865,
+      "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml: steer z=0.27555, drive dz=-0.18905",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.1371,
+          -0.2554
+        ],
+        [
+          -0.2899,
+          0.0
+        ],
+        [
+          0.1371,
+          0.2554
+        ]
+      ],
+      "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml: 3 swerve steer centers",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.76,
+        0.68
+      ],
+      "source": "ROBOTIS AI Worker FFW-SG2 spec",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 1.65,
+      "source": "ROBOTIS AI Worker FFW-SG2 spec",
+      "level": "datasheet"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "Rubber tyre on floor",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 12.0,
+      "source": "Inferred 3-wheel whole-body drive torque",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "ROBOTIS AI Worker FFW-SG2 spec",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "source": "ROBOTIS AI Worker FFW-SG2 spec",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.0,
+      "source": "ROBOTIS AI Worker FFW-SG2 spec",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 2.0,
+      "source": "ROBOTIS AI Worker FFW-SG2 spec",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 3.0,
+      "source": "ROBOTIS AI Worker spec (3 kg per arm)",
+      "level": "datasheet"
+    },
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "ROBOTIS AI Worker gravity-compensated arms",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 93.59271,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 23,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "velocity"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 2.540370759699931,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the drive checklist passes with every finer one"
+    }
+  },
+  "actuator_limits": {
+    "left_wheel_steer": {
+      "joint": "left_wheel_steer",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.0,
+        "source": "Inferred swerve steering slew cap 6.0 rad/s (~344 deg/s, matching ROBOTIS Dynamixel X-series steering actuators; upstream ffw_sg2.xml omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 16.0,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "right_wheel_steer": {
+      "joint": "right_wheel_steer",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.0,
+        "source": "Inferred swerve steering slew cap 6.0 rad/s (~344 deg/s, matching ROBOTIS Dynamixel X-series steering actuators; upstream ffw_sg2.xml omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 16.0,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "rear_wheel_steer": {
+      "joint": "rear_wheel_steer",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.0,
+        "source": "Inferred swerve steering slew cap 6.0 rad/s (~344 deg/s, matching ROBOTIS Dynamixel X-series steering actuators; upstream ffw_sg2.xml omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 16.0,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "left_wheel_drive": {
+      "joint": "left_wheel_drive",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 17.34,
+        "source": "Derived from ROBOTIS AI Worker max speed 1.5 m/s / 0.0865 m wheel radius = 17.34 rad/s (https://ai.robotis.com/ai_worker/hardware_ai_worker)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 12.0,
+        "source": "Inferred 3-wheel swerve drive torque for 94.4 kg whole body (r=0.0865 m): 12 N*m/wheel yields 416 N thrust (~4.4 m/s^2 accel; upstream ffw_sg2.xml omits forcerange on wheels)",
+        "level": "inferred"
+      }
+    },
+    "right_wheel_drive": {
+      "joint": "right_wheel_drive",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 17.34,
+        "source": "Derived from ROBOTIS AI Worker max speed 1.5 m/s / 0.0865 m wheel radius = 17.34 rad/s (https://ai.robotis.com/ai_worker/hardware_ai_worker)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 12.0,
+        "source": "Inferred 3-wheel swerve drive torque for 94.4 kg whole body (r=0.0865 m): 12 N*m/wheel yields 416 N thrust (~4.4 m/s^2 accel; upstream ffw_sg2.xml omits forcerange on wheels)",
+        "level": "inferred"
+      }
+    },
+    "rear_wheel_drive": {
+      "joint": "rear_wheel_drive",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 17.34,
+        "source": "Derived from ROBOTIS AI Worker max speed 1.5 m/s / 0.0865 m wheel radius = 17.34 rad/s (https://ai.robotis.com/ai_worker/hardware_ai_worker)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 12.0,
+        "source": "Inferred 3-wheel swerve drive torque for 94.4 kg whole body (r=0.0865 m): 12 N*m/wheel yields 416 N thrust (~4.4 m/s^2 accel; upstream ffw_sg2.xml omits forcerange on wheels)",
+        "level": "inferred"
+      }
+    },
+    "lift_joint": {
+      "joint": "lift_joint",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.3,
+        "source": "Inferred vertical lift speed 0.3 m/s (0.45 m travel in ~1.5 s; upstream ffw_sg2.xml omits velocity limit)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 780.0,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "head_joint1": {
+      "joint": "head_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred conservative collaborative-joint velocity cap 3.14 rad/s (180 deg/s; upstream ROBOTIS ffw_sg2.xml defines effort limits only and omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 6.4,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "head_joint2": {
+      "joint": "head_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred conservative collaborative-joint velocity cap 3.14 rad/s (180 deg/s; upstream ROBOTIS ffw_sg2.xml defines effort limits only and omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 2.6,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_l_joint1": {
+      "joint": "arm_l_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.76,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 3591",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 61.4,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_l_joint2": {
+      "joint": "arm_l_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.76,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 3591",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 61.4,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_l_joint3": {
+      "joint": "arm_l_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.76,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 3591",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 61.4,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_l_joint4": {
+      "joint": "arm_l_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.79,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 6486",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 31.7,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_l_joint5": {
+      "joint": "arm_l_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.79,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 6486",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 31.7,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_l_joint6": {
+      "joint": "arm_l_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.79,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 6486",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 31.7,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_l_joint7": {
+      "joint": "arm_l_joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred conservative collaborative-joint velocity cap 3.14 rad/s (180 deg/s; upstream ROBOTIS ffw_sg2.xml defines effort limits only and omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 5.1,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_r_joint1": {
+      "joint": "arm_r_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.76,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 3591",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 61.4,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_r_joint2": {
+      "joint": "arm_r_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.76,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 3591",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 61.4,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_r_joint3": {
+      "joint": "arm_r_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.76,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 3591",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 61.4,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_r_joint4": {
+      "joint": "arm_r_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.79,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 6486",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 31.7,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_r_joint5": {
+      "joint": "arm_r_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.79,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 6486",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 31.7,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_r_joint6": {
+      "joint": "arm_r_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.79,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/main/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_follower.ros2_control.xacro: velocity limit register 6486",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 31.7,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    },
+    "arm_r_joint7": {
+      "joint": "arm_r_joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "Inferred conservative collaborative-joint velocity cap 3.14 rad/s (180 deg/s; upstream ROBOTIS ffw_sg2.xml defines effort limits only and omits velocity limits)",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 5.1,
+        "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+        "level": "model"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/ROBOTIS-GIT/ai_worker/blob/63d45aeba37f5a884ee668d00735f48cac633171/ffw_description/mujoco/ffw_sg2/ffw_sg2.xml",
+      "level": "model"
+    },
+    "ars:vendor": "robotis",
+    "ars:morphology": "bimanual-2x7r",
+    "ars:base.type": "wheeled"
+  },
+  "exposes": {
+    "channels": [
+      "base",
+      "torso",
+      "head",
+      "left_arm",
+      "right_arm"
+    ],
+    "home": "home"
+  },
+  "labels": [
+    "bare-flange"
+  ]
+}

@@ -1,0 +1,131 @@
+<mujoco model="turtlebot4-standard">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <material name="caster_ball" rgba="0.62 0.63 0.64 1" metallic="1" roughness="0.3" /><mesh name="body_visual" file="body_visual.obj" />
+    <mesh name="bumper_visual" file="bumper_visual.obj" />
+    <mesh name="shell" file="shell.obj" />
+    <mesh name="tower_standoff" file="tower_standoff.obj" />
+    <mesh name="weight_block" file="weight_block.obj" />
+    <mesh name="tower_sensor_plate" file="tower_sensor_plate.obj" />
+    <mesh name="camera_bracket" file="camera_bracket.obj" />
+    <mesh name="rplidar" file="rplidar.obj" />
+    <mesh name="oakd_pro" file="oakd_pro.obj" />
+    <mesh name="shell_hull" file="shell_hull.stl" />
+    <mesh name="tower_standoff_hull" file="tower_standoff_hull.stl" />
+    <mesh name="weight_block_hull" file="weight_block_hull.stl" />
+    <mesh name="tower_sensor_plate_hull" file="tower_sensor_plate_hull.stl" />
+    <mesh name="camera_bracket_hull" file="camera_bracket_hull.stl" />
+    <mesh name="rplidar_hull" file="rplidar_hull.stl" />
+    <mesh name="oakd_pro_hull" file="oakd_pro_hull.stl" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <inertial pos=".0228 0 .0742" mass="2.3" diaginertia="0.0161552 0.0161552 0.0309304" />
+      <geom name="housing_collision" type="cylinder" size=".164 .03" pos="0 0 .0492" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      <body name="bumper" pos="0 0 .0392">
+        <inertial pos=".08 0 .02" mass=".1" fullinertia=".0013483753405 .0002521736852 .0015442525386 .0000000454352 .0000014434849 -.0000000006721" />
+        <geom type="mesh" mesh="bumper_visual" pos="0 0 0" rgba=".23 .23 .25 1" group="2" contype="0" conaffinity="0" quat="1 0 0 0" />
+      </body>
+      <geom type="mesh" mesh="body_visual" pos="0 0 .0392" rgba=".23 .23 .25 1" group="2" contype="0" conaffinity="0" quat="0.7071067811882787 0 0 0.7071067811848163" />
+      <body name="carrier0" pos="0 0.1165 0.0402">
+        <joint name="drop0" type="slide" axis="0 0 -1" range="0 .03" springref=".03" stiffness="450" damping="50" frictionloss=".1" />
+        <inertial pos="0 0 0" mass=".05" diaginertia="2.08333333333e-05 2.08333333333e-05 2.08333333333e-05" />
+        <body name="drive0">
+          <joint name="wheel0" axis="0 1 0" />
+          <inertial pos="0 0 0" mass=".2" diaginertia="6.7653125e-05 0.00012780625 6.7653125e-05" />
+          <geom type="cylinder" size="0.03575 0.0075" zaxis="0 1 0" rgba=".10 .10 .10 1" group="2" contype="0" conaffinity="0" />
+          <geom name="contact0" type="sphere" size="0.03575" friction="1 .001 .0001" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="carrier1" pos="0 -0.1165 0.0402">
+        <joint name="drop1" type="slide" axis="0 0 -1" range="0 .03" springref=".03" stiffness="450" damping="50" frictionloss=".1" />
+        <inertial pos="0 0 0" mass=".05" diaginertia="2.08333333333e-05 2.08333333333e-05 2.08333333333e-05" />
+        <body name="drive1">
+          <joint name="wheel1" axis="0 1 0" />
+          <inertial pos="0 0 0" mass=".2" diaginertia="6.7653125e-05 0.00012780625 6.7653125e-05" />
+          <geom type="cylinder" size="0.03575 0.0075" zaxis="0 1 0" rgba=".10 .10 .10 1" group="2" contype="0" conaffinity="0" />
+          <geom name="contact1" type="sphere" size="0.03575" friction="1 .001 .0001" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="front_ball" pos=".125 0 .0139">
+        <joint name="ball" type="ball" />
+        <inertial pos="0 0 0" mass=".01" diaginertia=".0000004 .0000004 .0000004" />
+        <geom name="contact2" type="sphere" size=".01" priority="1" friction=".1 .0001 .00001" material="caster_ball" />
+      </body>
+      <body name="shell" pos="0 0 0.0942" quat="1 0 0 0">
+        <geom type="mesh" mesh="shell" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="0.5000000000024483 0.5 0.4999999999975517 0.5" />
+        <inertial mass="0.1537812653261402" pos="0 0 0" fullinertia="0.00110917839661 0.000649297707131 0.00167400813975 -5.42867582148e-07 -2.28308279941e-05 2.22575117214e-06" />
+        <body name="post0" pos="0.03063 0.11431 0.14757" quat="1 0 0 0">
+          <geom type="mesh" mesh="tower_standoff" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="0.7071067811882787 0 0.7071067811848163 0" />
+          <inertial mass="0.10252084355076013" pos="0 0 0" fullinertia="0.00035995922511 0.00035995922511 1.84537518391e-06 0 0 0" />
+          <geom type="mesh" mesh="tower_standoff_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071067811882787 0 0.7071067811848163 0" mass="0" />
+        </body>
+        <body name="post1" pos="0.03063 -0.11431 0.14757" quat="1 0 0 0">
+          <geom type="mesh" mesh="tower_standoff" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="0.7071067811882787 0 0.7071067811848163 0" />
+          <inertial mass="0.10252084355076013" pos="0 0 0" fullinertia="0.00035995922511 0.00035995922511 1.84537518391e-06 0 0 0" />
+          <geom type="mesh" mesh="tower_standoff_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071067811882787 0 0.7071067811848163 0" mass="0" />
+        </body>
+        <body name="post2" pos="-0.07607 0.09066 0.14757" quat="1 0 0 0">
+          <geom type="mesh" mesh="tower_standoff" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="0.7071067811882787 0 0.7071067811848163 0" />
+          <inertial mass="0.10252084355076013" pos="0 0 0" fullinertia="0.00035995922511 0.00035995922511 1.84537518391e-06 0 0 0" />
+          <geom type="mesh" mesh="tower_standoff_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071067811882787 0 0.7071067811848163 0" mass="0" />
+        </body>
+        <body name="post3" pos="-0.07607 -0.09066 0.14757" quat="1 0 0 0">
+          <geom type="mesh" mesh="tower_standoff" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="0.7071067811882787 0 0.7071067811848163 0" />
+          <inertial mass="0.10252084355076013" pos="0 0 0" fullinertia="0.00035995922511 0.00035995922511 1.84537518391e-06 0 0 0" />
+          <geom type="mesh" mesh="tower_standoff_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.7071067811882787 0 0.7071067811848163 0" mass="0" />
+        </body>
+        <body name="plate" pos="0 0 0.25257" quat="1 0 0 0">
+          <geom type="mesh" mesh="tower_sensor_plate" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="1 0 0 0" />
+          <inertial mass="0.13091123099558602" pos="0 0 0" fullinertia="0.000366639374183 0.000327410163767 0.000693931836135 0 0 0" />
+          <geom type="mesh" mesh="tower_sensor_plate_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="1 0 0 0" mass="0" />
+        </body>
+        <body name="bracket" pos="-0.118 0 0.05257" quat="1 0 0 0">
+          <geom type="mesh" mesh="camera_bracket" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="1 0 0 0" />
+          <inertial mass="0.013012260912211865" pos="0 0 0" fullinertia="2.28377402648e-05 2.20729347719e-05 5.55800980873e-06 0 3.57557214321e-06 0" />
+          <body name="camera" pos="0.0584 0 0.09676" quat="1 0 0 0">
+            <geom type="mesh" mesh="oakd_pro" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="1 0 0 0" />
+            <inertial mass="0.061" pos="0 0 0" fullinertia="2.02475e-06 1.52732e-05 1.605536e-05 0 0 0" />
+            <geom type="mesh" mesh="oakd_pro_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="1 0 0 0" mass="0" />
+          </body>
+          <geom type="mesh" mesh="camera_bracket_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="1 0 0 0" mass="0" />
+        </body>
+        <body name="lidar" pos="-0.04 0 0.098715" quat="0.7071067811882787 0 0 0.7071067811848163">
+          <geom type="mesh" mesh="rplidar" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="1 0 0 0" />
+          <inertial pos="0 0 0" mass="0.17" diaginertia="0.000192666666667 0.000122414166667 0.000213080833333" />
+          <geom type="mesh" mesh="rplidar_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="1 0 0 0" mass="0" />
+        </body>
+        <geom type="mesh" mesh="shell_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="0.5000000000024483 0.5 0.4999999999975517 0.5" mass="0" />
+      </body>
+      <body name="weight0" pos="0.06005267 0.08758841 0.09788546" quat="1 0 0 0">
+        <geom type="mesh" mesh="weight_block" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="1 0 0 0" />
+        <inertial mass="0.024052967140755263" pos="0 0 0" fullinertia="3.68609749877e-06 1.72070195194e-06 5.08208439431e-06 -1.33053916626e-06 0 0" />
+        <geom type="mesh" mesh="weight_block_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="1 0 0 0" mass="0" />
+      </body>
+      <body name="weight1" pos="0.06005267 0.08758841 0.10688546" quat="1 0 0 0">
+        <geom type="mesh" mesh="weight_block" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="1 0 0 0" />
+        <inertial mass="0.024052967140755263" pos="0 0 0" fullinertia="3.68609749877e-06 1.72070195194e-06 5.08208439431e-06 -1.33053916626e-06 0 0" />
+        <geom type="mesh" mesh="weight_block_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="1 0 0 0" mass="0" />
+      </body>
+      <body name="weight2" pos="0.06005267 -0.08758841 0.09788546" quat="-1.034115535551072e-13 1 0 0">
+        <geom type="mesh" mesh="weight_block" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="1 0 0 0" />
+        <inertial mass="0.024052967140755263" pos="0 0 0" fullinertia="3.68609749877e-06 1.72070195194e-06 5.08208439431e-06 -1.33053916626e-06 0 0" />
+        <geom type="mesh" mesh="weight_block_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="1 0 0 0" mass="0" />
+      </body>
+      <body name="weight3" pos="0.06005267 -0.08758841 0.10688546" quat="-1.034115535551072e-13 1 0 0">
+        <geom type="mesh" mesh="weight_block" contype="0" conaffinity="0" group="2" rgba=".24 .25 .27 1" quat="1 0 0 0" />
+        <inertial mass="0.024052967140755263" pos="0 0 0" fullinertia="3.68609749877e-06 1.72070195194e-06 5.08208439431e-06 -1.33053916626e-06 0 0" />
+        <geom type="mesh" mesh="weight_block_hull" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" quat="1 0 0 0" mass="0" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="1.8595809374999996" ctrlrange="-8.55944055944 8.55944055944" forcerange="-0.063465 0.063465" />
+    <velocity name="motor1" joint="wheel1" kv="1.8595809374999996" ctrlrange="-8.55944055944 8.55944055944" forcerange="-0.063465 0.063465" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

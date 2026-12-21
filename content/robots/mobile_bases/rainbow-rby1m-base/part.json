@@ -1,0 +1,169 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/rainbow-rby1m-base",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Vendor frame does not specify a bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.2805
+        ]
+      },
+      "provenance": {
+        "level": "model",
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/370c43965323c0944b433b202aac5058b5f907a9/rainbow_robotics_rby1 link_torso_0 native torso interface at z=0.2805 m"
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 85.0,
+      "source": "https://www.rainbow-robotics.com/product_info/download?id=fdf42177-9828-4952-9b3f-ae21c96f09fb",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 150.0,
+      "source": "https://www.rainbow-robotics.com/product_info/download?id=fdf42177-9828-4952-9b3f-ae21c96f09fb",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.695,
+        0.6
+      ],
+      "source": "https://www.rainbow-robotics.com/product_info/download?id=fdf42177-9828-4952-9b3f-ae21c96f09fb",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.205,
+      "source": "https://www.rainbow-robotics.com/product_info/download?id=fdf42177-9828-4952-9b3f-ae21c96f09fb",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "mecanum",
+      "source": "https://www.rainbow-robotics.com/product_info/download?id=fdf42177-9828-4952-9b3f-ae21c96f09fb",
+      "level": "datasheet"
+    },
+    "wheel_type": {
+      "value": "mecanum",
+      "source": "https://www.rainbow-robotics.com/product_info/download?id=fdf42177-9828-4952-9b3f-ae21c96f09fb",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": 0.076,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/370c43965323c0944b433b202aac5058b5f907a9/rainbow_robotics_rby1 Nominal neutral axle height above floor.",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.243,
+          0.245
+        ],
+        [
+          -0.247,
+          0.245
+        ],
+        [
+          -0.247,
+          -0.245
+        ],
+        [
+          0.243,
+          -0.245
+        ]
+      ],
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/370c43965323c0944b433b202aac5058b5f907a9/rainbow_robotics_rby1 Neutral hub centres.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        2.371749482675304,
+        4.427045573311448,
+        5.951244700807762
+      ],
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/370c43965323c0944b433b202aac5058b5f907a9/rainbow_robotics_rby1 Aggregate about neutral COM.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.0,
+      "source": "https://www.rainbow-robotics.com/product_info/download?id=fdf42177-9828-4952-9b3f-ae21c96f09fb",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "source": "https://rainbowrobotics.github.io/rby1-dev/sdk/models/generated/model_m.html Smallest SE2 acceleration component; conservative common limit.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.032520325203252,
+      "source": "https://www.rainbow-robotics.com/product_info/download?id=fdf42177-9828-4952-9b3f-ae21c96f09fb Rated rim speed divided by maximum mecanum yaw arm.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 1.0,
+      "source": "https://rainbowrobotics.github.io/rby1-dev/sdk/models/generated/model_m.html Default angular acceleration limit.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 1.0,
+      "source": "OpenStax University Physics vol. 1 table 6.1, static rubber on dry concrete; indoor unit.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 4.465,
+      "source": "https://rainbowrobotics.github.io/rby1-dev/sdk/models/generated/model_m.html Effective force to reach scalar acceleration at rated gross weight, divided among four hubs times radius.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://www.rainbow-robotics.com/product_info/download?id=fdf42177-9828-4952-9b3f-ae21c96f09fb",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.2805
+        ],
+        "level": "model",
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/370c43965323c0944b433b202aac5058b5f907a9/rainbow_robotics_rby1 link_torso_0 native torso interface at z=0.2805 m"
+      }
+    ]
+  }
+}

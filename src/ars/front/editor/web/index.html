@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARS · Workbench</title><link rel="stylesheet" href="/style.css"><script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/controls/OrbitControls.js":"/vendor/OrbitControls.js","three/addons/controls/TransformControls.js":"/vendor/TransformControls.js"}}</script>
+<script>/* Start safety net: an error before <html data-start> is set (main sets it after the viewport and connect(); its WebGL guard sets it when it reports a failure itself) is shown in the startup card instead of a silent wait for the startup report. Kept tiny and dependency-free: it must work when app.js does not. */
+addEventListener('error',e=>startError(e.error?.message||e.message||(e.target?.src||e.target?.href?'could not load '+(e.target.src||e.target.href):'unknown error')),true);
+addEventListener('unhandledrejection',e=>startError(e.reason?.message||String(e.reason)));
+function startError(message){const root=document.documentElement,$=id=>document.getElementById(id);if(root.dataset.start||!$('loading'))return;root.dataset.start='failed';
+  $('loadingTitle').textContent='The editor did not start';$('loadingText').textContent='Editor script error: '+message+' · click Reload';
+  $('loading').hidden=false;$('loading').dataset.status='FAILED';$('reloadPage').hidden=false;$('reloadPage').onclick=()=>location.reload();}</script></head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="toggleLeft" data-icon="layers" title="Scene panel" aria-label="Show or hide the scene panel"></button>
+  <strong class="brand">ARS <span>Workbench</span></strong>
+  <span class="pill" id="connectionPill" data-tone="pending"><i></i><span id="connection" role="status">connecting…</span></span>
+  <span class="pill" id="reloadPill" data-tone="pending" title="Scene reload: the current scene keeps running; the new one takes over when it is ready" hidden><i></i><span id="reloadText" role="status">Rebuilding physics</span></span>
+  <span class="pill" id="checkpointPill" data-tone="neutral" title="Whole-scene checkpoint mode is fixed at launch"><i></i><span id="checkpointMode">Waiting for the run mode</span></span>
+  <span class="spacer"></span>
+  <div class="lease" id="leaseBox" data-state="observer"><span id="lease">Observer</span><button class="btn primary" id="acquire">Take control</button><button class="btn" id="release">Release control</button></div>
+  <button class="icon-btn" id="openPalette" data-icon="search" title="Command palette (Ctrl+K)" aria-label="Open the command palette"></button>
+  <button class="icon-btn" id="openHelp" data-icon="keyboard" title="Shortcuts (?)" aria-label="Show the shortcuts"></button>
+  <button class="icon-btn" id="reconnect" data-icon="plug" title="Reconnect" aria-label="Reconnect"></button>
+  <button class="icon-btn" id="toggleAgent" data-icon="terminal" title="Agent terminal" aria-label="Show or hide the agent terminal" aria-pressed="false" hidden></button>
+  <button class="icon-btn" id="toggleRight" data-icon="info" title="Properties panel" aria-label="Show or hide the properties panel"></button>
+</header>
+<main class="workspace">
+<aside class="panel left" id="leftPanel" aria-label="Scene">
+  <div class="strip" data-strip="left" role="group" aria-label="Collapsed: scene browser"><button class="strip-tab" type="button" title="Open the scene browser (T)">Scene</button></div>
+  <div class="pane-title"><span>Scene</span><span class="faint" id="entityCount"></span><button class="btn sm ghost" id="clearSelection">Clear selection</button></div>
+  <label class="search"><span data-icon="search"></span><input id="search" aria-label="Search the scene" placeholder="Search entity / TCP / region" autocomplete="off"></label>
+  <div class="filters" role="group" aria-label="Filter"><button class="seg on" data-filter="all">All</button><button class="seg" data-filter="editable">Editable</button><button class="seg" data-filter="active">Constrained</button></div>
+  <div id="tree" role="tree" aria-label="Scene hierarchy"></div>
+  <div class="pane-title sub"><span>View</span><button class="btn sm ghost" id="resetLayout">Reset layout</button></div>
+  <div class="layers">
+    <label class="switch"><span>Show geometry</span><input id="display" type="checkbox" checked><i></i></label>
+    <label class="switch"><span>World grid</span><input id="grid" type="checkbox" checked><i></i></label>
+    <label class="switch"><span>Collision layer</span><input id="collisions" type="checkbox"><i></i></label>
+    <label class="switch"><span>Mesh lines of soft bodies</span><input id="meshWire" type="checkbox"><i></i></label>
+    <button class="btn sm" id="touchpad">Touchpad navigation: off</button>
+  </div>
+</aside>
+<div class="resizer" data-resize="left" role="separator" tabindex="0" aria-label="Resize the left column"></div>
+<section class="viewport" id="viewportWrap"><canvas id="streamLayer" class="stream-layer" aria-hidden="true" hidden></canvas><canvas id="viewport" tabindex="0" aria-label="3D simulation viewport"></canvas>
+  <div class="vp-top">
+  <div class="vp-topleft">
+  <div class="vp-toolbar">
+    <nav class="tool-group" id="tools" aria-label="Transform tools"><button data-tool="select" data-icon="select" title="Select (one target)" aria-label="Select tool"></button><button data-tool="translate" data-icon="translate" title="Move G" aria-label="Move tool"></button><button data-tool="rotate" data-icon="rotate" title="Rotate R" aria-label="Rotate tool"></button><button data-tool="gripper" data-icon="gripper" title="Open / close gripper S" aria-label="Gripper tool"></button><button data-tool="joint" data-icon="joint" title="Joint handle J (debug): click a link, drag the ring or slide arrow; a physical spring pulls it, joint positions are not written; not for robot arms" aria-label="Joint handle tool"></button></nav>
+    <label class="tool-group orientation"><span data-icon="world"></span><select id="orientation" aria-label="Move direction"><option value="world">World</option><option value="local">Local</option></select></label>
+    <div class="tool-group"><button id="focus" data-icon="focus" title="Focus the selection · camera only" aria-label="Focus selection"></button><button id="home" data-icon="home" title="Focus all" aria-label="Focus all"></button></div>
+  </div>
+    <div id="navigation" aria-label="World direction navigation" title="View history: [ back, ] forward"></div>
+  </div>
+  <div class="vp-topright">
+    <label class="render-mode"><span>Renderer</span><select id="renderMode" aria-label="Viewport render method"><option value="raster">Browser raster</option></select></label>
+    <span id="renderOptions" class="render-options"></span>
+    <button class="btn sm" id="projection" title="Switch the projection of your view">Perspective</button>
+  </div>
+  </div>
+  <div class="banner" id="observerBanner" hidden><span data-icon="eye"></span><span>Observer mode: view only</span><button class="btn primary sm" id="bannerAcquire">Take control</button></div>
+  <div class="legend"><span><i class="sw actual"></i>Actual state</span><span><i class="sw accepted"></i>Accepted target</span><span><i class="sw draft"></i>Draft</span></div>
+  <div class="vp-hud mono" id="centre">Center: —</div>
+  <div id="empty">Waiting for the worker scene</div>
+  <section id="loading" class="loading" aria-live="polite"><div class="loading-card">
+    <div class="loading-title" id="loadingTitle">Starting the simulation</div><div class="bar"><i id="loadingBar"></i></div>
+    <ol class="stages" id="loadingStages"></ol><p id="loadingText">Waiting for the startup report</p>
+    <div class="row end"><button class="btn sm" id="cancelStartup" hidden>Cancel start</button><button class="btn sm primary" id="retryStartup" hidden>Start again</button><button class="btn sm" id="retryResources" hidden>Retry failed assets</button><button class="btn sm primary" id="reloadPage" hidden>Reload</button></div>
+  </div></section>
+  <section id="streamLoading" class="loading stream-loading" aria-live="polite" hidden><div class="loading-card">
+    <div class="loading-title" id="streamLoadingTitle">Preparing server rendering</div><div class="bar" id="streamLoadingBar"><i></i></div>
+    <p id="streamLoadingText">Waiting for the worker</p>
+    <div class="row end"><button class="btn sm" id="streamLoadingCancel">Back to browser raster</button></div>
+  </div></section>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</section>
+<div class="resizer" data-resize="right" role="separator" tabindex="0" aria-label="Resize the right column"></div>
+<aside class="panel right" id="rightPanel" aria-label="Properties">
+  <div class="strip" data-strip="right" role="tablist" aria-orientation="vertical" aria-label="Collapsed: properties"><button class="strip-tab on" type="button" role="tab" data-tab="inspect">Properties</button><button class="strip-tab" type="button" role="tab" data-tab="history">Edits</button><button class="strip-tab" type="button" role="tab" data-tab="run">Run & session</button></div>
+  <div class="tabs" role="tablist"><button class="tab on" data-tab="inspect" role="tab">Properties</button><button class="tab" data-tab="history" role="tab">Edits<span class="badge" id="historyBadge"></span></button><button class="tab" data-tab="run" role="tab">Run & session</button></div>
+  <section class="tab-body" data-tab-body="inspect">
+    <div class="ins-head"><div class="ins-icon" id="targetIcon"></div><div><h2 id="targetName">No selection</h2><p class="faint" id="targetKind">Select a target in the viewport or the scene browser</p></div></div>
+    <div class="status-line" id="targetStatus" role="status" data-tone="info"></div>
+    <section class="card" id="poseCard">
+      <div class="card-head"><span id="inputMode">Target position m</span><span class="hint" id="draftHint"></span></div>
+      <div class="card-body">
+        <div class="seg-row"><button class="seg-sm on" data-input="translate">Position m</button><button class="seg-sm" data-input="rotate">Rotation ° (XYZ)</button></div>
+        <div class="xyz"><label class="num x"><b>X</b><input id="targetX" aria-label="Target X" type="number" step="0.01"></label><label class="num y"><b>Y</b><input id="targetY" aria-label="Target Y" type="number" step="0.01"></label><label class="num z"><b>Z</b><input id="targetZ" aria-label="Target Z" type="number" step="0.01"></label></div>
+        <label class="field" id="regionDuration">Move time (control steps)<input id="particleSteps" type="number" min="1" max="10000" value="20"></label>
+        <div class="row stretch"><button class="btn primary" id="applyTarget">Apply target <kbd>Enter</kbd></button><button class="btn" id="discardTarget">Discard <kbd>Esc</kbd></button></div>
+        <p class="faint small" id="staticEditNote" hidden>A static position changes in this session only; Reset restores the original one.</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-head"><span>State comparison</span><span class="hint" id="poseUnit">Position m</span></div>
+      <div class="card-body"><table class="poses"><thead><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody>
+        <tr id="actual" data-pose=""><td><span class="lbl actual">Actual · read-only</span></td><td class="v">—</td><td class="v">—</td><td class="v">—</td></tr>
+        <tr id="accepted" data-pose=""><td><span class="lbl accepted">Accepted target</span></td><td class="v">—</td><td class="v">—</td><td class="v">—</td></tr>
+        <tr id="draft" data-pose=""><td><span class="lbl draft">Draft · not applied</span></td><td class="v">—</td><td class="v">—</td><td class="v">—</td></tr>
+        <tr class="delta" id="poseDelta"><td>Δ target−actual</td><td class="v">—</td><td class="v">—</td><td class="v">—</td></tr>
+      </tbody></table>
+      <div class="meter" id="arrival" hidden><div class="meter-top"><span class="meter-text"></span><span class="faint">Tolerance 0.01 m / 0.05 rad</span></div><div class="bar"><i class="meter-bar"></i><span class="tick"></span></div></div>
+      <p class="faint small" id="regionNote" hidden>A region pose is a constraint reference; the rigid orientation after deformation is not measured.</p></div>
+    </section>
+    <section class="card" id="constraintPanel" hidden>
+      <div class="card-head"><span id="constraintTitle">Constraints / drives</span><span class="hint">Stay on when you select another target</span></div>
+      <div class="card-body"><div class="row between"><span id="constraintStatus"></span><span class="row"><button class="btn sm primary" id="attach">Create constraint / drive</button><button class="btn sm" id="detach">Release this constraint</button></span></div></div>
+    </section>
+    <section class="card" id="robotPanel" hidden>
+      <div class="card-head"><span>Gripper</span><span class="hint">Native input · clears the TCP target</span></div>
+      <div class="card-body">
+        <div id="gripperBox"><div class="slider-row"><span id="gripperLabel">Open</span><input type="range" id="gripperRange" aria-label="Gripper opening"><input type="number" id="gripperValue" aria-label="Gripper input value"></div>
+        <div class="row between"><span class="faint small">With the gripper tool (S), drag the scale handle in the viewport (cyan cube), or use the slider; releasing applies it</span><span class="row"><button class="btn sm" id="gripperClose">Close</button><button class="btn sm" id="gripperOpen">Open</button></span></div>
+        <div class="row between"><span class="faint small" id="gripperResetNote">Fingers pressed or stuck inside an object: first retreat 3 cm along the gripper, then force the fingers to the position of the current opening input</span><button class="btn sm" id="gripperReset">Force reset</button></div></div>
+        <p class="faint small" id="gripperNone" hidden>This arm declares no gripper channel.</p>
+        <p class="faint small" id="gripperHandleNote" hidden>The backend publishes no finger motion for this gripper, so the viewport handle is unavailable; the slider still works.</p>
+        <details class="fold"><summary>All native actuators</summary><div id="actuators"></div><div class="row end"><button class="btn sm primary" id="applyActuators">Apply actuator inputs</button></div></details>
+      </div>
+    </section>
+    <section class="card" id="diagnostics" hidden>
+      <div class="card-head"><span>Contact / feedback snapshot (read-only)</span><span class="hint">Read on demand, no polling</span></div>
+      <div class="card-body"><div class="row"><button class="btn sm" id="readContacts">Read contacts</button><button class="btn sm" id="readFeedback">Read feedback</button></div><pre id="diagnosticResult">Not read yet</pre></div>
+    </section>
+  </section>
+  <section class="tab-body" data-tab-body="history" hidden>
+    <div class="status-line" data-tone="info" id="historyMode"></div>
+    <ul class="history" id="operationHistory" aria-live="polite"></ul>
+    <div class="pane-title sub"><span>Event log</span></div>
+    <ul class="events" id="eventLog"></ul>
+    <details class="fold"><summary>Latest service result</summary><pre id="result" aria-live="polite">None</pre></details>
+  </section>
+  <section class="tab-body" data-tab-body="run" hidden>
+    <section class="card"><div class="card-head">Run identity</div><div class="card-body"><p class="small" id="identity"></p><pre id="checkpointCapability"></pre></div></section>
+    <section class="card"><div class="card-head">Global operations</div><div class="card-body row"><button class="btn sm" id="releaseAllRigids">Release all body drives</button></div></section>
+    <details class="fold" open><summary>Saved checkpoints (by branch / step range)</summary><section id="checkpointPanel" hidden>
+      <p class="faint small">Browse the saved checkpoints read-only; the 3D viewport keeps showing the current run. Pick a branch found here or type a known branch ID; empty means the current branch.</p>
+      <label class="field">Branch<input id="checkpointBranch" list="checkpointBranches" placeholder="Current branch" autocomplete="off"></label><datalist id="checkpointBranches"></datalist>
+      <div class="row"><label class="field">From step<input id="checkpointStart" type="number" min="0" step="1" value="0"></label><label class="field">To step<input id="checkpointEnd" type="number" min="0" step="1" placeholder="no limit"></label></div>
+      <div class="row"><button class="btn sm" id="checkpointRefresh">Read range</button><button class="btn sm" id="checkpointPrevious" disabled>Previous</button><button class="btn sm" id="checkpointNext" disabled>Next</button></div>
+      <p class="small" id="checkpointQueryStatus" aria-live="polite">Not read yet</p>
+      <label class="field">Saved start points<select id="checkpointList" aria-label="Whole-scene start points"></select></label><pre id="checkpointDetails">No checkpoint selected</pre>
+      <div class="row"><button class="btn sm primary" id="restoreCheckpoint" disabled>Restore whole scene and pause</button><button class="btn sm" id="checkpointExport" disabled>Export the range read</button></div><pre id="checkpointExportResult" aria-live="polite"></pre>
+      <p class="faint small">Restores all declared state and creates a new branch; you then take control again. A range export holds checkpoints only, not a complete continuous dataset.</p>
+    </section></details>
+    <details class="fold"><summary>Not available</summary><pre id="unsupported"></pre></details>
+  </section>
+</aside>
+<div class="resizer" data-resize="agent" role="separator" tabindex="0" aria-label="Resize the agent terminal"></div>
+<aside class="panel agent" id="agentPanel" aria-label="Agent terminal" hidden>
+  <div class="strip" data-strip="agent" role="group" aria-label="Collapsed: agent terminal"><button class="strip-tab" type="button" title="Open the agent terminal (Ctrl+`)">Agent terminal</button><span class="chip" id="agentStripState">Not connected</span></div>
+  <div class="pane-title"><span>Agent terminal</span><span class="chip" id="agentState">Not connected</span><button class="seg-sm agent-debug" type="button" id="agentAllow" aria-haspopup="true" aria-expanded="false" aria-controls="agentAllowMenu" hidden></button><button class="seg-sm agent-debug" type="button" id="agentDebug" aria-pressed="false" title="Show tool arguments, raw output and protocol details (this browser only)">Debug info</button><button class="icon-btn sm" id="agentClose" data-icon="close" title="Collapse" aria-label="Collapse the agent terminal"></button><div class="agent-allow-menu" id="agentAllowMenu" aria-label="ARS tools always allowed in this session" hidden></div></div>
+  <div class="row agent-controls"><select id="agentBackend" aria-label="agent CLI"></select><select id="agentTier" class="mono" aria-label="Session tier" title="build: all tools; privileged: reads privileged state and directs the policy session; policy: proprioception and arm control"><option value="1">build</option><option value="2">privileged</option><option value="3">policy</option></select><input id="agentPolicy" class="mono" type="text" aria-label="Policy file" placeholder="Policy file (policy session, absolute path)" title="Policy file ars.agent-policy.v1 of the policy session; empty uses the ARS_AGENT_TERMINAL_POLICY of the editor. With neither, the session waits for the control policy of a privileged session if there is one, else a file is required" hidden><button class="btn sm primary" id="agentStart" disabled>Start</button><button class="btn sm" id="agentInterrupt" disabled>Interrupt</button><button class="btn sm" id="agentStop" disabled>End</button></div>
+  <div class="row agent-model"><span class="faint small">New session model</span><select id="agentModel" aria-label="Model of the new session" title="Model of the new session"></select><input id="agentModelId" class="mono" type="text" aria-label="Model id" placeholder="Codex model id" title="Use this Codex model id for the new session" hidden></div>
+  <div class="row agent-tabs" id="agentTabs" role="tablist" aria-label="Agent session" hidden></div>
+  <div class="row agent-session-model" id="agentSessionModelRow" hidden><span class="faint small">Model of this session</span><select id="agentSessionModel" aria-label="Model of this session"></select><span class="faint small">Takes effect from the next turn</span></div>
+  <p class="faint small mono agent-info" id="agentInfo"></p>
+  <p class="agent-notice small" id="agentNotice" role="status" hidden></p>
+  <div class="agent-log mono" id="agentLog" role="log" aria-live="polite"></div>
+  <form class="agent-compose" id="agentCompose"><textarea id="agentInput" rows="3" placeholder="Message to the agent (Enter sends, Shift+Enter new line)" aria-label="Message to the agent" disabled></textarea><div class="agent-send"><button class="icon-btn" type="button" id="agentView" data-icon="camera" aria-label="Attach a screenshot of the current view" aria-pressed="false" disabled></button><button class="btn primary" id="agentSend" disabled>Send</button></div></form>
+
+</aside>
+<button class="panel-fold" type="button" data-panel-fold="left" data-icon="fold" aria-controls="leftPanel" aria-expanded="true"></button><button class="panel-fold" type="button" data-panel-fold="right" data-icon="fold" aria-controls="rightPanel" aria-expanded="true"></button><button class="panel-fold" type="button" data-panel-fold="agent" data-icon="fold" aria-controls="agentPanel" aria-expanded="true"></button>
+</main>
+<footer class="dock">
+  <div class="transport">
+    <button class="tbtn" id="reset" data-icon="reset" title="Reset" aria-label="Reset"></button>
+    <button class="tbtn play" id="play" title="Start / pause (Space)" aria-label="Start or pause"></button>
+    <button class="tbtn" id="one" data-icon="step" title="Single step (→)" aria-label="Single step"></button>
+    <div class="advance"><input id="count" type="number" value="10" min="1" max="10000" aria-label="Steps to advance"><button class="btn sm" id="advance">Advance</button></div>
+    <div class="speed" id="speed" role="radiogroup" aria-label="Speed"><button class="seg-sm" data-speed=".1">0.1×</button><button class="seg-sm" data-speed=".25">¼×</button><button class="seg-sm" data-speed=".5">½×</button><button class="seg-sm on" data-speed="1">1×</button><button class="seg-sm" data-speed="2">2×</button><button class="seg-sm" data-speed="4">4×</button></div>
+    <span class="spacer"></span>
+    <button class="btn sm" id="undo" disabled><span data-icon="undo"></span><span id="undoLabel">Undo Ctrl+Z</span></button><button class="btn sm" id="redo" disabled><span data-icon="redo"></span>Redo</button>
+  </div>
+  <div class="timeline" id="timeline">
+    <div class="tl-head"><span class="tl-title" id="tlTitle">Checkpoints</span><span class="chip mono" id="tlBranch">—</span><span class="faint" id="tlCount"></span><span class="faint small tl-hint">Click to inspect · double-click to restore · wheel to browse · Ctrl+wheel to zoom</span><span class="spacer"></span>
+      <button class="icon-btn sm" id="tlFit" data-icon="fit" title="Fit all (\)" aria-label="Fit all"></button><button class="icon-btn sm" id="tlZoomOut" data-icon="minus" title="Zoom out (-)" aria-label="Zoom the timeline out"></button><input type="range" id="tlZoom" min="0" max="1000" value="500" aria-label="Timeline zoom"><button class="icon-btn sm" id="tlZoomIn" data-icon="plus" title="Zoom in (=)" aria-label="Zoom the timeline in"></button>
+      <button class="btn sm" id="tlLatest" title="Go to the latest state (End)"><span data-icon="latest"></span><span id="tlLatestText">Latest</span></button></div>
+    <div class="tl-view" id="tlView"><div class="tl-lane" id="tlLane"></div></div>
+    <div class="tl-nav" id="tlNav" title="Drag the bar to browse, drag its ends to zoom"><canvas id="tlMini"></canvas><div class="tl-thumb" id="tlThumb"><i data-edge="l"></i><i data-edge="r"></i></div></div>
+  </div>
+  <div id="statusBar" class="status-bar mono"><span id="playback" class="status-cell status-playback">Paused</span><span id="step" class="status-cell status-step">0 steps</span><span id="streamStatus" class="status-cell status-stream"></span><span id="notice" class="status-cell status-notice" role="status"></span><span id="activeSummary" class="status-cell status-summary" role="status"></span></div>
+</footer>
+<div class="popover" id="checkpointPopover" hidden></div>
+<div class="modal" id="paletteWrap" hidden><form class="palette" id="commandForm"><label for="commandInput" class="sr-only">Command</label><input id="commandInput" autocomplete="off" placeholder="Type a command or target name: select / tool / focus / play / pause / step / apply"><button class="sr-only">Run</button><ul id="paletteList" role="listbox"></ul></form></div>
+<div class="modal" id="helpWrap" hidden><div class="dialog"><h3>Shortcuts</h3><div class="help-grid" id="helpGrid"></div><p class="faint small">Hover over a disabled button to see the reason. Middle button orbits · Shift+middle button pans · wheel zooms; [ / ] go back / forward in your view history.</p></div></div>
+<div class="modal" id="confirmWrap" hidden><div class="dialog"><h3 id="confirmTitle"></h3><p id="confirmBody"></p><div class="row end"><button class="btn" id="confirmNo">Cancel</button><button class="btn danger" id="confirmYes">OK</button></div></div></div>
+<div class="modal" id="agentApprovalWrap" hidden><div class="dialog" role="alertdialog" aria-labelledby="agentApprovalTitle"><h3 id="agentApprovalTitle"></h3><pre id="agentApprovalDetail"></pre><div class="row end"><button class="btn ghost" id="agentApprovalLater">Later, in the panel</button><span id="agentApprovalActions" class="row"></span></div></div></div>
+<script type="module" src="/app.js"></script></body></html>

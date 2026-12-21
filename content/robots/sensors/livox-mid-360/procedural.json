@@ -1,0 +1,122 @@
+{
+  "schema": "ars.procedural-lidar.v1",
+  "id": "livox-mid-360",
+  "vendor": "livox",
+  "product": "livox.mid_360",
+  "label": "Mid-360",
+  "kind": "sensor.lidar.non_repetitive",
+  "shape": "box",
+  "body_mm": {
+    "value": [
+      65,
+      65,
+      60
+    ],
+    "source": "https://www.livoxtech.com/mid-360/specs (dimensions 65 x 65 x 60 mm)",
+    "level": "datasheet"
+  },
+  "optical_height_mm": {
+    "value": 30.0,
+    "source": "not published; middle of the 60 mm body height, the field of view spans -7 to 52 deg from the window",
+    "level": "inferred"
+  },
+  "mount": {
+    "standard": null
+  },
+  "mass_g": {
+    "value": 265,
+    "source": "https://www.livoxtech.com/mid-360/specs (weight 265 g)",
+    "level": "datasheet"
+  },
+  "stream": {
+    "name": "lidar",
+    "scan": {
+      "kind": "nonrepetitive",
+      "points_per_second": {
+        "value": 200000,
+        "source": "https://www.livoxtech.com/mid-360/specs (200,000 points/s, first return)",
+        "level": "datasheet"
+      },
+      "frame_rate_hz": {
+        "value": 10.0,
+        "source": "https://www.livoxtech.com/mid-360/specs (frame rate 10 Hz typical)",
+        "level": "datasheet"
+      },
+      "elevation_fov_deg": {
+        "value": [
+          -7.0,
+          52.0
+        ],
+        "source": "https://www.livoxtech.com/mid-360/specs (FOV horizontal 360 deg, vertical -7 to 52 deg; trajectory inferred: one azimuth turn per frame, golden-ratio elevation sequence; non-repetitive pattern per https://livox-wiki-en.readthedocs.io/en/latest/tutorials/new_product/mid360/livox_eth_protocol_mid360.html)",
+        "level": "datasheet"
+      }
+    },
+    "model": {
+      "min_range_m": {
+        "value": 0.1,
+        "source": "https://www.livoxtech.com/mid-360/specs (close proximity blind zone 0.1 m)",
+        "level": "datasheet"
+      },
+      "max_range_m": {
+        "value": {
+          "0.1": 40.0,
+          "0.8": 70.0
+        },
+        "source": "https://www.livoxtech.com/mid-360/specs (40 m @ 10 %, 70 m @ 80 % reflectivity, 100 klx)",
+        "level": "datasheet"
+      },
+      "detection_at_max": {
+        "value": 0.9,
+        "source": "Ouster OS1 max ranges are specified at >90 % detection probability (https://cdn.shopify.com/s/files/1/0400/1752/6943/files/datasheet-rev7-v3p0-os1.pdf); Livox gives no probability",
+        "level": "inferred"
+      },
+      "sigma_floor_m": {
+        "value": 0.02,
+        "source": "https://www.livoxtech.com/mid-360/specs (range precision 1 sigma <= 2 cm @ 10 m, 80 % target; <= 3 cm at 0.2 m not modelled)",
+        "level": "datasheet"
+      },
+      "sigma_ref": {
+        "value": {
+          "sigma_m": 0.036,
+          "range_m": 40.0,
+          "reflectivity": 0.1
+        },
+        "source": "sqrt(0.02^2 + 0.0296^2) at the 10 % max range; weak-return excess sqrt(sigma^2 - floor^2) = 2.96 cm at the 10 % max range, as read from the Ouster OS1 rev7 precision plot (10 % target ~3 cm at 90 m, https://cdn.shopify.com/s/files/1/0400/1752/6943/files/datasheet-rev7-v3p0-os1.pdf); assumed for this pulsed 865-905 nm sensor",
+        "level": "inferred"
+      },
+      "range_resolution_m": {
+        "value": 0.001,
+        "source": "https://livox-wiki-en.readthedocs.io/en/latest/tutorials/new_product/mid360/livox_eth_protocol_mid360.html (Cartesian point format: int32 millimetres)",
+        "level": "datasheet"
+      },
+      "divergence_deg": {
+        "value": [
+          0.28,
+          0.28
+        ],
+        "source": "https://www.livoxtech.com/avia/specs (Livox Avia beam divergence 0.28 x 0.03 deg, larger axis used for both; the Mid-360 page lists 25.2 x 8 deg FWHM, which is not a per-point beam)",
+        "level": "inferred"
+      },
+      "return_merge_m": {
+        "value": 0.5,
+        "source": "ars.world.render.lidar design: returns closer than about half the pulse length merge into one mixed point; pulse width not published",
+        "level": "designed"
+      },
+      "return_mode": {
+        "value": "first",
+        "source": "https://www.livoxtech.com/mid-360/specs (point rate stated for the first return; single echo in https://livox-wiki-en.readthedocs.io/en/latest/tutorials/new_product/mid360/livox_eth_protocol_mid360.html)",
+        "level": "datasheet"
+      },
+      "detection_width": {
+        "value": 0.05,
+        "source": "ars.world.render.lidar design: log-range width of the detection fall-off; no published curve",
+        "level": "designed"
+      },
+      "beam_samples": {
+        "value": 5,
+        "source": "ars.world.render.lidar design: centre + 4 rays on the FWHM ellipse",
+        "level": "designed"
+      }
+    }
+  }
+}

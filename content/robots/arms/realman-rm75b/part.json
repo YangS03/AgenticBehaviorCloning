@@ -1,0 +1,218 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/realman-rm75b",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "RM75-B tool flange pattern not published (https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/); adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "flange"
+      },
+      "provenance": {
+        "source": "content/robots/arms/realman-rm75b model site flange at the last link origin of the official rm_75 description (distal face, +Z out; no geometry past it)",
+        "level": "model"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "Realman RM75 parameters: https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/",
+          "level": "datasheet"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 5.0,
+      "source": "Realman RM75 parameters (5 kg, 610 mm): https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 7.776000000000001,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 7,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.8504999999999991,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "realman",
+    "ars:morphology": "serial-7r",
+    "ars:reach_m": {
+      "value": 0.61,
+      "source": "Realman RM75 parameters: https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/",
+      "level": "datasheet"
+    },
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/arms/realman-rm75b/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "realman.rm75.rm75-b",
+      "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "joint1_position": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 60,
+        "source": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint2_position": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 60,
+        "source": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint3_position": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (225 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 30,
+        "source": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint4_position": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (225 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 30,
+        "source": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint5_position": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (225 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 10,
+        "source": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint6_position": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (225 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 10,
+        "source": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint7_position": {
+      "joint": "joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (225 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 10,
+        "source": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf (effort of the maker's description)",
+        "level": "model"
+      }
+    }
+  }
+}

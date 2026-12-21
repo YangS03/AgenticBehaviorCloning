@@ -1,0 +1,52 @@
+# ARS main environment (envs\main): every launcher, test run and agent defaults to it (see SETUP.md).
+# x86-64 CPython 3.12, CUDA 12, one lock per platform: main.lock.txt (Windows) and main.linux.lock.txt (Linux).
+# A line ending in '; sys_platform == "win32"' or '; sys_platform == "linux"' belongs to that platform only; every
+# other line to both. Change a dependency only in a PR that updates this file, regenerates the affected lock
+# (python tools/env/provision_env.py lock [--platform windows|linux]) and re-provisions (provision_env.py build).
+# ARS itself is never installed here: launchers run the checkout through tools/launch/ars_runtime.py.
+
+# Editor server
+aiohttp==3.14.5
+
+# Physics worker (requirements-worker.txt, requirements-robots.txt)
+newton==1.9.0rc1
+numpy==2.2.6
+h5py==3.16.0
+warp-lang @ https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0%2Bcu12-py3-none-win_amd64.whl ; sys_platform == "win32"
+warp-lang @ https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0%2Bcu12-py3-none-manylinux_2_28_x86_64.whl ; sys_platform == "linux"
+mujoco==4.1.0
+mujoco-warp==4.1.0
+trimesh==4.12.2
+scipy==1.15.3
+pillow==11.2.1
+
+# Optional IK backend "mink" (requirements-ik-mink.txt)
+mink==1.4.0
+qpsolvers==4.13.0
+daqp==0.10.3
+
+# Asset tools and tests (convex decomposition, spatial index)
+coacd==1.0.14
+rtree==1.4.1
+manifold3d==3.5.4
+cadquery==2.8.0
+
+# Nyx renderer: CUDA PyTorch only from the PyTorch index of its CUDA build (provision_env.py PLATFORMS), then the
+# Nyx SDK from PyPI. Windows stays on cu126 (drivers older than 570 cannot run cu128); Linux takes cu128, whose
+# kernels include sm_120 (RTX 50xx) and which needs a driver >= 570.
+torch==2.6.0+cu126 ; sys_platform == "win32"
+torch==2.7.1+cu128 ; sys_platform == "linux"
+# Vision policy encoders (ResNet-18 with ImageNet weights) for RL camera observations: the torchvision build of the
+# torch above, from the same PyTorch index.
+torchvision==0.21.0+cu126 ; sys_platform == "win32"
+torchvision==0.22.1+cu128 ; sys_platform == "linux"
+gs-nyx==0.1.12
+
+# Deterministic video input decoding (bundled FFmpeg wheels).
+av==16.0.1
+pyarrow==19.0.1
+
+# rsl-rl-lib runtime dependencies (the package itself is in requirements-nodeps.in).
+GitPython==3.2.1
+onnx==1.23.2
+tensorboard==2.21.0

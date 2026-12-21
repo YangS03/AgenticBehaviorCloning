@@ -1,0 +1,84 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/galaxea-a1-fixed-gripper",
+  "roles": [
+    "arm",
+    "tool"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 2.0,
+      "source": "Galaxea A1 hardware guide (2 kg rated): https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/Hardware_Guide",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 6.705,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.0657706567532486,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "galaxea",
+    "ars:morphology": "serial-6r",
+    "ars:gripper.type": "tool",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/galaxea-a1-fixed-gripper/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "galaxea.a1",
+      "source": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/Hardware_Guide",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "fixed fingers (no gripper channel)"
+  ]
+}

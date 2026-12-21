@@ -1,0 +1,169 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/robotis-open-manipulator-x",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 0.5,
+      "source": "OpenManipulator-X specification (500 g, 380 mm): https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.7,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.4605392168154825,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "robotis",
+    "ars:morphology": "serial-4r",
+    "ars:reach_m": {
+      "value": 0.38,
+      "source": "OpenManipulator-X specification: https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+      "level": "datasheet"
+    },
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.serial",
+      "source": "content/robots/arms/robotis-open-manipulator-x/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "robotis.openmanipulator-x",
+      "source": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper",
+    "desktop"
+  ],
+  "actuator_limits": {
+    "Joint1": {
+      "joint": "Joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.817,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (no-load speed; the gripper in m/s: 46 rpm x 11.49 mm per rad (config))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 4.1,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque; the gripper in N on both fingers: 0.538 A x 4.1 N*m / 2.3 A / 11.49 mm per rad)",
+        "level": "datasheet"
+      }
+    },
+    "Joint2": {
+      "joint": "Joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.817,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (no-load speed; the gripper in m/s: 46 rpm x 11.49 mm per rad (config))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 4.1,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque; the gripper in N on both fingers: 0.538 A x 4.1 N*m / 2.3 A / 11.49 mm per rad)",
+        "level": "datasheet"
+      }
+    },
+    "Joint3": {
+      "joint": "Joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.817,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (no-load speed; the gripper in m/s: 46 rpm x 11.49 mm per rad (config))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 4.1,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque; the gripper in N on both fingers: 0.538 A x 4.1 N*m / 2.3 A / 11.49 mm per rad)",
+        "level": "datasheet"
+      }
+    },
+    "Joint4": {
+      "joint": "Joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.817,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (no-load speed; the gripper in m/s: 46 rpm x 11.49 mm per rad (config))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 4.1,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque; the gripper in N on both fingers: 0.538 A x 4.1 N*m / 2.3 A / 11.49 mm per rad)",
+        "level": "datasheet"
+      }
+    },
+    "Gripper": {
+      "joint": "Gripper",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.0554,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (no-load speed; the gripper in m/s: 46 rpm x 11.49 mm per rad (config))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 83.5,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/ (stall torque; the gripper in N on both fingers: 0.538 A x 4.1 N*m / 2.3 A / 11.49 mm per rad)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

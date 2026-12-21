@@ -1,0 +1,130 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "AgileX Scout Mini with mecanum wheels",
+    "hardware": "Scout Mini",
+    "firmware": "CAN protocol version 1"
+  },
+  "sources": {
+    "sdk": {
+      "url": "https://github.com/agilexrobotics/ugv_sdk/blob/main/include/ugv_sdk/details/protocol_v1/robot_limits.hpp",
+      "note": "speed limits of protocol version 1"
+    },
+    "mini_manual": {
+      "url": "https://www.generationrobots.com/media/agilex/SCOUT_MINI_UserManual_v1.0.1_EN.pdf",
+      "note": "Scout Mini user manual 1.0.1"
+    }
+  },
+  "default_mode": "velocity command",
+  "recommended_mode": {
+    "name": "velocity command",
+    "reason": "The real base takes speed commands, and the default model already does."
+  },
+  "simulated_as": "The wanted speed runs through the speed and acceleration limits of the base and becomes wheel speeds; velocity actuators drive the wheels up to their torque limit.",
+  "modes": {
+    "velocity command": {
+      "kind": "base_velocity",
+      "law": "the base takes forward and turning speed and controls its wheel speeds itself"
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 50,
+      "unit": "Hz",
+      "source": "mini_manual",
+      "level": "datasheet"
+    },
+    "feedback_hz": {
+      "value": 50,
+      "unit": "Hz",
+      "source": "mini_manual",
+      "level": "datasheet"
+    },
+    "watchdog_s": {
+      "value": 0.5,
+      "unit": "s",
+      "source": "mini_manual",
+      "level": "datasheet"
+    },
+    "watchdog_action": {
+      "value": "the base stops",
+      "unit": "",
+      "source": "mini_manual",
+      "level": "datasheet"
+    }
+  },
+  "base": {
+    "forward_speed": {
+      "value": 1.3,
+      "unit": "m/s",
+      "source": "https://docs.trossenrobotics.com/agilex_scout_mini_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "turn_speed": {
+      "value": 2.5235,
+      "unit": "rad/s",
+      "source": "sdk",
+      "level": "firmware",
+      "note": "limit of the Scout Mini"
+    }
+  },
+  "protection": {
+    "warning": {
+      "value": 55,
+      "unit": "degC",
+      "source": "mini_manual",
+      "level": "datasheet",
+      "note": "drive temperature"
+    },
+    "fault": {
+      "value": 65,
+      "unit": "degC",
+      "source": "mini_manual",
+      "level": "datasheet",
+      "note": "the drive limits its output until the host clears the fault"
+    },
+    "overcurrent": {
+      "value": "warning above 15 A, fault above 20 A",
+      "unit": "",
+      "source": "mini_manual",
+      "level": "datasheet"
+    },
+    "supply_range": {
+      "value": [22, null],
+      "unit": "V",
+      "source": "mini_manual",
+      "level": "datasheet",
+      "note": "warning below 22.5 V"
+    }
+  },
+  "signals": {
+    "current": {
+      "value": true,
+      "unit": "",
+      "source": "mini_manual",
+      "level": "firmware"
+    },
+    "temperature": {
+      "value": true,
+      "unit": "",
+      "source": "mini_manual",
+      "level": "firmware"
+    },
+    "error_code": {
+      "value": true,
+      "unit": "",
+      "source": "mini_manual",
+      "level": "firmware"
+    }
+  },
+  "not_published": [
+    {
+      "what": "acceleration limits",
+      "instead": "inferred from the tractive force, see part.json"
+    },
+    {
+      "what": "gains of the wheel speed loop, delay",
+      "instead": "the chosen stiffness of the wheel actuators, no delay"
+    }
+  ]
+}

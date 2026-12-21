@@ -1,0 +1,110 @@
+<mujoco model="astribot-s1-gripper">
+  <compiler angle="radian" autolimits="true" meshdir="../../../mobile_manipulators/astribot-s1/meshes" texturedir="../../../mobile_manipulators/astribot-s1/meshes" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <default>
+    <joint limited="true" axis="0 0 1" armature="0.1" damping="2.0" />
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" />
+    </default>
+    <default class="collision">
+      <geom type="capsule" group="3" density="0" rgba="0 0 0 0" />
+    </default>
+    <default class="gripper_size1">
+      <joint limited="true" axis="0 0 1" armature="0.02" damping="0.3" />
+    </default>
+  </default>
+  <asset>
+    <mesh name="gripper_base_link" file="../../../mobile_manipulators/astribot-s1/meshes/mesh/stl/s1_gripper/astribot_gripper_base_link.STL" />
+    <mesh name="gripper_L1_Link" file="../../../mobile_manipulators/astribot-s1/meshes/mesh/stl/s1_gripper/astribot_gripper_L1_Link.STL" />
+    <mesh name="gripper_L11_Link" file="../../../mobile_manipulators/astribot-s1/meshes/mesh/stl/s1_gripper/astribot_gripper_L11_Link.STL" />
+    <mesh name="gripper_L2_Link" file="../../../mobile_manipulators/astribot-s1/meshes/mesh/stl/s1_gripper/astribot_gripper_L2_Link.STL" />
+    <mesh name="gripper_R1_Link" file="../../../mobile_manipulators/astribot-s1/meshes/mesh/stl/s1_gripper/astribot_gripper_R1_Link.STL" />
+    <mesh name="gripper_R11_Link" file="../../../mobile_manipulators/astribot-s1/meshes/mesh/stl/s1_gripper/astribot_gripper_R11_Link.STL" />
+    <mesh name="gripper_R2_Link" file="../../../mobile_manipulators/astribot-s1/meshes/mesh/stl/s1_gripper/astribot_gripper_R2_Link.STL" />
+  </asset>
+  <worldbody>
+    <body name="ee_base" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.0001" diaginertia="1e-7 1e-7 1e-7" />
+      <site name="mount" pos="0 0 0" quat="1 0 0 0" size="0.004" rgba="0 0 1 0.4" />
+      <body name="astribot_arm_left_tool_link" pos="0 0 0" gravcomp="1" quat="1 -1.3397448e-08 0 0">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="1e-6 1e-6 1e-6" />
+        <body name="astribot_gripper_left_base" pos="0 0 0" gravcomp="1">
+          <geom type="mesh" contype="0" conaffinity="0" mesh="gripper_base_link" rgba="0.973 0.976 0.984 1" density="0" group="2" />
+          <geom name="astribot_gripper_right_left_geom" type="box" size="0.02 0.0135 0.01" pos="0.0 0 0.07" rgba="0 0 0 0" friction="0.7" condim="4" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" density="0" group="3" />
+          <inertial pos="0.0 0.0 0.04" quat="0.0 0.0 0.0 1.0" mass="0.4" diaginertia="0.001 0.001 0.001" />
+          <body name="astribot_gripper_left_Link_L1" pos="0.0145 0 0.0511" euler="0 0 0" gravcomp="1">
+            <joint name="astribot_gripper_left_joint_L1" pos="0 0 0" axis="0 -1 0" range="0.0 0.93" class="gripper_size1" damping="0.3" armature="0.01" />
+            <geom contype="0" conaffinity="0" type="mesh" mesh="gripper_L1_Link" rgba="0.08 0.08 0.09 1" name="astribot_gripper_left_geom_L1" density="0" group="2" />
+            <inertial pos="0.0238640864176058 9.47687900128855e-11 0.0229075443586898" mass="0.03" diaginertia="0.001 0.001 0.001" quat="0.0 0.0 0.0 1.0" />
+            <body name="astribot_gripper_left_Link_L11" pos="0.04125 0 0.0363790805" euler="0 0 0" gravcomp="1">
+              <joint name="astribot_gripper_left_joint_L11" pos="0 0 0" axis="0 1 0" range="0.0 1.0" class="gripper_size1" damping="0.3" armature="0.01" />
+              <geom contype="0" conaffinity="0" type="mesh" mesh="gripper_L11_Link" rgba="0.08 0.08 0.09 1" name="astribot_gripper_left_geom_L11" density="0" group="2" />
+              <inertial pos="0.00580213800883545 -8.25165165516798e-05 0.0308700387872592" mass="0.067" diaginertia="0.001 0.001 0.001" quat="0.0 0.0 0.0 1.0" />
+              <geom name="astribot_gripper_left_geom_L112" type="box" size="0.005 0.0135 0.03" pos="-0.003 0 0.036" rgba="0 0 0 0" friction="1.2 0.01 0.001" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" density="0" group="3" condim="4" />
+              <site name="astribot_gripper_left_tip_L112" pos="-0.008 0 0.036" xyaxes="0 1 0 0 0 -1" size="0.001" rgba="0 0 0 0" />
+            </body>
+          </body>
+          <body name="astribot_gripper_left_Link_L2" pos="0.0325 0 0.0511" euler="0 0 0" gravcomp="1">
+            <joint name="astribot_gripper_left_joint_L2" pos="0 0 0" axis="0 1 0" range="-1.0 0.0" class="gripper_size1" damping="0.3" armature="0.01" />
+            <geom contype="0" conaffinity="0" type="mesh" mesh="gripper_L2_Link" rgba="0.08 0.08 0.09 1" name="astribot_gripper_left_geom_L2" density="0" group="2" />
+            <inertial pos="0.0140847588556024 1.38103934263007e-10 0.0136360450679544" mass="0.03" diaginertia="0.001 0.001 0.001" quat="0.0 0.0 0.0 1.0" />
+          </body>
+          <body name="astribot_gripper_left_Link_R1" pos="-0.0145 0 0.0511" euler="0 0 0" gravcomp="1">
+            <joint name="astribot_gripper_left_joint_R1" pos="0 0 0" axis="0 1 0" range="0.0 0.93" class="gripper_size1" damping="0.3" armature="0.01" />
+            <geom contype="0" conaffinity="0" type="mesh" mesh="gripper_R1_Link" rgba="0.08 0.08 0.09 1" name="astribot_gripper_left_geom_R1" density="0" group="2" />
+            <inertial pos="-0.0238640864176057 -9.47685797632123e-11 0.0229075443586915" mass="0.03" diaginertia="0.001 0.001 0.001" quat="0.0 0.0 0.0 1.0" />
+            <body name="astribot_gripper_left_Link_R11" pos="-0.04125 0 0.0363790805" euler="0 0.03 0" gravcomp="1">
+              <joint name="astribot_gripper_left_joint_R11" pos="0 0 0" axis="0 1 0" range="-1.0 0.0" class="gripper_size1" damping="0.3" armature="0.01" />
+              <geom contype="0" conaffinity="0" type="mesh" mesh="gripper_R11_Link" rgba="0.08 0.08 0.09 1" name="astribot_gripper_left_geom_R11" density="0" group="2" />
+              <inertial pos="-0.00580213800888738 8.25165165509265e-05 0.030870038787216" mass="0.067" diaginertia="0.001 0.001 0.001" quat="0.0 0.0 0.0 1.0" />
+              <geom name="astribot_gripper_left_geom_R112" type="box" size="0.005 0.0135 0.03" pos="0.003 0 0.036" rgba="0 0 0 0" friction="1.2 0.01 0.001" solimp="0.95 0.99 0.001" solref="0.004 1" priority="1" density="0" group="3" condim="4" />
+              <site name="astribot_gripper_left_tip_R112" pos="0.008 0 0.036" xyaxes="0 1 0 0 0 1" size="0.001" rgba="0 0 0 0" />
+            </body>
+          </body>
+          <body name="astribot_gripper_left_Link_R2" pos="-0.0325 0 0.0511" euler="0 0 0" gravcomp="1">
+            <joint name="astribot_gripper_left_joint_R2" pos="0 0 0" axis="0 1 0" range="0.0 1.0" class="gripper_size1" damping="0.3" armature="0.01" />
+            <geom contype="0" conaffinity="0" type="mesh" mesh="gripper_R2_Link" rgba="0.08 0.08 0.09 1" name="astribot_gripper_left_geom_R2" density="0" group="2" />
+            <inertial pos="-0.0140847588556023 -1.38096956128494e-10 0.0136360450679544" mass="0.03" diaginertia="0.001 0.001 0.001" quat="0.0 0.0 0.0 1.0" />
+          </body>
+        </body>
+      </body>
+      <site name="tcp" pos="3.469447e-17 3.617311e-09 0.135" quat="1 -1.3397448e-08 -4.510281e-17 2.7755576e-17" size="0.005" rgba="0 0.8 0 0.6" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="astribot_gripper_left_base" body2="astribot_gripper_left_Link_L1" />
+    <exclude body1="astribot_gripper_left_base" body2="astribot_gripper_left_Link_L2" />
+    <exclude body1="astribot_gripper_left_base" body2="astribot_gripper_left_Link_L11" />
+    <exclude body1="astribot_gripper_left_base" body2="astribot_gripper_left_Link_R1" />
+    <exclude body1="astribot_gripper_left_base" body2="astribot_gripper_left_Link_R2" />
+    <exclude body1="astribot_gripper_left_base" body2="astribot_gripper_left_Link_R11" />
+    <exclude body1="astribot_gripper_left_Link_L1" body2="astribot_gripper_left_Link_L2" />
+    <exclude body1="astribot_gripper_left_Link_L1" body2="astribot_gripper_left_Link_L11" />
+    <exclude body1="astribot_gripper_left_Link_L1" body2="astribot_gripper_left_Link_R1" />
+    <exclude body1="astribot_gripper_left_Link_L1" body2="astribot_gripper_left_Link_R2" />
+    <exclude body1="astribot_gripper_left_Link_L1" body2="astribot_gripper_left_Link_R11" />
+    <exclude body1="astribot_gripper_left_Link_L2" body2="astribot_gripper_left_Link_L11" />
+    <exclude body1="astribot_gripper_left_Link_L2" body2="astribot_gripper_left_Link_R1" />
+    <exclude body1="astribot_gripper_left_Link_L2" body2="astribot_gripper_left_Link_R2" />
+    <exclude body1="astribot_gripper_left_Link_L2" body2="astribot_gripper_left_Link_R11" />
+    <exclude body1="astribot_gripper_left_Link_L11" body2="astribot_gripper_left_Link_R1" />
+    <exclude body1="astribot_gripper_left_Link_L11" body2="astribot_gripper_left_Link_R2" />
+    <exclude body1="astribot_gripper_left_Link_L11" body2="astribot_gripper_left_Link_R11" />
+    <exclude body1="astribot_gripper_left_Link_R1" body2="astribot_gripper_left_Link_R2" />
+    <exclude body1="astribot_gripper_left_Link_R1" body2="astribot_gripper_left_Link_R11" />
+    <exclude body1="astribot_gripper_left_Link_R2" body2="astribot_gripper_left_Link_R11" />
+  </contact>
+  <equality>
+    <joint joint1="astribot_gripper_left_joint_R1" joint2="astribot_gripper_left_joint_L1" polycoef="0 1 0 0 0" />
+    <joint joint1="astribot_gripper_left_joint_R2" joint2="astribot_gripper_left_joint_R1" polycoef="0 1 0 0 0" />
+    <joint joint1="astribot_gripper_left_joint_R11" joint2="astribot_gripper_left_joint_R1" polycoef="0 -1 0 0 0" />
+    <joint joint1="astribot_gripper_left_joint_L2" joint2="astribot_gripper_left_joint_L1" polycoef="0 -1 0 0 0" />
+    <joint joint1="astribot_gripper_left_joint_L11" joint2="astribot_gripper_left_joint_L1" polycoef="0 1 0 0 0" />
+  </equality>
+  <actuator>
+    <position name="astribot_gripper_left_joint_L1" joint="astribot_gripper_left_joint_L1" kp="25" kv="3" ctrlrange="-0.50 1.45" forcerange="-10 10" forcelimited="true" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0.15 0.15 -0.15 0.15 -0.15 0.15" ctrl="0.15" />
+  </keyframe>
+</mujoco>

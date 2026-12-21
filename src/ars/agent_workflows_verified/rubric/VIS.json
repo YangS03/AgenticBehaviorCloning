@@ -1,0 +1,161 @@
+{
+ "area": "VIS",
+ "title": "Visual",
+ "items": [
+  {
+   "id": "VIS-01",
+   "level": "report",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [],
+   "checker": "checks.video:run",
+   "text": "Every task-relevant object's silhouette IoU, visibility, occlusion, provenance and missing observations on the selected frames are reported.",
+   "domain": "task-relevant objects on selected frames",
+   "measure": "silhouette IoU, visibility, occlusion, provenance, missing observations",
+   "threshold_source": "none (reported)",
+   "impact": "appearance",
+   "rework_cost": "record",
+   "evidence": "V:frames,indexes,comparisons,cameras"
+  },
+  {
+   "id": "VIS-04",
+   "level": "hint",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [],
+   "checker": "checks.static:run",
+   "text": "Every look file uses committed textures, every material assignment reaches a closed-state shown geom, and every mesh-UV texture reaches only geoms with UVs; no look file is n/a.",
+   "domain": "look files",
+   "measure": "texture files committed; assignment reaches a shown geom; mesh-UV texture only on geoms with UVs",
+   "threshold_source": "presence (no number)",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "evidence/look/<object>.json:materials,assign;MJCF:geom;texture files;Git tree"
+  },
+  {
+   "id": "VIS-05",
+   "level": "hint",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.ars:run",
+   "text": "The ARS front-end and agent renders give every shown geom the same material and mapping; where ARS lacks a texture mapping, the colour is the mean texture colour times the material colour.",
+   "domain": "shown geoms",
+   "measure": "material and mapping in the front-end and agent appearance files",
+   "threshold_source": "equality (no number)",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "ars_appearance.json:materials;ars_appearance_shapes.json:shapes"
+  },
+  {
+   "id": "VIS-07",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "VIS-07"
+   ],
+   "checker": [
+    "checks.video:run",
+    "checks.scan:run"
+   ],
+   "text": "Scene geometry covers every calibrated camera view, leaving at most VIS-07.uncovered_max_frac of pixels uncovered.",
+   "domain": "each calibrated camera view",
+   "measure": "uncovered pixel fraction at a stride",
+   "threshold_source": "VIS-07 uncovered_max_frac 0.01, stride_px 4",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "cameras:frames;S:objects,robots;MJCF:geom"
+  },
+  {
+   "id": "VIS-08",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "SIL"
+   ],
+   "checker": "checks.video:run",
+   "text": "On every visible keyframe not used for fitting (every keyframe when none is held out), each object silhouette meets SIL.iou_min IoU with its keyframe mask.",
+   "domain": "every visible keyframe not used for fitting (all selected frames when none is held out)",
+   "measure": "object silhouette IoU against keyframe masks",
+   "threshold_source": "SIL.iou_min (null, unmeasured: reported until measured over sealed h2s runs; the earlier 0.37 had no recorded source)",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "V:frames,comparisons;thresholds.json:VIS-08"
+  },
+  {
+   "id": "VIS-09",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "seal",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [
+    "VIS-09"
+   ],
+   "checker": "checks.final:run",
+   "text": "In every view of the seal final video at least half of the frames have luma p99 at least VIS-09.content_dark_p99_max and foreground share at least VIS-09.content_foreground_min, and every comparison still meets both on its own.",
+   "domain": "views of the seal final video and every comparison still",
+   "measure": "per frame luma p99 and foreground share",
+   "threshold_source": "VIS-09 content_dark_p99_max 0.05, content_foreground_min 0.01, content_uninformative_frac_max 0.5 (54 panels, notes VIS-09.content)",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "F:renders,comparisons;evidence/final/video/final_video.json:renderer,settings,speed,trial_duration_s,samples_sha256,videos;recording summary:renderer,provenance.commit,sha256s,stills,content_frames;T:samples;thresholds.json:VIS-09",
+   "fix": "Nothing to render yourself: the seal stage renders and commits the final video under evidence/final/video/; until then VIS-09 is unknown, which is normal. A view mostly black, flat or uniform is your lighting or look: fix it and commit, and the seal renders again. Render comparison stills again after any look change. A renderer crash or an all-black final video is the framework's: recorded for the framework; leave it.",
+   "doc": "refs/look.md#comparison-stills-limits-and-final-video"
+  },
+  {
+   "id": "VIS-10",
+   "level": "hint",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [
+    "VIS-10"
+   ],
+   "checker": "checks.final:run",
+   "text": "evidence/final/final_render.json lists at least VIS-10.comparisons_min comparisons {frame, camera, still, side_by_side} whose files exist, and log.md holds an `## Appearance <n>` section.",
+   "domain": "evidence/final/final_render.json and log.md",
+   "measure": "comparison count and file existence; log.md section",
+   "threshold_source": "VIS-10.comparisons_min 3",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "F:renders,comparisons;V:frames;S:camera_rig;log.md:Appearance <n>;thresholds.json:VIS-10",
+   "fix": "List at least VIS-10.comparisons_min comparisons {frame (a video.json frame), camera (designated), still (of a listed ray-traced summary), side_by_side} in evidence/final/final_render.json, committed with `ars_scene_write_records`, and name what still differs in a log.md `## Appearance <n>` entry.",
+   "doc": "refs/look.md#comparison-stills-limits-and-final-video"
+  },
+  {
+   "id": "VIS-11",
+   "level": "hint",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "VIS-11"
+   ],
+   "checker": "checks.static:run",
+   "text": "Every shown geom of at least VIS-11.area_min_m2 has a look material, texture or PBR field beyond a plain colour, and every wall, floor, ceiling or surface of at least VIS-11.flat_area_min_m2 has a colour texture.",
+   "domain": "shown geoms by area",
+   "measure": "look coverage by geom area",
+   "threshold_source": "VIS-11 area_min_m2 0.05, flat_area_min_m2 1.0",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "evidence/look/<object>.json:materials,assign;MJCF:geom,material;MTL;thresholds.json:VIS-11",
+   "fix": "Write evidence/look/<object>.json for the object (metal: metallic 1, low roughness; large surfaces: a colour texture), or take a textured library or Blender model.",
+   "doc": "refs/look.md#materials-and-blender-models"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+<mujoco model="winch">
+  <compiler angle="radian" autolimits="true"/>
+  <worldbody>
+    <body name="frame">
+      <geom name="post" type="box" size=".025 .025 .45" pos="-.06 0 .45" rgba=".32 .34 .38 1" mass="5"/>
+      <geom name="boom" type="box" size=".26 .02 .02" pos=".17 0 .92" rgba=".32 .34 .38 1" mass="1"/>
+      <geom name="rail" type="box" size=".006 .006 .44" pos=".43 .07 .46" rgba=".55 .57 .6 1" mass=".2"/>
+      <site name="fairlead" pos=".4 0 .89" size=".012" rgba=".9 .6 .1 1"/>
+      <body name="drum" pos="0 0 .55">
+        <joint name="drum" type="hinge" axis="0 1 0" damping=".02"/>
+        <geom name="drum" type="cylinder" size=".03 .045" zaxis="0 1 0" rgba=".8 .5 .15 1" mass=".3"/>
+        <geom name="spoke" type="box" size=".06 .004 .008" pos="0 -.05 0" rgba=".85 .85 .85 1" mass=".02"/>
+        <site name="anchor" pos="0 0 .03" size=".005"/>
+      </body>
+      <body name="load" pos=".4 0 .06">
+        <joint name="lift" type="slide" axis="0 0 1"/>
+        <geom name="load" type="box" size=".05 .05 .05" rgba=".2 .45 .8 1" mass="2"/>
+        <site name="hook" pos="0 0 .05" size=".008"/>
+      </body>
+    </body>
+  </worldbody>
+  <tendon>
+    <spatial name="cable" springlength="0 1.808" stiffness="20000" damping="100" width=".003" rgba=".1 .1 .1 1">
+      <site site="anchor"/>
+      <geom geom="drum" turns="3"/>
+      <site site="fairlead"/>
+      <site site="hook"/>
+    </spatial>
+  </tendon>
+  <actuator>
+    <position name="winch" joint="drum" kp="40" kv="2" ctrlrange="-40 40"/>
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0" ctrl="0"/>
+  </keyframe>
+</mujoco>

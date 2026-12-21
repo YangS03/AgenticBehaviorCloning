@@ -1,0 +1,42 @@
+{
+ "area": "FRM",
+ "title": "Frame",
+ "items": [
+  {
+   "id": "FRM-01",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "scan",
+   "task_relevant_only": false,
+   "thresholds": [
+    "FRM-01"
+   ],
+   "checker": "checks.scan:run",
+   "text": "The scene uses meters and Z-up, and ground_height is within FRM-01.ground_abs_max_m of the independent scan-floor estimate.",
+   "domain": "the scene with a scan input",
+   "measure": "|ground_height - scan floor estimate|",
+   "threshold_source": "FRM-01.ground_abs_max_m 0.01 m",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "W:inputs.scan;S:ground_height"
+  },
+  {
+   "id": "FRM-03",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.static:run",
+   "text": "Every object id is unique and matches [A-Za-z][A-Za-z0-9_]*; every MJCF body, geom and joint is named and unique within its object; ids keep their pack identity across revisions.",
+   "domain": "scene object ids and MJCF element names",
+   "measure": "regex match and uniqueness",
+   "threshold_source": "[A-Za-z][A-Za-z0-9_]*, unique (no number)",
+   "impact": "record",
+   "rework_cost": "record",
+   "evidence": "S:objects;pack:id;MJCF:body/geom/joint.name;Git history"
+  }
+ ]
+}

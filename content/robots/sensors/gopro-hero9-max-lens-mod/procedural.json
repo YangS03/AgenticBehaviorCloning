@@ -1,0 +1,95 @@
+{
+  "schema": "ars.procedural-camera.v1",
+  "id": "gopro-hero9-max-lens-mod",
+  "vendor": "gopro",
+  "product": "gopro.hero9-black.max-lens-mod",
+  "label": "HERO9 Black + Max Lens Mod (UMI wrist camera)",
+  "kind": "sensor.camera.rgb.fisheye",
+  "stream": {
+    "name": "color",
+    "lens": {
+      "value": {
+        "k": [
+          -0.02196117964405394,
+          -0.018959717016668237,
+          0.001693880829392453,
+          -0.00016807228608000285
+        ],
+        "fov_deg": 155.0
+      },
+      "source": "https://raw.githubusercontent.com/real-stanford/universal_manipulation_interface/main/example/calibration/gopro_intrinsics_2_7k.json (radial_distortion_1..4, intrinsic_type FISHEYE = OpenCV fisheye); fov_deg: 155 degree lens attachment, https://arxiv.org/abs/2402.10329, taken as the full angle of the image circle",
+      "level": "measured"
+    },
+    "modes": [
+      {
+        "width": 1352,
+        "height": 1014,
+        "fps": [],
+        "intrinsics": {
+          "fx": 398.4272312613171,
+          "fy": 399.61410448670006,
+          "cx": 676.9632622988678,
+          "cy": 505.49236550058436
+        },
+        "level": "derived",
+        "source": "https://raw.githubusercontent.com/real-stanford/universal_manipulation_interface/main/example/calibration/gopro_intrinsics_2_7k.json",
+        "formula": "the calibrated 2704x2028 mode at half size: fx/2, fy/2, (cx + 0.5)/2 - 0.5, (cy + 0.5)/2 - 0.5"
+      },
+      {
+        "width": 2704,
+        "height": 2028,
+        "fps": [
+          60
+        ],
+        "intrinsics": {
+          "fx": 796.8544625226342,
+          "fy": 799.2282089734001,
+          "cx": 1354.4265245977356,
+          "cy": 1011.4847310011687
+        },
+        "level": "measured",
+        "source": "https://raw.githubusercontent.com/real-stanford/universal_manipulation_interface/main/example/calibration/gopro_intrinsics_2_7k.json (59 pictures, final_reproj_error 0.29; fx = focal_length, fy = focal_length x aspect_ratio)"
+      }
+    ]
+  },
+  "notes": [
+    "The calibration is the example one that the UMI repository (MIT) publishes for its wrist GoPro at 2.7K 4:3; the paper names a HERO9 on the robot. A real unit needs its own calibration.",
+    "Only numbers are taken from the sources; the geometry is generated, so every file of this pack may be published."
+  ],
+  "shape": "box",
+  "body_mm": {
+    "value": [
+      71.0,
+      55.0,
+      33.6
+    ],
+    "source": "https://www.cined.com/gopro-hero9-black-released-5k-recording-larger-battery-and-front-display/ (71.0 x 55.0 x 33.6 mm)",
+    "level": "listing"
+  },
+  "lens_mm": {
+    "value": {
+      "diameter": 48.0,
+      "length": 20.0,
+      "offset": [
+        -17.0,
+        7.0
+      ]
+    },
+    "source": "no published size of the Max Lens Mod 1.0: about the front height of the camera, over its lens position in product photos",
+    "level": "inferred"
+  },
+  "mount": {
+    "face": "bottom",
+    "standard": null,
+    "interface": {
+      "value": "folding GoPro mounting fingers under the housing",
+      "source": "https://gopro.com/en/us/shop/mounts-accessories/max-lens-mod/ADWAL-001.html (the mod replaces the lens cover; the camera keeps its own mount)",
+      "level": "inferred"
+    }
+  },
+  "mass_g": {
+    "value": 185.0,
+    "source": "https://www.cined.com/gopro-hero9-black-released-5k-recording-larger-battery-and-front-display/ (camera 158 g) + https://www.bestbuy.com/site/6450297.p (Max Lens Mod 0.06 lb = 27 g)",
+    "level": "listing"
+  }
+}

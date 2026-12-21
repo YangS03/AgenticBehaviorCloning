@@ -1,0 +1,269 @@
+{
+  "schema_version": 2,
+  "id": "yam-v1-linear-4310",
+  "source": "mujoco_menagerie",
+  "entry": "i2rt_yam/yam_linear_4310.xml",
+  "semantics": "semantics.json",
+  "semantics_sha256": "d38b717fb6853b3884d4cef497fa5ba797f3d3adcc0da74314121d597f28edcf",
+  "overrides": [
+    {
+      "kind": "actuator",
+      "name": "joint4",
+      "field": "gainprm",
+      "value": [
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reason": "Plain YAM (yam_v1) joint 4 PD kp 10 N*m/rad in MIT mode; Menagerie models YAM Pro (kp 40): https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18. Before: 40."
+    },
+    {
+      "kind": "actuator",
+      "name": "joint4",
+      "field": "biasprm",
+      "value": [
+        0.0,
+        -10.0,
+        -1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reason": "Plain YAM (yam_v1) joint 4 PD kp 10, kd 1.5 N*m*s/rad: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18. Before: [0, -40, -1.5]."
+    },
+    {
+      "kind": "actuator",
+      "name": "joint1",
+      "field": "forcerange",
+      "value": [
+        -27.0,
+        27.0
+      ],
+      "reason": "DM4340 peak torque 27 N*m (https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM-J4340 peak 27 N*m, no-load 52 rpm; DM-J4310 V1.1 peak 7 N*m, no-load 200 rpm)); the i2rt SDK does not clip below it (clip_motor_torque inf, https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/motor_chain_robot.py#L134). Before: 28."
+    },
+    {
+      "kind": "joint",
+      "name": "joint1",
+      "field": "frictionloss",
+      "value": 0.3,
+      "reason": "Coulomb friction 0.3 N*m of the i2rt friction table for this joint, not compensated in the stock SDK (use_coulomb_friction False, https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/get_robot.py#L323): https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18. Before: 0.1."
+    },
+    {
+      "kind": "actuator",
+      "name": "joint2",
+      "field": "forcerange",
+      "value": [
+        -27.0,
+        27.0
+      ],
+      "reason": "DM4340 peak torque 27 N*m (https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM-J4340 peak 27 N*m, no-load 52 rpm; DM-J4310 V1.1 peak 7 N*m, no-load 200 rpm)); the i2rt SDK does not clip below it (clip_motor_torque inf, https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/motor_chain_robot.py#L134). Before: 28."
+    },
+    {
+      "kind": "joint",
+      "name": "joint2",
+      "field": "frictionloss",
+      "value": 0.3,
+      "reason": "Coulomb friction 0.3 N*m of the i2rt friction table for this joint, not compensated in the stock SDK (use_coulomb_friction False, https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/get_robot.py#L323): https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18. Before: 0.1."
+    },
+    {
+      "kind": "actuator",
+      "name": "joint3",
+      "field": "forcerange",
+      "value": [
+        -27.0,
+        27.0
+      ],
+      "reason": "DM4340 peak torque 27 N*m (https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM-J4340 peak 27 N*m, no-load 52 rpm; DM-J4310 V1.1 peak 7 N*m, no-load 200 rpm)); the i2rt SDK does not clip below it (clip_motor_torque inf, https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/motor_chain_robot.py#L134). Before: 28."
+    },
+    {
+      "kind": "joint",
+      "name": "joint3",
+      "field": "frictionloss",
+      "value": 0.3,
+      "reason": "Coulomb friction 0.3 N*m of the i2rt friction table for this joint, not compensated in the stock SDK (use_coulomb_friction False, https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/get_robot.py#L323): https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18. Before: 0.1."
+    },
+    {
+      "kind": "actuator",
+      "name": "joint4",
+      "field": "forcerange",
+      "value": [
+        -7.0,
+        7.0
+      ],
+      "reason": "DM4310 peak torque 7 N*m (https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM-J4340 peak 27 N*m, no-load 52 rpm; DM-J4310 V1.1 peak 7 N*m, no-load 200 rpm)). Before: 10."
+    },
+    {
+      "kind": "joint",
+      "name": "joint4",
+      "field": "frictionloss",
+      "value": 0.06,
+      "reason": "Coulomb friction 0.06 N*m of the i2rt friction table for this joint, not compensated in the stock SDK: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18. Before: 0.1."
+    },
+    {
+      "kind": "actuator",
+      "name": "joint5",
+      "field": "forcerange",
+      "value": [
+        -7.0,
+        7.0
+      ],
+      "reason": "DM4310 peak torque 7 N*m (https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM-J4340 peak 27 N*m, no-load 52 rpm; DM-J4310 V1.1 peak 7 N*m, no-load 200 rpm)). Before: 10."
+    },
+    {
+      "kind": "joint",
+      "name": "joint5",
+      "field": "frictionloss",
+      "value": 0.06,
+      "reason": "Coulomb friction 0.06 N*m of the i2rt friction table for this joint, not compensated in the stock SDK: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18. Before: 0.1."
+    },
+    {
+      "kind": "actuator",
+      "name": "joint6",
+      "field": "forcerange",
+      "value": [
+        -7.0,
+        7.0
+      ],
+      "reason": "DM4310 peak torque 7 N*m (https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM-J4340 peak 27 N*m, no-load 52 rpm; DM-J4310 V1.1 peak 7 N*m, no-load 200 rpm)). Before: 10."
+    },
+    {
+      "kind": "joint",
+      "name": "joint6",
+      "field": "frictionloss",
+      "value": 0.06,
+      "reason": "Coulomb friction 0.06 N*m of the i2rt friction table for this joint, not compensated in the stock SDK: https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/yam_v1.yml#L11-L18. Before: 0.1."
+    },
+    {
+      "kind": "actuator",
+      "name": "gripper",
+      "field": "gainprm",
+      "value": [
+        374695.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reason": "Gripper DM4310 PD kp 20 N*m/rad reflected to the driven finger: kp/r^2 with r = 0.096/2/6.57 = 0.007306 m of one finger per motor rad (https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/linear_4310.yml#L46-L61). Level: inferred (rack ratio from the stroke pair). Before: 2000."
+    },
+    {
+      "kind": "actuator",
+      "name": "gripper",
+      "field": "biasprm",
+      "value": [
+        0.0,
+        -374695.3,
+        -9367.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reason": "Gripper DM4310 PD kp 20, kd 0.5 reflected to the driven finger (kp/r^2, kd/r^2, r = 0.007306 m/rad): https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robots/config/linear_4310.yml#L46-L61. Level: inferred. Before: [0, -2000, -150]."
+    },
+    {
+      "kind": "actuator",
+      "name": "gripper",
+      "field": "ctrlrange",
+      "value": [
+        -0.005267,
+        0.047767
+      ],
+      "reason": "#446 grip rule: joint range +- forcerange/kp, so a target past the joint stop squeezes with the full force limit. Before: [-0.005, 0.0475]."
+    },
+    {
+      "kind": "joint",
+      "name": "left_finger",
+      "field": "damping",
+      "value": 326.8,
+      "reason": "Closing speed limit: DM4310 no-load 200 rpm (https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM-J4340 peak 27 N*m, no-load 52 rpm; DM-J4310 V1.1 peak 7 N*m, no-load 200 rpm)) * r = 0.1530 m/s per finger; the 100 N drive limit over that speed, split over the two coupled finger joints. Level: inferred (linear speed-torque line). Before: 0."
+    },
+    {
+      "kind": "joint",
+      "name": "right_finger",
+      "field": "damping",
+      "value": 326.8,
+      "reason": "Closing speed limit: DM4310 no-load 200 rpm (https://docs.openarm.dev/1.0/hardware/specifications/motor/ (Damiao table: DM-J4340 peak 27 N*m, no-load 52 rpm; DM-J4310 V1.1 peak 7 N*m, no-load 200 rpm)) * r = 0.1530 m/s per finger; the 100 N drive limit over that speed, split over the two coupled finger joints. Level: inferred (linear speed-torque line). Before: 0."
+    },
+    {
+      "kind": "joint",
+      "name": "left_finger",
+      "field": "armature",
+      "value": 33.72,
+      "reason": "DM4310 rotor inertia 0.0018 kg*m^2 (Menagerie class dm4310) reflected through the rack: 0.0018/r^2. Level: inferred. Before: 0.1."
+    },
+    {
+      "kind": "equality",
+      "name": "ars_equality_0",
+      "field": "solref",
+      "value": [
+        0.005,
+        1.0
+      ],
+      "reason": "Rigid rack-and-pinion finger linkage: the Menagerie mirror equality keeps the 20 ms default, a soft spring between the driven left finger and the undriven right finger; as content/robots/yam."
+    },
+    {
+      "kind": "equality",
+      "name": "ars_equality_0",
+      "field": "solimp",
+      "value": [
+        0.95,
+        0.99,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "reason": "Finger equality impedance as content/robots/yam and mujoco_menagerie/franka_emika_panda/panda.xml."
+    },
+    {
+      "kind": "key",
+      "name": "home",
+      "field": "qpos",
+      "value": [
+        0,
+        1.047,
+        1.047,
+        0,
+        0,
+        0,
+        0.0475,
+        0.0475
+      ],
+      "reason": "Home with the gripper open: the Menagerie home presses the pads together, a standing 50 N pad-pad contact that every self-collision query reports; as content/robots/yam. Arm joints unchanged."
+    },
+    {
+      "kind": "key",
+      "name": "home",
+      "field": "ctrl",
+      "value": [
+        0,
+        1.047,
+        1.047,
+        0,
+        0,
+        0,
+        0.0475
+      ],
+      "reason": "Gripper command at the open joint limit, matching the open home qpos."
+    }
+  ]
+}

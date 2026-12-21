@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Trace</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--fg:#1d1d1b;--muted:#6b6b66;--line:#e3e2dd;--sel:#e8f0fe;--accent:#2f6fde;--bad:#c0392b;--ok:#2e7d4f;--code:#f3f2ee}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--panel:#1f1f1d;--fg:#e9e8e3;--muted:#9a9993;--line:#34332f;--sel:#243450;--accent:#7aa7ff;--bad:#ff7b6b;--ok:#6fd39a;--code:#262623}}
+*{box-sizing:border-box}body{margin:0;font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;gap:12px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+header h1{font-size:15px;margin:0}select,input,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+button{cursor:pointer}button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.summary{color:var(--muted);font-size:12px}
+main{display:grid;grid-template-columns:minmax(320px,42%) 1fr;height:calc(100vh - 92px)}
+.col{overflow:auto;border-right:1px solid var(--line)}.pane{padding:12px 16px;overflow:auto}
+.bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:1}
+.kind{border-radius:10px;padding:1px 8px;font-size:11px;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:52px 82px 1fr auto;gap:8px;padding:5px 10px;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.row:hover{background:var(--sel)}.row.sel{background:var(--sel)}.t{color:var(--muted);font-variant-numeric:tabular-nums}
+.txt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}.bad{color:var(--bad);font-weight:600}.ok{color:var(--ok)}
+.k-message{color:#2f6fde}.k-reasoning{color:#8e5bd8}.k-command{color:#b06d00}.k-tool_call{color:#0f8a8a}.k-file_change{color:#2e7d4f}.k-error,.k-stderr{color:var(--bad)}.k-usage,.k-lifecycle,.k-raw{color:var(--muted)}
+pre{background:var(--code);padding:8px 10px;border-radius:6px;white-space:pre-wrap;word-break:break-word;max-height:60vh;overflow:auto;margin:6px 0 12px}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:14px 0 4px}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}img.preview{max-width:100%;border:1px solid var(--line);border-radius:6px}
+.tabs button{border-radius:6px}.files .row{grid-template-columns:1fr 70px 90px}.muted{color:var(--muted)}
+.diff-add{color:var(--ok)}.diff-del{color:var(--bad)}
+@media (max-width:760px){main{grid-template-columns:1fr;height:auto}.col{max-height:50vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent Trace</h1>
+  <select id="archive" title="archive"></select>
+  <select id="run" title="run"></select>
+  <span class="tabs"><button id="tab-timeline" class="on">Timeline</button> <button id="tab-files">Files</button></span>
+  <label><input type="checkbox" id="live"> live refresh</label>
+  <span class="summary" id="summary"></span>
+</header>
+<main>
+  <section class="col" id="left"></section>
+  <section class="pane" id="detail"><p class="muted">Select an event or a file.</p></section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const api = (p, q = {}) => fetch(p + "?" + new URLSearchParams({a: state.archive, ...q})).then(r => r.ok ? r.json() : r.json().then(e => Promise.reject(e)));
+const KINDS = ["message","reasoning","command","tool_call","file_change","plan","error","stderr","usage","lifecycle","raw"];
+const state = {archive: 0, run: null, tab: "timeline", kinds: new Set(KINDS.filter(k => !["usage","lifecycle","raw"].includes(k))), q: "", collapse: true, sel: null, timer: null};
+const fmtT = t => t == null ? "–" : (t >= 60 ? `${Math.floor(t / 60)}m${String(Math.floor(t % 60)).padStart(2, "0")}` : `${t.toFixed(1)}s`);
+// Long commands usually start with a shell launcher; the list shows the program name and the command's end.
+const shortCommand = s => {
+  const flat = s.replace(/\s+/g, " ").trim();
+  if (flat.length <= 90) return flat;
+  const program = (flat.match(/^"?([^" ]+)/) || [, ""])[1].split(/[\\/]/).pop();
+  return `${program} … ${flat.slice(-80)}`;
+};
+const pretty = s => { if (s == null) return ""; try { return JSON.stringify(JSON.parse(s), null, 2); } catch { return s; } };
+
+async function init() {
+  const archives = await fetch("/api/archives").then(r => r.json());
+  $("#archive").innerHTML = archives.map(a => `<option value="${a.index}">${esc(a.path)}</option>`).join("");
+  $("#archive").onchange = e => { state.archive = +e.target.value; loadRuns(); };
+  $("#run").onchange = e => { state.run = e.target.value; render(); };
+  $("#tab-timeline").onclick = () => setTab("timeline");
+  $("#tab-files").onclick = () => setTab("files");
+  $("#live").onchange = e => { clearInterval(state.timer); if (e.target.checked) state.timer = setInterval(render, 5000); };
+  loadRuns();
+}
+function setTab(t) { state.tab = t; $("#tab-timeline").classList.toggle("on", t === "timeline"); $("#tab-files").classList.toggle("on", t === "files"); render(); }
+async function loadRuns() {
+  const runs = await api("/api/runs");
+  state.runs = runs;
+  $("#run").innerHTML = runs.map(r => `<option value="${esc(r.run_id)}">${esc(r.run_id.slice(0, 12))} · ${esc(r.runner || "?")} · ${esc(r.started_at || "")}</option>`).join("");
+  state.run = runs.length ? runs[runs.length - 1].run_id : null;
+  render();
+}
+function summary() {
+  const r = (state.runs || []).find(x => x.run_id === state.run);
+  if (!r) return "";
+  let usage = ""; try { const u = JSON.parse(r.usage || "null"); if (u) usage = Object.entries(u).map(([k, v]) => `${k.replace("_tokens", "")} ${v ?? "?"}`).join(" · "); } catch {}
+  return `${esc(r.model || "")} · exit ${r.exit_code ?? "running"} · ${r.wall_time_s != null ? fmtT(r.wall_time_s) : "–"} · ${r.events} events · ${r.artifacts} file versions · ${r.failed_commands} failed commands${usage ? " · " + esc(usage) : ""}`;
+}
+async function render() {
+  if (!state.run) { $("#left").innerHTML = "<p class='pane muted'>No runs.</p>"; return; }
+  state.runs = await api("/api/runs");
+  $("#summary").innerHTML = summary();
+  if (state.tab === "timeline") return renderTimeline();
+  return renderFiles();
+}
+async function renderTimeline() {
+  const events = await api("/api/events", {run: state.run, kinds: [...state.kinds].join(","), q: state.q, collapse: state.collapse ? "1" : "0", limit: 5000});
+  const bar = `<div class="bar">${KINDS.map(k => `<button class="kind k-${k} ${state.kinds.has(k) ? "on" : ""}" data-k="${k}">${k}</button>`).join("")}
+    <input id="q" placeholder="search text, command, output" value="${esc(state.q)}" style="flex:1;min-width:140px">
+    <label class="muted"><input type="checkbox" id="collapse" ${state.collapse ? "checked" : ""}> one row per item</label></div>`;
+  const rows = events.map(e => {
+    const bad = (e.exit_code != null && e.exit_code !== 0) || e.kind === "error" || e.status === "failed";
+    const label = e.kind === "tool_call" ? `${e.name || ""} ${e.text || ""}` : e.kind === "command" ? shortCommand(e.text || "") : (e.text || e.name || "");
+    return `<div class="row ${state.sel === e.id ? "sel" : ""}" data-id="${e.id}"><span class="t">#${e.seq}<br>${fmtT(e.t)}</span>
+      <span class="k-${e.kind}">${e.kind}</span><span class="txt ${bad ? "bad" : ""}">${esc(label.split("\n")[0])}</span>
+      <span class="muted">${e.exit_code != null ? (e.exit_code === 0 ? "<span class='ok'>0</span>" : `<span class='bad'>${e.exit_code}</span>`) : ""}${e.produced ? ` ▣${e.produced}` : ""}</span></div>`;
+  }).join("") || "<p class='pane muted'>No events match.</p>";
+  $("#left").innerHTML = bar + rows;
+  $("#left").querySelectorAll(".bar .kind").forEach(b => b.onclick = () => { const k = b.dataset.k; state.kinds.has(k) ? state.kinds.delete(k) : state.kinds.add(k); renderTimeline(); });
+  const q = $("#q"); q.onchange = () => { state.q = q.value; renderTimeline(); };
+  $("#collapse").onchange = e => { state.collapse = e.target.checked; renderTimeline(); };
+  $("#left").querySelectorAll(".row").forEach(r => r.onclick = () => showEvent(+r.dataset.id));
+}
+async function showEvent(id) {
+  state.sel = id;
+  document.querySelectorAll(".row").forEach(r => r.classList.toggle("sel", +r.dataset.id === id));
+  const e = await api("/api/event", {id});
+  const parts = [`<h2 class="k-${e.kind}" style="margin:0 0 4px">${esc(e.kind)} ${e.name ? "· " + esc(e.name) : ""}</h2>
+    <div class="muted">event #${e.seq} · t=${fmtT(e.t)} ${e.item_id ? "· item " + esc(e.item_id) : ""} ${e.status ? "· " + esc(e.status) : ""}
+    ${e.exit_code != null ? `· exit <span class="${e.exit_code ? "bad" : "ok"}">${e.exit_code}</span>` : ""}</div>`];
+  if (e.history && e.history.length > 1) parts.push(`<div class="muted">item history: ${e.history.map(h => `#${h.seq} ${esc(h.status || "")} (${fmtT(h.t)})`).join(" → ")}</div>`);
+  if (e.text) parts.push(`<h3>${e.kind === "command" ? "Command" : "Text"}</h3><pre>${esc(e.text)}</pre>`);
+  if (e.input) parts.push(`<h3>Input</h3><pre>${esc(pretty(e.input))}</pre>`);
+  if (e.output) parts.push(`<h3>Output</h3><pre>${esc(pretty(e.output))}</pre>`);
+  if (e.produced && e.produced.length) parts.push(`<h3>Files changed after this event</h3>` + e.produced.map(a =>
+    `<span class="chip" data-path="${esc(a.path)}" data-v="${a.version}">${esc(a.change)} · ${esc(a.path)} v${a.version}</span>`).join(""));
+  if (e.writes && e.writes.length) parts.push(`<h3>Writes reported by processes</h3>` + e.writes.map(w =>
+    `<div><span class="k-file_change">write</span> ${esc(w.path)} <span class="muted">· pid ${w.pid} · ${esc(w.process || "")} · t=${fmtT(w.t)}</span></div>`).join(""));
+  if (e.reads && e.reads.length) parts.push(`<h3>Files read (links only, content not stored)</h3>` + e.reads.map(r =>
+    `<div class="link">${esc(r.path)} <span class="muted">· ${r.size ?? "?"} bytes · pid ${r.pid} · ${esc(r.process || "")}</span></div>`).join(""));
+  parts.push(`<p><button id="tree-btn">Directory state after this step</button></p><div id="tree"></div>`);
+  parts.push(`<h3>Raw record</h3><pre>${esc(pretty(e.raw))}</pre>`);
+  $("#detail").innerHTML = parts.join("");
+  $("#detail").querySelectorAll(".chip").forEach(c => c.onclick = () => showFile(c.dataset.path, +c.dataset.v));
+  $("#tree-btn").onclick = () => showTree(e.seq);
+}
+async function showTree(seq) {
+  const rows = await api("/api/tree", {run: state.run, seq});
+  const changed = rows.filter(r => r.changed_here).length;
+  $("#tree").innerHTML = `<div class="muted">${rows.length} files exist after event #${seq}; ${changed} changed in this step (bold).</div>` +
+    rows.map(r => `<div class="chip" data-path="${esc(r.path)}" data-v="${r.version}" style="display:block;${r.changed_here ? "font-weight:600;border-color:var(--accent)" : ""}">${esc(r.path)} v${r.version}</div>`).join("");
+  $("#tree").querySelectorAll(".chip").forEach(c => c.onclick = () => showFile(c.dataset.path, +c.dataset.v));
+}
+async function renderFiles() {
+  if (state.fileView === "reads") return renderReads();
+  const files = await api("/api/artifacts", {run: state.run});
+  $("#left").innerHTML = `<div class="bar">${fileTabs()}<input id="fq" placeholder="filter paths" style="flex:1"></div><div class="files">` + files.map(f =>
+    `<div class="row" data-path="${esc(f.path)}"><span class="txt" title="${esc(f.path)}">${esc(f.path)}</span><span class="muted">${f.versions} ver</span><span class="muted">#${f.first_seq}–#${f.last_seq}</span></div>`).join("") + "</div>";
+  const filter = () => { const v = $("#fq").value.toLowerCase(); $("#left").querySelectorAll(".files .row").forEach(r => r.style.display = r.dataset.path.toLowerCase().includes(v) ? "" : "none"); };
+  $("#fq").oninput = filter;
+  $("#left").querySelectorAll(".files .row").forEach(r => r.onclick = () => showFile(r.dataset.path));
+  bindFileTabs();
+}
+const fileTabs = () => `<button data-fv="written" class="${state.fileView !== "reads" ? "on" : ""}">modified (stored)</button><button data-fv="reads" class="${state.fileView === "reads" ? "on" : ""}">read (links)</button>`;
+function bindFileTabs() { document.querySelectorAll("[data-fv]").forEach(b => b.onclick = () => { state.fileView = b.dataset.fv; renderFiles(); }); }
+async function renderReads() {
+  const reads = await api("/api/reads", {run: state.run});
+  $("#left").innerHTML = `<div class="bar">${fileTabs()}<input id="fq" placeholder="filter paths" style="flex:1"></div><div class="files">` + reads.map(r =>
+    `<div class="row" data-path="${esc(r.path)}"><span class="txt" title="${esc(r.path)}">${esc(r.path)}</span><span class="muted">${r.n}×</span><span class="muted">#${r.first_seq}–#${r.last_seq}</span></div>`).join("") +
+    (reads.length ? "" : "<p class='pane muted'>No reads recorded (the Python hook was off, or this archive was imported).</p>") + "</div>";
+  $("#fq").oninput = () => { const v = $("#fq").value.toLowerCase(); $("#left").querySelectorAll(".files .row").forEach(r => r.style.display = r.dataset.path.toLowerCase().includes(v) ? "" : "none"); };
+  $("#detail").innerHTML = "<p class='muted'>Read files are kept as links: path, size and modification time at read time, reading process. Their content is not stored.</p>";
+  bindFileTabs();
+}
+async function showFile(path, version) {
+  const info = await api("/api/versions", {run: state.run, path});
+  const versions = info.versions;
+  const v = versions.find(x => x.version === version) || versions[versions.length - 1];
+  const prev = versions.filter(x => x.version < v.version && x.sha).pop();
+  const head = `<h2 style="margin:0 0 4px;word-break:break-all">${esc(path)}</h2>
+    <div>${versions.map(x => `<span class="chip ${x.version === v.version ? "on" : ""}" data-v="${x.version}" style="${x.version === v.version ? "border-color:var(--accent)" : ""}">v${x.version} ${esc(x.change)} · after #${x.after_seq} · ${fmtT(x.t)}</span>`).join("")}</div>
+    ${info.writers.length ? `<div class="muted">written by: ${info.writers.map(w => `pid ${w.pid} ${esc(w.process || "")}`).join("; ")}</div>` : ""}
+    <div class="muted">${esc(v.mime || "")} · ${v.size ?? "?"} bytes ${v.note ? "· " + esc(v.note) : ""} ${v.sha ? "· sha " + v.sha.slice(0, 12) : ""}</div>`;
+  let body = "";
+  const src = v.sha ? `/api/blob?${new URLSearchParams({a: state.archive, sha: v.sha, mime: v.mime || ""})}` : null;
+  if (!src) body = "<p class='muted'>No content stored for this version.</p>";
+  else if ((v.mime || "").startsWith("image/")) body = `<img class="preview" src="${src}" alt="${esc(path)}">` + (prev ? `<h3>Previous version (v${prev.version})</h3><img class="preview" src="/api/blob?${new URLSearchParams({a: state.archive, sha: prev.sha, mime: prev.mime || ""})}">` : "");
+  else if (v.size > 2000000) body = `<p><a href="${src}" target="_blank">open raw (${v.size} bytes)</a></p>`;
+  else {
+    const text = await fetch(src).then(r => r.text());
+    body = `<h3>Content</h3><pre>${esc(text)}</pre>`;
+    if (prev) {
+      const diff = await fetch(`/api/diff?${new URLSearchParams({a: state.archive, old: prev.sha, new: v.sha, name: path})}`).then(r => r.text());
+      body = `<h3>Diff to v${prev.version}</h3><pre>${diff.split("\n").map(l => `<span class="${l.startsWith("+") ? "diff-add" : l.startsWith("-") ? "diff-del" : ""}">${esc(l)}</span>`).join("\n") || "(identical)"}</pre>` + body;
+    }
+  }
+  $("#detail").innerHTML = head + body + `<p><a href="${src || "#"}" target="_blank">open raw</a></p>`;
+  $("#detail").querySelectorAll(".chip[data-v]").forEach(c => c.onclick = () => showFile(path, +c.dataset.v));
+}
+init();
+</script>
+</body>
+</html>

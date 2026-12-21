@@ -1,0 +1,1213 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "mount": {
+    "flange": {
+      "value": {
+        "site": "attachment_site"
+      },
+      "source": "pack flange-face site: mj_model site attachment_site on or below attachment",
+      "level": "inferred"
+    },
+    "position": {
+      "value": [
+        -0.027639564308326307,
+        0.10534385888722167,
+        0.136
+      ],
+      "source": "content/robots/arms/franka-panda-nohand port flange (iso9409-1-50-4-M6) -> content/robots/hands/leap-hand-right port mount (None); reviewed adapter leap-hand-right-iso9409-50 (content/robots/adapters/leap-hand-right-iso9409-50, review accept by None None); references: https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/; https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.6_EN_July%202026.pdf; https://cdn.standards.iteh.ai/samples/20624/26c34755c9c545da848669c8338f504f/ISO-9409-1-1996.pdf; https://v1.leaphand.com/; https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/leap_hand",
+      "level": "designed"
+    },
+    "quaternion": {
+      "value": [
+        -0.6121896644002797,
+        0.3538697709630945,
+        -0.6121896644002797,
+        -0.3538697709630945
+      ],
+      "source": "content/robots/arms/franka-panda-nohand port flange (iso9409-1-50-4-M6) -> content/robots/hands/leap-hand-right port mount (None); provider pin -45 deg (DROID wrist-camera IoU evidence (content/robots/assemblies/franka-panda-robotiq-2f85/mount.json): net 2F-85 yaw 0 about link7 z, i.e. -45 deg between attachment_site +X and the gripper frame; split as flange pin -45 deg under the assumption that the 2F-85 coupling pin sits at +X of its model frame. Franka does not publish the pin orientation.); undeclared pin: yaw 0 assumed",
+      "level": "designed"
+    },
+    "geometry": {
+      "value": [
+        {
+          "name": "flange_plate",
+          "type": "box",
+          "size": [
+            0.028,
+            0.028,
+            0.005
+          ],
+          "pos": [
+            -0.131,
+            0.028626785299999995,
+            0.10507988049
+          ],
+          "mass": 0.08467200000000003,
+          "rgba": [
+            0.62,
+            0.64,
+            0.68,
+            1.0
+          ],
+          "quat": [
+            -0.3538697709630945,
+            0.6121896644002797,
+            -0.3538697709630945,
+            0.6121896644002797
+          ]
+        },
+        {
+          "name": "hub",
+          "type": "box",
+          "size": [
+            0.025,
+            0.025,
+            0.01
+          ],
+          "pos": [
+            -0.11600000000000002,
+            0.028626785299999995,
+            0.10507988049
+          ],
+          "mass": 0.135,
+          "rgba": [
+            0.62,
+            0.64,
+            0.68,
+            1.0
+          ],
+          "quat": [
+            -0.3538697709630945,
+            0.6121896644002797,
+            -0.3538697709630945,
+            0.6121896644002797
+          ]
+        },
+        {
+          "name": "hand_plate",
+          "type": "box",
+          "size": [
+            0.03,
+            0.04,
+            0.003
+          ],
+          "pos": [
+            -0.10300000000000001,
+            0.03361783270794108,
+            0.11374529714309202
+          ],
+          "mass": 0.07776000000000001,
+          "rgba": [
+            0.62,
+            0.64,
+            0.68,
+            1.0
+          ],
+          "quat": [
+            -0.3538697709630945,
+            0.6121896644002797,
+            -0.3538697709630945,
+            0.6121896644002797
+          ]
+        }
+      ],
+      "source": "reviewed adapter leap-hand-right-iso9409-50 (content/robots/adapters/leap-hand-right-iso9409-50, review accept by None None); references: https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/; https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.6_EN_July%202026.pdf; https://cdn.standards.iteh.ai/samples/20624/26c34755c9c545da848669c8338f504f/ISO-9409-1-1996.pdf; https://v1.leaphand.com/; https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/leap_hand",
+      "level": "designed"
+    },
+    "tcp_site": {
+      "value": "palm",
+      "source": "palm point and axes derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/leap_hand (leap_hand/right_hand.xml); formula in provenance.json import.derived",
+      "level": "model"
+    }
+  },
+  "mount_sha256": "e9cb2618ecd388c95e6d9ba0a01e5b461b78a1f0684d4b64032af5f7103a71cc",
+  "components": [
+    {
+      "ir_sha256": "56f75fa4aeee61d131e50318cc2e8b4bc1ced5c61ea692f1391d711e3615443f",
+      "source": {
+        "source": "mujoco_menagerie",
+        "revision": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+        "files": {
+          "franka_emika_panda/CHANGELOG.md": "282ad32b9d0db6b9f355bf03a339cc73d38cdafe43120adfb3bf2aed47d393d8",
+          "franka_emika_panda/LICENSE": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+          "franka_emika_panda/README.md": "e12684556d0154bdf2a9e77e7009ed680cd06ca89904f9e6303050f9fe59300c",
+          "franka_emika_panda/assets/finger_0.obj": "215098c0fcdf7192f6c503a37cf49e3efecf8a9e1320f02b17c5584d89cc5b2c",
+          "franka_emika_panda/assets/finger_1.obj": "cf239e9aca26bba09dbbf1c544c47d87cfc9a2f0637c8bb786af750b6d4eca44",
+          "franka_emika_panda/assets/hand.stl": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed",
+          "franka_emika_panda/assets/hand_0.obj": "b94aab901086f85df04c019b30f43bf9aa23a7ad0443ec80a8c14662a41cabd2",
+          "franka_emika_panda/assets/hand_1.obj": "cd76f7494bb314406a1819c46eb826ee254894f87235714f604a470653d9badb",
+          "franka_emika_panda/assets/hand_2.obj": "e0f44a71712afa5b98eb20355eff17763d3e2e19f459b2bef19abed3727e64b3",
+          "franka_emika_panda/assets/hand_3.obj": "a431a06d99e88a1b322b3122a01424ee7704daeaad0bc343b90b9604f014ad0c",
+          "franka_emika_panda/assets/hand_4.obj": "21f96ef6a8de082e41b1ea9834f1043de359e5d60305541bcb63539581f53bff",
+          "franka_emika_panda/assets/link0.stl": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa",
+          "franka_emika_panda/assets/link0_0.obj": "6b9f41a4c203540daaeb7a33cc3d0d6c6a32dc8bba187074eeaf97b3e36b3f9c",
+          "franka_emika_panda/assets/link0_1.obj": "57673d2ee2a9db2e10c8986ae57c56a7c39c012b60fd26d7d8549553b664a5ed",
+          "franka_emika_panda/assets/link0_10.obj": "c9198b9d8534d628d097b0f2b239bb30343353182df098ce0d9db6bc13326848",
+          "franka_emika_panda/assets/link0_11.obj": "f0adec78d6677b7799d25121981270e8bfe119b5c18d08a91ee37a54ad75f65c",
+          "franka_emika_panda/assets/link0_2.obj": "1ca435a2a87a9608a146a47955724d43dd7ce10fc3dd3018800aa98f8ba86e05",
+          "franka_emika_panda/assets/link0_3.obj": "3e9c6334d2b3b47944af3458ee5f20519abc20fe7ee23063bb53405ccab28046",
+          "franka_emika_panda/assets/link0_4.obj": "215d25789704936120f119c0bc1cc7f68516dd3f8f1df61457b71acac3873f26",
+          "franka_emika_panda/assets/link0_5.obj": "9361b104e93743045107aa5b15fb1a0835ba9c1f355aae71f56403cf6a9c33f6",
+          "franka_emika_panda/assets/link0_7.obj": "2dc0b8ebbbc80e4c065d71e195adbc384f673438641fac82b07b801b4d2837cb",
+          "franka_emika_panda/assets/link0_8.obj": "3b8c436999db5586b8eb47bed2b0aa7de6993868b2681b4c04246eeac42fdb7a",
+          "franka_emika_panda/assets/link0_9.obj": "45178f97d2b5da6bce11f610212c4ef7d08c73db33a4fc38e1b7f66b93d023f5",
+          "franka_emika_panda/assets/link1.obj": "51091e776b16babdbe2f3849b5c041f921d1f11dd94ac19a0f1c81abf496fbae",
+          "franka_emika_panda/assets/link1.stl": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2",
+          "franka_emika_panda/assets/link2.obj": "5c9f8e715de52c3eb71b475de35993b3b96081e02abea9f28c414768877fc59b",
+          "franka_emika_panda/assets/link2.stl": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039",
+          "franka_emika_panda/assets/link3.stl": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1",
+          "franka_emika_panda/assets/link3_0.obj": "ce2da87f51708e11b189249d41401065dabe89a06e251185a06cef4d5ff27178",
+          "franka_emika_panda/assets/link3_1.obj": "2880b7753a7173f38fa87ee21da4dfc7fa7be46fbe07bac5aef9e128513cb118",
+          "franka_emika_panda/assets/link3_2.obj": "670cff81ae84693769ca4ae658c154cf909d81167e7c8d22b70ea977f2504efa",
+          "franka_emika_panda/assets/link3_3.obj": "30ede0c812efd0e0b767d134a4eae0b84e0fa407bb6325a5a555e0569b3a3ffd",
+          "franka_emika_panda/assets/link4.stl": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d",
+          "franka_emika_panda/assets/link4_0.obj": "443bf6d178177cf347951ecf107ccd10ca444e605e375b67304579e5f948806f",
+          "franka_emika_panda/assets/link4_1.obj": "ca935ec7cc8b3f0e86aa079c76b0b3bf593b1e9830bab0fa7131ac51577c74f0",
+          "franka_emika_panda/assets/link4_2.obj": "c89caf26d379c35bb9e191ee2d91d09ab29ecc792b48d8bc10b39e5b38222175",
+          "franka_emika_panda/assets/link4_3.obj": "1495d17f45bdb230cf58b0beef9da4e8c9cfe76a3d2d38da89017efe5e093136",
+          "franka_emika_panda/assets/link5_0.obj": "a3238b8f2af0f2eb66d9fe63dc5d41ac52d5d38507241b5ed10e3cb019ab3e71",
+          "franka_emika_panda/assets/link5_1.obj": "9d994bbf83ec241e301b5197a6846da13f2a4a0582edb2c0f76962c5549649d6",
+          "franka_emika_panda/assets/link5_2.obj": "83b4ffe9f772cd7fe182e98640650eebc899aaf01842656574b0416c90dd40a4",
+          "franka_emika_panda/assets/link5_collision_0.obj": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b",
+          "franka_emika_panda/assets/link5_collision_1.obj": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15",
+          "franka_emika_panda/assets/link5_collision_2.obj": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040",
+          "franka_emika_panda/assets/link6.stl": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77",
+          "franka_emika_panda/assets/link6_0.obj": "0504c70ebf1b284ee8faae7dcb896b8830bc672a6552015dd5dbd121fa031fb9",
+          "franka_emika_panda/assets/link6_1.obj": "45f7ca77695198b6d86ec2417ad4e42e6275044f0f96266699ee8e1057757ac1",
+          "franka_emika_panda/assets/link6_10.obj": "365f26c21d10332cab8d8704645cb46930c30b3085956f2d097498c793f24db4",
+          "franka_emika_panda/assets/link6_11.obj": "8ae61e08b3ad064f25bbf03b22e59cc15d65883b5a7ce92711aff29df2493901",
+          "franka_emika_panda/assets/link6_12.obj": "f28d1bfd62b0244ffd19fb35fe9edefdf583d3c9167db944e87185d919e1d021",
+          "franka_emika_panda/assets/link6_13.obj": "0a55fa92dccb261d07200e6565fca4c850fd17f0c1ecf38821c0b97d51796c7d",
+          "franka_emika_panda/assets/link6_14.obj": "750ae3ee4781e62e3a045c662195247b03f6642b05aa93104f08258e5f6eba26",
+          "franka_emika_panda/assets/link6_15.obj": "5999c1c2497a004a7c4bbe034cdf13744f839d85ae7a11b1bc386c48a3e642e6",
+          "franka_emika_panda/assets/link6_16.obj": "551d7a8b37c53e7a152d008b4e36992e5b5abe74a4be18b57ee6319c27def09f",
+          "franka_emika_panda/assets/link6_2.obj": "e54eee4d8232947ee8af65afd5a067e09dac2da6e7e585cb1dccb65496457da0",
+          "franka_emika_panda/assets/link6_3.obj": "d4f6a25ef32fa1fa4734146981994ee760232cb077c80fea6487d78a077c7f27",
+          "franka_emika_panda/assets/link6_4.obj": "be353480fe71d46f7a96f0a3cbb7e112caaf8d88368826f321a36a253c8749b2",
+          "franka_emika_panda/assets/link6_5.obj": "7c87664623c3e1a6cb330db273227a69626dc5e53b4caff1d4ee7911eb3340c6",
+          "franka_emika_panda/assets/link6_6.obj": "8fbc031e0d07b795ebf99115c75223141caaba317cab569159f3d477a7821681",
+          "franka_emika_panda/assets/link6_7.obj": "7dc5ebb799fe281aab27d6e84e7a4efa0a8e42da2369ec83de3ea3f206f62d73",
+          "franka_emika_panda/assets/link6_8.obj": "e3f77381817a341030f9dcc4c4aa7c559f80411b453fd87eb0fefecca82151bf",
+          "franka_emika_panda/assets/link6_9.obj": "25a56ea9b02a03b6cb5a81f31c54f54d0185e1a0b3937c37e4289d896e50215a",
+          "franka_emika_panda/assets/link7.stl": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c",
+          "franka_emika_panda/assets/link7_0.obj": "04586b0bde011715cfc22072ac72fe0717eb4d4817bcf665987ce6cd88eb2b93",
+          "franka_emika_panda/assets/link7_1.obj": "c3f72289f394c9d6749a4a327fb11f05b203c37c95032c92f28019b40ebe7e00",
+          "franka_emika_panda/assets/link7_2.obj": "d2faecedb304d0989040d082410378dc949dbbda23bd18c05134f08aae984db5",
+          "franka_emika_panda/assets/link7_3.obj": "b62d87c4d4bdb7b281ed341d347c39dad0e50bf36aed8ac11d050073701d5f70",
+          "franka_emika_panda/assets/link7_4.obj": "cb78ccb61fd4ad6c7bff4c4d2e6cb41e1964a5a3e1a28e67c0c6202371cfc018",
+          "franka_emika_panda/assets/link7_5.obj": "099071d3090b51471ba52f4f90814fd3089f4975d196e4d488117073d0bfe491",
+          "franka_emika_panda/assets/link7_6.obj": "99469e2d95ab74ce0292f2f16954c87a8a7dc16652e62e970fe37c94330a81bb",
+          "franka_emika_panda/assets/link7_7.obj": "426c3db8a19373f3dc73d4bec672e948121b2914c10e2e7b9c7ea80643a19e54",
+          "franka_emika_panda/hand.xml": "d2a6539d0fd7c55c75c14f11c78f04505ee33f31d93e6112e3ad7120e5ee786a",
+          "franka_emika_panda/mjx_hand.xml": "cf1d16467d4bd5c69f77cdcc5af2e7e1ad957416661f20d3c4029b73622b4068",
+          "franka_emika_panda/mjx_panda.xml": "0584e8f5e30a6b33125a9aeb6f03756490ad9fa0883563d1a24e6b8647662843",
+          "franka_emika_panda/mjx_panda_nohand.xml": "744cdcbd5ecb9ea944247e5f3e2630cbca00765643f03c27fec8acfbf461cc10",
+          "franka_emika_panda/mjx_scene.xml": "f44dbff11270469ba74bef5ee4349d8e483f85d1c0c1e7883fc84aabb73be3f5",
+          "franka_emika_panda/mjx_single_cube.xml": "333997ddcb065ff94871247fb2b96e1847119549bfba7a6db645fdb6cdc5199b",
+          "franka_emika_panda/panda.png": "d6ad5fcfc60237f0f006cf22d6e0b70febb559f609d915cd4316e9f1ad383c2d",
+          "franka_emika_panda/panda.xml": "c047a49f3c770ff2393e2a74f7e0fbd9d99080a305407254f8ff53ac053cde3b",
+          "franka_emika_panda/panda_nohand.xml": "f05c9674dbc6081c8f096133d8537bdd977f87ec8eeb6264a77a9295ae88af09",
+          "franka_emika_panda/scene.xml": "d3933265c01e4301f192163364b2389013c283a9b1645ab158da8a5d837789a7"
+        },
+        "references": {},
+        "entry": "franka_emika_panda/panda_nohand.xml",
+        "pack_id": "franka-panda-nohand",
+        "manifest_sha256": "1e875ed416f46839305ac22086943c9c5f8906978937e33cc31387149dfb1515",
+        "actuator_limits": {
+          "actuator1": {
+            "joint": "joint1",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 2.175,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 87,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            }
+          },
+          "actuator2": {
+            "joint": "joint2",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 2.175,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 87,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            }
+          },
+          "actuator3": {
+            "joint": "joint3",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 2.175,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 87,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            }
+          },
+          "actuator4": {
+            "joint": "joint4",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 2.175,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 87,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            }
+          },
+          "actuator5": {
+            "joint": "joint5",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 2.61,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 12,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            }
+          },
+          "actuator6": {
+            "joint": "joint6",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 2.61,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 12,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            }
+          },
+          "actuator7": {
+            "joint": "joint7",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 2.61,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 12,
+              "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Panda/FER table, not FR3)",
+              "level": "datasheet"
+            }
+          }
+        },
+        "asset_digests": {
+          "franka_emika_panda/assets/link0.stl": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa",
+          "franka_emika_panda/assets/link1.stl": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2",
+          "franka_emika_panda/assets/link2.stl": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039",
+          "franka_emika_panda/assets/link3.stl": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1",
+          "franka_emika_panda/assets/link4.stl": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d",
+          "franka_emika_panda/assets/link5_collision_0.obj": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b",
+          "franka_emika_panda/assets/link5_collision_1.obj": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15",
+          "franka_emika_panda/assets/link5_collision_2.obj": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040",
+          "franka_emika_panda/assets/link6.stl": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77",
+          "franka_emika_panda/assets/link7.stl": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c",
+          "franka_emika_panda/assets/link0_0.obj": "6b9f41a4c203540daaeb7a33cc3d0d6c6a32dc8bba187074eeaf97b3e36b3f9c",
+          "franka_emika_panda/assets/link0_1.obj": "57673d2ee2a9db2e10c8986ae57c56a7c39c012b60fd26d7d8549553b664a5ed",
+          "franka_emika_panda/assets/link0_2.obj": "1ca435a2a87a9608a146a47955724d43dd7ce10fc3dd3018800aa98f8ba86e05",
+          "franka_emika_panda/assets/link0_3.obj": "3e9c6334d2b3b47944af3458ee5f20519abc20fe7ee23063bb53405ccab28046",
+          "franka_emika_panda/assets/link0_4.obj": "215d25789704936120f119c0bc1cc7f68516dd3f8f1df61457b71acac3873f26",
+          "franka_emika_panda/assets/link0_5.obj": "9361b104e93743045107aa5b15fb1a0835ba9c1f355aae71f56403cf6a9c33f6",
+          "franka_emika_panda/assets/link0_7.obj": "2dc0b8ebbbc80e4c065d71e195adbc384f673438641fac82b07b801b4d2837cb",
+          "franka_emika_panda/assets/link0_8.obj": "3b8c436999db5586b8eb47bed2b0aa7de6993868b2681b4c04246eeac42fdb7a",
+          "franka_emika_panda/assets/link0_9.obj": "45178f97d2b5da6bce11f610212c4ef7d08c73db33a4fc38e1b7f66b93d023f5",
+          "franka_emika_panda/assets/link0_10.obj": "c9198b9d8534d628d097b0f2b239bb30343353182df098ce0d9db6bc13326848",
+          "franka_emika_panda/assets/link0_11.obj": "f0adec78d6677b7799d25121981270e8bfe119b5c18d08a91ee37a54ad75f65c",
+          "franka_emika_panda/assets/link1.obj": "51091e776b16babdbe2f3849b5c041f921d1f11dd94ac19a0f1c81abf496fbae",
+          "franka_emika_panda/assets/link2.obj": "5c9f8e715de52c3eb71b475de35993b3b96081e02abea9f28c414768877fc59b",
+          "franka_emika_panda/assets/link3_0.obj": "ce2da87f51708e11b189249d41401065dabe89a06e251185a06cef4d5ff27178",
+          "franka_emika_panda/assets/link3_1.obj": "2880b7753a7173f38fa87ee21da4dfc7fa7be46fbe07bac5aef9e128513cb118",
+          "franka_emika_panda/assets/link3_2.obj": "670cff81ae84693769ca4ae658c154cf909d81167e7c8d22b70ea977f2504efa",
+          "franka_emika_panda/assets/link3_3.obj": "30ede0c812efd0e0b767d134a4eae0b84e0fa407bb6325a5a555e0569b3a3ffd",
+          "franka_emika_panda/assets/link4_0.obj": "443bf6d178177cf347951ecf107ccd10ca444e605e375b67304579e5f948806f",
+          "franka_emika_panda/assets/link4_1.obj": "ca935ec7cc8b3f0e86aa079c76b0b3bf593b1e9830bab0fa7131ac51577c74f0",
+          "franka_emika_panda/assets/link4_2.obj": "c89caf26d379c35bb9e191ee2d91d09ab29ecc792b48d8bc10b39e5b38222175",
+          "franka_emika_panda/assets/link4_3.obj": "1495d17f45bdb230cf58b0beef9da4e8c9cfe76a3d2d38da89017efe5e093136",
+          "franka_emika_panda/assets/link5_0.obj": "a3238b8f2af0f2eb66d9fe63dc5d41ac52d5d38507241b5ed10e3cb019ab3e71",
+          "franka_emika_panda/assets/link5_1.obj": "9d994bbf83ec241e301b5197a6846da13f2a4a0582edb2c0f76962c5549649d6",
+          "franka_emika_panda/assets/link5_2.obj": "83b4ffe9f772cd7fe182e98640650eebc899aaf01842656574b0416c90dd40a4",
+          "franka_emika_panda/assets/link6_0.obj": "0504c70ebf1b284ee8faae7dcb896b8830bc672a6552015dd5dbd121fa031fb9",
+          "franka_emika_panda/assets/link6_1.obj": "45f7ca77695198b6d86ec2417ad4e42e6275044f0f96266699ee8e1057757ac1",
+          "franka_emika_panda/assets/link6_2.obj": "e54eee4d8232947ee8af65afd5a067e09dac2da6e7e585cb1dccb65496457da0",
+          "franka_emika_panda/assets/link6_3.obj": "d4f6a25ef32fa1fa4734146981994ee760232cb077c80fea6487d78a077c7f27",
+          "franka_emika_panda/assets/link6_4.obj": "be353480fe71d46f7a96f0a3cbb7e112caaf8d88368826f321a36a253c8749b2",
+          "franka_emika_panda/assets/link6_5.obj": "7c87664623c3e1a6cb330db273227a69626dc5e53b4caff1d4ee7911eb3340c6",
+          "franka_emika_panda/assets/link6_6.obj": "8fbc031e0d07b795ebf99115c75223141caaba317cab569159f3d477a7821681",
+          "franka_emika_panda/assets/link6_7.obj": "7dc5ebb799fe281aab27d6e84e7a4efa0a8e42da2369ec83de3ea3f206f62d73",
+          "franka_emika_panda/assets/link6_8.obj": "e3f77381817a341030f9dcc4c4aa7c559f80411b453fd87eb0fefecca82151bf",
+          "franka_emika_panda/assets/link6_9.obj": "25a56ea9b02a03b6cb5a81f31c54f54d0185e1a0b3937c37e4289d896e50215a",
+          "franka_emika_panda/assets/link6_10.obj": "365f26c21d10332cab8d8704645cb46930c30b3085956f2d097498c793f24db4",
+          "franka_emika_panda/assets/link6_11.obj": "8ae61e08b3ad064f25bbf03b22e59cc15d65883b5a7ce92711aff29df2493901",
+          "franka_emika_panda/assets/link6_12.obj": "f28d1bfd62b0244ffd19fb35fe9edefdf583d3c9167db944e87185d919e1d021",
+          "franka_emika_panda/assets/link6_13.obj": "0a55fa92dccb261d07200e6565fca4c850fd17f0c1ecf38821c0b97d51796c7d",
+          "franka_emika_panda/assets/link6_14.obj": "750ae3ee4781e62e3a045c662195247b03f6642b05aa93104f08258e5f6eba26",
+          "franka_emika_panda/assets/link6_15.obj": "5999c1c2497a004a7c4bbe034cdf13744f839d85ae7a11b1bc386c48a3e642e6",
+          "franka_emika_panda/assets/link6_16.obj": "551d7a8b37c53e7a152d008b4e36992e5b5abe74a4be18b57ee6319c27def09f",
+          "franka_emika_panda/assets/link7_0.obj": "04586b0bde011715cfc22072ac72fe0717eb4d4817bcf665987ce6cd88eb2b93",
+          "franka_emika_panda/assets/link7_1.obj": "c3f72289f394c9d6749a4a327fb11f05b203c37c95032c92f28019b40ebe7e00",
+          "franka_emika_panda/assets/link7_2.obj": "d2faecedb304d0989040d082410378dc949dbbda23bd18c05134f08aae984db5",
+          "franka_emika_panda/assets/link7_3.obj": "b62d87c4d4bdb7b281ed341d347c39dad0e50bf36aed8ac11d050073701d5f70",
+          "franka_emika_panda/assets/link7_4.obj": "cb78ccb61fd4ad6c7bff4c4d2e6cb41e1964a5a3e1a28e67c0c6202371cfc018",
+          "franka_emika_panda/assets/link7_5.obj": "099071d3090b51471ba52f4f90814fd3089f4975d196e4d488117073d0bfe491",
+          "franka_emika_panda/assets/link7_6.obj": "99469e2d95ab74ce0292f2f16954c87a8a7dc16652e62e970fe37c94330a81bb",
+          "franka_emika_panda/assets/link7_7.obj": "426c3db8a19373f3dc73d4bec672e948121b2914c10e2e7b9c7ea80643a19e54"
+        }
+      },
+      "provenance": null
+    },
+    {
+      "ir_sha256": "4bb3f719734f4bc8ed8c5f2f0107fb4fdf1d179a27f8fba2d524d3addb148702",
+      "source": {
+        "source": "local_robot",
+        "revision": "efc18b01d41001bf12efa0b5b222666131d096cdbb92d05e7294c49ebcdf1cb0",
+        "files": {
+          "leap-hand-right/distal.obj": "287454541f6cc894d33ac14c6a811dfef4b2eef92ff2edbbc6f63f4a8518417f",
+          "leap-hand-right/model.xml": "95d9f4d58b0004d6b06c434c793bc9c3df0f38118bffbc77776c960b3d94c08e",
+          "leap-hand-right/thumb_distal.obj": "1ee8b46dc961fd47f912d1728df7b9cf01b1814091dc076085d838ec0547a77c"
+        },
+        "references": {
+          "../../../../third_party/mujoco_menagerie/leap_hand/CHANGELOG.md": "da7f76c22a5207b7017129cdd94b44ec0c502fbd3448879ad07ee0b1e6ed6a39",
+          "../../../../third_party/mujoco_menagerie/leap_hand/LICENSE": "5a91c3d709c2ee3a71f166b46e3208cebd83c0c7a870746c729b31a01f156984",
+          "../../../../third_party/mujoco_menagerie/leap_hand/README.md": "ca21a2f308c24a66aff628441359dc405af069add20c604ce4341f9281b5d99a",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/base.obj": "3d7194a6a33626ffcdfce78a0ca854e67b6b49f2e09a3bd62656f94515fdfbec",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/distal.obj": "6bfa2afb2a06557ce0c54b03baec13522bfe561aabb576bd4701d4704f93ec0f",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/medial.obj": "472e054348c5a0e987829e721d5ba8486ddd47d867e416bb45d8d2a2ff917acf",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/palm_right.obj": "839b2e58e69ce57e0feaa2f565f8124101a2ed81d99fb2c5d00372b245634ab8",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/proximal.obj": "3fff19dc1f0100bb5f34eaf8a40fcf3db40f96fd7179bb7336e538b21ff8e067",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/thumb_base.obj": "d28876cc3b674323aa7d8a628a4240cda2757c61263b05e86a66280035a2689d",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/thumb_distal.obj": "4695d72a70285e8a0132ed4de49876cf99c813182e3a24b172b53631224890de",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/thumb_proximal.obj": "5b402876601f2b0b36631e6a54ad20588f88e74f52320b6c902a8bc694578689",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/thumb_tip.obj": "7987f2599efaa73a6d7ccf0dd26d9f9e06949c7c66c268c9f8989aac345822e0",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/tip.obj": "eb2f5157e29ace1e45c4bf2bd0cacb03cc276458b1c4a21c217e73d0bc4e95c7",
+          "../../../../third_party/mujoco_menagerie/leap_hand/right_hand.xml": "9d8f25c38bdb60617f378c07b7e71f97306471353c81bf281eb9943f3f2340d8"
+        },
+        "entry": "leap-hand-right/model.xml",
+        "pack_id": "leap-hand-right",
+        "manifest_sha256": "24d82efb79a5ca09659c8407817d379e9e518a0ad6210db249f82e4ca5c2c056",
+        "actuator_limits": {
+          "if_mcp_act": {
+            "joint": "if_mcp",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "if_rot_act": {
+            "joint": "if_rot",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "if_pip_act": {
+            "joint": "if_pip",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "if_dip_act": {
+            "joint": "if_dip",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "mf_mcp_act": {
+            "joint": "mf_mcp",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "mf_rot_act": {
+            "joint": "mf_rot",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "mf_pip_act": {
+            "joint": "mf_pip",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "mf_dip_act": {
+            "joint": "mf_dip",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "rf_mcp_act": {
+            "joint": "rf_mcp",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "rf_rot_act": {
+            "joint": "rf_rot",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "rf_pip_act": {
+            "joint": "rf_pip",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "rf_dip_act": {
+            "joint": "rf_dip",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "th_cmc_act": {
+            "joint": "th_cmc",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "th_axl_act": {
+            "joint": "th_axl",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "th_mcp_act": {
+            "joint": "th_mcp",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          },
+          "th_ipl_act": {
+            "joint": "th_ipl",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 8.48,
+              "source": "XC330-M288 e-Manual, 81 rpm without load at 5.0 V: https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 0.51,
+              "source": "550 mA current limit of the full version (https://github.com/leap-hand/LEAP_Hand_API/tree/b0d00c8) and 0.93 N*m at 1.80 A (https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/): 0.93 sqrt(0.55/1.80); see controller.json",
+              "level": "inferred"
+            }
+          }
+        },
+        "asset_digests": {
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/palm_right.obj": "839b2e58e69ce57e0feaa2f565f8124101a2ed81d99fb2c5d00372b245634ab8",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/base.obj": "3d7194a6a33626ffcdfce78a0ca854e67b6b49f2e09a3bd62656f94515fdfbec",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/proximal.obj": "3fff19dc1f0100bb5f34eaf8a40fcf3db40f96fd7179bb7336e538b21ff8e067",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/medial.obj": "472e054348c5a0e987829e721d5ba8486ddd47d867e416bb45d8d2a2ff917acf",
+          "leap-hand-right/distal.obj": "287454541f6cc894d33ac14c6a811dfef4b2eef92ff2edbbc6f63f4a8518417f",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/tip.obj": "eb2f5157e29ace1e45c4bf2bd0cacb03cc276458b1c4a21c217e73d0bc4e95c7",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/thumb_base.obj": "d28876cc3b674323aa7d8a628a4240cda2757c61263b05e86a66280035a2689d",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/thumb_proximal.obj": "5b402876601f2b0b36631e6a54ad20588f88e74f52320b6c902a8bc694578689",
+          "leap-hand-right/thumb_distal.obj": "1ee8b46dc961fd47f912d1728df7b9cf01b1814091dc076085d838ec0547a77c",
+          "../../../../third_party/mujoco_menagerie/leap_hand/assets/thumb_tip.obj": "7987f2599efaa73a6d7ccf0dd26d9f9e06949c7c66c268c9f8989aac345822e0"
+        }
+      },
+      "provenance": {
+        "schema": "ars.robot-provenance.v1",
+        "references": [
+          {
+            "path": "../../../../third_party/mujoco_menagerie",
+            "files": {
+              "leap_hand/CHANGELOG.md": "da7f76c22a5207b7017129cdd94b44ec0c502fbd3448879ad07ee0b1e6ed6a39",
+              "leap_hand/LICENSE": "5a91c3d709c2ee3a71f166b46e3208cebd83c0c7a870746c729b31a01f156984",
+              "leap_hand/README.md": "ca21a2f308c24a66aff628441359dc405af069add20c604ce4341f9281b5d99a",
+              "leap_hand/assets/base.obj": "3d7194a6a33626ffcdfce78a0ca854e67b6b49f2e09a3bd62656f94515fdfbec",
+              "leap_hand/assets/distal.obj": "6bfa2afb2a06557ce0c54b03baec13522bfe561aabb576bd4701d4704f93ec0f",
+              "leap_hand/assets/medial.obj": "472e054348c5a0e987829e721d5ba8486ddd47d867e416bb45d8d2a2ff917acf",
+              "leap_hand/assets/palm_right.obj": "839b2e58e69ce57e0feaa2f565f8124101a2ed81d99fb2c5d00372b245634ab8",
+              "leap_hand/assets/proximal.obj": "3fff19dc1f0100bb5f34eaf8a40fcf3db40f96fd7179bb7336e538b21ff8e067",
+              "leap_hand/assets/thumb_base.obj": "d28876cc3b674323aa7d8a628a4240cda2757c61263b05e86a66280035a2689d",
+              "leap_hand/assets/thumb_distal.obj": "4695d72a70285e8a0132ed4de49876cf99c813182e3a24b172b53631224890de",
+              "leap_hand/assets/thumb_proximal.obj": "5b402876601f2b0b36631e6a54ad20588f88e74f52320b6c902a8bc694578689",
+              "leap_hand/assets/thumb_tip.obj": "7987f2599efaa73a6d7ccf0dd26d9f9e06949c7c66c268c9f8989aac345822e0",
+              "leap_hand/assets/tip.obj": "eb2f5157e29ace1e45c4bf2bd0cacb03cc276458b1c4a21c217e73d0bc4e95c7",
+              "leap_hand/right_hand.xml": "9d8f25c38bdb60617f378c07b7e71f97306471353c81bf281eb9943f3f2340d8"
+            }
+          }
+        ],
+        "license": "MIT (Menagerie model, third_party/mujoco_menagerie/leap_hand/LICENSE); the LEAP Hand CAD is CC BY-NC-SA (https://github.com/leap-hand/LEAP_Hand_API readme)",
+        "import": {
+          "tool": "tools/robots/import_menagerie_hand.py",
+          "spec": "hand.json",
+          "derived": {
+            "mount_face": "face of palm weld-group geometry farthest against the wrist axis [1, 0, 0] (body frame), centred on the bounding box of the geometry within 2 mm of it; contact radius 58.3 mm",
+            "palm": "halfway from the proximal face centre of the palm weld group to the mean non-thumb finger base, on the palm surface (geometry farthest along the palm normal within 15 mm of that point); +Z palm normal, +X wrist axis",
+            "palm_normal": "mean non-thumb fingertip displacement from the open synergy (home) to the held closed synergy (gravity off, 1.5 s), perpendicular to the wrist axis; fingertip travel (m) {'index': 0.1818140256202432, 'middle': 0.18508912307348604, 'ring': 0.1861482340638608, 'thumb': 0.2138503381853926}",
+            "fingertips_in_mount_frame_m": {
+              "index": [
+                0.03288065179050319,
+                0.027643834092548964,
+                0.23189046677958158
+              ],
+              "middle": [
+                0.021084953586593114,
+                -0.016197031590991916,
+                0.2317904667795816
+              ],
+              "ring": [
+                0.00928925532474307,
+                -0.0600378972589442,
+                0.23179046677958176
+              ],
+              "thumb": [
+                0.06109626826084419,
+                0.1569748449684112,
+                0.027193165067654013
+              ]
+            },
+            "mount_contact_radius_m": 0.058335273944475075
+          }
+        },
+        "conversion": "Menagerie 6da8b971 leap_hand/right_hand.xml unchanged except: meshes referenced in the submodule, home key (qpos0 clamped into range, ctrl = joint angle), mount/palm/fingertip sites. Distal visuals keep the first OBJ object; the separate tip meshes supply the white pads; torque limits from controller.json.",
+        "files": {
+          "leap-hand-right/distal.obj": "287454541f6cc894d33ac14c6a811dfef4b2eef92ff2edbbc6f63f4a8518417f",
+          "leap-hand-right/model.xml": "95d9f4d58b0004d6b06c434c793bc9c3df0f38118bffbc77776c960b3d94c08e",
+          "leap-hand-right/thumb_distal.obj": "1ee8b46dc961fd47f912d1728df7b9cf01b1814091dc076085d838ec0547a77c"
+        },
+        "controller": {
+          "source": "controller.json, which cites the source of every value; applied by tools/robots/apply_controller.py",
+          "model_values_before": {
+            "if_mcp": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "if_rot": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "if_pip": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "if_dip": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "mf_mcp": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "mf_rot": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "mf_pip": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "mf_dip": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "rf_mcp": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "rf_rot": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "rf_pip": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "rf_dip": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "th_cmc": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "th_axl": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "th_mcp": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            },
+            "th_ipl": {
+              "kp": 2.5,
+              "kd": 0.05,
+              "torque_limit": 0.95,
+              "damping": 0.03,
+              "armature": 0.002
+            }
+          }
+        }
+      }
+    }
+  ],
+  "mount_documents": {},
+  "flange_face": {
+    "rule": "pack flange-face site",
+    "level": "model",
+    "source": "mj_model site attachment_site on or below attachment",
+    "frame": {
+      "site": "attachment_site"
+    },
+    "declared": {
+      "source": "Menagerie attachment_site (+Z out of the face)",
+      "level": "datasheet"
+    }
+  },
+  "physics_options_resolved": [
+    {
+      "option": "impratio",
+      "parent": "10",
+      "child": "100",
+      "selected": "100"
+    }
+  ],
+  "references": [
+    {
+      "path": "../../../../third_party/mujoco_menagerie",
+      "files": {
+        "franka_emika_panda/CHANGELOG.md": "282ad32b9d0db6b9f355bf03a339cc73d38cdafe43120adfb3bf2aed47d393d8",
+        "franka_emika_panda/LICENSE": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+        "franka_emika_panda/README.md": "e12684556d0154bdf2a9e77e7009ed680cd06ca89904f9e6303050f9fe59300c",
+        "franka_emika_panda/assets/finger_0.obj": "215098c0fcdf7192f6c503a37cf49e3efecf8a9e1320f02b17c5584d89cc5b2c",
+        "franka_emika_panda/assets/finger_1.obj": "cf239e9aca26bba09dbbf1c544c47d87cfc9a2f0637c8bb786af750b6d4eca44",
+        "franka_emika_panda/assets/hand.stl": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed",
+        "franka_emika_panda/assets/hand_0.obj": "b94aab901086f85df04c019b30f43bf9aa23a7ad0443ec80a8c14662a41cabd2",
+        "franka_emika_panda/assets/hand_1.obj": "cd76f7494bb314406a1819c46eb826ee254894f87235714f604a470653d9badb",
+        "franka_emika_panda/assets/hand_2.obj": "e0f44a71712afa5b98eb20355eff17763d3e2e19f459b2bef19abed3727e64b3",
+        "franka_emika_panda/assets/hand_3.obj": "a431a06d99e88a1b322b3122a01424ee7704daeaad0bc343b90b9604f014ad0c",
+        "franka_emika_panda/assets/hand_4.obj": "21f96ef6a8de082e41b1ea9834f1043de359e5d60305541bcb63539581f53bff",
+        "franka_emika_panda/assets/link0.stl": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa",
+        "franka_emika_panda/assets/link0_0.obj": "6b9f41a4c203540daaeb7a33cc3d0d6c6a32dc8bba187074eeaf97b3e36b3f9c",
+        "franka_emika_panda/assets/link0_1.obj": "57673d2ee2a9db2e10c8986ae57c56a7c39c012b60fd26d7d8549553b664a5ed",
+        "franka_emika_panda/assets/link0_10.obj": "c9198b9d8534d628d097b0f2b239bb30343353182df098ce0d9db6bc13326848",
+        "franka_emika_panda/assets/link0_11.obj": "f0adec78d6677b7799d25121981270e8bfe119b5c18d08a91ee37a54ad75f65c",
+        "franka_emika_panda/assets/link0_2.obj": "1ca435a2a87a9608a146a47955724d43dd7ce10fc3dd3018800aa98f8ba86e05",
+        "franka_emika_panda/assets/link0_3.obj": "3e9c6334d2b3b47944af3458ee5f20519abc20fe7ee23063bb53405ccab28046",
+        "franka_emika_panda/assets/link0_4.obj": "215d25789704936120f119c0bc1cc7f68516dd3f8f1df61457b71acac3873f26",
+        "franka_emika_panda/assets/link0_5.obj": "9361b104e93743045107aa5b15fb1a0835ba9c1f355aae71f56403cf6a9c33f6",
+        "franka_emika_panda/assets/link0_7.obj": "2dc0b8ebbbc80e4c065d71e195adbc384f673438641fac82b07b801b4d2837cb",
+        "franka_emika_panda/assets/link0_8.obj": "3b8c436999db5586b8eb47bed2b0aa7de6993868b2681b4c04246eeac42fdb7a",
+        "franka_emika_panda/assets/link0_9.obj": "45178f97d2b5da6bce11f610212c4ef7d08c73db33a4fc38e1b7f66b93d023f5",
+        "franka_emika_panda/assets/link1.obj": "51091e776b16babdbe2f3849b5c041f921d1f11dd94ac19a0f1c81abf496fbae",
+        "franka_emika_panda/assets/link1.stl": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2",
+        "franka_emika_panda/assets/link2.obj": "5c9f8e715de52c3eb71b475de35993b3b96081e02abea9f28c414768877fc59b",
+        "franka_emika_panda/assets/link2.stl": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039",
+        "franka_emika_panda/assets/link3.stl": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1",
+        "franka_emika_panda/assets/link3_0.obj": "ce2da87f51708e11b189249d41401065dabe89a06e251185a06cef4d5ff27178",
+        "franka_emika_panda/assets/link3_1.obj": "2880b7753a7173f38fa87ee21da4dfc7fa7be46fbe07bac5aef9e128513cb118",
+        "franka_emika_panda/assets/link3_2.obj": "670cff81ae84693769ca4ae658c154cf909d81167e7c8d22b70ea977f2504efa",
+        "franka_emika_panda/assets/link3_3.obj": "30ede0c812efd0e0b767d134a4eae0b84e0fa407bb6325a5a555e0569b3a3ffd",
+        "franka_emika_panda/assets/link4.stl": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d",
+        "franka_emika_panda/assets/link4_0.obj": "443bf6d178177cf347951ecf107ccd10ca444e605e375b67304579e5f948806f",
+        "franka_emika_panda/assets/link4_1.obj": "ca935ec7cc8b3f0e86aa079c76b0b3bf593b1e9830bab0fa7131ac51577c74f0",
+        "franka_emika_panda/assets/link4_2.obj": "c89caf26d379c35bb9e191ee2d91d09ab29ecc792b48d8bc10b39e5b38222175",
+        "franka_emika_panda/assets/link4_3.obj": "1495d17f45bdb230cf58b0beef9da4e8c9cfe76a3d2d38da89017efe5e093136",
+        "franka_emika_panda/assets/link5_0.obj": "a3238b8f2af0f2eb66d9fe63dc5d41ac52d5d38507241b5ed10e3cb019ab3e71",
+        "franka_emika_panda/assets/link5_1.obj": "9d994bbf83ec241e301b5197a6846da13f2a4a0582edb2c0f76962c5549649d6",
+        "franka_emika_panda/assets/link5_2.obj": "83b4ffe9f772cd7fe182e98640650eebc899aaf01842656574b0416c90dd40a4",
+        "franka_emika_panda/assets/link5_collision_0.obj": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b",
+        "franka_emika_panda/assets/link5_collision_1.obj": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15",
+        "franka_emika_panda/assets/link5_collision_2.obj": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040",
+        "franka_emika_panda/assets/link6.stl": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77",
+        "franka_emika_panda/assets/link6_0.obj": "0504c70ebf1b284ee8faae7dcb896b8830bc672a6552015dd5dbd121fa031fb9",
+        "franka_emika_panda/assets/link6_1.obj": "45f7ca77695198b6d86ec2417ad4e42e6275044f0f96266699ee8e1057757ac1",
+        "franka_emika_panda/assets/link6_10.obj": "365f26c21d10332cab8d8704645cb46930c30b3085956f2d097498c793f24db4",
+        "franka_emika_panda/assets/link6_11.obj": "8ae61e08b3ad064f25bbf03b22e59cc15d65883b5a7ce92711aff29df2493901",
+        "franka_emika_panda/assets/link6_12.obj": "f28d1bfd62b0244ffd19fb35fe9edefdf583d3c9167db944e87185d919e1d021",
+        "franka_emika_panda/assets/link6_13.obj": "0a55fa92dccb261d07200e6565fca4c850fd17f0c1ecf38821c0b97d51796c7d",
+        "franka_emika_panda/assets/link6_14.obj": "750ae3ee4781e62e3a045c662195247b03f6642b05aa93104f08258e5f6eba26",
+        "franka_emika_panda/assets/link6_15.obj": "5999c1c2497a004a7c4bbe034cdf13744f839d85ae7a11b1bc386c48a3e642e6",
+        "franka_emika_panda/assets/link6_16.obj": "551d7a8b37c53e7a152d008b4e36992e5b5abe74a4be18b57ee6319c27def09f",
+        "franka_emika_panda/assets/link6_2.obj": "e54eee4d8232947ee8af65afd5a067e09dac2da6e7e585cb1dccb65496457da0",
+        "franka_emika_panda/assets/link6_3.obj": "d4f6a25ef32fa1fa4734146981994ee760232cb077c80fea6487d78a077c7f27",
+        "franka_emika_panda/assets/link6_4.obj": "be353480fe71d46f7a96f0a3cbb7e112caaf8d88368826f321a36a253c8749b2",
+        "franka_emika_panda/assets/link6_5.obj": "7c87664623c3e1a6cb330db273227a69626dc5e53b4caff1d4ee7911eb3340c6",
+        "franka_emika_panda/assets/link6_6.obj": "8fbc031e0d07b795ebf99115c75223141caaba317cab569159f3d477a7821681",
+        "franka_emika_panda/assets/link6_7.obj": "7dc5ebb799fe281aab27d6e84e7a4efa0a8e42da2369ec83de3ea3f206f62d73",
+        "franka_emika_panda/assets/link6_8.obj": "e3f77381817a341030f9dcc4c4aa7c559f80411b453fd87eb0fefecca82151bf",
+        "franka_emika_panda/assets/link6_9.obj": "25a56ea9b02a03b6cb5a81f31c54f54d0185e1a0b3937c37e4289d896e50215a",
+        "franka_emika_panda/assets/link7.stl": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c",
+        "franka_emika_panda/assets/link7_0.obj": "04586b0bde011715cfc22072ac72fe0717eb4d4817bcf665987ce6cd88eb2b93",
+        "franka_emika_panda/assets/link7_1.obj": "c3f72289f394c9d6749a4a327fb11f05b203c37c95032c92f28019b40ebe7e00",
+        "franka_emika_panda/assets/link7_2.obj": "d2faecedb304d0989040d082410378dc949dbbda23bd18c05134f08aae984db5",
+        "franka_emika_panda/assets/link7_3.obj": "b62d87c4d4bdb7b281ed341d347c39dad0e50bf36aed8ac11d050073701d5f70",
+        "franka_emika_panda/assets/link7_4.obj": "cb78ccb61fd4ad6c7bff4c4d2e6cb41e1964a5a3e1a28e67c0c6202371cfc018",
+        "franka_emika_panda/assets/link7_5.obj": "099071d3090b51471ba52f4f90814fd3089f4975d196e4d488117073d0bfe491",
+        "franka_emika_panda/assets/link7_6.obj": "99469e2d95ab74ce0292f2f16954c87a8a7dc16652e62e970fe37c94330a81bb",
+        "franka_emika_panda/assets/link7_7.obj": "426c3db8a19373f3dc73d4bec672e948121b2914c10e2e7b9c7ea80643a19e54",
+        "franka_emika_panda/hand.xml": "d2a6539d0fd7c55c75c14f11c78f04505ee33f31d93e6112e3ad7120e5ee786a",
+        "franka_emika_panda/mjx_hand.xml": "cf1d16467d4bd5c69f77cdcc5af2e7e1ad957416661f20d3c4029b73622b4068",
+        "franka_emika_panda/mjx_panda.xml": "0584e8f5e30a6b33125a9aeb6f03756490ad9fa0883563d1a24e6b8647662843",
+        "franka_emika_panda/mjx_panda_nohand.xml": "744cdcbd5ecb9ea944247e5f3e2630cbca00765643f03c27fec8acfbf461cc10",
+        "franka_emika_panda/mjx_scene.xml": "f44dbff11270469ba74bef5ee4349d8e483f85d1c0c1e7883fc84aabb73be3f5",
+        "franka_emika_panda/mjx_single_cube.xml": "333997ddcb065ff94871247fb2b96e1847119549bfba7a6db645fdb6cdc5199b",
+        "franka_emika_panda/panda.png": "d6ad5fcfc60237f0f006cf22d6e0b70febb559f609d915cd4316e9f1ad383c2d",
+        "franka_emika_panda/panda.xml": "c047a49f3c770ff2393e2a74f7e0fbd9d99080a305407254f8ff53ac053cde3b",
+        "franka_emika_panda/panda_nohand.xml": "f05c9674dbc6081c8f096133d8537bdd977f87ec8eeb6264a77a9295ae88af09",
+        "franka_emika_panda/scene.xml": "d3933265c01e4301f192163364b2389013c283a9b1645ab158da8a5d837789a7"
+      }
+    },
+    {
+      "path": "../../../../third_party/mujoco_menagerie",
+      "files": {
+        "leap_hand/CHANGELOG.md": "da7f76c22a5207b7017129cdd94b44ec0c502fbd3448879ad07ee0b1e6ed6a39",
+        "leap_hand/LICENSE": "5a91c3d709c2ee3a71f166b46e3208cebd83c0c7a870746c729b31a01f156984",
+        "leap_hand/README.md": "ca21a2f308c24a66aff628441359dc405af069add20c604ce4341f9281b5d99a",
+        "leap_hand/assets/base.obj": "3d7194a6a33626ffcdfce78a0ca854e67b6b49f2e09a3bd62656f94515fdfbec",
+        "leap_hand/assets/distal.obj": "6bfa2afb2a06557ce0c54b03baec13522bfe561aabb576bd4701d4704f93ec0f",
+        "leap_hand/assets/medial.obj": "472e054348c5a0e987829e721d5ba8486ddd47d867e416bb45d8d2a2ff917acf",
+        "leap_hand/assets/palm_right.obj": "839b2e58e69ce57e0feaa2f565f8124101a2ed81d99fb2c5d00372b245634ab8",
+        "leap_hand/assets/proximal.obj": "3fff19dc1f0100bb5f34eaf8a40fcf3db40f96fd7179bb7336e538b21ff8e067",
+        "leap_hand/assets/thumb_base.obj": "d28876cc3b674323aa7d8a628a4240cda2757c61263b05e86a66280035a2689d",
+        "leap_hand/assets/thumb_distal.obj": "4695d72a70285e8a0132ed4de49876cf99c813182e3a24b172b53631224890de",
+        "leap_hand/assets/thumb_proximal.obj": "5b402876601f2b0b36631e6a54ad20588f88e74f52320b6c902a8bc694578689",
+        "leap_hand/assets/thumb_tip.obj": "7987f2599efaa73a6d7ccf0dd26d9f9e06949c7c66c268c9f8989aac345822e0",
+        "leap_hand/assets/tip.obj": "eb2f5157e29ace1e45c4bf2bd0cacb03cc276458b1c4a21c217e73d0bc4e95c7",
+        "leap_hand/right_hand.xml": "9d8f25c38bdb60617f378c07b7e71f97306471353c81bf281eb9943f3f2340d8"
+      }
+    },
+    {
+      "path": "../../../..",
+      "files": {
+        "content/robots/hands/leap-hand-right/leap-hand-right/distal.obj": "287454541f6cc894d33ac14c6a811dfef4b2eef92ff2edbbc6f63f4a8518417f",
+        "content/robots/hands/leap-hand-right/leap-hand-right/model.xml": "95d9f4d58b0004d6b06c434c793bc9c3df0f38118bffbc77776c960b3d94c08e",
+        "content/robots/hands/leap-hand-right/leap-hand-right/thumb_distal.obj": "1ee8b46dc961fd47f912d1728df7b9cf01b1814091dc076085d838ec0547a77c"
+      }
+    }
+  ],
+  "composition": {
+    "schema": "ars.robot-composition.v1",
+    "name": "study-panda-leap",
+    "root": {
+      "instance": "arm",
+      "part": {
+        "pack": "content/robots/arms/franka-panda-nohand"
+      }
+    },
+    "edges": [
+      {
+        "parent": "arm",
+        "port": "flange",
+        "child": {
+          "instance": "hand",
+          "part": {
+            "pack": "content/robots/hands/leap-hand-right"
+          }
+        }
+      }
+    ],
+    "composer": "ars-compose-tree-2"
+  },
+  "composer": "ars-compose-tree-2",
+  "assembly_id": "76d21268410c219c257d7469cb3b0c6f0504ca32cbb1eb07abe21760a288e095",
+  "instances": {
+    "arm": {
+      "pack": "content/robots/arms/franka-panda-nohand",
+      "prefix": "",
+      "roles": [
+        "arm"
+      ],
+      "flange": "flange",
+      "ports": {
+        "flange": {
+          "value": 3.0,
+          "source": "Franka Emika Panda datasheet: https://www.generationrobots.com/media/panda-franka-emika-datasheet.pdf",
+          "level": "datasheet"
+        }
+      }
+    },
+    "hand": {
+      "pack": "content/robots/hands/leap-hand-right",
+      "prefix": "hand__",
+      "roles": [
+        "hand"
+      ],
+      "flange": null,
+      "ports": {}
+    }
+  },
+  "edges": [
+    {
+      "edge": {
+        "parent": "arm",
+        "port": "flange",
+        "child": {
+          "instance": "hand",
+          "part": {
+            "pack": "content/robots/hands/leap-hand-right"
+          }
+        }
+      },
+      "ports": {
+        "parent_port": "flange",
+        "child_port": "mount",
+        "provider_standard": "iso9409-1-50-4-M6",
+        "acceptor_standard": null,
+        "direct": false,
+        "adapter": "reviewed",
+        "adapter_mass_kg": 0.29743200000000003,
+        "yaw_deg": -45.0,
+        "yaw_level": "designed",
+        "parent_frame": {
+          "rule": "pack flange-face site",
+          "level": "model",
+          "source": "mj_model site attachment_site on or below attachment",
+          "frame": {
+            "site": "attachment_site"
+          },
+          "declared": {
+            "source": "Menagerie attachment_site (+Z out of the face)",
+            "level": "datasheet"
+          }
+        },
+        "child_frame": {
+          "rule": "declared",
+          "level": "inferred",
+          "source": "mount site: derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/leap_hand (leap_hand/right_hand.xml); formula in provenance.json import.derived; interface: wrist (proximal) end of the palm: fingers extend along palm +X, palm geometry reaches x=-0.1 m",
+          "frame": {
+            "site": "mount"
+          }
+        },
+        "adapter_id": "leap-hand-right-iso9409-50",
+        "adapter_basis": "reviewed adapter leap-hand-right-iso9409-50 (content/robots/adapters/leap-hand-right-iso9409-50, review accept by None None); references: https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/; https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.6_EN_July%202026.pdf; https://cdn.standards.iteh.ai/samples/20624/26c34755c9c545da848669c8338f504f/ISO-9409-1-1996.pdf; https://v1.leaphand.com/; https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/leap_hand",
+        "adapter_rule": "reviewed",
+        "adapter_offset_m": [
+          0.0,
+          0.0,
+          0.036
+        ],
+        "adapter_com_m": [
+          0.0,
+          -0.0026143790849673205,
+          0.01912854030501089
+        ],
+        "adapter_values": {
+          "hub_height_m": 0.02,
+          "x_m": 0.0,
+          "y_m": 0.0,
+          "yaw_deg": 0.0
+        },
+        "anchor_body": "attachment",
+        "adapter_body": "assembly_adapter",
+        "parent": "arm",
+        "child": "hand"
+      },
+      "checks": [
+        {
+          "check": "payload",
+          "value": 1.0434320000000001,
+          "unit": "kg",
+          "threshold": 3.0,
+          "passed": true,
+          "level": "datasheet",
+          "margin": 1.9565679999999999,
+          "formula": "sum(child body mass) + adapter mass <= provider load.payload_kg"
+        }
+      ],
+      "physics_options": {
+        "integrator": "implicitfast",
+        "solver": "Newton",
+        "iterations": 100,
+        "noslip_iterations": 0,
+        "tolerance": 1e-08,
+        "ls_tolerance": 0.01,
+        "ls_iterations": 50,
+        "cone": "elliptic",
+        "impratio": 100.0,
+        "timestep": 0.005
+      },
+      "physics_option_sources": {
+        "integrator": {
+          "arm": "declared",
+          "hand": "declared"
+        },
+        "solver": {
+          "arm": "default",
+          "hand": "default"
+        },
+        "iterations": {
+          "arm": "default",
+          "hand": "default"
+        },
+        "noslip_iterations": {
+          "arm": "default",
+          "hand": "default"
+        },
+        "tolerance": {
+          "arm": "default",
+          "hand": "default"
+        },
+        "ls_tolerance": {
+          "arm": "default",
+          "hand": "default"
+        },
+        "ls_iterations": {
+          "arm": "default",
+          "hand": "default"
+        },
+        "cone": {
+          "arm": "default",
+          "hand": "declared"
+        },
+        "impratio": {
+          "hand": "declared"
+        },
+        "timestep": {
+          "arm": "declared",
+          "hand": "declared"
+        }
+      },
+      "options_resolved": [
+        {
+          "option": "impratio",
+          "parent": "10",
+          "child": "100",
+          "selected": "100"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "study-panda-leap/model.xml": "47b5ba42289a61ec1fb14c072b685cda8b23b238ac6f36890be0a6b3c0f24a7f"
+  },
+  "composer_warnings": [
+    "edge arm/flange -> hand: physics option impratio: parent 10, child 100; the composite uses the more demanding 100"
+  ],
+  "tree_load": [
+    {
+      "check": "payload.arm/flange",
+      "value": 1.0434320000000001,
+      "unit": "kg",
+      "threshold": 3.0,
+      "passed": true,
+      "level": "datasheet",
+      "formula": "compiled model mass below the provider (adapters included) + sum over the downstream arms B of spare(B) <= rating; spare(A) = max(rating(A) - mass below A's flange - sum of spare(B) over the arms B below that flange, 0)",
+      "margin": 1.9565679999999999,
+      "info": {
+        "model_mass_kg": 1.0434320000000001,
+        "spare_kg": {}
+      }
+    }
+  ],
+  "home_contacts": [
+    {
+      "check": "home_contact",
+      "value": 0.0,
+      "unit": "m",
+      "threshold": 0.0,
+      "passed": true,
+      "level": "derived",
+      "formula": "penetration at the home keyframe between two parts (mating pairs excepted)"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<mujoco model="dc-motor-vs-servo">
+  <!-- Two identical 4 kg lever loads. Left: a maxon RE 40 (148877, 24 V) behind a 43:1 gearhead, MuJoCo 4 <dcmotor>
+       with a 10 A current limit. Right: the classic <position> servo with no force limit. See README.md. -->
+  <compiler angle="radian"/>
+  <default><geom contype="0" conaffinity="0"/></default>
+  <asset>
+    <material name="frame" rgba=".35 .37 .40 1"/>
+    <material name="motor" rgba=".15 .15 .17 1"/>
+    <material name="dc" rgba=".85 .45 .15 1"/>
+    <material name="servo" rgba=".20 .45 .80 1"/>
+  </asset>
+  <worldbody>
+    <body name="stand">
+      <geom name="base" type="box" pos="0 0 .02" size=".2 .55 .02" material="frame"/>
+      <geom name="dc_post" type="box" pos="-.06 -.3 .32" size=".02 .02 .3" material="frame"/>
+      <geom name="servo_post" type="box" pos="-.06 .3 .32" size=".02 .02 .3" material="frame"/>
+      <geom name="dc_housing" type="cylinder" pos="0 -.36 .62" zaxis="0 1 0" size=".02 .035" material="motor"/>
+      <geom name="servo_housing" type="cylinder" pos="0 .36 .62" zaxis="0 1 0" size=".02 .035" material="motor"/>
+      <body name="dc_arm" pos="0 -.3 .62">
+        <joint name="dc_joint" type="hinge" axis="0 -1 0" damping="3"/>
+        <geom name="dc_rod" type="capsule" fromto="0 0 0 0 0 -.4" size=".012" mass=".5" material="dc"/>
+        <geom name="dc_load" type="sphere" pos="0 0 -.4" size=".045" mass="4" material="dc"/>
+      </body>
+      <body name="servo_arm" pos="0 .3 .62">
+        <joint name="servo_joint" type="hinge" axis="0 -1 0" damping="3"/>
+        <geom name="servo_rod" type="capsule" fromto="0 0 0 0 0 -.4" size=".012" mass=".5" material="servo"/>
+        <geom name="servo_load" type="sphere" pos="0 0 -.4" size=".045" mass="4" material="servo"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <!-- Datasheet: K = sqrt(Kt Ke), Kt 30.2 mNm/A, Ke = 1/(317 rpm/V); R 0.317 ohm; rotor 142 g cm^2 (armature, motor
+         side). input="pos": ctrl is the motor shaft angle (43 x joint angle); controller kp kd and Vmax = 24 V. -->
+    <dcmotor name="dc" joint="dc_joint" gear="43" motorconst="0.0302 0.030124" resistance="0.317"
+             saturation="0 10 0" armature="1.42e-5" input="pos" controller=".05 0 .008 0 0 24"
+             ctrlrange="-135.1 135.1"/>
+    <position name="servo" joint="servo_joint" kp="400" kv="40" ctrlrange="-3.1416 3.1416"/>
+  </actuator>
+  <keyframe><key name="home"/></keyframe>
+</mujoco>

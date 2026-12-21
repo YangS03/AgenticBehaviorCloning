@@ -1,0 +1,93 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "F0": [
+      "F0/J0",
+      "F0/J1",
+      "F0/J2",
+      "F0/J3"
+    ],
+    "F1": [
+      "F1/J0",
+      "F1/J1",
+      "F1/J2",
+      "F1/J3"
+    ],
+    "F2": [
+      "F2/J0",
+      "F2/J1",
+      "F2/J2",
+      "F2/J3"
+    ]
+  },
+  "tcp": {
+    "site": "palm"
+  },
+  "channels": {
+    "hand": {
+      "actuators": [
+        "F0/J0_actuator",
+        "F0/J1_actuator",
+        "F0/J2_actuator",
+        "F0/J3_actuator",
+        "F1/J0_actuator",
+        "F1/J1_actuator",
+        "F1/J2_actuator",
+        "F1/J3_actuator",
+        "F2/J0_actuator",
+        "F2/J1_actuator",
+        "F2/J2_actuator",
+        "F2/J3_actuator"
+      ],
+      "kind": "hand",
+      "meaning": "DEX-EE joint position targets in rad: fingers F0 (opposed), F1, F2, joints J0-J3 each; position servos (Menagerie PID gains, P and D terms) Grip force: servo force = kp*(target - q), clipped at forcerange (Menagerie forcerange kept; Shadow spec sheet gives >= 8 N fingertip force); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    }
+  },
+  "tcp_frames": {
+    "F0_tip": {
+      "site": "F0/fingertip_site",
+      "joints": [
+        "F0/J0",
+        "F0/J1",
+        "F0/J2",
+        "F0/J3"
+      ],
+      "actuators": [
+        "F0/J0_actuator",
+        "F0/J1_actuator",
+        "F0/J2_actuator",
+        "F0/J3_actuator"
+      ]
+    },
+    "F1_tip": {
+      "site": "F1/fingertip_site",
+      "joints": [
+        "F1/J0",
+        "F1/J1",
+        "F1/J2",
+        "F1/J3"
+      ],
+      "actuators": [
+        "F1/J0_actuator",
+        "F1/J1_actuator",
+        "F1/J2_actuator",
+        "F1/J3_actuator"
+      ]
+    },
+    "F2_tip": {
+      "site": "F2/fingertip_site",
+      "joints": [
+        "F2/J0",
+        "F2/J1",
+        "F2/J2",
+        "F2/J3"
+      ],
+      "actuators": [
+        "F2/J0_actuator",
+        "F2/J1_actuator",
+        "F2/J2_actuator",
+        "F2/J3_actuator"
+      ]
+    }
+  }
+}

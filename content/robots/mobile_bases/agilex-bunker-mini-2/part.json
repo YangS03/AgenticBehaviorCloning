@@ -1,0 +1,272 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/agilex-bunker-mini-2",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "Vendor mounting drawing does not verify a mating bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.016
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "rail_left",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "Vendor mounting drawing does not verify a mating bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0.115,
+          0.016
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "rail_right",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "Vendor mounting drawing does not verify a mating bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          -0.115,
+          0.016
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 137.9825784559195,
+        "source": "https://global.agilex.ai/products/bunker-mini-tracked-mobile-robot Steady full-load climb requires (curb + payload) g sin(10 deg). Conservative tractive effort; losses and peak motor torque unknown.",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 29.942220577658063,
+        "source": "Opposed belt forces times half measured belt gauge; ideal pre-scrub moment.",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 0.39215373967544376,
+        "source": "Replay pole from full-speed acceleration time v/a.",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 56,
+      "source": "https://global.agilex.ai/products/bunker-mini-tracked-mobile-robot",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 25,
+      "source": "https://global.agilex.ai/products/bunker-mini-tracked-mobile-robot",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.6928836107254028,
+        0.5640000104904175
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini",
+      "level": "model"
+    },
+    "height_m": {
+      "value": 0.3307151682674885,
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.5864301854784717,
+        1.6784149529634,
+        1.8860446378118785
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini CAD COM diagonal rescaled by datasheet/CAD mass; full tensor in MJCF.",
+      "level": "inferred"
+    },
+    "drive": {
+      "value": "tracked",
+      "source": "https://global.agilex.ai/products/bunker-mini-tracked-mobile-robot",
+      "level": "datasheet"
+    },
+    "wheel_type": {
+      "value": "differential_belt",
+      "source": "https://global.agilex.ai/products/bunker-mini-tracked-mobile-robot",
+      "level": "datasheet"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          -0.21440240740776062,
+          -0.2670000195503235
+        ],
+        [
+          0.18819686770439148,
+          -0.2670000195503235
+        ],
+        [
+          0.18819686770439148,
+          0.2670000195503235
+        ],
+        [
+          -0.21440240740776062,
+          0.2670000195503235
+        ]
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini Rectangle enclosing both tread patches within 2 mm of the lowest mesh vertex.",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.21700000762939453,
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini Mean of inner and outer tread edge distances to sagittal plane.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1,
+      "source": "https://global.agilex.ai/products/bunker-mini-tracked-mobile-robot",
+      "level": "datasheet"
+    },
+    "max_yaw_rad_s": {
+      "value": 2,
+      "source": "https://www.agilex-italia.it/wp-content/uploads/2024/02/BUNKER_MINI_2.0_E-BOOK.pdf CAN command 0x111 angular field limit.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Table 6.1 rubber sliding on dry concrete; exceeds full-load climb lower bound 0.176.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 2.4639746152842767,
+      "source": "min(tractive effort / curb mass, traction_mu * g)",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 15.87566909996147,
+      "source": "Opposed belt moment divided by corrected yaw inertia at COM.",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          1,
+          0,
+          -0.21700000762939453
+        ],
+        [
+          1,
+          0,
+          0.21700000762939453
+        ]
+      ],
+      "source": "Differential belt speeds vx +/- half gauge * yaw rate. Unit-radius equivalent encoder, 1 rad corresponds to 1 m of belt travel.",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 1,
+      "source": "https://global.agilex.ai/products/bunker-mini-tracked-mobile-robot Unit-radius equivalent belt encoder at rated speed.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://global.agilex.ai/products/bunker-mini-tracked-mobile-robot",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.016
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      },
+      {
+        "id": "rail_left",
+        "body": "chassis",
+        "position": [
+          0,
+          0.115,
+          0.016
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      },
+      {
+        "id": "rail_right",
+        "body": "chassis",
+        "position": [
+          0,
+          -0.115,
+          0.016
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a9/bunker/bunker_mini Symmetric deck and longitudinal extrusion surfaces in base_link mesh; origin inferred at x=0.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

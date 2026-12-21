@@ -1,0 +1,185 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/kinova-jaco2-j2n6s200",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 2.6,
+      "source": "Kinova Jaco 6DOF spherical tech specs (2.6 kg, 900 mm): https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 4.554574,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 10,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "tendon"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.24409930361724,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "kinova",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.9,
+      "source": "Kinova Jaco tech specs: https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf",
+      "level": "datasheet"
+    },
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/kinova-jaco2-j2n6s200/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "kinova.jaco2.j2n6s200",
+      "source": "https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper",
+    "assistive"
+  ],
+  "actuator_limits": {
+    "j2n6s200_joint_1_motor": {
+      "joint": "j2n6s200_joint_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.6283,
+        "source": "https://github.com/Kinovarobotics/kinova-ros/blob/924781d3dfe241b2b94b3c72a804b80d3658cf02/kinova_description/urdf/j2n6s200.xacro (velocity of the maker's description: 36 deg/s large, 48 deg/s small actuators) (36 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18,
+        "source": "value of the pack model; the maker's description gives 40, 80, 40 and 20 N*m, the ratings of the actuators were not found",
+        "level": "inferred"
+      }
+    },
+    "j2n6s200_joint_2_motor": {
+      "joint": "j2n6s200_joint_2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.6283,
+        "source": "https://github.com/Kinovarobotics/kinova-ros/blob/924781d3dfe241b2b94b3c72a804b80d3658cf02/kinova_description/urdf/j2n6s200.xacro (velocity of the maker's description: 36 deg/s large, 48 deg/s small actuators) (36 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 30.5,
+        "source": "value of the pack model; the maker's description gives 40, 80, 40 and 20 N*m, the ratings of the actuators were not found",
+        "level": "inferred"
+      }
+    },
+    "j2n6s200_joint_3_motor": {
+      "joint": "j2n6s200_joint_3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.6283,
+        "source": "https://github.com/Kinovarobotics/kinova-ros/blob/924781d3dfe241b2b94b3c72a804b80d3658cf02/kinova_description/urdf/j2n6s200.xacro (velocity of the maker's description: 36 deg/s large, 48 deg/s small actuators) (36 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 18,
+        "source": "value of the pack model; the maker's description gives 40, 80, 40 and 20 N*m, the ratings of the actuators were not found",
+        "level": "inferred"
+      }
+    },
+    "j2n6s200_joint_4_motor": {
+      "joint": "j2n6s200_joint_4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.8378,
+        "source": "https://github.com/Kinovarobotics/kinova-ros/blob/924781d3dfe241b2b94b3c72a804b80d3658cf02/kinova_description/urdf/j2n6s200.xacro (velocity of the maker's description: 36 deg/s large, 48 deg/s small actuators) (48 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 6.8,
+        "source": "value of the pack model; the maker's description gives 40, 80, 40 and 20 N*m, the ratings of the actuators were not found",
+        "level": "inferred"
+      }
+    },
+    "j2n6s200_joint_5_motor": {
+      "joint": "j2n6s200_joint_5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.8378,
+        "source": "https://github.com/Kinovarobotics/kinova-ros/blob/924781d3dfe241b2b94b3c72a804b80d3658cf02/kinova_description/urdf/j2n6s200.xacro (velocity of the maker's description: 36 deg/s large, 48 deg/s small actuators) (48 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 6.8,
+        "source": "value of the pack model; the maker's description gives 40, 80, 40 and 20 N*m, the ratings of the actuators were not found",
+        "level": "inferred"
+      }
+    },
+    "j2n6s200_joint_6_motor": {
+      "joint": "j2n6s200_joint_6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.8378,
+        "source": "https://github.com/Kinovarobotics/kinova-ros/blob/924781d3dfe241b2b94b3c72a804b80d3658cf02/kinova_description/urdf/j2n6s200.xacro (velocity of the maker's description: 36 deg/s large, 48 deg/s small actuators) (48 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 6.8,
+        "source": "value of the pack model; the maker's description gives 40, 80, 40 and 20 N*m, the ratings of the actuators were not found",
+        "level": "inferred"
+      }
+    }
+  }
+}

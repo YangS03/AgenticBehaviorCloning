@@ -1,0 +1,51 @@
+<mujoco model="pen">
+  <!-- Ballpoint pen standing in a desk holder, real size: 10 mm barrel, cap 30 mm deep with a pocket clip. The look is
+       the Blender model in meshes/pen (pen_model.py; the asset library has no pen with a separate cap); the colliders
+       below are primitives in group 3, hidden in renders. The cap is a free body; behavior.json's fit `cap` holds it on
+       with a weld until it is pulled off with 3 N and re-attaches when it is pushed home with 2 N. The cap seats when
+       its top disc rests on the barrel end. -->
+  <compiler angle="radian" meshdir="meshes"/>
+  <asset>
+    <mesh name="holder" file="holder.obj"/>
+    <mesh name="barrel" file="barrel.obj"/>
+    <mesh name="trim" file="trim.obj"/>
+    <mesh name="cap" file="cap.obj"/>
+    <mesh name="clip" file="clip.obj"/>
+  </asset>
+  <default>
+    <default class="look">
+      <geom type="mesh" contype="0" conaffinity="0" density="0" group="1"/>
+    </default>
+    <default class="collider">
+      <geom group="3" rgba="0.5 0.5 0.5 1"/>
+    </default>
+  </default>
+  <worldbody>
+    <body name="pen">
+      <geom class="look" name="holder_look" mesh="holder" rgba="0.16 0.17 0.19 1"/>
+      <geom class="look" name="barrel_look" mesh="barrel" rgba="0.93 0.93 0.91 1"/>
+      <geom class="look" name="trim_look" mesh="trim" rgba="0.75 0.77 0.8 1"/>
+      <geom class="collider" name="holder" type="cylinder" fromto="0 0 -0.05 0 0 0.02" size="0.009"/>
+      <geom class="collider" name="barrel" type="cylinder" fromto="0 0 0.02 0 0 0.13" size="0.005"/>
+    </body>
+    <body name="cap" pos="0 0 0.13">
+      <freejoint name="cap_free"/>
+      <geom class="look" name="cap_look" mesh="cap" rgba="0.12 0.25 0.6 1"/>
+      <geom class="look" name="clip_look" mesh="clip" rgba="0.75 0.77 0.8 1"/>
+      <geom class="collider" name="top" type="cylinder" fromto="0 0 0 0 0 0.002" size="0.0075" mass="0.0008"/>
+      <geom class="collider" name="wall0" type="box" pos="0.00650 0.00000 -0.015" euler="0 0 0.00000" size="0.001 0.0027 0.015" mass="0.0002"/>
+      <geom class="collider" name="wall1" type="box" pos="0.00460 0.00460 -0.015" euler="0 0 0.78540" size="0.001 0.0027 0.015" mass="0.0002"/>
+      <geom class="collider" name="wall2" type="box" pos="0.00000 0.00650 -0.015" euler="0 0 1.57080" size="0.001 0.0027 0.015" mass="0.0002"/>
+      <geom class="collider" name="wall3" type="box" pos="-0.00460 0.00460 -0.015" euler="0 0 2.35619" size="0.001 0.0027 0.015" mass="0.0002"/>
+      <geom class="collider" name="wall4" type="box" pos="-0.00650 0.00000 -0.015" euler="0 0 3.14159" size="0.001 0.0027 0.015" mass="0.0002"/>
+      <geom class="collider" name="wall5" type="box" pos="-0.00460 -0.00460 -0.015" euler="0 0 3.92699" size="0.001 0.0027 0.015" mass="0.0002"/>
+      <geom class="collider" name="wall6" type="box" pos="-0.00000 -0.00650 -0.015" euler="0 0 4.71239" size="0.001 0.0027 0.015" mass="0.0002"/>
+      <geom class="collider" name="wall7" type="box" pos="0.00460 -0.00460 -0.015" euler="0 0 5.49779" size="0.001 0.0027 0.015" mass="0.0002"/>
+      <!-- The clip: a bridge off the cap top and the strip standing off the wall with its rounded end; the pusher
+           lifts the cap under that end. -->
+      <geom class="collider" name="clip_bridge" type="box" pos="0 0.0095 -0.0013" size="0.0015 0.0022 0.0014" mass="0.0002"/>
+      <geom class="collider" name="clip" type="box" pos="0 0.0125 -0.012" size="0.0015 0.001 0.012" mass="0.0004"/>
+      <geom class="collider" name="clip_end" type="box" pos="0 0.0118 -0.0225" size="0.0016 0.0018 0.0015" mass="0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

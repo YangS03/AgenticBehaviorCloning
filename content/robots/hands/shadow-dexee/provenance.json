@@ -1,0 +1,369 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "references": [
+    {
+      "path": "../../../../third_party/mujoco_menagerie",
+      "files": {
+        "shadow_dexee/CHANGELOG.md": "62dff31c400d5d3b7736f990161a70dcd4074cb2e504eb962c1551fc92c572bb",
+        "shadow_dexee/LICENSE": "d42cae9a0f292b7a713597ba26e1e1e23d50df906c488f0d36fd3538af200bc1",
+        "shadow_dexee/README.md": "8c857451988b934612fabb779ee79680b37be43b4d43303924a4f280f266e205",
+        "shadow_dexee/assets/Asm-MRH-F-Mid-Visual,00+MagTac,00.stl": "60e7693d7a7a2b0ea78b93daf124315a2f8a83993c64f5eeff230bb55a1de3ba",
+        "shadow_dexee/assets/Asm-MRH-F-Prox-Visual,00+Magtac,00.stl": "5637d7d1a96adca13ccbc3c9786e7616553fc4331b428278d4bd88dd236a8211",
+        "shadow_dexee/assets/Asm-MRH-HB1-Visual,00-Plastic.stl": "3343fb83814248c1c00f33dcd72d3cb9b9588d271425b691b367a75d07d8304a",
+        "shadow_dexee/assets/Asm-MRH-HB1-Visual,00-Puck.stl": "c9ab2b56c19a073721663296494a4953fafd6402a590599d98c8cc46f81db8c7",
+        "shadow_dexee/assets/MRH-F-Distal-Sensor-Visual,00.stl": "457401ba18149ae44a8fb4358c6f1ba56c90ea8f6b15dff1db5c6f5abf220876",
+        "shadow_dexee/assets/MRH-F-Distal-Visual,00.stl": "61eea3a9b10828a67dd0aae88ae4f4a37ecf13a98f306a3273714b3fa50e8fba",
+        "shadow_dexee/assets/MRH-F-J0Link-Visual,00.stl": "21b68779c4848eb9d279e1269584c6827d3bf80a8c158e84cdfac2d810ae041d",
+        "shadow_dexee/assets/MRH-F-Mid-MagTac-Sensor-Visual,00.stl": "c7338a738f12ad415c3c5cc04e2adf16ed2457f7d7a0ca951efd8f2933702702",
+        "shadow_dexee/assets/MRH-F-Mid-Visual,00.stl": "db182a5955102cff6700447d223017820a000c8fbf0c454496bf3c56611a4889",
+        "shadow_dexee/assets/MRH-F-Prox-MagTac-Sensor-Visual,00.stl": "9afa315ca7dd52df2f63980340dc5f14142532abc6d979f7a61b658cdd2dc849",
+        "shadow_dexee/assets/MRH-F-Prox-Visual,00-Lid.stl": "596cab30ef30d8fb972fe295a3d888cab7e91243e8cb6e547cc8559e77af6a34",
+        "shadow_dexee/assets/MRH-F-Prox-Visual,00-Main.stl": "5e223519660a61f241ab357a1d37fb87db81c633ce91eda2c0a73c44e290435b",
+        "shadow_dexee/assets/MRH-FB-Main-Cover-Visual,00.stl": "ac282792a5bf8a0333f0eedce97a6e704a3a14b67a80a25088ff03938ecd3d64",
+        "shadow_dexee/assets/MRH-FB-MainALU-Visual,00.stl": "4627c05d0cb1cb897b8323d4b290ec0f02a20694ce14c9d36bce0c0f7ee9fb82",
+        "shadow_dexee/assets/MRH-FB-PulleyBlock1-Visual,00.stl": "2607469b2e74334de11b2606b1ddff4be543c3f52690e920a73ca69fec81a1db",
+        "shadow_dexee/assets/MRH-FB-S-Cover-L-Visual,00.stl": "7f742b2e58f4fbff50d871a82da517be3482f4b5c0e2c2d2b10c2640978c88b4",
+        "shadow_dexee/assets/MRH-FB-S-Cover-R-Visual,00.stl": "9414d2e4cc15d4aab16723c4d6dfbace6ba8efc9a8fc6341446c8722c4ff9bd7",
+        "shadow_dexee/assets/MRH-FB-TB-Lid-Logo-Visual,00.stl": "21238fa1e25addacc908c328cfa0e2376989daefbda87f237738bfc8e860fc37",
+        "shadow_dexee/assets/MRH-FB-TB-Lid-White-Visual,00.stl": "8fd1ccc8a22d8885a9f9781ef98cd438db9a7ba3f7e0189f65542c5521553823",
+        "shadow_dexee/assets/MRH-FB-TB-Main-Visual,00.stl": "2f4f75717a5dd8764369077e5c361e9a747fc4b62d84af2b27a2a6d30078e124",
+        "shadow_dexee/assets/r3_finger_base_col.stl": "4f879ab793303114c7008493c92249530d8cb0bad52da2e3004d0944b60c2127",
+        "shadow_dexee/shadow_dexee.xml": "730f16e798de0459462a7cf5cea922125e03003e8df2c72f069c96ba009b00eb"
+      }
+    }
+  ],
+  "license": "Apache-2.0 (Menagerie model, third_party/mujoco_menagerie/shadow_dexee/LICENSE)",
+  "import": {
+    "tool": "tools/robots/import_menagerie_hand.py",
+    "spec": "hand.json",
+    "derived": {
+      "mount_face": "face of hand_base weld-group geometry farthest against the wrist axis [0, 0, 1] (body frame), centred on the bounding box of the geometry within 2 mm of it; contact radius 14.5 mm",
+      "palm": "halfway from the proximal face centre of the hand_base weld group to the mean non-thumb finger base, on the palm surface (geometry farthest along the palm normal within 15 mm of that point); +Z palm normal, +X wrist axis",
+      "palm_normal": "mean non-thumb fingertip displacement from the open synergy (home) to the held closed synergy (gravity off, 1.5 s), perpendicular to the wrist axis; fingertip travel (m) {'F0': 0.10123750092901894, 'F1': 0.10122701438206903, 'F2': 0.10121900741125454}",
+      "fingertips_in_mount_frame_m": {
+        "F0": [
+          0.09396001928422888,
+          0.04697575241453866,
+          0.3393489949471096
+        ],
+        "F1": [
+          -0.0999031986389732,
+          -0.010890955932874242,
+          0.33934899494710946
+        ],
+        "F2": [
+          -0.09989912796217224,
+          0.10485271928842799,
+          0.33934899494710946
+        ]
+      },
+      "mount_contact_radius_m": 0.014456035886968874
+    }
+  },
+  "conversion": "Menagerie 6da8b971 shadow_dexee/shadow_dexee.xml unchanged except: meshes referenced in the submodule, home key, mount/palm sites, mujoco.pid plugin actuators replaced by position servos (ARS backends run no MJCF plugins; kp and kv = kd kept, integral term and slew limit dropped); F0 recorded as the opposed (thumb-like) finger; mujoco.pid plugin actuators became position servos (kp, kv = kd; tools/robots/import_menagerie_hand.py pid_as_position), dropped per instance: {\"actuator_J0\": {\"ki\": 4.0, \"imax\": 0.1, \"slewmax\": 3.14159}, \"actuator_J1\": {\"ki\": 3.0, \"imax\": 0.2, \"slewmax\": 3.14159}, \"actuator_J2\": {\"ki\": 3.0, \"imax\": 0.2, \"slewmax\": 3.14159}, \"actuator_J3\": {\"ki\": 3.0, \"imax\": 0.1, \"slewmax\": 3.14159}}",
+  "files": {
+    "shadow-dexee/model.xml": "edc6a5a25818bc13406336b913b6094b1d7a97241cec0822dccf4ddd2261e056"
+  },
+  "grip_force": {
+    "rule": "forcerange = the force limit below; ctrlrange = joint range +- forcerange/kp, so a target past a joint stop saturates at forcerange (the real hand or gripper applies its force or current limit at any posture); kp unchanged; targets inside the joint range keep ctrl = joint position",
+    "root_cause": "Menagerie servos with Menagerie forcerange 0.3-1.2 N m but ctrlrange = joint range: squeeze <= kp x gap (needs 0.19-0.64 rad overtravel).",
+    "force": [
+      {
+        "match": ".*",
+        "keep": true,
+        "level": "existing upstream forcerange (MuJoCo Menagerie shadow_dexee)",
+        "source": "MuJoCo Menagerie shadow_dexee actuator forcerange; vendor spec PDF https://shadowrobot.com/wp-content/uploads/2026/05/Shadow-DEX-EE-Series-Technical-Specifications.pdf (not downloaded)"
+      }
+    ],
+    "actuators": [
+      {
+        "actuator": "F0/J0_actuator",
+        "kp": 2.8,
+        "joint_range": [
+          -0.8727,
+          0.8727
+        ],
+        "forcerange_before": [
+          -0.9,
+          0.53
+        ],
+        "ctrlrange_before": [
+          -0.8727,
+          0.8727
+        ],
+        "forcerange": [
+          -0.9,
+          0.53
+        ],
+        "ctrlrange": [
+          -1.1941286,
+          1.1941286
+        ]
+      },
+      {
+        "actuator": "F0/J1_actuator",
+        "kp": 2.5,
+        "joint_range": [
+          -1.3963,
+          0.7854
+        ],
+        "forcerange_before": [
+          -0.35,
+          1.2
+        ],
+        "ctrlrange_before": [
+          -1.3963,
+          0.7854
+        ],
+        "forcerange": [
+          -0.35,
+          1.2
+        ],
+        "ctrlrange": [
+          -1.8763,
+          1.2654
+        ]
+      },
+      {
+        "actuator": "F0/J2_actuator",
+        "kp": 1.1,
+        "joint_range": [
+          0.0,
+          1.3963
+        ],
+        "forcerange_before": [
+          -0.52,
+          0.7
+        ],
+        "ctrlrange_before": [
+          0.0,
+          1.3963
+        ],
+        "forcerange": [
+          -0.52,
+          0.7
+        ],
+        "ctrlrange": [
+          -0.63636364,
+          2.0326636
+        ]
+      },
+      {
+        "actuator": "F0/J3_actuator",
+        "kp": 0.6,
+        "joint_range": [
+          -0.5236,
+          1.4835
+        ],
+        "forcerange_before": [
+          -0.3,
+          0.3
+        ],
+        "ctrlrange_before": [
+          -0.5236,
+          1.4835
+        ],
+        "forcerange": [
+          -0.3,
+          0.3
+        ],
+        "ctrlrange": [
+          -1.0236,
+          1.9835
+        ]
+      },
+      {
+        "actuator": "F1/J0_actuator",
+        "kp": 2.8,
+        "joint_range": [
+          -0.8727,
+          0.8727
+        ],
+        "forcerange_before": [
+          -0.9,
+          0.53
+        ],
+        "ctrlrange_before": [
+          -0.8727,
+          0.8727
+        ],
+        "forcerange": [
+          -0.9,
+          0.53
+        ],
+        "ctrlrange": [
+          -1.1941286,
+          1.1941286
+        ]
+      },
+      {
+        "actuator": "F1/J1_actuator",
+        "kp": 2.5,
+        "joint_range": [
+          -1.3963,
+          0.7854
+        ],
+        "forcerange_before": [
+          -0.35,
+          1.2
+        ],
+        "ctrlrange_before": [
+          -1.3963,
+          0.7854
+        ],
+        "forcerange": [
+          -0.35,
+          1.2
+        ],
+        "ctrlrange": [
+          -1.8763,
+          1.2654
+        ]
+      },
+      {
+        "actuator": "F1/J2_actuator",
+        "kp": 1.1,
+        "joint_range": [
+          0.0,
+          1.3963
+        ],
+        "forcerange_before": [
+          -0.52,
+          0.7
+        ],
+        "ctrlrange_before": [
+          0.0,
+          1.3963
+        ],
+        "forcerange": [
+          -0.52,
+          0.7
+        ],
+        "ctrlrange": [
+          -0.63636364,
+          2.0326636
+        ]
+      },
+      {
+        "actuator": "F1/J3_actuator",
+        "kp": 0.6,
+        "joint_range": [
+          -0.5236,
+          1.4835
+        ],
+        "forcerange_before": [
+          -0.3,
+          0.3
+        ],
+        "ctrlrange_before": [
+          -0.5236,
+          1.4835
+        ],
+        "forcerange": [
+          -0.3,
+          0.3
+        ],
+        "ctrlrange": [
+          -1.0236,
+          1.9835
+        ]
+      },
+      {
+        "actuator": "F2/J0_actuator",
+        "kp": 2.8,
+        "joint_range": [
+          -0.8727,
+          0.8727
+        ],
+        "forcerange_before": [
+          -0.9,
+          0.53
+        ],
+        "ctrlrange_before": [
+          -0.8727,
+          0.8727
+        ],
+        "forcerange": [
+          -0.9,
+          0.53
+        ],
+        "ctrlrange": [
+          -1.1941286,
+          1.1941286
+        ]
+      },
+      {
+        "actuator": "F2/J1_actuator",
+        "kp": 2.5,
+        "joint_range": [
+          -1.3963,
+          0.7854
+        ],
+        "forcerange_before": [
+          -0.35,
+          1.2
+        ],
+        "ctrlrange_before": [
+          -1.3963,
+          0.7854
+        ],
+        "forcerange": [
+          -0.35,
+          1.2
+        ],
+        "ctrlrange": [
+          -1.8763,
+          1.2654
+        ]
+      },
+      {
+        "actuator": "F2/J2_actuator",
+        "kp": 1.1,
+        "joint_range": [
+          0.0,
+          1.3963
+        ],
+        "forcerange_before": [
+          -0.52,
+          0.7
+        ],
+        "ctrlrange_before": [
+          0.0,
+          1.3963
+        ],
+        "forcerange": [
+          -0.52,
+          0.7
+        ],
+        "ctrlrange": [
+          -0.63636364,
+          2.0326636
+        ]
+      },
+      {
+        "actuator": "F2/J3_actuator",
+        "kp": 0.6,
+        "joint_range": [
+          -0.5236,
+          1.4835
+        ],
+        "forcerange_before": [
+          -0.3,
+          0.3
+        ],
+        "ctrlrange_before": [
+          -0.5236,
+          1.4835
+        ],
+        "forcerange": [
+          -0.3,
+          0.3
+        ],
+        "ctrlrange": [
+          -1.0236,
+          1.9835
+        ]
+      }
+    ]
+  }
+}

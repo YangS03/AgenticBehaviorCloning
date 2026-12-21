@@ -1,0 +1,131 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "waveshare-os05a20-c",
+  "pack": "content/robots/sensors/waveshare-os05a20-c",
+  "kind": "sensor.camera.rgb.pinhole",
+  "product": "waveshare.os05a20.c",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        25,
+        24.3,
+        1.6
+      ],
+      "source": "https://docs.waveshare.com/assets/images/OS05A20-5MP-USB-Camera-C-details-size-b6d0d85328d77919f49aa74f125d3072.webp (PCB 25 x 24.3 mm); thickness 1.6 mm assumed (standard PCB)",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 0.005605,
+      "source": "ars.world.robots.parts.sensors.procedural: density_kg_m3 x generated volume (assumed effective density of a populated FR-4 board with a plastic M12 holder and lens (FR-4 laminate about 1850 kg/m^3, PA/ABS holders 1050-1150 kg/m^3); no cited camera mass)",
+      "level": "inferred"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          0.002663478,
+          0.0,
+          0.008013586
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            3.40496071604e-07,
+            0.0,
+            -3.786559802e-08
+          ],
+          [
+            0.0,
+            3.50283926453e-07,
+            0.0
+          ],
+          [
+            -3.786559802e-08,
+            0.0,
+            2.63601852764e-07
+          ]
+        ]
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: mass over the generated volume (3.736 cm^3) at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "face": "back"
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: centre of the back face, +Z into the part",
+      "level": "designed"
+    },
+    "standard": null,
+    "interface": {
+      "value": "4 through holes, diameter 2.1 mm on 21 x 13.5 mm centers.",
+      "source": "https://docs.waveshare.com/assets/images/OS05A20-5MP-USB-Camera-C-details-size-b6d0d85328d77919f49aa74f125d3072.webp",
+      "level": "datasheet"
+    }
+  },
+  "default_stream": "color",
+  "streams": {
+    "color": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.0036,
+            0.0,
+            0.0195
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.707106781187,
+            0.707106781187
+          ]
+        },
+        "source": "ars.world.robots.parts.sensors.procedural: lens axis at the front of the barrel (housing face without a barrel)",
+        "level": "inferred"
+      },
+      "fov_deg": {
+        "value": [
+          83.4,
+          null,
+          null
+        ],
+        "source": "https://docs.waveshare.com/OS05A20-5MP-USB-Camera (horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "modes": [
+        {
+          "width": 2592,
+          "height": 1944,
+          "fps": [],
+          "intrinsics": {
+            "fx": 1454.598512337329,
+            "fy": 1454.598512337329,
+            "cx": 1295.5,
+            "cy": 971.5
+          },
+          "level": "inferred",
+          "source": "https://docs.waveshare.com/OS05A20-5MP-USB-Camera (HFOV, datasheet); https://docs.waveshare.com/OS05A20-5MP-USB-Camera (basis: OmniVision OS05A20 1/2.7\") (resolution, datasheet)",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 83.4 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the stated horizontal field of view; lens distortion and crop change the delivered value"
+        }
+      ]
+    }
+  },
+  "collision": {
+    "hulls": 2,
+    "inward_violation_mm": 0.0,
+    "outward_gap_upper_mm": 0.0,
+    "method": "procedural: every visual primitive is its own convex collision hull"
+  },
+  "properties": {
+    "geometry": {
+      "value": "procedural",
+      "source": "ars.world.robots.parts.sensors.procedural (ars.procedural-camera.v1, procedural.json)",
+      "level": "designed"
+    }
+  }
+}

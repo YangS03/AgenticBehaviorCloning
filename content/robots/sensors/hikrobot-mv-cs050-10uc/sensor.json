@@ -1,0 +1,131 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "hikrobot-mv-cs050-10uc",
+  "pack": "content/robots/sensors/hikrobot-mv-cs050-10uc",
+  "kind": "sensor.camera.rgb.pinhole",
+  "product": "hikrobot.cs.mv_cs050_10uc",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        29,
+        29,
+        30
+      ],
+      "source": "https://cdn.shopify.com/s/files/1/1018/5434/7546/files/MV-CS050-10UMUC_USB3.0_Area_Scan_Camera_datasheet_20250826.pdf?v=1792619474 (basis: width, height, depth)",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.08,
+      "source": "https://cdn.shopify.com/s/files/1/1018/5434/7546/files/MV-CS050-10UMUC_USB3.0_Area_Scan_Camera_datasheet_20250826.pdf?v=1792619474 (basis: Approximate. camera body; the example lens mass is not included)",
+      "level": "datasheet"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          0.014464733,
+          -0.0,
+          0.0145
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            1.12359275607e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.82064285492e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.82064285492e-05
+          ]
+        ]
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: mass over the generated volume (50.166 cm^3) at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "face": "bottom"
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: centre of the bottom face, +Z into the part",
+      "level": "designed"
+    },
+    "standard": null,
+    "interface": {
+      "value": "M2 and M3 mounting threads on housing panels, 3 mm deep. See page 1 for positions.",
+      "source": "https://cdn.shopify.com/s/files/1/1018/5434/7546/files/MV-CS050-10UMUC_USB3.0_Area_Scan_Camera_datasheet_20250826.pdf?v=1792619474",
+      "level": "datasheet"
+    }
+  },
+  "default_stream": "color",
+  "streams": {
+    "color": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.0432,
+            0.0,
+            0.0145
+          ],
+          "quaternion": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        "source": "ars.world.robots.parts.sensors.procedural: lens axis at the front of the barrel (housing face without a barrel)",
+        "level": "inferred"
+      },
+      "fov_deg": {
+        "value": [
+          38.774,
+          null,
+          null
+        ],
+        "source": "https://www2.baslerweb.cn/media/downloads/documents/accessories_datasheets/lenses/Computar_Lens_M1214-MP2_F1.4_f12mm_data_sheet.pdf (basis: Rectilinear estimate at infinity: 2 * atan((2448 * 3.45 / 1000) / (2 * 12)) * 180 / pi. Uses full declared horizontal resolution. Distortion and focus breathing excluded.) (horizontal, vertical, diagonal)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 2448,
+          "height": 2048,
+          "fps": [],
+          "intrinsics": {
+            "fx": 3478.255135992816,
+            "fy": 3478.255135992816,
+            "cx": 1223.5,
+            "cy": 1023.5
+          },
+          "level": "inferred",
+          "source": "https://www2.baslerweb.cn/media/downloads/documents/accessories_datasheets/lenses/Computar_Lens_M1214-MP2_F1.4_f12mm_data_sheet.pdf (basis: Rectilinear estimate at infinity: 2 * atan((2448 * 3.45 / 1000) / (2 * 12)) * 180 / pi. Uses full declared horizontal resolution. Distortion and focus breathing excluded.) (HFOV, inferred); https://cdn.shopify.com/s/files/1/1018/5434/7546/files/MV-CS050-10UMUC_USB3.0_Area_Scan_Camera_datasheet_20250826.pdf?v=1792619474 (basis: Sony IMX264 2/3\") (resolution, datasheet)",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 38.774 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the stated horizontal field of view; lens distortion and crop change the delivered value"
+        }
+      ]
+    }
+  },
+  "collision": {
+    "hulls": 2,
+    "inward_violation_mm": 0.0,
+    "outward_gap_upper_mm": 0.0,
+    "method": "procedural: every visual primitive is its own convex collision hull"
+  },
+  "properties": {
+    "geometry": {
+      "value": "procedural",
+      "source": "ars.world.robots.parts.sensors.procedural (ars.procedural-camera.v1, procedural.json)",
+      "level": "designed"
+    }
+  }
+}

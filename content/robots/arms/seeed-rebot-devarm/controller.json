@@ -1,0 +1,235 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Seeed reBot Arm B601-RS",
+    "hardware": "RobStride RS-06 (joints 1-3) and RS-00 (joints 4-6, gripper)",
+    "firmware": "gains as LeRobot sends them"
+  },
+  "sources": {
+    "lerobot": {
+      "url": "https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/rebot_b601_follower/motor_family.py",
+      "note": "gains of the B601-RS and the B601-DM; set by LeRobot, not by the maker of the motors"
+    },
+    "motors": {
+      "url": "https://openelab.io/blogs/learn/seeed-rebot-b601-rs-robstride-motors",
+      "note": "table of a distributor from the RobStride data: torque, no-load speed +-10 %, gear"
+    },
+    "rs06": {
+      "url": "https://files.seeedstudio.com/Bazaar/product_pdf/100010715.pdf",
+      "note": "RS-06: 36 N*m peak, gear 9:1"
+    },
+    "menagerie": {
+      "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/seeed_rebot_devarm",
+      "note": "model of the pack"
+    }
+  },
+  "groups": {
+    "arm": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "large": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "small": [
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "fingers": [
+      "joint_left",
+      "joint_right"
+    ]
+  },
+  "default_mode": {
+    "arm": "MIT",
+    "fingers": "MIT gripper"
+  },
+  "recommended_mode": {
+    "name": {
+      "arm": "MIT",
+      "fingers": "MIT gripper"
+    },
+    "reason": "the command of the drives with the gains of LeRobot; the arm sags under its weight as the real one does"
+  },
+  "simulated_as": "MuJoCo position actuators with these kp and kd, cut to the peak torque of the motors. No gravity compensation: LeRobot sends no feed-forward torque, so the arm sags under its weight.",
+  "modes": {
+    "MIT": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "joint1": 50,
+          "joint2": 150,
+          "joint3": 150,
+          "small": 50
+        },
+        "unit": "N*m/rad",
+        "source": "lerobot",
+        "level": "firmware",
+        "note": "arm only. The B601-DM with Damiao motors has 45, 45, 45, 8, 9, 8"
+      },
+      "kd": {
+        "value": {
+          "joint1": 3,
+          "joint2": 10,
+          "joint3": 10,
+          "joint4": 5,
+          "joint5": 4,
+          "joint6": 4
+        },
+        "unit": "N*m*s/rad",
+        "source": "lerobot",
+        "level": "firmware",
+        "note": "arm only. B601-DM: 12, 12, 12, 1, 1, 1"
+      },
+      "torque_feedforward": {
+        "value": "zero",
+        "unit": "",
+        "source": "lerobot",
+        "level": "firmware"
+      }
+    },
+    "MIT gripper": {
+      "kind": "mit_pd",
+      "law": "as MIT on the gripper motor (kp 12 N*m/rad, kd 0.05 N*m*s/rad); 3.5 N*m while it moves, 1.0 N*m while it holds",
+      "holds_force_after_stop": {
+        "value": true,
+        "unit": "",
+        "source": "lerobot",
+        "level": "firmware"
+      }
+    }
+  },
+  "simulation": {
+    "kp": {
+      "value": {
+        "fingers": 5000
+      },
+      "unit": "N/m",
+      "source": "menagerie",
+      "level": "chosen",
+      "note": "gripper only, each finger"
+    },
+    "kd": {
+      "value": {
+        "fingers": 41.28
+      },
+      "unit": "N*s/m",
+      "source": "menagerie",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "joint_friction": {
+      "value": 0.2,
+      "unit": "N*m",
+      "source": "menagerie",
+      "level": "chosen",
+      "note": "N for the fingers"
+    },
+    "rotor_inertia": {
+      "value": 0.01,
+      "unit": "kg*m^2",
+      "source": "menagerie",
+      "level": "chosen",
+      "note": "kg for the fingers"
+    },
+    "viscous_friction": {
+      "value": {
+        "arm": 0,
+        "fingers": 1
+      },
+      "unit": "N*m*s/rad",
+      "source": "no source for more on the arm: kd is the damping of the drive",
+      "level": "chosen"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "large": 50.27,
+        "small": 32.99,
+        "fingers": 0.2425
+      },
+      "unit": "rad/s",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "no-load speed; the fingers in m/s: 32.99 rad/s x 7.35 mm per rad, the transmission in the force limit of the MuJoCo Menagerie model"
+    },
+    "torque": {
+      "value": {
+        "large": 36,
+        "small": 14,
+        "fingers": 68
+      },
+      "unit": "N*m",
+      "source": "motors, rs06 and lerobot",
+      "level": "datasheet",
+      "note": "peak torque; the fingers in N each: 1.0 N*m holding torque / 7.35 mm per rad, half for each"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "nobody: LeRobot sends no feed-forward torque",
+      "unit": "",
+      "source": "lerobot",
+      "level": "firmware"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": {
+        "large": "RobStride RS-06",
+        "small": "RobStride RS-00",
+        "fingers": "RobStride RS-00"
+      },
+      "unit": "",
+      "source": "motors",
+      "level": "datasheet"
+    },
+    "gear_ratio": {
+      "value": {
+        "large": 9,
+        "small": 10,
+        "fingers": 10
+      },
+      "unit": "1",
+      "source": "motors",
+      "level": "datasheet"
+    },
+    "rated_torque": {
+      "value": {
+        "large": 11,
+        "small": 5
+      },
+      "unit": "N*m",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "arm only, at 100 rpm"
+    }
+  },
+  "not_modelled": [
+    "the higher gripper torque while the fingers move",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "rotor inertia and joint friction",
+      "instead": "values of the MuJoCo Menagerie model"
+    },
+    {
+      "what": "transmission of the gripper",
+      "instead": "7.35 mm per rad, from the force limit of the MuJoCo Menagerie model"
+    },
+    {
+      "what": "heat model and temperature thresholds as built into the arm",
+      "instead": "motor heat is not simulated"
+    }
+  ]
+}

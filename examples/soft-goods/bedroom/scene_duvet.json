@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "control_hz": 60,
+  "substeps": 4,
+  "solver_iterations": 100,
+  "gravity": -9.81,
+  "ground_height": 0.0,
+  "bodies": [],
+  "robots": [
+    {
+      "name": "arm",
+      "pack": "../../../content/robots/arms/franka-panda/manifest.json",
+      "source_root": "../../../third_party/mujoco_menagerie",
+      "position": [
+        -1.2,
+        1.46,
+        0.465
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "speed_fraction": 1.0
+    }
+  ],
+  "objects": [
+    {
+      "name": "hotel_room",
+      "pack": "packs/hotel_room_bed/manifest.json",
+      "pack_sha256": "7b07adba61f137ad197a2c73c0c94853219fd4f7eefe261c5d278fc592753abc",
+      "source_root": ".",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "bedside_stand",
+      "pack": "packs/bedside_stand/manifest.json",
+      "pack_sha256": "43b6ea22ecb41ca2ed08e2e5b5c230b36791c693a697e390b729da95d50a321d",
+      "source_root": ".",
+      "position": [
+        -1.26,
+        1.46,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "statics": [],
+  "softs": [
+    {
+      "size": [
+        0.46,
+        0.28,
+        0.135
+      ],
+      "cells": [
+        13,
+        8,
+        3
+      ],
+      "density": 24.0,
+      "young": 1150.0,
+      "poisson": 0.02,
+      "stiffness_damping": 0.0,
+      "particle_radius": 0.002,
+      "shape": {
+        "kind": "pillow"
+      },
+      "cover": {
+        "subdivisions": 1,
+        "smoothing": 0.45
+      },
+      "plasticity": {
+        "yield_strain": 0.08,
+        "hardening_ratio": 0.82,
+        "max_compaction": 0.4,
+        "densification": 1.5,
+        "densification_power": 2.0,
+        "fluff_yield": 0.1,
+        "fluff_rate": 0.5,
+        "cycle_rate": 24.0
+      },
+      "name": "pillow_left",
+      "position": [
+        -0.42,
+        2.02,
+        0.482
+      ]
+    },
+    {
+      "size": [
+        0.46,
+        0.28,
+        0.135
+      ],
+      "cells": [
+        13,
+        8,
+        3
+      ],
+      "density": 24.0,
+      "young": 1150.0,
+      "poisson": 0.02,
+      "stiffness_damping": 0.0,
+      "particle_radius": 0.002,
+      "shape": {
+        "kind": "pillow"
+      },
+      "cover": {
+        "subdivisions": 1,
+        "smoothing": 0.45
+      },
+      "plasticity": {
+        "yield_strain": 0.08,
+        "hardening_ratio": 0.82,
+        "max_compaction": 0.4,
+        "densification": 1.5,
+        "densification_power": 2.0,
+        "fluff_yield": 0.1,
+        "fluff_rate": 0.5,
+        "cycle_rate": 24.0
+      },
+      "name": "pillow_right",
+      "position": [
+        0.44,
+        2.02,
+        0.482
+      ]
+    }
+  ],
+  "cloths": [
+    {
+      "name": "duvet",
+      "position": [
+        0.06,
+        1.24,
+        0.487
+      ],
+      "surface": {
+        "root": ".",
+        "path": "duvet.npz",
+        "sha256": "520840f065292bad1a133a9ed229919c15aa19b87cc37a9fadcac6c5f7a99a2f",
+        "license": "generated"
+      },
+      "particle_radius": 0.005,
+      "areal_density": 0.55,
+      "tri_ke": 150.0,
+      "tri_ka": 130.0,
+      "tri_kd": 0.0,
+      "edge_ke": 1.8e-05,
+      "edge_kd": 0.0,
+      "zero_rest_angle": true
+    }
+  ],
+  "soft_contact": {
+    "friction": 0.65
+  },
+  "fba": {
+    "particle_enable_self_contact": true,
+    "stretching_model": "neohookean",
+    "friction": true,
+    "nsn_schur_mode": "full",
+    "nsn_linear_iterations": 10,
+    "face_contacts": true,
+    "face_contact_gap": 0.02,
+    "face_contact_edge_radius": 0.0015,
+    "rayleigh_alpha": 3.5,
+    "rayleigh_beta": 0.012,
+    "memory_budget_bytes": 8589934592,
+    "contact_capacity": 65536,
+    "contact_stiffness": 1200.0,
+    "particle_self_contact_margin": 0.01,
+    "particle_topological_contact_filter_threshold": 1
+  },
+  "fba_coupling": {
+    "direction": "two_way",
+    "soft_iterations": 12
+  },
+  "camera_rig": {
+    "schema": "ars.camera-rig.v1",
+    "cameras": [
+      {
+        "id": "wide_view",
+        "model": "pinhole",
+        "width": 1280,
+        "height": 720,
+        "intrinsics": {
+          "fx": 800.0,
+          "fy": 800.0,
+          "cx": 640.0,
+          "cy": 360.0
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.78,
+            -0.1,
+            1.42
+          ],
+          "quaternion": [
+            0.797011,
+            0.246465,
+            -0.162898,
+            -0.526775
+          ]
+        }
+      },
+      {
+        "id": "duvet_closeup",
+        "model": "pinhole",
+        "width": 960,
+        "height": 540,
+        "intrinsics": {
+          "fx": 800.0,
+          "fy": 800.0,
+          "cx": 480.0,
+          "cy": 270.0
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.22,
+            0.68,
+            1.05
+          ],
+          "quaternion": [
+            0.78463,
+            0.271787,
+            -0.182381,
+            -0.526521
+          ]
+        }
+      }
+    ]
+  },
+  "camera_renderer": "ovrtx_reference",
+  "lighting": {
+    "key_light": false,
+    "lights": [
+      {
+        "type": "point",
+        "position": [
+          -1.42,
+          0.65,
+          1.58
+        ],
+        "range": 7.0,
+        "color": [
+          0.9,
+          0.95,
+          1.0
+        ],
+        "intensity_cd": 44.0
+      },
+      {
+        "type": "point",
+        "position": [
+          -1.42,
+          -0.2,
+          1.52
+        ],
+        "range": 7.0,
+        "color": [
+          0.9,
+          0.95,
+          1.0
+        ],
+        "intensity_cd": 36.0
+      },
+      {
+        "type": "point",
+        "position": [
+          -1.52,
+          0.9,
+          2.5
+        ],
+        "range": 4.0,
+        "color": [
+          1.0,
+          0.68,
+          0.28
+        ],
+        "intensity_cd": 16.0
+      },
+      {
+        "type": "point",
+        "position": [
+          -1.52,
+          -0.7,
+          2.52
+        ],
+        "range": 3.8,
+        "color": [
+          1.0,
+          0.68,
+          0.28
+        ],
+        "intensity_cd": 14.0
+      },
+      {
+        "type": "point",
+        "position": [
+          -1.12,
+          2.02,
+          0.62
+        ],
+        "range": 3.5,
+        "color": [
+          1.0,
+          0.78,
+          0.5
+        ],
+        "intensity_cd": 14.0
+      },
+      {
+        "type": "point",
+        "position": [
+          0.25,
+          1.05,
+          2.48
+        ],
+        "range": 7.0,
+        "color": [
+          1.0,
+          0.94,
+          0.86
+        ],
+        "intensity_cd": 30.0
+      }
+    ],
+    "environment": {
+      "hdr": "../../../content/environments/small_empty_room_1_2k.hdr",
+      "multiplier": 0.42,
+      "rotation_deg": 0.0
+    },
+    "view": {
+      "tone_mapper": "ACES_1_3",
+      "exposure_ev": -0.42
+    }
+  }
+}

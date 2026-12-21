@@ -1,0 +1,141 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/franka-hand",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "Franka Hand mounts directly on the Franka arm flange (DIN ISO 9409-1-A50, Franka Research 3 datasheet: https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.6_EN_July%202026.pdf); Franka Hand product manual 1.0, technical data (grasping force 30-70 N continuous, travel 80 mm, travel speed 50 mm/s per finger): https://download.franka.de/documents/220010_Product%20Manual%20Franka%20Hand_1.0_EN.pdf",
+        "level": "datasheet"
+      },
+      "frame": {
+        "body": "hand"
+      },
+      "pin": {
+        "angle_deg": {
+          "value": 45,
+          "source": "the hand sits at rpy 0 0 -pi/4 on the arm flange link8 (franka_description rpy_ee default: https://github.com/frankarobotics/franka_description/blob/main/robots/fr3_duo/fr3_duo.urdf.xacro; Menagerie https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e250ba36b0c131b8886bdce64eb77bb22a/franka_emika_panda/panda.xml hand quat 0.92388 0 0 -0.38268 on link7 at the flange); with a 0 deg flange pin this gives the -45 deg mate",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e250ba36b0c131b8886bdce64eb77bb22a/franka_emika_panda/hand.xml: body hand origin is the flange face (panda.xml places it at link7 z 0.107, the attachment site)",
+        "level": "derived"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 0.73,
+      "source": "franka_description / Menagerie hand inertial mass 0.73 kg (https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e250ba36b0c131b8886bdce64eb77bb22a/franka_emika_panda/hand.xml)",
+      "level": "model"
+    },
+    "stroke_m": {
+      "value": 0.08,
+      "source": "Franka Hand product manual 1.0, technical data (grasping force 30-70 N continuous, travel 80 mm, travel speed 50 mm/s per finger): https://download.franka.de/documents/220010_Product%20Manual%20Franka%20Hand_1.0_EN.pdf",
+      "level": "datasheet"
+    },
+    "grip_force_N": {
+      "value": 70,
+      "source": "Franka Hand product manual 1.0, technical data (grasping force 30-70 N continuous, travel 80 mm, travel speed 50 mm/s per finger): https://download.franka.de/documents/220010_Product%20Manual%20Franka%20Hand_1.0_EN.pdf",
+      "level": "datasheet"
+    },
+    "open_ctrl": {
+      "value": 255.0,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e250ba36b0c131b8886bdce64eb77bb22a/franka_emika_panda/hand.xml actuator8 ctrlrange 0..255 maps 0..0.04 m per finger; 255 open",
+      "level": "datasheet"
+    },
+    "closed_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e250ba36b0c131b8886bdce64eb77bb22a/franka_emika_panda/hand.xml actuator8 ctrlrange 0..255; 0 closed",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.76,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 2,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "tendon"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tool",
+        "body": "hand",
+        "position": [
+          0,
+          0,
+          0.1034
+        ],
+        "source": "franka_description franka_hand tcp_xyz default 0 0 0.1034: https://github.com/frankarobotics/franka_description/blob/main/end_effectors/franka_hand/franka_hand_arguments.xacro",
+        "level": "datasheet"
+      }
+    ],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "franka",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/franka-hand/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "franka.hand",
+      "source": "https://franka.de/documents",
+      "level": "datasheet"
+    }
+  },
+  "labels": [],
+  "actuator_limits": {
+    "actuator8": {
+      "tendon": "split",
+      "speed_unit": "mm/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 100,
+        "source": "Franka Hand product manual 1.0, technical data (grasping force 30-70 N continuous, travel 80 mm, travel speed 50 mm/s per finger): https://download.franka.de/documents/220010_Product%20Manual%20Franka%20Hand_1.0_EN.pdf (both fingers at 50 mm/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 70,
+        "source": "https://download.franka.de/documents/220010_Product%20Manual%20Franka%20Hand_1.0_EN.pdf (Franka Hand travel 80 mm, 50 mm/s per finger; grasping force 30-70 N continuous squeeze, 140 N max)",
+        "level": "datasheet"
+      },
+      "stroke": {
+        "value": 80,
+        "source": "Franka Hand product manual 1.0, technical data (grasping force 30-70 N continuous, travel 80 mm, travel speed 50 mm/s per finger): https://download.franka.de/documents/220010_Product%20Manual%20Franka%20Hand_1.0_EN.pdf",
+        "level": "datasheet"
+      },
+      "coordinate": "total finger opening width (both fingers at 50 mm/s); effort is the squeeze force (one finger's normal force)"
+    }
+  }
+}

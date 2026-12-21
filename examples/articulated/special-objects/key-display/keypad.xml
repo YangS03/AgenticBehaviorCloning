@@ -1,0 +1,24 @@
+<mujoco model="keypad">
+  <!-- Three spring keys (A, B, C) on a fixed base and an upright screen; scene.json writing.displays maps the key
+       joints to characters drawn on the screen's -y face. -->
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="base">
+      <geom name="base" type="box" pos="0 0 0.01" size="0.08 0.035 0.01" mass="0.5" rgba="0.22 0.22 0.24 1"/>
+      <geom name="stand" type="box" pos="0 0.07 0.012" size="0.02 0.012 0.012" mass="0.1" rgba="0.22 0.22 0.24 1"/>
+      <geom name="screen" type="box" pos="0 0.07 0.065" size="0.075 0.004 0.042" mass="0.2" rgba="0.1 0.1 0.12 1"/>
+    </body>
+    <body name="key_A" pos="-0.04 0 0.033">
+      <joint name="key_A" type="slide" axis="0 0 1" range="-0.004 0" stiffness="300" springref="0" damping="1"/>
+      <geom name="key_A" type="box" size="0.014 0.014 0.006" mass="0.01" rgba="0.86 0.86 0.84 1"/>
+    </body>
+    <body name="key_B" pos="0 0 0.033">
+      <joint name="key_B" type="slide" axis="0 0 1" range="-0.004 0" stiffness="300" springref="0" damping="1"/>
+      <geom name="key_B" type="box" size="0.014 0.014 0.006" mass="0.01" rgba="0.86 0.86 0.84 1"/>
+    </body>
+    <body name="key_C" pos="0.04 0 0.033">
+      <joint name="key_C" type="slide" axis="0 0 1" range="-0.004 0" stiffness="300" springref="0" damping="1"/>
+      <geom name="key_C" type="box" size="0.014 0.014 0.006" mass="0.01" rgba="0.86 0.86 0.84 1"/>
+    </body>
+  </worldbody>
+</mujoco>

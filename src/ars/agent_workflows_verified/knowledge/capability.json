@@ -1,0 +1,26 @@
+{
+ "schema": "ars.capability-tags.v1",
+ "_note": "Capability tags on knowledge-tree nodes (capability.py): classes or relations, never numbers. A node without a tag holds for any body. Exclusive tags take one value per body; the others may hold several at once. contacts and wrist are exclusive: a body takes its strongest level. A tag on a substitute leaf (one for a body that lacks a capability) names the body classes it applies to; a leaf that needs at least a level lists every level that qualifies.",
+ "tags": {
+  "opening": ["wider_than_object", "about_object", "narrower_than_object"],
+  "contacts": ["two_opposed", "three_plus", "independent_fingers"],
+  "force": ["ample", "marginal", "insufficient"],
+  "compliance": ["rigid", "passive_compliant", "force_controlled"],
+  "touch": ["none", "binary_contact", "tactile_array", "wrist_ft"],
+  "wrist": ["limited", "full_turn", "continuous"],
+  "adhesion": ["none", "suction", "electro_or_gecko"],
+  "arms": ["one", "two_plus"],
+  "mobility": ["fixed_base", "mobile_base"]
+ },
+ "exclusive": ["opening", "force", "arms", "mobility", "contacts", "wrist"],
+ "evidence": ["human_video", "robot_demo_video", "literature", "sim_verified"],
+ "profiles": {
+  "human": {
+   "_note": "the human executor: one profile among others, with no special status",
+   "tags": {"contacts": ["independent_fingers"], "touch": ["tactile_array", "wrist_ft"],
+            "compliance": ["passive_compliant", "force_controlled"], "wrist": ["limited"], "adhesion": ["none"],
+            "arms": ["two_plus"], "mobility": ["mobile_base"]},
+   "limits": {}
+  }
+ }
+}

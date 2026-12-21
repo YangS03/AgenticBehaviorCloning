@@ -1,0 +1,82 @@
+{
+  "schema": "ars.locomotion-policy.v1",
+  "policy": "policy.pt",
+  "source": {
+    "onnx": "policy.onnx",
+    "onnx_sha256": "386cde6a1eac679e2f2a313ade2b395d9f26905b151ee3b019c2c4163d49b6f2",
+    "url": "https://github.com/google-deepmind/mujoco_playground/blob/1cd954fb9d7b9f26ed730d110787b270ac39ddef/rss2025/mujoco_playground/experimental/sim2sim/onnx/go1_policy.onnx",
+    "licence": "Apache-2.0",
+    "trained_by": "https://github.com/google-deepmind/mujoco_playground/blob/1cd954fb9d7b9f26ed730d110787b270ac39ddef/rss2025/mujoco_playground/_src/locomotion/go1/joystick.py (Go1JoystickFlatTerrain)",
+    "conversion": "python tools/robots/policy_to_torchscript.py policy.onnx policy.pt (onnx2torch 1.5.15, torch 2.7.1; max |TorchScript - ONNX| 1.9e-6)"
+  },
+  "joint_names": [
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint"
+  ],
+  "actuators": [
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf"
+  ],
+  "default_joint_pos": [
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8
+  ],
+  "action_scale": 0.5,
+  "policy_dt_s": 0.02,
+  "integrator": "euler",
+  "max_timestep_s": 0.004,
+  "min_solver_iterations": 20,
+  "imu_site": "imu",
+  "observation": [
+    "base_linvel",
+    "base_gyro",
+    "projected_gravity",
+    "joint_pos",
+    "joint_vel",
+    "last_action",
+    "command"
+  ],
+  "command_names": [
+    "vx_m_s",
+    "vy_m_s",
+    "wz_rad_s"
+  ],
+  "settled": {
+    "lin_m_s": 0.01,
+    "ang_deg_s": 1.0
+  },
+  "base_move_tolerance": {
+    "pos_m": 0.05,
+    "yaw_deg": 5.0
+  }
+}

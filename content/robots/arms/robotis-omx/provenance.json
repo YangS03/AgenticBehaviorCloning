@@ -1,0 +1,186 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie",
+  "upstream_commit": "d8344c0dbe7a00208d0301111523dde65efc174a",
+  "license": "Apache-2.0",
+  "original_files": {
+    "assets/follower_01_base.stl": "1f57c4f5ec77a2a655bae64f1534121274ec6fff900f7896173126549d50808e",
+    "assets/follower_02_base_tilt_Revised.stl": "152bda51fe0dfe2beeae3f7b2bdf5ff7752c10d115e70dac15b4b55adfbf27c5",
+    "assets/follower_03_middle_verticle.stl": "c5751c6bbf5c73aaf6477b215e5fff209e60d970503db97950b3aa66c1e9674e",
+    "assets/follower_04_middle_horizontal.stl": "6fbc08ec36d597ec8a735b9c39085b7f47a7b99f869b8af052e3ad2f46a4d20e",
+    "assets/follower_05_tip.stl": "d408c533836fafb9294f07497f494b694122cd0aeccc0e50cfd0632337eaf4e3",
+    "assets/follower_06_pan_Revised.stl": "ba0c63e47f5bfc728d978f84a5234a79909e47db20b836b881f125841e3bad86",
+    "assets/follower_07_gripper_motorized.stl": "d3811b2c5f6d34bd60f10c42e1a481f16ec1f9117cf944604009691f62c1d6ac",
+    "assets/follower_08_gripper_gear.stl": "6a492837011578baeec1dca15a493c7af81bf812917c8846f48d1d75a76647ab",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "omx.png": "5bda69cc017da73a2f92315fceb8d3386a3074af7bf09f081fa5d58f7cc26c35",
+    "omx.xml": "2ce102b399de1f058f2ae06ca3fd87b8fabf497d77dde1a57924e9ba09026d36",
+    "scene.xml": "529cd1134efd6188cd5e8b47474df1385c2619959e5b711cb097f10866786eab"
+  },
+  "conversion": "Original upstream bytes retained; derived mesh path/TCP and cited effort or inferred base/finger inertias only. See README and physics review.",
+  "tcp": {
+    "value": [
+      0.0945,
+      -0.0016500000000000004,
+      0.0
+    ],
+    "source": "https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie/blob/d8344c0dbe7a00208d0301111523dde65efc174a/robotis_omx/omx.xml",
+    "method": "inferred: mean of distal +X mesh vertices of both fingers at q=0 in link5 frame"
+  },
+  "files": {
+    "robotis-omx/meshes/assets/follower_01_base.stl": "1f57c4f5ec77a2a655bae64f1534121274ec6fff900f7896173126549d50808e",
+    "robotis-omx/meshes/assets/follower_02_base_tilt_Revised.stl": "152bda51fe0dfe2beeae3f7b2bdf5ff7752c10d115e70dac15b4b55adfbf27c5",
+    "robotis-omx/meshes/assets/follower_03_middle_verticle.stl": "c5751c6bbf5c73aaf6477b215e5fff209e60d970503db97950b3aa66c1e9674e",
+    "robotis-omx/meshes/assets/follower_04_middle_horizontal.stl": "6fbc08ec36d597ec8a735b9c39085b7f47a7b99f869b8af052e3ad2f46a4d20e",
+    "robotis-omx/meshes/assets/follower_05_tip.stl": "d408c533836fafb9294f07497f494b694122cd0aeccc0e50cfd0632337eaf4e3",
+    "robotis-omx/meshes/assets/follower_06_pan_Revised.stl": "ba0c63e47f5bfc728d978f84a5234a79909e47db20b836b881f125841e3bad86",
+    "robotis-omx/meshes/assets/follower_07_gripper_motorized.stl": "d3811b2c5f6d34bd60f10c42e1a481f16ec1f9117cf944604009691f62c1d6ac",
+    "robotis-omx/meshes/assets/follower_08_gripper_gear.stl": "6a492837011578baeec1dca15a493c7af81bf812917c8846f48d1d75a76647ab",
+    "robotis-omx/model.xml": "1c3cb1efab8723c5fa46570dfbdb325ee4a775cd83e9d501f3fb642ee04c38bd"
+  },
+  "effort_correction": {
+    "peak_Nm": [
+      1.5,
+      1.5,
+      1.5,
+      0.52,
+      0.52,
+      0.52
+    ],
+    "sources": [
+      "https://docs.robotis.com/docs/systems/omx/specifications/hardware/",
+      "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/"
+    ],
+    "method": "Motor stall peaks at 12 V XL430 and recommended regulated 5 V XL330; not continuous ratings."
+  },
+  "actuator_model": {
+    "controller": "LeRobot omx_follower configure(): extended position mode, default RAM gains except elbow_flex (Joint3) P1500/I0/D600; gripper current-based position, no current write.",
+    "kp_Nm_per_rad": {
+      "Joint1": 5.5246,
+      "Joint2": 5.5246,
+      "Joint3": 12.9482,
+      "Joint4": 1.197,
+      "Joint5": 1.197,
+      "Gripper": 1.197
+    },
+    "position_p_gain": {
+      "Joint1": 640,
+      "Joint2": 640,
+      "Joint3": 1500,
+      "Joint4": 400,
+      "Joint5": 400,
+      "Gripper": 400
+    },
+    "forcerange_Nm": {
+      "Joint1": 1.5,
+      "Joint2": 1.5,
+      "Joint3": 1.5,
+      "Joint4": 0.52,
+      "Joint5": 0.52,
+      "Gripper": 0.52
+    },
+    "conversion": "e-Manual X series: KPP = Position_P_Gain/128, controller output is PWM (885 = 100 %); at zero speed torque ~ duty x stall torque, so k = stall * (P/128) / 885 * 4096/(2 pi) N m/rad (inferred reading of the block diagram).",
+    "frictionloss": "identified values of servos of the same family, estimated (controller.json); the vendor MJCF has 0.1 for both; mimic finger friction 0 (geared follower).",
+    "armature": "identified values of servos of the same family, estimated (controller.json); the vendor MJCF has 0.1 for both; mimic finger friction 0 (geared follower).",
+    "gravcomp": "none: ROBOTIS follower controller has no gravity compensation (omx_f_follower_ai hardware_controller_manager.yaml).",
+    "sources": [
+      "https://github.com/huggingface/lerobot/blob/main/src/lerobot/robots/omx_follower/omx_follower.py",
+      "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+      "https://github.com/ROBOTIS-GIT/open_manipulator/tree/main/open_manipulator_bringup/config"
+    ],
+    "joint_damping": "back-EMF: stall torque / no-load speed (controller.json)"
+  },
+  "grip_force": {
+    "rule": "forcerange = the force limit below; ctrlrange = joint range +- forcerange/kp, so a target past a joint stop saturates at forcerange (the real hand or gripper applies its force or current limit at any posture); kp unchanged; targets inside the joint range keep ctrl = joint position",
+    "root_cause": "gripper servo kp 1.197 N m/rad with the documented 0.52 N m limit but ctrlrange = joint range: squeeze <= 1.197 N m/rad x gap (needs 0.43 rad overtravel).",
+    "force": [
+      {
+        "match": ".*",
+        "keep": true,
+        "level": "existing documented forcerange",
+        "source": "provenance actuator_model (XL330 stall torque at the recommended regulated 5 V)"
+      }
+    ],
+    "actuators": [
+      {
+        "actuator": "Gripper",
+        "kp": 1.197,
+        "joint_range": [
+          0.0,
+          1.745329
+        ],
+        "forcerange_before": [
+          -0.52,
+          0.52
+        ],
+        "ctrlrange_before": [
+          0.0,
+          1.745329
+        ],
+        "forcerange": [
+          -0.52,
+          0.52
+        ],
+        "ctrlrange": [
+          -0.43441938,
+          2.1797484
+        ]
+      }
+    ]
+  },
+  "controller": {
+    "source": "controller.json, which cites the source of every value; applied by tools/robots/apply_controller.py",
+    "model_values_before": {
+      "Joint1": {
+        "kp": 5.5246,
+        "kd": 1.5456218201111016,
+        "torque_limit": 1.5,
+        "damping": 0.0,
+        "armature": 0.1,
+        "joint_friction": 0.1
+      },
+      "Joint2": {
+        "kp": 5.5246,
+        "kd": 1.5665506340399689,
+        "torque_limit": 1.5,
+        "damping": 0.0,
+        "armature": 0.1,
+        "joint_friction": 0.1
+      },
+      "Joint3": {
+        "kp": 12.9482,
+        "kd": 2.3319160452683803,
+        "torque_limit": 1.5,
+        "damping": 0.0,
+        "armature": 0.1,
+        "joint_friction": 0.1
+      },
+      "Joint4": {
+        "kp": 1.197,
+        "kd": 0.6930417473348945,
+        "torque_limit": 0.52,
+        "damping": 0.0,
+        "armature": 0.1,
+        "joint_friction": 0.0347
+      },
+      "Joint5": {
+        "kp": 1.197,
+        "kd": 0.6920884458677935,
+        "torque_limit": 0.52,
+        "damping": 0.0,
+        "armature": 0.1,
+        "joint_friction": 0.0347
+      },
+      "Gripper": {
+        "kp": 1.197,
+        "kd": 0.6919808818827656,
+        "torque_limit": 0.52,
+        "damping": 0.0,
+        "armature": 0.1,
+        "joint_friction": 0.0347
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/nvidia-nova-carter",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "Top cover torque is specified; mating hole pattern unverified. https://robotics.segway.com/wp-content/uploads/2023/11/Nova-Carter-Product-Manual-v1.0.pdf",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          -0.229964665005546,
+          4.18745896643677e-05,
+          0.4125128185516426
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3 Area centroid of largest horizontal deck surface above body COM.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 49.6,
+      "source": "https://robotics.segway.com/wp-content/uploads/2023/11/Nova-Carter-Product-Manual-v1.0.pdf",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 50,
+      "source": "https://robotics.segway.com/wp-content/uploads/2023/11/Nova-Carter-Product-Manual-v1.0.pdf",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "differential",
+      "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.722,
+        0.5
+      ],
+      "source": "https://robotics.segway.com/wp-content/uploads/2023/11/Nova-Carter-Product-Manual-v1.0.pdf",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.556,
+      "source": "https://robotics.segway.com/wp-content/uploads/2023/11/Nova-Carter-Product-Manual-v1.0.pdf",
+      "level": "datasheet"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.0,
+          0.2066
+        ],
+        [
+          0.0,
+          -0.2066
+        ]
+      ],
+      "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3 Compiled drive contact centres.",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.14,
+      "source": "https://robotics.segway.com/wp-content/uploads/2023/11/Nova-Carter-Product-Manual-v1.0.pdf",
+      "level": "datasheet"
+    },
+    "track_gauge_m": {
+      "value": 0.4132,
+      "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3 Lateral separation of drive contact centres.",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          -0.5119490999999999,
+          -0.1321536
+        ],
+        [
+          0.0,
+          -0.2066
+        ],
+        [
+          0.0,
+          0.2066
+        ],
+        [
+          -0.5119491999999999,
+          0.13225009999999998
+        ]
+      ],
+      "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3 Contact centres with both casters in their model home orientations.",
+      "level": "model"
+    },
+    "traction_mu": {
+      "value": 1.0,
+      "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3 Vendor wheel collision mu and mu2.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.9782379198804998,
+        2.3825946236321456,
+        2.5037222089499203
+      ],
+      "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3 Compiled tensor about corrected assembly COM.",
+      "level": "inferred"
+    },
+    "rated_unloaded_speed_lower_bound_m_s": {
+      "value": 3.333333333333333,
+      "source": "https://robotics.segway.com/wp-content/uploads/2023/11/Nova-Carter-Product-Manual-v1.0.pdf Top speed at least 12 km/h unloaded.",
+      "level": "datasheet"
+    },
+    "max_speed_m_s": {
+      "value": 0.7,
+      "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3/nova_carter_navigation/params/nova_carter_navigation.yaml velocity_smoother max_velocity[0].",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.0,
+      "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3/nova_carter_navigation/params/nova_carter_navigation.yaml velocity_smoother max_velocity[2].",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 2.5,
+      "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3/nova_carter_navigation/params/nova_carter_navigation.yaml velocity_smoother max_accel[0].",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 3.2,
+      "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3/nova_carter_navigation/params/nova_carter_navigation.yaml velocity_smoother max_accel[2].",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 8.680000000000001,
+      "source": "Curb mass times controller acceleration times wheel radius, shared by two hubs.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://robotics.segway.com/wp-content/uploads/2023/11/Nova-Carter-Product-Manual-v1.0.pdf",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          -0.229964665005546,
+          4.18745896643677e-05,
+          0.4125128185516426
+        ],
+        "source": "https://github.com/NVIDIA-ISAAC-ROS/nova_carter/tree/cb00eb3 Area centroid of largest horizontal deck surface above body COM.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

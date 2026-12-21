@@ -1,0 +1,171 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/hands/shadow-hand-e-right",
+  "roles": [
+    "hand"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "shadow:elbow-8xM6",
+        "source": "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/2.1.4/user_guide/2_mounting_to_arm.html: elbow adaptor plate, 8 x M6 on a 100 mm circle, plate 135 mm",
+        "level": "datasheet"
+      },
+      "frame": {
+        "site": "mount"
+      },
+      "provenance": {
+        "source": "mount site: derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/shadow_hand (shadow_hand/right_hand.xml); formula in provenance.json import.derived; interface: elbow end of the forearm (Shadow elbow adaptor plate); forearm geometry starts at z=0 along +Z",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 4.3,
+      "source": "https://www.shadowrobot.com/wp-content/uploads/2022/03/shadow_dexterous_hand_e_technical_specification.pdf: hand and forearm 4.3 kg",
+      "level": "datasheet"
+    },
+    "grasp.open_ctrl": {
+      "value": {
+        "rh_A_WRJ2": 0.0,
+        "rh_A_WRJ1": 0.0,
+        "rh_A_THJ5": 0.0,
+        "rh_A_THJ4": 0.0,
+        "rh_A_THJ3": 0.0,
+        "rh_A_THJ2": 0.0,
+        "rh_A_THJ1": 0.0,
+        "rh_A_FFJ4": 0.0,
+        "rh_A_FFJ3": 0.0,
+        "rh_A_FFJ0": 0.0,
+        "rh_A_MFJ4": 0.0,
+        "rh_A_MFJ3": 0.0,
+        "rh_A_MFJ0": 0.0,
+        "rh_A_RFJ4": 0.0,
+        "rh_A_RFJ3": 0.0,
+        "rh_A_RFJ0": 0.0,
+        "rh_A_LFJ5": 0.0,
+        "rh_A_LFJ4": 0.0,
+        "rh_A_LFJ3": 0.0,
+        "rh_A_LFJ0": 0.0
+      },
+      "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+      "level": "designed"
+    },
+    "grasp.closed_ctrl": {
+      "value": {
+        "rh_A_WRJ2": 0.0,
+        "rh_A_WRJ1": 0.0,
+        "rh_A_THJ5": 0.62832,
+        "rh_A_THJ4": 1.22173,
+        "rh_A_THJ3": 0.0,
+        "rh_A_THJ2": 0.0,
+        "rh_A_THJ1": 1.2042802000000004,
+        "rh_A_FFJ4": 0.0,
+        "rh_A_FFJ3": 1.2042802000000004,
+        "rh_A_FFJ0": 2.5132000000000003,
+        "rh_A_MFJ4": 0.0,
+        "rh_A_MFJ3": 1.2042802000000004,
+        "rh_A_MFJ0": 2.5132000000000003,
+        "rh_A_RFJ4": 0.0,
+        "rh_A_RFJ3": 1.2042802000000004,
+        "rh_A_RFJ0": 2.5132000000000003,
+        "rh_A_LFJ5": 0.0,
+        "rh_A_LFJ4": 0.0,
+        "rh_A_LFJ3": 1.2042802000000004,
+        "rh_A_LFJ0": 2.5132000000000003
+      },
+      "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+      "level": "designed"
+    },
+    "grasp.object": {
+      "value": {
+        "shape": "cylinder",
+        "radius_m": 0.015,
+        "half_height_m": 0.05,
+        "mass_kg": 0.1,
+        "friction": 1.0,
+        "contact": {
+          "priority": 1,
+          "solref": "0.004 1",
+          "solimp": "0.95 0.99 0.0005"
+        },
+        "in_palm_m": [
+          0.0641,
+          -0.0073,
+          0.0245
+        ]
+      },
+      "source": "designed rigid test cylinder standing on a pedestal of its own footprint; its contact takes precedence over the hand's (priority 1) with solref 0.004 s (two 2 ms steps) and solimp 0.95 0.99 0.5 mm, so the measured depth is the geometry, not solver softness; in_palm_m (palm frame) is a point of a sweep of in_palm_m (+-15 mm, then +-6 mm in 3 mm steps), radius and approach axis around the closed-grasp centre (midpoint of the closed thumb tip and the mean closed finger tip) that met the shared playtest lift/slip/depth bounds",
+      "level": "designed"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "hand"
+    ],
+    "tcp_frames": [
+      {
+        "id": "palm",
+        "site": "palm",
+        "source": "palm point and axes derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/shadow_hand (shadow_hand/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "thumb_tip",
+        "site": "thumb_tip",
+        "source": "point of rh_thdistal geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/shadow_hand (shadow_hand/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "index_tip",
+        "site": "index_tip",
+        "source": "point of rh_ffdistal geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/shadow_hand (shadow_hand/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "middle_tip",
+        "site": "middle_tip",
+        "source": "point of rh_mfdistal geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/shadow_hand (shadow_hand/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "ring_tip",
+        "site": "ring_tip",
+        "source": "point of rh_rfdistal geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/shadow_hand (shadow_hand/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "little_tip",
+        "site": "little_tip",
+        "source": "point of rh_lfdistal geometry farthest from its joint axis; derived by tools/robots/import_menagerie_hand.py from https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/shadow_hand (shadow_hand/right_hand.xml); formula in provenance.json import.derived",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "shadow",
+    "ars:gripper.type": "hand.dexterous",
+    "ars:finger_count": 5,
+    "ars:class": {
+      "value": "hand.dexterous",
+      "source": "content/robots/hands/shadow-hand-e-right/part.json: roles and fingers",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "shadow.dexterous_hand_e",
+      "source": "https://www.shadowrobot.com/dexterous-hand/",
+      "level": "datasheet"
+    }
+  },
+  "labels": []
+}

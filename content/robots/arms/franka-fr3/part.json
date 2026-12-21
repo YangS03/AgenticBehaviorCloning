@@ -1,0 +1,220 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/franka-fr3",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": "franka:base-4xM8",
+        "source": "Franka Research 3 quick installation guide (M8 holes, 6 H7 pin holes, tilting torque 280 N m): https://download.franka.de/documents/Quick%20Guide%20for%20Installation%20Franka%20Production-Research%203_R02040_1.0_ML.pdf",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "load": {
+        "moment_Nm": {
+          "value": 280,
+          "source": "Franka Research 3 quick installation guide (M8 holes, 6 H7 pin holes, tilting torque 280 N m): https://download.franka.de/documents/Quick%20Guide%20for%20Installation%20Franka%20Production-Research%203_R02040_1.0_ML.pdf",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "Franka Research 3 datasheet \"DIN ISO 9409-1-A50\" and Robotiq mounting note (50 mm PCD, 4 x M6, no adapter): https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.6_EN_July%202026.pdf , https://blog.robotiq.com/knowledge/mounting-robotiq-2f-and-hand-e-grippers-on-franka-emika-robots",
+        "level": "datasheet"
+      },
+      "frame": {
+        "site": "attachment_site"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 3.0,
+          "source": "Franka Research 3 datasheet: https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.6_EN_July%202026.pdf",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "Menagerie attachment_site (+Z out of the face)",
+        "level": "datasheet"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "Franka Control Interface: the robot controller compensates gravity (libfranka Model gravity, the arm holds its pose under load): https://frankaemika.github.io/docs/libfranka.html",
+      "level": "datasheet"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    },
+    "mass_kg": {
+      "value": 18.315485054355733,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 7,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.3192623327153459,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "franka",
+    "ars:morphology": "serial-7r",
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/arms/franka-fr3/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "franka.fr3",
+      "source": "https://franka.de/documents",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "fr3_joint1": {
+      "joint": "fr3_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.62,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 87,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      }
+    },
+    "fr3_joint2": {
+      "joint": "fr3_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.62,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 87,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      }
+    },
+    "fr3_joint3": {
+      "joint": "fr3_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.62,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 87,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      }
+    },
+    "fr3_joint4": {
+      "joint": "fr3_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.62,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 87,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      }
+    },
+    "fr3_joint5": {
+      "joint": "fr3_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.26,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 12,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      }
+    },
+    "fr3_joint6": {
+      "joint": "fr3_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.18,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 12,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      }
+    },
+    "fr3_joint7": {
+      "joint": "fr3_joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.26,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 12,
+        "source": "https://frankarobotics.github.io/docs/robot_specifications.html (Limits for Franka Research 3 (FR3): dq_max 2.62 x4, 5.26, 4.18, 5.26 rad/s; tau_max 87 x4, 12 x3 N*m)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/quadrupeds/anybotics-anymal-c-loco",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [],
+  "controllers": {
+    "locomotion": "locomotion/locomotion.json"
+  },
+  "properties": {
+    "max_speed_m_s": {
+      "value": 0.5,
+      "level": "inferred",
+      "source": "No training config is published. Measured in plain MuJoCo (4 ms Euler, 20 iterations): vx 0.5 m/s tracks at 0.43 m/s, vy 0.5 m/s at 0.42 m/s with 13 deg yaw drift over 4 s; a holonomic planner may point the planar speed anywhere, so the lateral result caps it."
+    },
+    "max_yaw_rad_s": {
+      "value": 1.0,
+      "level": "inferred",
+      "source": "Measured: wz 1.0 rad/s tracks at 0.96 rad/s in the training setup (https://github.com/newton-physics/newton/blob/v1.7.0/newton/examples/robot/example_robot_policy.py, 5 ms) and in ARS; smaller yaw commands are under-tracked by the policy (0.5 rad/s gives 0.19 rad/s in Newton), so the planner runs turns at the cap."
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "level": "designed",
+      "source": "Chosen for the base planner: 0 to the speed cap in 0.5 s."
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 2.0,
+      "level": "designed",
+      "source": "Chosen for the base planner: 0 to the yaw cap in 0.5 s."
+    },
+    "mass_kg": {
+      "value": 52.13488,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 12,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0033333333333333335,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ]
+  },
+  "tags": {
+    "ars:vendor": "anybotics",
+    "ars:morphology": "quadruped-12dof",
+    "ars:base.type": "legged",
+    "ars:class": {
+      "value": "support.legged.quadruped",
+      "source": "https://github.com/newton-physics/newton-assets/blob/50157c6f6a19a179d7205586a6609da84f01665c/anybotics_anymal_c/usd/anymal_c.usda",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "locomotion policy",
+    "mesh collision"
+  ]
+}

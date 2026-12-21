@@ -1,0 +1,21 @@
+<!-- YAM ABC station frame: the two YAM base mounts and the overhead D405 reference pose of i2rt's
+     yam_station_linear_4310_d405 (https://github.com/i2rt-robotics/i2rt/tree/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/station/yam_station_linear_4310_d405).
+     Root frame: on the work surface, midway between the two arm bases; +X forward (the arms' zero-pose reach
+     direction), +Z up. i2rt places right_base at (0, -0.61, 0) from left_base with the same orientation, and its
+     base frame is the bottom face of the base casting, so both mounts sit on the surface at y = +-0.305.
+     The table, the clamps and the camera gantry are not in the i2rt model and are not modelled here: the scene
+     supplies the table at the root frame's z = 0; the top camera is a scene sensor binding (yam-abc-bimanual). -->
+<mujoco model="yam-abc-station">
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="yam_abc_station">
+      <site name="mount_left" pos="0 0.305 0" size="0.005"/>
+      <site name="mount_right" pos="0 -0.305 0" size="0.005"/>
+      <!-- i2rt top_camera optical frame (+Z optical axis, OpenCV), left_base -> top_camera = (-0.16649, -0.305, 0.95432). -->
+      <site name="top_camera_optical" pos="-0.16649488 0 0.95432053" quat="0.18301154 -0.68301167 0.68301418 -0.18301221" size="0.005" group="4"/>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home"/>
+  </keyframe>
+</mujoco>

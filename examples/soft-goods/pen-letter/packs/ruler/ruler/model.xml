@@ -1,0 +1,18 @@
+<mujoco model="brass_ruler">
+  <asset>
+    <mesh name="ruler_blade" file="meshes/ruler_blade.obj" inertia="shell"/>
+    <mesh name="ruler_knob" file="meshes/ruler_knob.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+    <body name="ruler" pos="0 0 0">
+      <freejoint name="ruler_free"/>
+      <inertial pos="0 -0.038 0.006" mass="0.42" diaginertia="1.2e-3 1.2e-3 1.2e-3"/>
+      <geom name="vis_ruler_blade" type="mesh" mesh="ruler_blade" contype="0" conaffinity="0" group="1" rgba="0.80 0.65 0.30 1"/>
+      <geom name="vis_ruler_knob" type="mesh" mesh="ruler_knob" contype="0" conaffinity="0" group="1" rgba="0.68 0.53 0.24 1"/>
+      <geom name="col_blade" type="box" size="0.022 0.090 0.0025" pos="0 -0.010 0" mass="0.30"
+            friction="0.10 0.005 0.0001" group="3" rgba="0.5 0.5 0.5 0"/>
+      <geom name="col_knob" type="box" size="0.0085 0.0085 0.018" pos="0 -0.0900 0.020" mass="0.12"
+            friction="2.5 0.02 0.001" group="3" rgba="0.5 0.5 0.5 0"/>
+    </body>
+  </worldbody>
+</mujoco>

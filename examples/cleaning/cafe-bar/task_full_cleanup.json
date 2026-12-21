@@ -1,0 +1,243 @@
+{
+  "schema": "ars.task.v1",
+  "name": "cafe_bar_full_cleanup",
+  "scene": "scene.json",
+  "scene_sha256": "23a6b4648e56bd4cfe9a1109cd311af04f77508f5d37ac0927fd12cbfedfa8f3",
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "sequence",
+        "of": [
+          {
+            "kind": "hold_for",
+            "seconds": 0.3,
+            "of": [
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "surface_clean",
+                    "surface": "espresso_rings",
+                    "threshold": 0.2
+                  },
+                  {
+                    "kind": "all",
+                    "of": [
+                      {
+                        "kind": "bodies_in_region",
+                        "subject": "sponge/pad",
+                        "region": {
+                          "cylinder": [
+                            0.075,
+                            0.04
+                          ]
+                        },
+                        "position": [
+                          -0.22,
+                          0.22,
+                          0.765
+                        ],
+                        "stat": "count",
+                        "lower": 1,
+                        "upper": 1
+                      },
+                      {
+                        "kind": "contact_force",
+                        "subject": "sponge",
+                        "targets": [
+                          "arm"
+                        ],
+                        "lower": 0.0,
+                        "upper": 0.05
+                      },
+                      {
+                        "kind": "contact_force",
+                        "subject": "sponge",
+                        "targets": [
+                          "world"
+                        ],
+                        "lower": 0.2
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "object_link_axis",
+                    "subject": "bottle/bottle",
+                    "index": 2,
+                    "axis": 2,
+                    "upper": 0.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "hold_for",
+            "seconds": 0.5,
+            "of": [
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "surface_clean",
+                    "surface": "espresso_rings",
+                    "threshold": 0.2
+                  },
+                  {
+                    "kind": "all",
+                    "of": [
+                      {
+                        "kind": "bodies_in_region",
+                        "subject": "sponge/pad",
+                        "region": {
+                          "cylinder": [
+                            0.075,
+                            0.04
+                          ]
+                        },
+                        "position": [
+                          -0.22,
+                          0.22,
+                          0.765
+                        ],
+                        "stat": "count",
+                        "lower": 1,
+                        "upper": 1
+                      },
+                      {
+                        "kind": "contact_force",
+                        "subject": "sponge",
+                        "targets": [
+                          "arm"
+                        ],
+                        "lower": 0.0,
+                        "upper": 0.05
+                      },
+                      {
+                        "kind": "contact_force",
+                        "subject": "sponge",
+                        "targets": [
+                          "world"
+                        ],
+                        "lower": 0.2
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "all",
+                    "of": [
+                      {
+                        "kind": "object_link_axis",
+                        "subject": "bottle/bottle",
+                        "axis": 2,
+                        "index": 2,
+                        "lower": 0.96,
+                        "upper": 1.0
+                      },
+                      {
+                        "kind": "bodies_in_region",
+                        "subject": "bottle/bottle",
+                        "region": {
+                          "box": [
+                            0.44,
+                            0.32,
+                            0.045
+                          ]
+                        },
+                        "position": [
+                          0.08,
+                          0.0,
+                          0.835
+                        ],
+                        "stat": "count",
+                        "lower": 1,
+                        "upper": 1
+                      },
+                      {
+                        "kind": "contact_force",
+                        "subject": "bottle",
+                        "targets": [
+                          "arm"
+                        ],
+                        "lower": 0.0,
+                        "upper": 0.05
+                      },
+                      {
+                        "kind": "contact_force",
+                        "subject": "bottle",
+                        "targets": [
+                          "world"
+                        ],
+                        "lower": 1.0
+                      },
+                      {
+                        "kind": "body_speed",
+                        "subject": "bottle/bottle",
+                        "upper": 0.05
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "bodies_in_region",
+                "subject": "sponge/pad",
+                "region": {
+                  "box": [
+                    0.46,
+                    0.33,
+                    0.18
+                  ]
+                },
+                "position": [
+                  0.08,
+                  0.0,
+                  0.84
+                ],
+                "stat": "count",
+                "lower": 1,
+                "upper": 1
+              },
+              {
+                "kind": "bodies_in_region",
+                "subject": "bottle/bottle",
+                "region": {
+                  "box": [
+                    0.46,
+                    0.33,
+                    0.18
+                  ]
+                },
+                "position": [
+                  0.08,
+                  0.0,
+                  0.84
+                ],
+                "stat": "count",
+                "lower": 1,
+                "upper": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 3600,
+  "seed": 0,
+  "instructions": [
+    "First wipe the espresso stains until at most 20% remains and park and release the sponge on the ceramic dish (held 0.3 s); then stand the tipped syrup bottle upright on the table and release it while keeping the table clean and the sponge on the dish for 0.5 s. Keep both objects on the table throughout."
+  ],
+  "terminate_on_success": true
+}

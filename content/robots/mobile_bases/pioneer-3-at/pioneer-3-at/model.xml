@@ -1,0 +1,82 @@
+<mujoco model="pioneer-3-at">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="p3at_meshes_chassis" file="p3at_meshes_chassis.stl" scale="1 1 1" />
+    <mesh name="p3at_meshes_top" file="p3at_meshes_top.stl" scale="1 1 1" />
+    <mesh name="p3at_meshes_front_sonar" file="p3at_meshes_front_sonar.stl" scale="1 1 1" />
+    <mesh name="p3at_meshes_back_sonar" file="p3at_meshes_back_sonar.stl" scale="1 1 1" />
+    <mesh name="p3at_meshes_axle" file="p3at_meshes_axle.stl" scale="1 1 1" />
+    <mesh name="p3at_meshes_left_hubcap" file="p3at_meshes_left_hubcap.stl" scale="1 1 1" />
+    <mesh name="p3at_meshes_right_hubcap" file="p3at_meshes_right_hubcap.stl" scale="1 1 1" />
+    <mesh name="p3at_meshes_wheel" file="p3at_meshes_wheel.stl" scale="1 1 1" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <geom type="mesh" mesh="p3at_meshes_chassis" pos="0 0 0.177" group="2" contype="0" conaffinity="0" rgba=".64 .24 .13 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_top" pos="0.003 0 0.274" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_front_sonar" pos="0.193 0 0.25" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_back_sonar" pos="-0.187 0 0.247" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_axle" pos="0.135 0.156 0.111" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_left_hubcap" pos="0.135 0.197 0.111" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_axle" pos="-0.134 0.156 0.111" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_left_hubcap" pos="-0.134 0.197 0.111" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_axle" pos="0.135 -0.156 0.111" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_right_hubcap" pos="0.135 -0.197 0.111" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_axle" pos="-0.134 -0.156 0.111" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="mesh" mesh="p3at_meshes_right_hubcap" pos="-0.134 -0.197 0.111" group="2" contype="0" conaffinity="0" rgba=".28 .29 .30 1" mass="0" quat="1 0 0 0" />
+      <geom type="box" size="0.2445 0.1595 0.082" pos="0 0 0.192" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" mass="0" />
+      <body name="carrier0" pos="0.1345 0.197 0.11">
+        <body name="drive0">
+          <geom type="mesh" mesh="p3at_meshes_wheel" pos="0 0 0" group="2" contype="0" conaffinity="0" rgba=".15 .15 .15 1" mass="0" quat="1 0 0 0" />
+          <geom name="contact0" type="sphere" size="0.11" priority="1" friction="1 0.001 0.0001" group="3" contype="0" conaffinity="1" rgba="0 0 0 0" mass="0" condim="3" solimp=".5 .5 0.0055 .5 2" solref="0.0236780994911919 1" />
+          <joint name="wheel0" axis="0 1 0" />
+          <inertial pos="0 0 0" mass="1.08" diaginertia="0.00377325 0.006534 0.00377325" />
+        </body>
+        <joint name="suspension0" type="slide" axis="0 0 1" stiffness="5350.90909090909" damping="253.398715645737" />
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00041925 0.000726 0.00041925" />
+      </body>
+      <body name="carrier1" pos="0.1345 -0.197 0.11">
+        <body name="drive1">
+          <geom type="mesh" mesh="p3at_meshes_wheel" pos="0 0 0" group="2" contype="0" conaffinity="0" rgba=".15 .15 .15 1" mass="0" quat="1 0 0 0" />
+          <geom name="contact1" type="sphere" size="0.11" priority="1" friction="1 0.001 0.0001" group="3" contype="0" conaffinity="1" rgba="0 0 0 0" mass="0" condim="3" solimp=".5 .5 0.0055 .5 2" solref="0.0236780994911919 1" />
+          <joint name="wheel1" axis="0 1 0" />
+          <inertial pos="0 0 0" mass="1.08" diaginertia="0.00377325 0.006534 0.00377325" />
+        </body>
+        <joint name="suspension1" type="slide" axis="0 0 1" stiffness="5350.90909090909" damping="253.398715645737" />
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00041925 0.000726 0.00041925" />
+      </body>
+      <body name="carrier2" pos="-0.1345 0.197 0.11">
+        <body name="drive2">
+          <geom type="mesh" mesh="p3at_meshes_wheel" pos="0 0 0" group="2" contype="0" conaffinity="0" rgba=".15 .15 .15 1" mass="0" quat="1 0 0 0" />
+          <geom name="contact2" type="sphere" size="0.11" priority="1" friction="1 0.001 0.0001" group="3" contype="0" conaffinity="1" rgba="0 0 0 0" mass="0" condim="3" solimp=".5 .5 0.0055 .5 2" solref="0.0236780994911919 1" />
+          <joint name="wheel2" axis="0 1 0" />
+          <inertial pos="0 0 0" mass="1.08" diaginertia="0.00377325 0.006534 0.00377325" />
+        </body>
+        <joint name="suspension2" type="slide" axis="0 0 1" stiffness="5350.90909090909" damping="253.398715645737" />
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00041925 0.000726 0.00041925" />
+      </body>
+      <body name="carrier3" pos="-0.1345 -0.197 0.11">
+        <body name="drive3">
+          <geom type="mesh" mesh="p3at_meshes_wheel" pos="0 0 0" group="2" contype="0" conaffinity="0" rgba=".15 .15 .15 1" mass="0" quat="1 0 0 0" />
+          <geom name="contact3" type="sphere" size="0.11" priority="1" friction="1 0.001 0.0001" group="3" contype="0" conaffinity="1" rgba="0 0 0 0" mass="0" condim="3" solimp=".5 .5 0.0055 .5 2" solref="0.0236780994911919 1" />
+          <joint name="wheel3" axis="0 1 0" />
+          <inertial pos="0 0 0" mass="1.08" diaginertia="0.00377325 0.006534 0.00377325" />
+        </body>
+        <joint name="suspension3" type="slide" axis="0 0 1" stiffness="5350.90909090909" damping="253.398715645737" />
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00041925 0.000726 0.00041925" />
+      </body>
+      <inertial mass="7.2" pos="0 0 0.177" fullinertia="0.07566 0.13782 0.17016 0 0 0" />
+      <freejoint name="root" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="1.815" forcerange="-2.1388868599446 2.1388868599446" ctrlrange="-6.3636363636364 6.3636363636364" />
+    <velocity name="motor1" joint="wheel1" kv="1.815" forcerange="-2.1388868599446 2.1388868599446" ctrlrange="-6.3636363636364 6.3636363636364" />
+    <velocity name="motor2" joint="wheel2" kv="1.815" forcerange="-2.1388868599446 2.1388868599446" ctrlrange="-6.3636363636364 6.3636363636364" />
+    <velocity name="motor3" joint="wheel3" kv="1.815" forcerange="-2.1388868599446 2.1388868599446" ctrlrange="-6.3636363636364 6.3636363636364" />
+  </actuator>
+</mujoco>

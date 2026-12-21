@@ -1,0 +1,64 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/sensors/alliedvision-alvium-1800-u-158",
+  "roles": [
+    "camera",
+    "sensor"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.sensor_mount",
+      "standard": {
+        "value": null,
+        "source": "https://www.alliedvision.com/pdf/datasheet/1128?locale=en_US",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root = bottom face centre (ars.world.robots.parts.sensors.procedural)",
+        "level": "designed"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.065,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "alliedvision",
+    "ars:class": {
+      "value": "sensor.camera.rgb.pinhole",
+      "source": "https://www2.baslerweb.cn/media/downloads/documents/accessories_datasheets/lenses/Computar_Lens_M1214-MP2_F1.4_f12mm_data_sheet.pdf (basis: Rectilinear estimate at infinity: 2 * atan((1456 * 3.45 / 1000) / (2 * 12)) * 180 / pi. Uses full declared horizontal resolution. Distortion and focus breathing excluded.)",
+      "level": "inferred"
+    },
+    "ars:product": {
+      "value": "alliedvision.alvium.1800_u_158",
+      "source": "https://www.alliedvision.com/en/products/area-scan-cameras/alvium/alvium-u/view/1128 (basis: width, height, depth)",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "sensor part: bind with ars_robot_bind_sensor",
+    "procedural geometry: parameters in procedural.json"
+  ]
+}

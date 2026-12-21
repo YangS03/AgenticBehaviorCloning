@@ -1,0 +1,45 @@
+<mujoco model="base">
+  <compiler angle="radian" />
+  <option integrator="implicitfast" />
+  <default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" />
+    </default>
+    <default class="collision">
+      <geom type="mesh" group="3" />
+    </default>
+  </default>
+  <asset>
+    <material name="black" rgba="0.11372549 0.11372549 0.10196078 1" />
+    <material name="gray" rgba="0.62745098 0.65098039 0.64705882 1" />
+    <material name="dark_gray" rgba="0.35294118 0.37647059 0.37254902 1" />
+    <mesh file="base/bumper.stl" />
+    <mesh file="base/bottom_plate.stl" />
+    <mesh file="base/body.stl" />
+    <mesh file="base/top_plate.stl" />
+    <mesh file="base/arm_plate.stl" />
+    <mesh file="base/bumper_hull.stl" name="bumper_hull" />
+    <mesh file="base/bottom_plate_hull.stl" name="bottom_plate_hull" />
+    <mesh file="base/body_hull.stl" name="body_hull" />
+    <mesh file="base/top_plate_hull.stl" name="top_plate_hull" />
+    <mesh file="base/arm_plate_hull.stl" name="arm_plate_hull" />
+  </asset>
+  <worldbody>
+    <body name="base_link">
+      <inertial pos="0 0 0.035" mass="34" diaginertia="1.1067708333333333 1.2246375 1.5345333333333337" />
+      <geom class="visual" mesh="bumper" material="black" />
+      <geom class="visual" mesh="bottom_plate" material="dark_gray" />
+      <geom class="visual" mesh="body" material="gray" />
+      <geom class="visual" mesh="top_plate" material="dark_gray" />
+      <geom class="visual" mesh="arm_plate" material="gray" />
+      <geom class="collision" mesh="bumper_hull" />
+      <geom class="collision" mesh="bottom_plate_hull" />
+      <geom class="collision" mesh="body_hull" />
+      <geom class="collision" mesh="top_plate_hull" />
+      <geom class="collision" mesh="arm_plate_hull" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

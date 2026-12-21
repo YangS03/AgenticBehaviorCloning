@@ -1,0 +1,36 @@
+<mujoco model="lekiwi-base">
+  <compiler angle="radian" fusestatic="false" />
+  <option timestep=".001" integrator="implicitfast" />
+  <asset>
+    <mesh name="housing" file="housing.obj" />
+    <mesh name="wheel0" file="wheel0.obj" />
+    <mesh name="wheel1" file="wheel1.obj" />
+    <mesh name="wheel2" file="wheel2.obj" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <body name="housing" pos="0 0 0">
+        <inertial mass="0.9970354846283828" pos="-0.0124233888952 0.00168052962915 0.0578274280089" fullinertia="0.00336658198752 0.0033013875586 0.00533687279523 -0.000186508169604 -3.60531806075e-05 0.000147129408361" />
+        <geom type="mesh" mesh="housing" pos="0 0 0" rgba=".76 .78 .77 1" group="2" contype="0" conaffinity="0" />
+      </body>
+      <body name="wheel0" pos="0.00037906 -0.112666666667 0.0508">
+        <inertial mass="0.23432150512387243" pos="-8.93530207132e-08 -0.0215844835805 8.42092943829e-08" fullinertia="0.000181746596162 0.00030322899337 0.000181746163369 3.33538104312e-11 1.08397636135e-09 2.84869830926e-11" />
+        <geom type="mesh" mesh="wheel0" pos="0 0 0" rgba=".17 .19 .19 1" group="2" contype="0" conaffinity="0" />
+        <geom name="contact1" type="sphere" size="0.0508" priority="1" condim="1" rgba="0 0 0 0" group="3" />
+      </body>
+      <body name="wheel1" pos="0.0860666 0.0570616133333 0.0508">
+        <inertial mass="0.23432150512387243" pos="0.0186926591772 0.0107923278892 6.4612143701e-08" fullinertia="0.000272858173402 0.000212116469913 0.000181747109586 5.26038215987e-05 4.5015244019e-10 -6.99820379645e-10" />
+        <geom type="mesh" mesh="wheel1" pos="0 0 0" rgba=".17 .19 .19 1" group="2" contype="0" conaffinity="0" />
+        <geom name="contact2" type="sphere" size="0.0508" priority="1" condim="1" rgba="0 0 0 0" group="3" />
+      </body>
+      <body name="wheel2" pos="-0.08644566 0.0556050533333 0.0508">
+        <inertial mass="0.23432150512387243" pos="-0.018692753272 0.0107921733601 8.93604713468e-08" fullinertia="0.0002728582612 0.00021211689554 0.000181746596162 -5.2603622696e-05 5.13102933635e-10 9.55427971319e-10" />
+        <geom type="mesh" mesh="wheel2" pos="0 0 0" rgba=".17 .19 .19 1" group="2" contype="0" conaffinity="0" />
+        <geom name="contact3" type="sphere" size="0.0508" priority="1" condim="1" rgba="0 0 0 0" group="3" />
+      </body>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

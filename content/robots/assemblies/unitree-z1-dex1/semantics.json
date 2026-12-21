@@ -1,0 +1,162 @@
+{
+  "joint_groups": {
+    "arm": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "gripper": [
+      "gripper__Dex1_finger_joint_1",
+      "gripper__Dex1_finger_joint_2"
+    ]
+  },
+  "home": "assembly_home",
+  "channels": {
+    "arm": {
+      "actuators": [
+        "motor1",
+        "motor2",
+        "motor3",
+        "motor4",
+        "motor5",
+        "motor6"
+      ],
+      "meaning": "native joint position in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "gripper__fingers_actuator"
+      ],
+      "meaning": "gripper closure in source actuator units"
+    }
+  },
+  "tcp": {
+    "site": "assembly_tcp"
+  },
+  "tcp_frames": {
+    "default": {
+      "site": "assembly_tcp",
+      "joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6"
+      ],
+      "actuators": [
+        "motor1",
+        "motor2",
+        "motor3",
+        "motor4",
+        "motor5",
+        "motor6"
+      ],
+      "gripper": [
+        "gripper__fingers_actuator"
+      ]
+    }
+  },
+  "embedded_sensors": {
+    "dex1_camera": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "gripper__Camera",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "fov_deg": {
+            "value": [
+              118,
+              87,
+              140
+            ],
+            "source": "https://www.unitree.com/Dex1-1/",
+            "level": "datasheet"
+          },
+          "modes": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "fps": [
+                30,
+                60
+              ],
+              "source": "https://www.unitree.com/Dex1-1/",
+              "level": "datasheet"
+            },
+            {
+              "width": 640,
+              "height": 480,
+              "fps": [
+                30
+              ],
+              "level": "inferred",
+              "source": "https://github.com/unitreerobotics/unifolm-world-model-action/blob/main/unitree_deploy/docs/build_robot.md; https://www.unitree.com/Dex1-1/",
+              "formula": "VGA raster from the dual-Z1 Dex1 wrist configuration; assume centred 4:3 crop of 1080p followed by uniform scaling.",
+              "intrinsics": {
+                "fx": 256.367197451759,
+                "fy": 252.90723006743096,
+                "cx": 319.5,
+                "cy": 239.5
+              }
+            }
+          ],
+          "site": "gripper__dex1_camera__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.00243772,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.7071067811865475,
+                0.0,
+                0.7071067811865475,
+                0.0
+              ]
+            },
+            "level": "inferred",
+            "source": "Camera.STL concentric lens vertex at +X maximum, optical right along mesh +Z"
+          }
+        }
+      }
+    }
+  },
+  "gripper_tips": {
+    "gripper": {
+      "left_tip": {
+        "body": "gripper__Dex1_finger_link_2",
+        "position": [
+          0.055512,
+          0.024355,
+          0.010587
+        ],
+        "quaternion": [
+          0.707107,
+          0.000118,
+          -0.000118,
+          0.707107
+        ]
+      },
+      "right_tip": {
+        "body": "gripper__Dex1_finger_link_1",
+        "position": [
+          0.055554,
+          -0.024353,
+          -0.010666
+        ],
+        "quaternion": [
+          -0.707107,
+          0.000118,
+          0.000118,
+          0.707107
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+ "about": "The requirements the rubric items judge (no agent text renders this list since the old AGENT.md was replaced by agent_workflows_verified). Each requirement is one sentence about the result and the rubric items that judge it; their levels (warning, hint, report) come from the item records, never from here. `exempt`: engineering items no requirement cites. `zh`: Chinese wording.",
+ "legend": "In brackets: the rubric items that judge each requirement (text and thresholds: `<R>`; HUM-06/07: `<W>`). No item blocks: a warning or hint goes to the agent, which decides whether to rework.",
+ "exempt": [
+  "ARS-04",
+  "FRM-03"
+ ],
+ "intro": {
+  "text": "Turn a video of a person doing a task into a task that simulation can verify: a faithful scene, a task card, a privileged plan and one successful trial (4.2). A teacher (privileged) and a student (not) get the sealed scene; success = the seal passes.",
+  "zh": "把一段人做事的视频，变成一个可在仿真里验证的任务：一个忠于视频的场景；一张题卡；一个特权计划；至少一次只靠机器人通道、真实接触完成全部计分步骤的试验。封装后交给 teacher（看得到特权信息）和 student（看不到）。成功 = 封装通过。"
+ },
+ "groups": [
+  {
+   "id": "1",
+   "title": "Task",
+   "zh": "题目（出一道好题）",
+   "items": [
+    {
+     "id": "1.1",
+     "checks": [
+      "HUM-04",
+      "HUM-16"
+     ],
+     "text": "The robots reach the person's end state in the last frames, or it with the card's small changes.",
+     "zh": "题目忠于视频：机器人达到的终态就是视频最后几帧里人达到的终态，或者题卡写明的小改动后的终态。"
+    },
+    {
+     "id": "1.2",
+     "checks": [
+      "HUM-14",
+      "HUM-17"
+     ],
+     "text": "The statement reads without the video and states everything the Goal checks: every named object is one visible scene object, no internal names, no leaked bounds, no length cap.",
+     "zh": "题干不看视频也能懂，并写明 Goal 检查的全部条件：提到的每个物体都对应场景里唯一一个看得见的物体，不出现内部名字，不泄露数值范围，不限字数。"
+    },
+    {
+     "id": "1.3",
+     "checks": [
+      "HUM-15",
+      "HUM-16",
+      "HUM-18",
+      "HUM-19"
+     ],
+     "text": "Scored sub-steps are states no way of doing the task can skip, clear and distinct from each other, each judgeable from the designated cameras and false at the start.",
+     "zh": "计分子步骤要明确、彼此可区分，每步都能从指定相机判断成败、有意义、开局不成立。"
+    },
+    {
+     "id": "1.4",
+     "checks": [
+      "HUM-16",
+      "HUM-19"
+     ],
+     "text": "Merge rounds the video repeats into one; leave out the route (carrying, holding, staging, checking by eye) and steps true at the start; each dropped change is a card adjustment with reason and frames, never the core action.",
+     "zh": "视频里重复的轮次合并成一轮，去掉无意义的步骤和开局就成立的步骤；每处改动都写在题卡上，附理由和证据帧。改动只能是：去掉无意义步骤、合并重复轮次、放宽位置容差、加自然的道具。不能改变视频里的核心动作。"
+    },
+    {
+     "id": "1.5",
+     "checks": [
+      "HUM-14",
+      "HUM-19"
+     ],
+     "text": "The hard part is clear; a person does it quickly.",
+     "zh": "难点讲得清楚，人能很快做完。"
+    },
+    {
+     "id": "1.6",
+     "checks": [
+      "HUM-12",
+      "HUM-13"
+     ],
+     "text": "Parameter ranges hold the video's value; difficulty ones say which way is harder. A placement is scored by its functional relation (support, container, fit); a numeric tolerance appears only when the distance is the purpose and then equals the range the card states.",
+     "zh": "题目参数（难度、多样性）列成可变范围，范围包含视频里的值，并写明哪个方向更难。"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Scene fidelity",
+   "zh": "场景保真（看起来、动起来都像视频）",
+   "items": [
+    {
+     "id": "2.1",
+     "checks": [
+      "INV-01",
+      "INV-04",
+      "VIS-07"
+     ],
+     "text": "Every touched object, its supports, the room; no fewer visible parts than the video; background from assets, geometry as filler, never empty; the layout makes everyday sense (robot supports aside).",
+     "zh": "齐全：人碰到的每个物体、托着它们的支撑物、周围的房间和固定结构都要有；视频里看得见的部件不少于视频；背景以资产为主、简单几何体为辅，不能留空。"
+    },
+    {
+     "id": "2.2",
+     "checks": [
+      "VIS-01",
+      "VIS-08",
+      "GEO-03"
+     ],
+     "text": "Silhouettes match the keyframes, surfaces the scan.",
+     "zh": "形状对：物体轮廓和关键帧对得上，可见表面和扫描对得上。"
+    },
+    {
+     "id": "2.3",
+     "checks": [
+      "PHY-07"
+     ],
+     "text": "What deforms in the video (cloth, towel, sponge) is a soft body, never a rigid plate.",
+     "zh": "材料对：视频里会变形的东西做成软体（布、毛巾、海绵等），刚性板不能代替布。"
+    },
+    {
+     "id": "2.4",
+     "checks": [
+      "VIS-09",
+      "VIS-10",
+      "VIS-11"
+     ],
+     "text": "Ray-traced renders match keyframe colour, material and light, with a look on the sink, counter, cabinets and walls and metal sinks and faucets from Blender or the asset library; log.md says what cannot.",
+     "zh": "外观对：光线追踪渲染的画面和源视频关键帧的颜色、材质、光照一致，水槽、台面、橱柜和墙都有外观，水槽和水龙头来自 Blender 或资产库并带金属材质；做不到的写进 log.md。"
+    },
+    {
+     "id": "2.5",
+     "checks": [
+      "COL-01",
+      "COL-02",
+      "COL-05"
+     ],
+     "text": "All visible things collide, fitting the visual (small cylinders: one convex or cylinder collider, no capsule bundles); physics and delivered views agree.",
+     "zh": "碰撞和外观一致：看得见的东西都有碰撞体；碰撞体贴合外观，不膨胀、不缺块（小圆柱物体用单个凸体或圆柱碰撞体，不用多根胶囊拼）；物理视图和交付视图表达同一件事。"
+    },
+    {
+     "id": "2.6",
+     "checks": [
+      "ART-01",
+      "ART-03a",
+      "ART-04",
+      "ART-05a",
+      "ART-06",
+      "ART-07",
+      "ART-08",
+      "ART-08b",
+      "ART-10a",
+      "ART-10b",
+      "ART-10c",
+      "ART-11",
+      "ART-12",
+      "ART-13",
+      "ART-14",
+      "ART-15",
+      "ART-15b",
+      "ART-16",
+      "PHY-11",
+      "RUL-01"
+     ],
+     "text": "Opening parts are jointed links with the right axis, ranges holding the widest opening seen; nothing floats or detaches; screws drive only when turned; gears, detents, locks, release rules work as declared.",
+     "zh": "机构像真的：会开合的部件要单独做成带关节的零件，轴的位置和转向对；打开的范围包含视频里观察到的最大开度；零件不悬空、不脱落；手轮、丝杠只有转动时才驱动，推不动；齿轮、卡档、棘轮、锁按声明工作。"
+    },
+    {
+     "id": "2.7",
+     "checks": [
+      "HUM-06",
+      "HUM-07"
+     ],
+     "text": "Work sites keep the video layout; each walk or turn is base motion or a declared fixed base.",
+     "zh": "布局像视频：工作位置和视频一致；人走动或转身的地方，用底座运动重现，或者声明固定底座并写明原因。"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Physical validity",
+   "zh": "物理有效（仿真本身可信）",
+   "items": [
+    {
+     "id": "3.1",
+     "checks": [
+      "ARS-01",
+      "ARS-02",
+      "ARS-03",
+      "ROB-01"
+     ],
+     "text": "Loads and runs on every target device; packs pass their checks.",
+     "zh": "场景能在所有目标设备上加载和运行，资产包通过检查。"
+    },
+    {
+     "id": "3.2",
+     "checks": [
+      "PHY-01",
+      "PHY-02a",
+      "PHY-02b",
+      "ROB-03"
+     ],
+     "text": "No penetration at the start; all settles at rest. If an object is already in the person's hand when the video starts, start it where it most plausibly was just before, as its first motions in the video imply — not at an arbitrary free spot.",
+     "zh": "开局无穿模，静止时一切都稳定。"
+    },
+    {
+     "id": "3.3",
+     "checks": [
+      "PHY-03",
+      "PHY-05"
+     ],
+     "text": "Mass, inertia and friction are plausible, with sources.",
+     "zh": "质量、惯量、摩擦合理，并标明来源。"
+    },
+    {
+     "id": "3.4",
+     "checks": [
+      "PHY-09"
+     ],
+     "text": "Trial states stay finite; penetration and other health flags are recorded.",
+     "zh": "试验全程数值有限；穿透等健康标记只记录。"
+    },
+    {
+     "id": "3.5",
+     "checks": [
+      "EFF-01",
+      "EFF-10"
+     ],
+     "text": "Soft particles stay finite.",
+     "zh": "软体粒子保持有限。"
+    },
+    {
+     "id": "3.6",
+     "text": "Effect state stays finite, ledgers balance, particles stay bounded, drawn geometry follows the simulation, and robust probes keep these properties.",
+     "zh": "效果状态有限、账本平衡、粒子不越界、画出的几何与仿真一致，粗暴探针下这些性质照样成立。",
+     "checks": [
+      "EFF-02",
+      "EFF-03",
+      "EFF-04",
+      "EFF-05",
+      "EFF-06a",
+      "EFF-06b",
+      "EFF-07",
+      "EFF-08",
+      "EFF-09",
+      "EFF-11",
+      "RBS-04",
+      "RBS-05b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Robots and execution",
+   "zh": "机器人与执行",
+   "items": [
+    {
+     "id": "4.1",
+     "checks": [
+      "HUM-02",
+      "HUM-03",
+      "HUM-20"
+     ],
+     "text": "Each robot maps to the hand(s) it replaces or idles with a reason; bases stand on real supports; with no robot given, the robot is the one drawn from your candidates.",
+     "zh": "用配置好的机器人。每台机器人对应它替代的那只（或那双）手，空闲的写明原因；底座放在真实的支撑面上；没有给定机器人时，用从候选中抽中的那台。"
+    },
+    {
+     "id": "4.2",
+     "checks": [
+      "TSK-01",
+      "RBS-01",
+      "RBS-02",
+      "RBS-03",
+      "RBS-05a"
+     ],
+     "text": "One trial does every scored step by robot channels and real contact only; testing each grasp first (lift, shake, carry) is advice.",
+     "zh": "至少一次试验只靠机器人通道和真实接触完成全部计分步骤：不直接写物体位姿或关节，不拖拽、不瞬移；正式试验前先试每个抓取（抬起、晃动、搬运）是建议。"
+    },
+    {
+     "id": "4.3",
+     "checks": [
+      "TSK-03",
+      "ROB-05"
+     ],
+     "text": "Key poses have collision-free IK; base modes are declared.",
+     "zh": "关键位姿有无碰撞的 IK 解，底座模式要声明。"
+    },
+    {
+     "id": "4.4",
+     "checks": [
+      "HUM-05",
+      "CAM-03",
+      "ROB-06"
+     ],
+     "text": "World-fixed designated cameras see the task objects; wrist cameras the TCP.",
+     "zh": "有固定在世界坐标里的指定相机，相机能看见题目里的物体；腕部相机看得见 TCP。"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "Evidence",
+   "zh": "证据与可追溯",
+   "items": [
+    {
+     "id": "5.1",
+     "checks": [
+      "GEN-02",
+      "GEN-03a",
+      "TRC-02",
+      "ART-11"
+     ],
+     "text": "Every value has an evidence level; inferred names its cue, measured its source and error.",
+     "zh": "每个数值都标明证据等级（测量、观察、推断、先验、假设）；推断的写出线索，测量的给出来源和误差。"
+    },
+    {
+     "id": "5.2",
+     "checks": [
+      "TRC-01"
+     ],
+     "text": "Every plan step traces to video frames and matching sim shots.",
+     "zh": "计划的每一步都能追溯到视频的时间戳或帧，以及对应的仿真截图。"
+    },
+    {
+     "id": "5.3",
+     "checks": [
+      "GEN-07"
+     ],
+     "text": "log.md grows as you work: under `## Understanding`, each change to video-analysis.md and why; each build (commit `## Build <n>` first, from 1: step, change, reason), each trial's result and cause, next step and why.",
+     "zh": "log.md 随做随记：对视频的理解、每次搭建、每次试验的结果和原因、下一步打算。"
+    },
+    {
+     "id": "5.4",
+     "checks": [
+      "GEN-04",
+      "GEN-06"
+     ],
+     "text": "The scene holds only files it references (inputs and outputs: Hard rules).",
+     "zh": "输入只读；派生文件放在输出目录；场景只包含它引用到的文件。"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "title": "Student isolation",
+   "zh": "学生隔离",
+   "items": [
+    {
+     "id": "6.1",
+     "checks": [
+      "TRC-03"
+     ],
+     "text": "Student hints leak nothing hidden from the student (Hard rules).",
+     "zh": "student 看不到源视频、关键帧、物体位姿、关节值、内部名字、规则和计划；给 student 的提示不泄露这些。"
+    }
+   ]
+  }
+ ]
+}

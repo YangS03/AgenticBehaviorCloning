@@ -1,0 +1,383 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Universal Robots UR5e",
+    "hardware": "e-Series",
+    "firmware": "PolyScope 5.23 or newer for direct_torque"
+  },
+  "sources": {
+    "servoj": {
+      "url": "https://www.universal-robots.com/articles/ur/programming/servoj-command/",
+      "note": "servoj: 500 Hz (CB3 125 Hz), lookahead_time, gain"
+    },
+    "torque_table": {
+      "url": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/",
+      "note": "largest joint torques"
+    },
+    "client_library": {
+      "url": "https://github.com/UniversalRobots/Universal_Robots_Client_Library/pull/400",
+      "note": "direct_torque with the PD gains of the maker's external control program"
+    },
+    "identification": {
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1AE5BAE866D9046F79C4B159BEA2B45F",
+      "note": "identified dynamics of a UR5e: friction and rotor inertia at the joint"
+    }
+  },
+  "default_mode": "model_pd",
+  "recommended_mode": {
+    "name": "servoj",
+    "reason": "the servo programs stream joint targets to on this arm: it follows with a short delay and holds the target under load",
+    "other": [
+      {
+        "mode": "direct_torque",
+        "when": "contact tasks, and policies that send torques or need an arm that gives way"
+      }
+    ]
+  },
+  "simulated_as": "One MuJoCo actuator per joint. Without `controller_mode` it is the servo of the pack model (model_pd); a scene that chooses servoj or direct_torque gets the gains of that mode. Gravity is compensated in every mode.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "shoulder_pan_joint": 2000.0,
+        "shoulder_lift_joint": 2000.0,
+        "elbow_joint": 2000.0,
+        "wrist_1_joint": 500.0,
+        "wrist_2_joint": 500.0,
+        "wrist_3_joint": 500.0
+      },
+      "unit": "N*m/rad",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": {
+        "shoulder_pan_joint": 400.0,
+        "shoulder_lift_joint": 400.0,
+        "elbow_joint": 400.0,
+        "wrist_1_joint": 100.0,
+        "wrist_2_joint": 100.0,
+        "wrist_3_joint": 100.0
+      },
+      "unit": "N*m*s/rad",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": 0.1,
+      "unit": "kg*m^2",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+    },
+    "viscous_friction": {
+      "value": 0.0,
+      "unit": "N*m*s/rad",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+    },
+    "joint_friction": {
+      "value": 0.0,
+      "unit": "N*m",
+      "source": "the pack model has no dry friction",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it."
+    },
+    "servoj": {
+      "kind": "position_servo",
+      "law": "torque = kp (target - q) + ki integral(target - q) - kd speed, cut at limits.torque; the integral part at integral_limit",
+      "kp": {
+        "value": {
+          "shoulder_pan_joint": 5950.0,
+          "shoulder_lift_joint": 5640.0,
+          "elbow_joint": 1210.0,
+          "wrist_1_joint": 771.0,
+          "wrist_2_joint": 662.0,
+          "wrist_3_joint": 641.0
+        },
+        "unit": "N*m/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2)",
+        "level": "estimated",
+        "range": [
+          160.0,
+          17000.0
+        ],
+        "note": "the maker publishes no gains of the inner loop; the range is a delay of 0.03 to 0.1 s"
+      },
+      "kd": {
+        "value": {
+          "shoulder_pan_joint": 298.0,
+          "shoulder_lift_joint": 282.0,
+          "elbow_joint": 60.3,
+          "wrist_1_joint": 38.5,
+          "wrist_2_joint": 33.1,
+          "wrist_3_joint": 32.0
+        },
+        "unit": "N*m*s/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2)",
+        "level": "estimated",
+        "range": [
+          16.0,
+          540.0
+        ]
+      },
+      "ki": {
+        "value": {
+          "shoulder_pan_joint": 11900.0,
+          "shoulder_lift_joint": 11300.0,
+          "elbow_joint": 2410.0,
+          "wrist_1_joint": 1540.0,
+          "wrist_2_joint": 1320.0,
+          "wrist_3_joint": 1280.0
+        },
+        "unit": "N*m/(rad*s)",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (wrists 2), kp / ki = 0.5 s",
+        "level": "estimated",
+        "range": [
+          320.0,
+          33000.0
+        ]
+      },
+      "integral_limit": {
+        "value": {
+          "shoulder_pan_joint": 10.0,
+          "shoulder_lift_joint": 10.0,
+          "elbow_joint": 10.0,
+          "wrist_1_joint": 2.5,
+          "wrist_2_joint": 2.5,
+          "wrist_3_joint": 2.5
+        },
+        "unit": "N*m",
+        "source": "torque of a quarter of the rated payload (5 kg) at full reach (0.85 m), wrists at 0.2 m",
+        "level": "estimated",
+        "range": [
+          0,
+          41.7
+        ],
+        "note": "bounded because the protective stop of the arm is not simulated: it limits what the integral part adds when the arm is blocked"
+      },
+      "holds_weight": {
+        "value": true,
+        "source": "servoj",
+        "level": "firmware"
+      },
+      "integral": {
+        "value": true,
+        "source": "servoj",
+        "level": "firmware"
+      },
+      "tracking_delay_s": {
+        "value": 0.05,
+        "unit": "s",
+        "source": "lag seen by users with lookahead 0.03 to 0.1 s; not published",
+        "level": "estimated",
+        "range": [
+          0.03,
+          0.1
+        ]
+      },
+      "lookahead_s": {
+        "value": 0.1,
+        "unit": "s",
+        "source": "servoj",
+        "level": "firmware"
+      },
+      "lookahead_range": {
+        "value": [
+          0.03,
+          0.2
+        ],
+        "unit": "s",
+        "source": "servoj",
+        "level": "firmware"
+      },
+      "gain": {
+        "value": 300,
+        "unit": "1",
+        "source": "servoj",
+        "level": "firmware"
+      },
+      "gain_range": {
+        "value": [
+          100,
+          2000
+        ],
+        "unit": "1",
+        "source": "servoj",
+        "level": "firmware"
+      },
+      "target_speed": {
+        "value": "zero in the simulation; the arm smooths the path by its lookahead",
+        "source": "servoj",
+        "level": "firmware"
+      }
+    },
+    "direct_torque": {
+      "kind": "torque",
+      "law": "torque = kp (target - q) - kd speed + gravity + friction compensation, cut at limits.torque; the PD runs in the maker's external control program",
+      "kp": {
+        "value": {
+          "shoulder_pan_joint": 900,
+          "shoulder_lift_joint": 900,
+          "elbow_joint": 900,
+          "wrist_1_joint": 500,
+          "wrist_2_joint": 500,
+          "wrist_3_joint": 500
+        },
+        "unit": "N*m/rad",
+        "source": "client_library",
+        "level": "firmware"
+      },
+      "kd": {
+        "value": {
+          "shoulder_pan_joint": 60,
+          "shoulder_lift_joint": 60,
+          "elbow_joint": 60,
+          "wrist_1_joint": 44.72,
+          "wrist_2_joint": 44.72,
+          "wrist_3_joint": 44.72
+        },
+        "unit": "N*m*s/rad",
+        "source": "client_library",
+        "level": "firmware"
+      },
+      "integral": {
+        "value": false,
+        "source": "client_library",
+        "level": "firmware"
+      },
+      "holds_weight": {
+        "value": true,
+        "source": "client_library",
+        "level": "firmware"
+      },
+      "target_speed": {
+        "value": "zero",
+        "source": "client_library",
+        "level": "firmware"
+      },
+      "torque_feedforward": {
+        "value": "gravity and Coriolis inside direct_torque",
+        "source": "client_library",
+        "level": "firmware"
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 500,
+      "unit": "Hz",
+      "source": "servoj",
+      "level": "firmware"
+    },
+    "inner_loop_hz": {
+      "value": 500,
+      "unit": "Hz",
+      "source": "servoj",
+      "level": "firmware",
+      "note": "rate of the interface; the rate inside the joints is not published"
+    }
+  },
+  "limits": {
+    "torque": {
+      "value": {
+        "shoulder_pan_joint": 150.0,
+        "shoulder_lift_joint": 150.0,
+        "elbow_joint": 150.0,
+        "wrist_1_joint": 28.0,
+        "wrist_2_joint": 28.0,
+        "wrist_3_joint": 28.0
+      },
+      "unit": "N*m",
+      "source": "torque_table",
+      "level": "datasheet"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "device",
+      "source": "client_library",
+      "level": "firmware",
+      "note": "the controller holds the arm and the payload the user has set; in the model gravcomp does this"
+    }
+  },
+  "motors": {
+    "rotor_inertia": {
+      "value": {
+        "shoulder_pan_joint": 1.73,
+        "shoulder_lift_joint": 1.53,
+        "elbow_joint": 1.87,
+        "wrist_1_joint": 0.2135,
+        "wrist_2_joint": 0.2097,
+        "wrist_3_joint": 0.2108
+      },
+      "unit": "kg*m^2",
+      "source": "identification",
+      "level": "measured"
+    },
+    "viscous_friction": {
+      "value": {
+        "shoulder_pan_joint": 4.75,
+        "shoulder_lift_joint": 10.73,
+        "elbow_joint": 3.82,
+        "wrist_1_joint": 2.95,
+        "wrist_2_joint": 1.14,
+        "wrist_3_joint": 1.88
+      },
+      "unit": "N*m*s/rad",
+      "source": "identification",
+      "level": "measured"
+    },
+    "joint_friction": {
+      "value": {
+        "shoulder_pan_joint": 8.2,
+        "shoulder_lift_joint": 10.5,
+        "elbow_joint": 7.9,
+        "wrist_1_joint": 1.43,
+        "wrist_2_joint": 1.06,
+        "wrist_3_joint": 1.63
+      },
+      "unit": "N*m",
+      "source": "identification",
+      "level": "measured"
+    }
+  },
+  "protection": {
+    "derating_start": {
+      "value": 80,
+      "unit": "degC",
+      "source": "torque_table",
+      "level": "datasheet"
+    },
+    "fault": {
+      "value": 85,
+      "unit": "degC",
+      "source": "torque_table",
+      "level": "datasheet"
+    }
+  },
+  "not_modelled": [
+    "the protective stop of the arm: a blocked arm pushes on, up to the torque limit",
+    "derating and stop by temperature",
+    "the command filter of servoj (lookahead)",
+    "friction compensation of direct_torque"
+  ],
+  "not_published": [
+    {
+      "what": "gains, integral part and rate of the joint position loop",
+      "instead": "estimated gains that give a delay of 0.05 s; an integral part bounded at integral_limit"
+    },
+    {
+      "what": "meaning of the servoj gain in physical units",
+      "instead": "nothing; the simulated servoj does not change with it"
+    },
+    {
+      "what": "joint torque at which the protective stop trips",
+      "instead": "no stop"
+    }
+  ]
+}

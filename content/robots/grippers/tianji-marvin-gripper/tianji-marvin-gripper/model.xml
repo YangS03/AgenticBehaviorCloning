@@ -1,0 +1,130 @@
+<mujoco model="tianji-marvin-gripper">
+  <compiler angle="radian" meshdir="meshes" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" friction="0.6 0.02 0.002" solref="0.005 1" solimp="0.9 0.95 0.001" density="0" />
+    </default>
+    <default class="finger_pad">
+      <geom group="3" contype="1" conaffinity="1" condim="4" friction="1.2 0.01 0.001" solref="0.004 1" solimp="0.95 0.99 0.001" priority="1" density="0" />
+    </default>
+  </default>
+  <asset>
+    <material name="tj_metal" rgba="0.75 0.76 0.78 1" specular="0.4" shininess="0.5" />
+    <material name="tj_dark" rgba="0.18 0.19 0.21 1" specular="0.3" shininess="0.35" />
+    <mesh name="finger_a_l" file="finger_a_l.stl" />
+    <mesh name="finger_a_l_c0" file="finger_a_l_c0.stl" />
+    <mesh name="finger_a_l_c1" file="finger_a_l_c1.stl" />
+    <mesh name="finger_a_l_c2" file="finger_a_l_c2.stl" />
+    <mesh name="finger_a_l_c3" file="finger_a_l_c3.stl" />
+    <mesh name="finger_b_l" file="finger_b_l.stl" />
+    <mesh name="finger_b_l_c0" file="finger_b_l_c0.stl" />
+    <mesh name="finger_b_l_c1" file="finger_b_l_c1.stl" />
+    <mesh name="finger_b_l_c2" file="finger_b_l_c2.stl" />
+    <mesh name="finger_b_l_c3" file="finger_b_l_c3.stl" />
+    <mesh name="gripper_body_l" file="gripper_body_l.stl" />
+    <mesh name="gripper_body_l_c0" file="gripper_body_l_c0.stl" />
+    <mesh name="gripper_body_l_c1" file="gripper_body_l_c1.stl" />
+    <mesh name="gripper_body_l_c2" file="gripper_body_l_c2.stl" />
+    <mesh name="gripper_body_l_c3" file="gripper_body_l_c3.stl" />
+    <mesh name="gripper_body_l_c4" file="gripper_body_l_c4.stl" />
+    <mesh name="gripper_body_l_c5" file="gripper_body_l_c5.stl" />
+    <mesh name="gripper_body_l_c6" file="gripper_body_l_c6.stl" />
+    <mesh name="gripper_body_l_c7" file="gripper_body_l_c7.stl" />
+    <mesh name="wrist_bracket_l" file="wrist_bracket_l.stl" />
+    <mesh name="wrist_bracket_l_c0" file="wrist_bracket_l_c0.stl" />
+    <mesh name="wrist_bracket_l_c1" file="wrist_bracket_l_c1.stl" />
+    <mesh name="wrist_bracket_l_c2" file="wrist_bracket_l_c2.stl" />
+    <mesh name="wrist_bracket_l_c3" file="wrist_bracket_l_c3.stl" />
+    <mesh name="wrist_bracket_l_c4" file="wrist_bracket_l_c4.stl" />
+    <mesh name="wrist_bracket_l_c5" file="wrist_bracket_l_c5.stl" />
+    <mesh name="wrist_bracket_l_c6" file="wrist_bracket_l_c6.stl" />
+    <mesh name="wrist_bracket_l_c7" file="wrist_bracket_l_c7.stl" />
+    <mesh name="wrist_cam_a_l" file="wrist_cam_a_l.stl" />
+    <mesh name="wrist_cam_b_l" file="wrist_cam_b_l.stl" />
+  </asset>
+  <worldbody>
+    <body name="mount">
+      <body name="flange" quat="0.707106781 0 -0.707106781 0">
+        <site name="flange" pos="0 0 0" quat="0.707106781 0 0.707106781 0" size="0.006" group="4" rgba="0.2 0.6 0.9 1" />
+        <inertial pos="0 0 0" mass="1e-6" diaginertia="1e-9 1e-9 1e-9" />
+        <site name="tcp" pos="0.155246683 7.66346311e-07 -7.53088661e-07" quat="0.707106781 0 0.707106781 0" size="0.008" group="4" rgba="0.95 0.35 0.05 1" />
+        <body name="wrist_bracket" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+          <inertial pos="0.0245967460521062 -0.000104496628455704 0.0308770187663261" mass="0.22700918" fullinertia="0.00011752272 6.1560138e-05 6.5855416e-05 1.9291707e-08 -2.8052557e-06 6.7813617e-09" />
+          <geom name="wrist_bracket_visual" class="visual" mesh="wrist_bracket_l" material="tj_metal" />
+          <geom name="wrist_bracket_col0" type="mesh" mesh="wrist_bracket_l_c0" class="collision" />
+          <geom name="wrist_bracket_col1" type="mesh" mesh="wrist_bracket_l_c1" class="collision" />
+          <geom name="wrist_bracket_col2" type="mesh" mesh="wrist_bracket_l_c2" class="collision" />
+          <geom name="wrist_bracket_col3" type="mesh" mesh="wrist_bracket_l_c3" class="collision" />
+          <geom name="wrist_bracket_col4" type="mesh" mesh="wrist_bracket_l_c4" class="collision" />
+          <geom name="wrist_bracket_col5" type="mesh" mesh="wrist_bracket_l_c5" class="collision" />
+          <geom name="wrist_bracket_col6" type="mesh" mesh="wrist_bracket_l_c6" class="collision" />
+          <geom name="wrist_bracket_col7" type="mesh" mesh="wrist_bracket_l_c7" class="collision" />
+          <body name="wrist_cam_left" pos="0.066828 0.0089999 0.065132" quat="0.99452187 0 0.10452871 0" gravcomp="1">
+            <inertial pos="-0.00219158614489964 3.38271077815477E-17 8.32667268468867E-17" mass="0.045" fullinertia="1.0513005e-08 6.3739007e-09 6.3739007e-09 3.8947714e-25 -4.1359031e-25 5.0072471e-29" />
+            <geom name="wrist_cam_left_visual" class="visual" mesh="wrist_cam_a_l" material="tj_dark" />
+            <geom name="wrist_cam_left_col0" class="collision" type="sphere" size="0.012" pos="-0.0022000002 0 0" />
+          </body>
+          <body name="wrist_cam_right" pos="0.066828 -0.0090001 0.065132" quat="0.99452187 0 0.10452871 0" gravcomp="1">
+            <inertial pos="-0.0021915861448997 1.90819582357449E-17 5.55111512312578E-17" mass="0.045" fullinertia="1.0513005e-08 6.3739007e-09 6.3739007e-09 8.5813455e-26 -5.1698788e-25 -2.5213376e-28" />
+            <geom name="wrist_cam_right_visual" class="visual" mesh="wrist_cam_b_l" material="tj_dark" />
+            <geom name="wrist_cam_right_col0" class="collision" type="sphere" size="0.012" pos="-0.0022000002 0 0" />
+          </body>
+          <body name="gripper_body" pos="-0.042 0 0" quat="0.49999816 -0.5 0.5 0.50000184" gravcomp="1">
+            <inertial pos="-0.0015934 -0.085718 1.7355E-06" mass="0.21436" fullinertia="0.00017299 0.00021771 9.8853e-05 4.2902e-07 4.2581e-07 1.6026e-09" />
+            <geom name="gripper_body_visual" class="visual" mesh="gripper_body_l" material="tj_metal" />
+            <geom name="gripper_body_col0" type="mesh" mesh="gripper_body_l_c0" class="collision" />
+            <geom name="gripper_body_col1" type="mesh" mesh="gripper_body_l_c1" class="collision" />
+            <geom name="gripper_body_col2" type="mesh" mesh="gripper_body_l_c2" class="collision" />
+            <geom name="gripper_body_col3" type="mesh" mesh="gripper_body_l_c3" class="collision" />
+            <geom name="gripper_body_col4" type="mesh" mesh="gripper_body_l_c4" class="collision" />
+            <geom name="gripper_body_col5" type="mesh" mesh="gripper_body_l_c5" class="collision" />
+            <geom name="gripper_body_col6" type="mesh" mesh="gripper_body_l_c6" class="collision" />
+            <geom name="gripper_body_col7" type="mesh" mesh="gripper_body_l_c7" class="collision" />
+            <body name="finger_a" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+              <site name="finger_a_pad" pos="6.05407745e-05 -0.197246684 0.0408661497" quat="0.00327016871 -0.707097918 0.707100532 -0.00326757861" size="0.004" group="4" rgba="0.1 0.8 0.2 1" />
+              <inertial pos="-0.00090072 -0.14322 0.057244" mass="0.027748" fullinertia="9.6216e-06 3.5256e-06 1.0224e-05 -9.9808e-08 1.7315e-08 -1.3005e-06" />
+              <joint name="finger_a_joint" type="slide" axis="0 0 -1" armature="0.0002" damping="0.05" frictionloss="0.01" range="0 0.04" solreflimit="0.005 1" />
+              <geom name="finger_a_visual" class="visual" mesh="finger_a_l" material="tj_dark" />
+              <geom name="finger_a_col0" type="mesh" mesh="finger_a_l_c0" class="finger_pad" />
+              <geom name="finger_a_col1" type="mesh" mesh="finger_a_l_c1" class="finger_pad" />
+              <geom name="finger_a_col2" type="mesh" mesh="finger_a_l_c2" class="finger_pad" />
+              <geom name="finger_a_col3" type="mesh" mesh="finger_a_l_c3" class="finger_pad" />
+            </body>
+            <body name="finger_b" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+              <site name="finger_b_pad" pos="-6.04909206e-05 -0.197246682 -0.0408655725" quat="0.707097918 0.00327016871 -0.00326757861 -0.707100532" size="0.004" group="4" rgba="0.1 0.8 0.2 1" />
+              <inertial pos="0.00090072 -0.14322 -0.057244" mass="0.027748" fullinertia="9.6216e-06 3.5256e-06 1.0224e-05 9.9808e-08 1.7315e-08 1.3005e-06" />
+              <joint name="finger_b_joint" type="slide" axis="0 0 1" armature="0.0002" damping="0.05" frictionloss="0.01" range="0 0.04" solreflimit="0.005 1" />
+              <geom name="finger_b_visual" class="visual" mesh="finger_b_l" material="tj_dark" />
+              <geom name="finger_b_col0" type="mesh" mesh="finger_b_l_c0" class="finger_pad" />
+              <geom name="finger_b_col1" type="mesh" mesh="finger_b_l_c1" class="finger_pad" />
+              <geom name="finger_b_col2" type="mesh" mesh="finger_b_l_c2" class="finger_pad" />
+              <geom name="finger_b_col3" type="mesh" mesh="finger_b_l_c3" class="finger_pad" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="wrist_bracket" body2="wrist_cam_left" />
+    <exclude body1="wrist_bracket" body2="wrist_cam_right" />
+    <exclude body1="wrist_bracket" body2="gripper_body" />
+    <exclude body1="gripper_body" body2="finger_a" />
+    <exclude body1="gripper_body" body2="finger_b" />
+    <exclude body1="wrist_bracket" body2="finger_a" />
+    <exclude body1="wrist_bracket" body2="finger_b" />
+  </contact>
+  <equality>
+    <joint joint1="finger_a_joint" joint2="finger_b_joint" polycoef="0 1 0 0 0" solref="0.005 1" solimp="0.95 0.99 0.001" />
+  </equality>
+  <actuator>
+    <position name="gripper" joint="finger_a_joint" kp="20000" kv="300" ctrlrange="-0.0030 0.0430" forcerange="-60 60" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0" ctrl="0" />
+  </keyframe>
+</mujoco>

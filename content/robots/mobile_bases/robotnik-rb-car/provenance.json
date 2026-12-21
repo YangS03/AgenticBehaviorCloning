@@ -1,0 +1,44 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source": "https://github.com/RobotnikAutomation/robotnik_description/tree/48b4d3cbe9c9db56cca7b6b1976890547c431d95",
+  "source_sha256": {
+    "robotnik/robotnik_description/meshes/bases/rbcar/rbcar_chassis.stl": "a96d6dc9bb781065aef9ecd7c469a5672cfc047be25a5ba46a7d253e084df3b8",
+    "robotnik/robotnik_description/meshes/wheels/rbcar/rbcar_wheel.STL": "b77fa822949a64ffa01add38f46750ee7f151c7db611adbcc55fc7c65c623f75"
+  },
+  "mass_before_kg": {
+    "value": 157.006,
+    "source": "https://github.com/RobotnikAutomation/robotnik_description/tree/48b4d3cbe9c9db56cca7b6b1976890547c431d95",
+    "level": "model"
+  },
+  "mass_after_kg": {
+    "value": 800.0,
+    "source": "https://robotnik.eu/wp-content/uploads/2022/02/Robotnik-RB-CAR-Datasheet-220110-EN.pdf",
+    "level": "datasheet"
+  },
+  "cause": "The Gazebo model uses a 125 kg housing, four 8 kg wheels and six 1 g dummy steering and axle carriers. The datasheet curb mass includes batteries. Remove dummy carriers and assign the residual 768 kg to the housing, scaling its full tensor by 768/125 about its vendor COM. Battery positions are unpublished.",
+  "files": {
+    "robotnik-rb-car/model.xml": "8c692074295d486ed3a5f7b2db9d6e0b7f058a9f2aa83f9bafb42a9ef4506aa7",
+    "robotnik-rb-car/assets/housing.obj": "f976f5c62946e23ba50e92b43f8e194156c50ab058adb66ed681a137b3ba22c8",
+    "robotnik-rb-car/assets/tyre.obj": "491467f5357c3e71c45678733a1f0e13753eb447d9bb077710f240c28055981e"
+  },
+  "module_joint_carriers": "Coincident coordinate carriers use ARS virtual-body mass and isotropic inertia, deducted at the same COM from the original module; neutral assembly mass, COM and tensor are retained.",
+  "mesh_processing": {
+    "robotnik-rb-car/assets/tyre.obj": {
+      "tool": "NumPy vertex clustering, trimesh 4.12.2",
+      "target_faces": 10000,
+      "cells_on_longest_axis": 34,
+      "representative": "vertex centroid",
+      "original_sha256": "27d5dc9f7a93ee3409bcdb2dd8fdd6c2b8136dbfd0f7710bf5f8a46256a1392b",
+      "original_faces": 152410,
+      "faces": 9726,
+      "orientation": {
+        "tool": "tools/robots/orient_visual_meshes.py (ars.world.assets.winding.orient_outward)",
+        "flipped_faces": 576,
+        "before_sha256": "13e2025c069964d18d32c13f63549dce8f5b89bc1f329f0c16192fb6db2912bb",
+        "back_share_before": 0.0229,
+        "back_share_after": 0.0022
+      }
+    }
+  },
+  "license": "BSD-3-Clause"
+}

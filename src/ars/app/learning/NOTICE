@@ -1,0 +1,29 @@
+ars.app.learning includes code ported from the following Apache-2.0 projects. Each ported file keeps the
+upstream copyright line and the Apache-2.0 header, and names its upstream file and what changed.
+
+SuperMimic (Copyright 2026 The SuperMimic Authors), Apache-2.0
+https://github.com/hybridrobotics/supermimic @ 5fb92297ab4fe3d86629d9f0c635334791bb0d5f
+  mbrl/actor.py                       <- src/supermimic/models.py (build_mlp, MultiEncoderAE)
+  mbrl/representation.py              <- src/supermimic/representations.py (GenCoordRepresentation),
+                                         src/supermimic/utils/gencoord_helpers.py, utils/helpers.py (quat_integrate,
+                                         rotation_error_magnitude), utils/tracking_reward.py
+  mbrl/world_model.py                 <- src/supermimic/models.py (Dynamics), envs/world_model_env.py, sim_context.py
+                                         (range normalisation), replay_buffer.py (ReplayBuffer.sample)
+  mbrl/learners.py                    <- src/supermimic/learners/wm_learner.py, learners/policy_learner.py
+  mbrl/optim.py                       <- src/supermimic/learners/learner_utils.py
+  mbrl/runner.py                      <- src/supermimic/runners/supermimic_runner.py
+  init_state/motion_rsi.py            <- src/supermimic/runners/reset_sampling.py (ReturnSampler)
+  tasks/motion_tracking/motion.py     <- src/supermimic/representations.py (goal window, anchor window)
+
+mjlab (Copyright 2025 The mjlab Developers), Apache-2.0
+https://github.com/HybridRobotics/mjlab_research @ 379c55e88b1dec73f93943e524a879b2ebbf45c5
+  tasks/motion_tracking/kinematics.py <- src/mjlab/utils/forward_kinematics.py
+  tasks/motion_tracking/motion.py     <- src/mjlab/tasks/tracking/mdp/commands.py (MotionLoader)
+  init_state/motion_rsi.py            follows src/mjlab/tasks/tracking/mdp/commands.py (bin_count, _sample_bins)
+  tasks/motion_tracking/env.py        follows src/mjlab/tasks/tracking (commands.py, rewards.py, terminations.py,
+                                      tracking_env_cfg.py) and asset_zoo/robots/unitree_g1 (g1_constants.py)
+
+Not ported, written to match: mbrl/actor.py Normalizer keeps the buffers (_mean, _var, _std, count) and the
+running-moment update of rsl_rl's EmpiricalNormalization (rsl_rl/modules/normalization.py, BSD-3-Clause) so that
+SuperMimic checkpoints load into it. mbrl/optim.py Muon matches torch.optim.Muon (torch >= 2.9, BSD-3-Clause;
+absent from torch 2.7.1) with adjust_lr_fn='match_rms_adamw'.

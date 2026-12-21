@@ -1,0 +1,56 @@
+{
+  "flange": {
+    "value": {
+      "site": "flange"
+    },
+    "source": "https://github.com/AuboRobot/aubo_robot (last arm link origin)"
+  },
+  "position": {
+    "value": [
+      0,
+      0,
+      0.01
+    ],
+    "source": "AUBO i5 end-effector flange: four M6 threads and a 6 mm locating hole (https://www.aubo-cobot.com/public/assets/aubo/downloadsen/manualdl/AUBO-i5%20%26%20CB-M%20User%20Manual-V4.5.13-20230728.pdf section End-effector Flange, Fig. 6-8; ISO 9409-1-50-4-M6 pattern). No CTAG adapter drawing could be retrieved (vendor CDN refused), so the 10 mm library adapter design is used (inferred)."
+  },
+  "quaternion": {
+    "value": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "source": "inferred: gripper base x/y aligned with the flange x/y; https://huggingface.co/datasets/cindysung/LIBERO-lerobotv21-auboi5h (robot_type aubo_i5_ctag_2f90d, no mounting yaw given); no vendor photo fixes the yaw about the flange axis"
+  },
+  "geometry": {
+    "value": [
+      {
+        "name": "adapter",
+        "type": "cylinder",
+        "size": [
+          0.0315,
+          0.005
+        ],
+        "pos": [
+          0,
+          0,
+          -0.005
+        ],
+        "density": 2700
+      }
+    ],
+    "source": "content/robots/README.md: simulated adapter design (r 31.5 mm = ISO 9409-1-50 63 mm flange, 10 mm thick), plate spans flange z 0-10 mm"
+  },
+  "tcp_body": {
+    "value": "base_link",
+    "source": "gripper base frame of the official ROS description"
+  },
+  "tcp_position": {
+    "value": [
+      -0.0,
+      2e-05,
+      0.20502
+    ],
+    "source": "centre of the fingertip distal faces at the open stroke, measured on the official meshes (content/robots/README.md TCP convention)"
+  }
+}

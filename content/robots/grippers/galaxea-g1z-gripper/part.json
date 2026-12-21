@@ -1,0 +1,109 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/galaxea-g1z-gripper",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "galaxea:r1-pro-wrist",
+        "source": "content/robots/mobile_manipulators/galaxea-r1-pro-whole: stock wrist interface",
+        "level": "model"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/galaxea-r1-pro-whole: root origin sits on left_arm_link7 flange face, +Z into end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "stroke_m": {
+      "value": 0.1,
+      "source": "Galaxea G1Z gripper 100 mm opening (0.05 m/jaw)",
+      "level": "datasheet"
+    },
+    "grip_force_N": {
+      "value": 50.0,
+      "source": "Galaxea G1Z gripper spec",
+      "level": "inferred"
+    },
+    "open_ctrl": {
+      "value": 0.05,
+      "source": "Galaxea G1Z gripper",
+      "level": "inferred"
+    },
+    "closed_ctrl": {
+      "value": 0.0,
+      "source": "Galaxea G1Z gripper",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 0.3116987,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 2,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tcp",
+        "site": "tcp",
+        "source": "content/robots/mobile_manipulators/galaxea-r1-pro-whole: tcp_left",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "actuator_limits": {
+    "left_gripper_finger_joint1": {
+      "joint": "left_gripper_finger_joint1",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.2,
+        "source": "Galaxea G1Z gripper datasheet",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 50.0,
+        "source": "Galaxea G1Z gripper datasheet (50 N/jaw)",
+        "level": "inferred"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/galaxea-g1z-gripper/part.json",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "parallel-jaw"
+  ]
+}

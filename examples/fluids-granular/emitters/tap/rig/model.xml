@@ -1,0 +1,60 @@
+<mujoco model="tap">
+  <compiler angle="radian" fusestatic="false" />
+  <default>
+    <geom type="box" density="950" />
+  </default>
+  <asset>
+    <material name="steel" rgba=".75 .77 .80 1" />
+    <material name="enamel" rgba=".92 .92 .90 1" />
+    <material name="glass" rgba=".80 .90 .95 .35" />
+    <material name="lever" rgba=".20 .22 .25 1" />
+    <mesh name="sinktop" file="sinktop.obj" />
+    <mesh name="pillar" file="pillar.obj" />
+    <mesh name="tube" file="tube.obj" />
+    <mesh name="aerator" file="aerator.obj" />
+    <mesh name="ring" file="ring.obj" />
+    <mesh name="paddle" file="paddle.obj" />
+    <mesh name="tumbler" file="tumbler.obj" />
+    <mesh name="lip" file="lip.obj" />
+    <mesh name="foot" file="foot.obj" />
+  </asset>
+  <worldbody>
+    <body name="sink" pos="0 0 0.03">
+      <geom name="sink_floor" pos="0 0 -0.0025" euler="0 0.0524 0" size="0.17 0.135 0.0025" material="enamel" group="3" />
+      <geom name="sink_left" pos="-0.1675 0 0.05" size="0.0025 0.135 0.06" material="enamel" group="3" />
+      <geom name="sink_right" pos="0.1675 0 0.03" size="0.0025 0.135 0.08" material="enamel" group="3" />
+      <geom name="sink_back" pos="0 0.1325 0.05" size="0.165 0.0025 0.06" material="enamel" group="3" />
+      <geom name="sink_front" pos="0 -0.1325 0.05" size="0.165 0.0025 0.06" material="enamel" group="3" />
+      <geom type="mesh" mesh="sinktop" rgba=".42 .52 .63 1" contype="0" conaffinity="0" density="0" group="1" />
+    </body>
+    <body name="glass" pos="0 0 0.045">
+      <geom name="glass_floor" pos="0 0 0.004" size="0.033 0.033 0.004" material="glass" group="3" />
+      <geom name="glass_left" pos="-0.0315 0 0.0560" size="0.0015 0.033 0.0480" material="glass" group="3" />
+      <geom name="glass_right" pos="0.0315 0 0.0560" size="0.0015 0.033 0.0480" material="glass" group="3" />
+      <geom name="glass_back" pos="0 0.0315 0.0560" size="0.030 0.0015 0.0480" material="glass" group="3" />
+      <geom name="glass_front" pos="0 -0.0315 0.0560" size="0.030 0.0015 0.0480" material="glass" group="3" />
+      <geom type="mesh" mesh="tumbler" rgba=".78 .77 .70 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="lip" rgba=".94 .95 .96 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="foot" rgba=".09 .48 .52 1" contype="0" conaffinity="0" density="0" group="1" />
+    </body>
+    <body name="spout" pos="0 0 0">
+      <geom name="column" pos="0 0.11 0.125" size="0.012 0.012 0.125" material="steel" group="3" />
+      <geom name="arm" pos="0 0.055 0.245" size="0.009 0.055 0.008" material="steel" group="3" />
+      <geom type="mesh" mesh="pillar" rgba=".53 .65 .75 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="tube" rgba=".53 .65 .75 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="aerator" rgba=".53 .65 .75 1" contype="0" conaffinity="0" density="0" group="1" />
+      <geom type="mesh" mesh="ring" rgba=".11 .17 .24 1" contype="0" conaffinity="0" density="0" group="1" />
+    </body>
+    <body name="handle" pos="0 0.11 0.262">
+      <joint name="valve" type="hinge" axis="1 0 0" range="0 0.8" damping="0.01" />
+      <geom name="lever" pos="0 0.035 0.006" size="0.004 0.035 0.004" material="lever" contype="0" conaffinity="0" group="3" />
+      <geom type="mesh" mesh="paddle" rgba=".11 .17 .24 1" contype="0" conaffinity="0" density="0" group="1" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="handle" joint="valve" kp="2" kv="0.05" ctrlrange="0 0.8" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

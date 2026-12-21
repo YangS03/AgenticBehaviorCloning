@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "control_hz": 50.0,
+  "substeps": 8,
+  "solver_iterations": 20,
+  "bodies": [
+    {
+      "name": "box_rubber_floor",
+      "position": [
+        0.0255,
+        0.0,
+        0.244167
+      ],
+      "quaternion": [
+        0.0,
+        0.258819045,
+        0.0,
+        0.965925826
+      ],
+      "half_extents": [
+        0.04,
+        0.04,
+        0.04
+      ]
+    },
+    {
+      "name": "box_ice_floor",
+      "position": [
+        0.0255,
+        0.4,
+        0.244167
+      ],
+      "quaternion": [
+        0.0,
+        0.258819045,
+        0.0,
+        0.965925826
+      ],
+      "half_extents": [
+        0.04,
+        0.04,
+        0.04
+      ]
+    },
+    {
+      "name": "box_band_bottom",
+      "position": [
+        0.0255,
+        0.8,
+        0.244167
+      ],
+      "quaternion": [
+        0.0,
+        0.258819045,
+        0.0,
+        0.965925826
+      ],
+      "half_extents": [
+        0.04,
+        0.04,
+        0.04
+      ]
+    },
+    {
+      "name": "box_band_top",
+      "position": [
+        0.0255,
+        1.2,
+        0.244167
+      ],
+      "quaternion": [
+        0.0,
+        0.258819045,
+        0.0,
+        0.965925826
+      ],
+      "half_extents": [
+        0.04,
+        0.04,
+        0.04
+      ]
+    }
+  ],
+  "statics": [
+    {
+      "name": "plate_rubber_floor",
+      "kind": "box",
+      "position": [
+        0.0,
+        0.0,
+        0.2
+      ],
+      "quaternion": [
+        0.0,
+        0.258819045,
+        0.0,
+        0.965925826
+      ],
+      "half_extents": [
+        0.3,
+        0.15,
+        0.01
+      ]
+    },
+    {
+      "name": "plate_ice_floor",
+      "kind": "box",
+      "position": [
+        0.0,
+        0.4,
+        0.2
+      ],
+      "quaternion": [
+        0.0,
+        0.258819045,
+        0.0,
+        0.965925826
+      ],
+      "half_extents": [
+        0.3,
+        0.15,
+        0.01
+      ]
+    },
+    {
+      "name": "plate_band_bottom",
+      "kind": "box",
+      "position": [
+        0.0,
+        0.8,
+        0.2
+      ],
+      "quaternion": [
+        0.0,
+        0.258819045,
+        0.0,
+        0.965925826
+      ],
+      "half_extents": [
+        0.3,
+        0.15,
+        0.01
+      ]
+    },
+    {
+      "name": "plate_band_top",
+      "kind": "box",
+      "position": [
+        0.0,
+        1.2,
+        0.2
+      ],
+      "quaternion": [
+        0.0,
+        0.258819045,
+        0.0,
+        0.965925826
+      ],
+      "half_extents": [
+        0.3,
+        0.15,
+        0.01
+      ]
+    }
+  ],
+  "surface_materials": [
+    {
+      "shapes": "plate_rubber_floor",
+      "class": "rubber",
+      "base_color": [
+        0.06,
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "shapes": "plate_ice_floor",
+      "class": "ice",
+      "base_color": [
+        0.8,
+        0.9,
+        1.0
+      ]
+    },
+    {
+      "shapes": "plate_band_*",
+      "class": "wood",
+      "friction": 0.5,
+      "base_color": [
+        0.55,
+        0.4,
+        0.25
+      ]
+    },
+    {
+      "shapes": "box_band_bottom",
+      "class": "metal",
+      "base_color": [
+        0.7,
+        0.7,
+        0.72
+      ],
+      "regions": [
+        {
+          "name": "pad",
+          "axis": "z",
+          "range": [
+            -0.04,
+            -0.03
+          ],
+          "class": "rubber",
+          "base_color": [
+            0.05,
+            0.05,
+            0.05
+          ]
+        }
+      ]
+    },
+    {
+      "shapes": "box_band_top",
+      "class": "metal",
+      "base_color": [
+        0.7,
+        0.7,
+        0.72
+      ],
+      "regions": [
+        {
+          "name": "pad",
+          "axis": "z",
+          "range": [
+            0.03,
+            0.04
+          ],
+          "class": "rubber",
+          "base_color": [
+            0.05,
+            0.05,
+            0.05
+          ]
+        }
+      ]
+    }
+  ]
+}

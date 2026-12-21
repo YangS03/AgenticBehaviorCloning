@@ -1,0 +1,117 @@
+{
+  "schema": "ars.locomotion-policy.v1",
+  "policy": "policy.pt",
+  "source": {
+    "onnx": "policy.onnx",
+    "onnx_sha256": "07a668304a9ca1c88c04a8a69caff41977eff840e396c259ba4bb8ec28c5c7c9",
+    "encoder_onnx": "encoder.onnx",
+    "encoder_onnx_sha256": "80426c0a8c104929d6e7c2109dd3f8561c05c46c4eff3f9847e0a0413f0dfcc1",
+    "url": "https://github.com/limxdynamics/tron1-rl-deploy-python/blob/f15f78343a6ac0e908720a26b3dc4d8a5efc6843/controllers/model/WF_TRON1A/policy/isaaclab/",
+    "licence": "Apache-2.0",
+    "trained_by": "LimX tron1-rl-isaaclab WF_TRON1A velocity task (https://github.com/limxdynamics/tron1-rl-isaaclab/blob/5a71c21c15b18e48d235d4cfe06d5cd7b01f9778/exts/bipedal_locomotion/bipedal_locomotion/tasks/locomotion/cfg/WF/limx_base_env_cfg.py, https://github.com/limxdynamics/tron1-rl-isaaclab/blob/5a71c21c15b18e48d235d4cfe06d5cd7b01f9778/exts/bipedal_locomotion/bipedal_locomotion/assets/config/wheelfoot_cfg.py); runtime contract from https://github.com/limxdynamics/tron1-rl-deploy-python/blob/f15f78343a6ac0e908720a26b3dc4d8a5efc6843/controllers/WheelfootController.py",
+    "conversion": "python tools/robots/policy_to_torchscript.py on policy.onnx and encoder.onnx (onnx2torch 1.5.15, torch 2.7.1; max |TorchScript - ONNX| 1.7e-5 policy, 7.6e-6 encoder)"
+  },
+  "joint_names": [
+    "abad_L_Joint",
+    "abad_R_Joint",
+    "hip_L_Joint",
+    "hip_R_Joint",
+    "knee_L_Joint",
+    "knee_R_Joint",
+    "wheel_L_Joint",
+    "wheel_R_Joint"
+  ],
+  "actuators": [
+    "abad_L_Joint",
+    "abad_R_Joint",
+    "hip_L_Joint",
+    "hip_R_Joint",
+    "knee_L_Joint",
+    "knee_R_Joint",
+    "wheel_L_Joint",
+    "wheel_R_Joint"
+  ],
+  "joint_pos_names": [
+    "abad_L_Joint",
+    "abad_R_Joint",
+    "hip_L_Joint",
+    "hip_R_Joint",
+    "knee_L_Joint",
+    "knee_R_Joint"
+  ],
+  "default_joint_pos": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "action_scale": [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    1.0,
+    1.0
+  ],
+  "policy_dt_s": 0.02,
+  "integrator": "euler",
+  "max_timestep_s": 0.005,
+  "min_solver_iterations": 20,
+  "imu_site": "imu",
+  "holonomic": false,
+  "park_hold": {
+    "lin_gain_1_s": 1.0,
+    "yaw_gain_1_s": 3.0,
+    "max_m_s": 0.3,
+    "max_rad_s": 0.3
+  },
+  "encoder": {
+    "policy": "encoder.pt",
+    "outputs": 3,
+    "observation": [
+      "base_gyro",
+      "projected_gravity",
+      "joint_pos",
+      "joint_vel",
+      "last_action"
+    ],
+    "observation_scale": {
+      "base_gyro": 0.25,
+      "joint_vel": 0.05
+    },
+    "observation_history": 10,
+    "observation_history_layout": "frame"
+  },
+  "observation": [
+    "encoder",
+    "base_gyro",
+    "projected_gravity",
+    "joint_pos",
+    "joint_vel",
+    "last_action",
+    "command"
+  ],
+  "observation_scale": {
+    "base_gyro": 0.25,
+    "joint_vel": 0.05
+  },
+  "command_names": [
+    "vx_m_s",
+    "vy_m_s",
+    "wz_rad_s"
+  ],
+  "settled": {
+    "lin_m_s": 0.06,
+    "ang_deg_s": 5.0
+  },
+  "base_move_tolerance": {
+    "pos_m": 0.05,
+    "yaw_deg": 5.0
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "joint_groups": {
+    "left": [
+      "left/joint_0",
+      "left/joint_1",
+      "left/joint_2",
+      "left/joint_3",
+      "left/joint_4",
+      "left/joint_5"
+    ],
+    "right": [
+      "right/joint_0",
+      "right/joint_1",
+      "right/joint_2",
+      "right/joint_3",
+      "right/joint_4",
+      "right/joint_5"
+    ]
+  },
+  "home": "left/",
+  "channels": {
+    "left": {
+      "actuators": [
+        "left/joint_0",
+        "left/joint_1",
+        "left/joint_2",
+        "left/joint_3",
+        "left/joint_4",
+        "left/joint_5"
+      ],
+      "meaning": "native joint position in radians"
+    },
+    "left_gripper": {
+      "actuators": [
+        "left/right_carriage_joint"
+      ],
+      "meaning": "native gripper input; not normalized"
+    },
+    "right": {
+      "actuators": [
+        "right/joint_0",
+        "right/joint_1",
+        "right/joint_2",
+        "right/joint_3",
+        "right/joint_4",
+        "right/joint_5"
+      ],
+      "meaning": "native joint position in radians"
+    },
+    "right_gripper": {
+      "actuators": [
+        "right/right_carriage_joint"
+      ],
+      "meaning": "native gripper input; not normalized"
+    }
+  },
+  "tcp_frames": {
+    "left": {
+      "site": "left/ee_gripper_link",
+      "joints": [
+        "left/joint_0",
+        "left/joint_1",
+        "left/joint_2",
+        "left/joint_3",
+        "left/joint_4",
+        "left/joint_5"
+      ],
+      "actuators": [
+        "left/joint_0",
+        "left/joint_1",
+        "left/joint_2",
+        "left/joint_3",
+        "left/joint_4",
+        "left/joint_5"
+      ],
+      "gripper": [
+        "left/right_carriage_joint"
+      ]
+    },
+    "right": {
+      "site": "right/ee_gripper_link",
+      "joints": [
+        "right/joint_0",
+        "right/joint_1",
+        "right/joint_2",
+        "right/joint_3",
+        "right/joint_4",
+        "right/joint_5"
+      ],
+      "actuators": [
+        "right/joint_0",
+        "right/joint_1",
+        "right/joint_2",
+        "right/joint_3",
+        "right/joint_4",
+        "right/joint_5"
+      ],
+      "gripper": [
+        "right/right_carriage_joint"
+      ]
+    }
+  },
+  "embedded_sensors": {
+    "left_wrist_cam": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "left/camera_link",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "site": "left_wrist_cam__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.5,
+                -0.5,
+                0.5,
+                -0.5
+              ]
+            },
+            "level": "inferred",
+            "source": "trossen_wxai/wxai_follower_biarm.xml camera left/wrist_cam"
+          },
+          "modes": [
+            {
+              "width": 1280,
+              "height": 720,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 710.7920094906834,
+                "fy": 710.7920094906834,
+                "cx": 639.5,
+                "cy": 359.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 84 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            }
+          ],
+          "fov_deg": {
+            "value": [
+              84,
+              58,
+              92
+            ],
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+            "level": "datasheet"
+          },
+          "shutter": {
+            "value": "global",
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+            "level": "datasheet"
+          }
+        }
+      }
+    },
+    "right_wrist_cam": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "right/camera_link",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "site": "right_wrist_cam__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.5,
+                -0.5,
+                0.5,
+                -0.5
+              ]
+            },
+            "level": "inferred",
+            "source": "trossen_wxai/wxai_follower_biarm.xml camera right/wrist_cam"
+          },
+          "modes": [
+            {
+              "width": 1280,
+              "height": 720,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 710.7920094906834,
+                "fy": 710.7920094906834,
+                "cx": 639.5,
+                "cy": 359.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 84 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            }
+          ],
+          "fov_deg": {
+            "value": [
+              84,
+              58,
+              92
+            ],
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+            "level": "datasheet"
+          },
+          "shutter": {
+            "value": "global",
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+            "level": "datasheet"
+          }
+        }
+      }
+    }
+  },
+  "gripper_tips": {
+    "left_gripper": {
+      "left_tip": {
+        "body": "left/gripper_left",
+        "position": [
+          0.055683,
+          -0.022892,
+          -0.00063
+        ],
+        "quaternion": [
+          0.707105,
+          0.001552,
+          -0.001552,
+          0.707105
+        ]
+      },
+      "right_tip": {
+        "body": "left/gripper_right",
+        "position": [
+          0.055963,
+          0.022867,
+          -0.00062
+        ],
+        "quaternion": [
+          -0.707105,
+          0.001552,
+          0.001552,
+          0.707105
+        ]
+      }
+    },
+    "right_gripper": {
+      "left_tip": {
+        "body": "right/gripper_left",
+        "position": [
+          0.055662,
+          -0.022891,
+          -0.000619
+        ],
+        "quaternion": [
+          0.707106,
+          0.001255,
+          -0.001255,
+          0.707106
+        ]
+      },
+      "right_tip": {
+        "body": "right/gripper_right",
+        "position": [
+          0.056063,
+          0.02287,
+          -0.000391
+        ],
+        "quaternion": [
+          -0.707106,
+          0.001255,
+          0.001255,
+          0.707106
+        ]
+      }
+    }
+  }
+}

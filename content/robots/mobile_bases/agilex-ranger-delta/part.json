@@ -1,0 +1,279 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/agilex-ranger-delta",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Unverified vendor mating bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.004633374053565658,
+          1.7621334840505106e-08,
+          0.23850002373021228
+        ]
+      },
+      "provenance": {
+        "level": "inferred",
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Centroid of the primary upper CAD plane."
+      }
+    },
+    {
+      "id": "rail_left",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Unverified vendor mating bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.036290690012259125,
+          0.20230958481405587,
+          0.2385000234
+        ]
+      },
+      "provenance": {
+        "level": "inferred",
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Corresponding outer band on the top deck; profile unverified."
+      }
+    },
+    {
+      "id": "rail_right",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Unverified vendor mating bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.03629065583865992,
+          -0.2023095612081125,
+          0.23850002339999996
+        ]
+      },
+      "provenance": {
+        "level": "inferred",
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Corresponding outer band on the top deck; profile unverified."
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 45,
+      "source": "https://general-laser.at/flyers/GL_Agilex-Robotics%202026CatalogV1.0.pdf",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 80,
+      "source": "https://general-laser.at/flyers/GL_Agilex-Robotics%202026CatalogV1.0.pdf",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.552,
+        0.5
+      ],
+      "source": "https://general-laser.at/flyers/GL_Agilex-Robotics%202026CatalogV1.0.pdf",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.25,
+      "source": "https://general-laser.at/flyers/GL_Agilex-Robotics%202026CatalogV1.0.pdf",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "swerve",
+      "source": "https://general-laser.at/flyers/GL_Agilex-Robotics%202026CatalogV1.0.pdf",
+      "level": "datasheet"
+    },
+    "wheel_type": {
+      "value": "steerable_hub",
+      "source": "https://general-laser.at/flyers/GL_Agilex-Robotics%202026CatalogV1.0.pdf",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": [
+        0.0605,
+        0.0605,
+        0.0605
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Maximum radial distances from neutral hub hinges in each tyre CAD mesh.",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          -0.183500000000001,
+          2.4233123290470355e-16
+        ],
+        [
+          0.194,
+          -0.16899999999999976
+        ],
+        [
+          0.194,
+          0.16900000000000026
+        ]
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Neutral wheel joint centres in polygon order.",
+      "level": "inferred"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.4817793241802273,
+        0.5118860293526722,
+        0.9042642051401641
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Full corrected rigid-body tensors in the neutral chassis frame.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "https://general-laser.at/flyers/GL_Agilex-Robotics%202026CatalogV1.0.pdf",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 3.7924670011617834,
+      "source": "min(total drive force / curb mass, traction_mu * gravity).",
+      "level": "inferred"
+    },
+    "drive_force_N": {
+      "value": 170.66101505228025,
+      "source": "https://general-laser.at/flyers/GL_Agilex-Robotics%202026CatalogV1.0.pdf Minimum required steady effort from full-load weight times sin(8 degree grade); losses and peak torque unreported.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 5.830047659797968,
+      "source": "Rated wheel speed divided by farthest module distance from base origin.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 14.740175576656183,
+      "source": "Tangential acceleration bound divided by maximum module radius.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Rubber sliding on dry concrete exceeds 8 degree climb lower bound.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://general-laser.at/flyers/GL_Agilex-Robotics%202026CatalogV1.0.pdf",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0.004633374053565658,
+          1.7621334840505106e-08,
+          0.23850002373021228
+        ],
+        "level": "inferred",
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Centroid of the primary upper CAD plane."
+      },
+      {
+        "id": "rail_left",
+        "body": "chassis",
+        "position": [
+          0.036290690012259125,
+          0.20230958481405587,
+          0.2385000234
+        ],
+        "level": "inferred",
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Corresponding outer band on the top deck; profile unverified."
+      },
+      {
+        "id": "rail_right",
+        "body": "chassis",
+        "position": [
+          0.03629065583865992,
+          -0.2023095612081125,
+          0.23850002339999996
+        ],
+        "level": "inferred",
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Corresponding outer band on the top deck; profile unverified."
+      },
+      {
+        "id": "camera_link",
+        "body": "chassis",
+        "position": [
+          0.269429617705885,
+          0.0,
+          0.170471043408036
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Optional sensor frame retained from vendor CAD.",
+        "level": "model"
+      },
+      {
+        "id": "imu_link",
+        "body": "chassis",
+        "position": [
+          -0.00269279792190514,
+          0.117506197251626,
+          0.172572605714962
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Optional sensor frame retained from vendor CAD.",
+        "level": "model"
+      },
+      {
+        "id": "lidar_link",
+        "body": "chassis",
+        "position": [
+          0.208499999999796,
+          0.0,
+          0.26805
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Optional sensor frame retained from vendor CAD.",
+        "level": "model"
+      },
+      {
+        "id": "camera_back_link",
+        "body": "chassis",
+        "position": [
+          -0.264464976968079,
+          1.2216555984981e-05,
+          0.216750000000002
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_delta/ranger_delta_description Optional sensor frame retained from vendor CAD.",
+        "level": "model"
+      }
+    ]
+  }
+}

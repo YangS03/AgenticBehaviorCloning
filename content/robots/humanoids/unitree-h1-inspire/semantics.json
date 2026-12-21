@@ -1,0 +1,337 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "waist": [
+      "torso_joint"
+    ],
+    "left_leg": [
+      "left_hip_yaw_joint",
+      "left_hip_roll_joint",
+      "left_hip_pitch_joint",
+      "left_knee_joint",
+      "left_ankle_joint"
+    ],
+    "left_arm": [
+      "left_shoulder_pitch_joint",
+      "left_shoulder_roll_joint",
+      "left_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "left_hand_joint"
+    ],
+    "left_hand": [
+      "L_pinky_proximal_joint",
+      "L_ring_proximal_joint",
+      "L_middle_proximal_joint",
+      "L_index_proximal_joint",
+      "L_thumb_proximal_pitch_joint",
+      "L_thumb_proximal_yaw_joint"
+    ],
+    "right_leg": [
+      "right_hip_yaw_joint",
+      "right_hip_roll_joint",
+      "right_hip_pitch_joint",
+      "right_knee_joint",
+      "right_ankle_joint"
+    ],
+    "right_arm": [
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_joint",
+      "right_hand_joint"
+    ],
+    "right_hand": [
+      "R_pinky_proximal_joint",
+      "R_ring_proximal_joint",
+      "R_middle_proximal_joint",
+      "R_index_proximal_joint",
+      "R_thumb_proximal_pitch_joint",
+      "R_thumb_proximal_yaw_joint"
+    ]
+  },
+  "channels": {
+    "waist": {
+      "actuators": [
+        "torso_joint_motor"
+      ],
+      "meaning": "torso_joint position target in rad; 017-020 state[10] / action[10] (stand_w_waist mode doubles the action: q = 2a). Gains kp 200/kd 5 (HumanPlus)."
+    },
+    "left_leg": {
+      "actuators": [
+        "left_hip_yaw_joint_motor",
+        "left_hip_roll_joint_motor",
+        "left_hip_pitch_joint_motor",
+        "left_knee_joint_motor",
+        "left_ankle_joint_motor"
+      ],
+      "meaning": "Joint position targets in rad, order hip_yaw, hip_roll, hip_pitch, knee, ankle. lerobot/unitreeh1_* (017-020): q = observation.state[i] + q0 with q0 = (+-0.42, 0, -pi/18, +pi/9, -pi/18) left/right (HumanPlus default_dof_pos); action is a reference offset, same q0. Gains kp 200/kd 5, ankle 80/2 (HumanPlus). Fixed pelvis in this slice."
+    },
+    "left_arm": {
+      "actuators": [
+        "left_shoulder_pitch_joint_motor",
+        "left_shoulder_roll_joint_motor",
+        "left_shoulder_yaw_joint_motor",
+        "left_elbow_joint_motor",
+        "left_hand_joint_motor"
+      ],
+      "meaning": "Joint position targets in rad, order shoulder_pitch, shoulder_roll, shoulder_yaw, elbow, wrist (left/right_hand_joint = custom Dynamixel wrist). 017-020: state[11:15] left / [15:19] right, q = value (q0 = 0); the wrist is only commanded: action[30] deg -> q = clip(a pi/180) left, action[38] -> q = clip(-a pi/180) right. Gains kp 40.0/kd 1 (HumanPlus stand mode), no gravity feed-forward (HumanPlus sends tau = 0)."
+    },
+    "left_hand": {
+      "actuators": [
+        "L_pinky_proximal_joint_motor",
+        "L_ring_proximal_joint_motor",
+        "L_middle_proximal_joint_motor",
+        "L_index_proximal_joint_motor",
+        "L_thumb_proximal_pitch_joint_motor",
+        "L_thumb_proximal_yaw_joint_motor"
+      ],
+      "meaning": "Inspire RH56DFX finger position targets in rad, Inspire register order pinky, ring, middle, index, thumb bend, thumb rotation; intermediate phalanges follow by joint equality (URDF mimic). 017-020 actions are 8 raw human-hand values per hand, mapped by HumanPlus hand_process to the 0-1000 register u (1000 = open) -> q = hi - (u/1000)(hi - lo); pinch distance drives index + thumb bend together. Grip force: servo force = kp*(target - q), clipped at forcerange (Inspire RH56DFX fingertip force 1 kg (thumb 1.5 kg) x link lever, estimate); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position.",
+      "kind": "hand"
+    },
+    "right_leg": {
+      "actuators": [
+        "right_hip_yaw_joint_motor",
+        "right_hip_roll_joint_motor",
+        "right_hip_pitch_joint_motor",
+        "right_knee_joint_motor",
+        "right_ankle_joint_motor"
+      ],
+      "meaning": "Joint position targets in rad, order hip_yaw, hip_roll, hip_pitch, knee, ankle. lerobot/unitreeh1_* (017-020): q = observation.state[i] + q0 with q0 = (+-0.42, 0, -pi/18, +pi/9, -pi/18) left/right (HumanPlus default_dof_pos); action is a reference offset, same q0. Gains kp 200/kd 5, ankle 80/2 (HumanPlus). Fixed pelvis in this slice."
+    },
+    "right_arm": {
+      "actuators": [
+        "right_shoulder_pitch_joint_motor",
+        "right_shoulder_roll_joint_motor",
+        "right_shoulder_yaw_joint_motor",
+        "right_elbow_joint_motor",
+        "right_hand_joint_motor"
+      ],
+      "meaning": "Joint position targets in rad, order shoulder_pitch, shoulder_roll, shoulder_yaw, elbow, wrist (left/right_hand_joint = custom Dynamixel wrist). 017-020: state[11:15] left / [15:19] right, q = value (q0 = 0); the wrist is only commanded: action[30] deg -> q = clip(a pi/180) left, action[38] -> q = clip(-a pi/180) right. Gains kp 40.0/kd 1 (HumanPlus stand mode), no gravity feed-forward (HumanPlus sends tau = 0)."
+    },
+    "right_hand": {
+      "actuators": [
+        "R_pinky_proximal_joint_motor",
+        "R_ring_proximal_joint_motor",
+        "R_middle_proximal_joint_motor",
+        "R_index_proximal_joint_motor",
+        "R_thumb_proximal_pitch_joint_motor",
+        "R_thumb_proximal_yaw_joint_motor"
+      ],
+      "meaning": "Inspire RH56DFX finger position targets in rad, Inspire register order pinky, ring, middle, index, thumb bend, thumb rotation; intermediate phalanges follow by joint equality (URDF mimic). 017-020 actions are 8 raw human-hand values per hand, mapped by HumanPlus hand_process to the 0-1000 register u (1000 = open) -> q = hi - (u/1000)(hi - lo); pinch distance drives index + thumb bend together. Grip force: servo force = kp*(target - q), clipped at forcerange (Inspire RH56DFX fingertip force 1 kg (thumb 1.5 kg) x link lever, estimate); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position.",
+      "kind": "hand"
+    }
+  },
+  "tcp_frames": {
+    "left": {
+      "site": "left_palm_tcp",
+      "joints": [
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_hand_joint"
+      ],
+      "actuators": [
+        "left_shoulder_pitch_joint_motor",
+        "left_shoulder_roll_joint_motor",
+        "left_shoulder_yaw_joint_motor",
+        "left_elbow_joint_motor",
+        "left_hand_joint_motor"
+      ]
+    },
+    "right": {
+      "site": "right_palm_tcp",
+      "joints": [
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_hand_joint"
+      ],
+      "actuators": [
+        "right_shoulder_pitch_joint_motor",
+        "right_shoulder_roll_joint_motor",
+        "right_shoulder_yaw_joint_motor",
+        "right_elbow_joint_motor",
+        "right_hand_joint_motor"
+      ]
+    }
+  },
+  "embedded_sensors": {
+    "head_color": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "d435_rgb_module_link",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "site": "head_color__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "level": "inferred",
+            "source": "unitree-h1-inspire/model.xml named imager frame"
+          },
+          "modes": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 1396.8086675255472,
+                "fy": 1396.8086675255472,
+                "cx": 959.5,
+                "cy": 539.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 69 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            }
+          ],
+          "fov_deg": {
+            "value": [
+              69,
+              42,
+              77
+            ],
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+            "level": "datasheet"
+          },
+          "shutter": {
+            "value": "rolling",
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+            "level": "datasheet"
+          }
+        }
+      }
+    },
+    "head_depth": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "d435_left_imager_link",
+      "streams": {
+        "depth": {
+          "kind": "depth",
+          "projection": "pinhole",
+          "site": "head_depth__optical_depth",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "level": "inferred",
+            "source": "unitree-h1-inspire/model.xml named imager frame"
+          },
+          "modes": [
+            {
+              "width": 1280,
+              "height": 720,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 674.4192801798159,
+                "fy": 674.4192801798159,
+                "cx": 639.5,
+                "cy": 359.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 87 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            },
+            {
+              "width": 848,
+              "height": 480,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 446.80277311912806,
+                "fy": 446.80277311912806,
+                "cx": 423.5,
+                "cy": 239.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 87 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            }
+          ],
+          "fov_deg": {
+            "value": [
+              87,
+              58,
+              95
+            ],
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+            "level": "datasheet"
+          },
+          "shutter": {
+            "value": "global",
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+            "level": "datasheet"
+          }
+        }
+      }
+    }
+  },
+  "hand_tips": {
+    "left_hand": {
+      "thumb": {
+        "site": "left_thumb_tip"
+      },
+      "index": {
+        "site": "left_index_tip"
+      },
+      "middle": {
+        "site": "left_middle_tip"
+      },
+      "ring": {
+        "site": "left_ring_tip"
+      },
+      "pinky": {
+        "site": "left_pinky_tip"
+      }
+    },
+    "right_hand": {
+      "thumb": {
+        "site": "right_thumb_tip"
+      },
+      "index": {
+        "site": "right_index_tip"
+      },
+      "middle": {
+        "site": "right_middle_tip"
+      },
+      "ring": {
+        "site": "right_ring_tip"
+      },
+      "pinky": {
+        "site": "right_pinky_tip"
+      }
+    }
+  }
+}

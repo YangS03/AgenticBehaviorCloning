@@ -1,0 +1,90 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "ChangingTek CTAG2F90-D",
+    "hardware": "CTAG2F90-D",
+    "firmware": "not published"
+  },
+  "sources": {
+    "listing": {
+      "url": "https://www.robotshop.com/products/changingtek-90-d-2-finger-electric-gripper-collaborative",
+      "note": "reseller page: 90 mm stroke, 25 N, 100 mm/s, 0.8 kg"
+    },
+    "pack": {
+      "url": "",
+      "note": "README.md of this pack: calibration on a 40 mm block"
+    }
+  },
+  "default_mode": "grasp",
+  "recommended_mode": {
+    "name": "grasp",
+    "reason": "the only command the device takes; missing in the simulation: a grip force set per grasp, because the inner loop is not published, so the servo always closes with up to the full force"
+  },
+  "simulated_as": "A position servo on Left_1_Joint, cut at the drive torque that presses each finger with 25 N. The control stack limits the speed of the target.",
+  "simulation": {
+    "kp": {
+      "value": 36.1651,
+      "unit": "N*m/rad",
+      "source": "not published; stiff enough to reach the force limit within 0.07 rad",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": 2.60649,
+      "unit": "N*m*s/rad",
+      "source": "not published",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "grasp": {
+      "kind": "gripper_force_speed",
+      "law": "the gripper closes at the set speed and holds the set force; the loop inside is not published",
+      "force_range": {
+        "value": [
+          null,
+          25
+        ],
+        "unit": "N",
+        "source": "listing",
+        "level": "datasheet",
+        "note": "largest force, per finger; the smallest setting is not on the page"
+      },
+      "speed_range": {
+        "value": [
+          null,
+          0.1
+        ],
+        "unit": "m/s",
+        "source": "listing",
+        "level": "datasheet",
+        "note": "opening width per second"
+      },
+      "stroke": {
+        "value": 0.09,
+        "unit": "m",
+        "source": "listing",
+        "level": "datasheet"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": 1.0145,
+      "unit": "rad/s",
+      "source": "listing: 100 mm/s; pack: 0.91 rad over 89.7 mm",
+      "level": "derived"
+    },
+    "torque": {
+      "value": 2.6328157,
+      "unit": "N*m",
+      "source": "listing: 25 N per finger; pack: measured on a 40 mm block",
+      "level": "derived"
+    }
+  },
+  "not_published": [
+    {
+      "what": "gains, motor and gear data, smallest force",
+      "instead": "the servo gains above; motors are not simulated"
+    }
+  ]
+}

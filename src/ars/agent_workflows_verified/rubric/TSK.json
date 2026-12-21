@@ -1,0 +1,86 @@
+{
+ "area": "TSK",
+ "title": "Trial",
+ "items": [
+  {
+   "id": "TSK-01",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "trial",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [
+    "TSK-01"
+   ],
+   "checker": "checks.task:run",
+   "text": "At least one driver trial bound to this commit's physical identity reaches the agent's task Goal within budget, driven only through configured robot channels.",
+   "domain": "driver trials bound to this commit's physical identity",
+   "measure": "Goal on the trial outcome within budget; only configured robot channels drive",
+   "threshold_source": "TSK-01.successful_trials_min 1 (D11)",
+   "impact": "evaluation",
+   "rework_cost": "retrial",
+   "evidence": "T:plan,driver_trial,rule_reasons;trial:task,outcome,samples;S:rules,constraints",
+   "fix": "Needs one successful driver trial bound to this commit's physical identity whose Outcome meets the task Goal within budget; plan steps and their order are reported, not required. `physical trial: <state>`: revise and hand over a new trial; binding or identity mismatch: physics changed since, the driver reruns. A `checker error` is the framework's: it is recorded for the framework; leave it.",
+   "doc": "refs/trial.md#failure-triage-grasp-retries-and-prefix-restart"
+  },
+  {
+   "id": "TSK-03",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "trial",
+   "applies": "plan",
+   "task_relevant_only": false,
+   "thresholds": [
+    "TSK-03"
+   ],
+   "checker": "checks.task:run",
+   "text": "Every plan key pose is within TSK-03.position_max_m and TSK-03.rotation_max_deg of a recorded state of the bound trial and has a self-collision-free IK there.",
+   "domain": "plan key poses",
+   "measure": "nearest recorded state of the bound trial and IK there",
+   "threshold_source": "TSK-03 position_max_m 0.002 m, rotation_max_deg 1°",
+   "impact": "evaluation",
+   "rework_cost": "retrial",
+   "evidence": "T:plan,driver_trial;trial:samples;plan:steps[].key_poses;S:robots",
+   "fix": "Computed at the seal from the bound trial's samples: per key pose the recorded state nearest tcp_obj and IK there. Fail: a key pose has no self-collision-free IK within tolerance at that state, its tcp_obj matches no recorded state (error beyond TSK-03 position_max_m/rotation_max_deg), or its from_trial is not the bound trial's episode_id: recompute tcp_obj = inverse(T_world_object) @ T_world_tcp from one recorded sample, cover every scene robot, and append the final plan. An unknown about an unset threshold or a `checker error` is the framework's: report it.",
+   "doc": "refs/trial.md#finalizing-and-delivering"
+  },
+  {
+   "id": "TSK-04",
+   "level": "hint",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "plan",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.task:run",
+   "text": "Every plan step declares feasibility with cited sources, inside the bound model's joint and actuator limits.",
+   "domain": "plan steps",
+   "measure": "feasibility declarations against bound-model joint and actuator limits",
+   "threshold_source": "inside limits (no number)",
+   "impact": "record",
+   "rework_cost": "record",
+   "evidence": "T:plan,robots;plan:steps[].evidence.feasibility",
+   "fix": "Give every plan step evidence.feasibility as a hashed report covering every robot, with joint and actuator envelopes inside the bound model's limits and a cited source per condition. After finalize, regenerate the reports whose step changed (step_sha256 covers key_poses and sim_shots).",
+   "doc": "refs/motion.md#privileged-plan-and-goals"
+  },
+  {
+   "id": "TSK-06",
+   "level": "hint",
+   "unit": "per scene",
+   "when": "trial",
+   "applies": "replay",
+   "task_relevant_only": false,
+   "thresholds": [
+    "TSK-06"
+   ],
+   "checker": "checks.task:run",
+   "text": "Every replayed base tracks its recorded pose within TSK-06.position_max_m and TSK-06.rotation_max_deg.",
+   "domain": "replayed bases",
+   "measure": "tracking error against the recorded base pose",
+   "threshold_source": "TSK-06 position_max_m 0.03 m, rotation_max_deg 3°",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "T:replay.report;report:base"
+  }
+ ]
+}

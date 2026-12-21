@@ -1,0 +1,63 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/sensors/hokuyo-ust-10lx",
+  "roles": [
+    "sensor"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.sensor_mount",
+      "standard": {
+        "value": null,
+        "source": "ars.world.robots.parts.sensors.procedural: no cited mount standard",
+        "level": "designed"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root = bottom face centre (ars.world.robots.parts.sensors.procedural)",
+        "level": "designed"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.13,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "hokuyo",
+    "ars:class": {
+      "value": "sensor.lidar.rotating",
+      "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (50 x 50 x 70 mm, sensor only)",
+      "level": "datasheet"
+    },
+    "ars:product": {
+      "value": "hokuyo.ust_10lx",
+      "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (50 x 50 x 70 mm, sensor only)",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "sensor part: bind with ars_robot_bind_sensor",
+    "procedural geometry: parameters in procedural.json"
+  ]
+}

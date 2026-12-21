@@ -1,0 +1,193 @@
+{
+  "schema": "ars.task.v2",
+  "name": "pour",
+  "scene": "../../../fluids-granular/kitchen-pour/eval/pour_scene.json",
+  "scene_sha256": "e186b349c5a14fd642b0e38321ac1262fad2aedb9042da7fa0c57e498627c7ce",
+  "max_steps": 2400,
+  "seed": 0,
+  "instructions": [
+    "Grasp the terracotta carafe between the thumb and fingers and lift its base at least 5 cm above the board before pouring. Pour at least 96 mL of the water into the bowl and spill at most 6 mL. Then finish with the carafe upright within 10 degrees and still for half a second."
+  ],
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "liquid_volume",
+            "subject": "water",
+            "container": "spilled",
+            "upper": 6
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "of": [
+          {
+            "kind": "hold_for",
+            "seconds": 0.25,
+            "of": [
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "contact_force",
+                    "subject": "pour_cup/cup",
+                    "targets": [
+                      "arm_hand/hand__th_proximal",
+                      "arm_hand/hand__th_medial",
+                      "arm_hand/hand__th_distal",
+                      "arm_hand/hand__th_tip"
+                    ],
+                    "lower": 0.3
+                  },
+                  {
+                    "kind": "contact_force",
+                    "subject": "pour_cup/cup",
+                    "targets": [
+                      "arm_hand/hand__ff_proximal",
+                      "arm_hand/hand__ff_medial",
+                      "arm_hand/hand__ff_distal",
+                      "arm_hand/hand__ff_tip",
+                      "arm_hand/hand__mf_proximal",
+                      "arm_hand/hand__mf_medial",
+                      "arm_hand/hand__mf_distal",
+                      "arm_hand/hand__mf_tip",
+                      "arm_hand/hand__rf_proximal",
+                      "arm_hand/hand__rf_medial",
+                      "arm_hand/hand__rf_distal",
+                      "arm_hand/hand__rf_tip"
+                    ],
+                    "lower": 0.3
+                  },
+                  {
+                    "kind": "body_axis",
+                    "subject": "pour_cup/cup",
+                    "index": 2,
+                    "lower": 0.946
+                  },
+                  {
+                    "kind": "liquid_volume",
+                    "subject": "water",
+                    "container": "catch_bowl/bowl",
+                    "upper": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "hold_for",
+            "seconds": 0.25,
+            "of": [
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "contact_force",
+                    "subject": "pour_cup/cup",
+                    "targets": [
+                      "arm_hand/hand__th_proximal",
+                      "arm_hand/hand__th_medial",
+                      "arm_hand/hand__th_distal",
+                      "arm_hand/hand__th_tip"
+                    ],
+                    "lower": 0.3
+                  },
+                  {
+                    "kind": "contact_force",
+                    "subject": "pour_cup/cup",
+                    "targets": [
+                      "arm_hand/hand__ff_proximal",
+                      "arm_hand/hand__ff_medial",
+                      "arm_hand/hand__ff_distal",
+                      "arm_hand/hand__ff_tip",
+                      "arm_hand/hand__mf_proximal",
+                      "arm_hand/hand__mf_medial",
+                      "arm_hand/hand__mf_distal",
+                      "arm_hand/hand__mf_tip",
+                      "arm_hand/hand__rf_proximal",
+                      "arm_hand/hand__rf_medial",
+                      "arm_hand/hand__rf_distal",
+                      "arm_hand/hand__rf_tip"
+                    ],
+                    "lower": 0.3
+                  },
+                  {
+                    "kind": "object_link_axis",
+                    "subject": "pour_cup/cup",
+                    "index": 2,
+                    "axis": 2,
+                    "upper": 0.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "hold_for",
+            "seconds": 0.5,
+            "of": [
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "liquid_volume",
+                    "subject": "water",
+                    "container": "catch_bowl/bowl",
+                    "lower": 96
+                  },
+                  {
+                    "kind": "object_link_axis",
+                    "subject": "pour_cup/cup",
+                    "index": 2,
+                    "axis": 2,
+                    "lower": 0.985
+                  },
+                  {
+                    "kind": "body_speed",
+                    "subject": "pour_cup/cup",
+                    "upper": 0.05
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "text": "Grasp the terracotta carafe between the thumb and fingers and lift its base at least 5 cm above the board before pouring. Pour at least 96 mL of the water into the bowl and spill at most 6 mL. Then finish with the carafe upright within 10 degrees and still for half a second.",
+  "roles": [
+    {
+      "role": "student",
+      "tier": 3
+    }
+  ],
+  "budgets": {
+    "sim_steps": 2400
+  },
+  "start_state": {
+    "objects": [
+      {
+        "bodies": [
+          "pour_cup"
+        ],
+        "x_m": [
+          -0.004,
+          0.004
+        ],
+        "y_m": [
+          -0.004,
+          0.004
+        ],
+        "yaw_deg": [
+          -10,
+          10
+        ]
+      }
+    ]
+  }
+}

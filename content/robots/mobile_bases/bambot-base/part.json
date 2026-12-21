@@ -1,0 +1,300 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/bambot-base",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Adapter bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "housing",
+        "position": [
+          0.235,
+          -0.3416666666666667,
+          0.7508
+        ]
+      },
+      "provenance": {
+        "level": "inferred",
+        "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Native arm attachment from the full assembly; screw pattern unverified."
+      }
+    },
+    {
+      "id": "rail_left",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Adapter bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "housing",
+        "position": [
+          0.22999999999999998,
+          0.008333333333333331,
+          0.7508
+        ],
+        "quaternion": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "provenance": {
+        "level": "inferred",
+        "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Native arm attachment from the full assembly; screw pattern unverified."
+      }
+    },
+    {
+      "id": "rail_right",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Adapter bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "housing",
+        "position": [
+          0.235,
+          -0.3416666666666667,
+          0.7508
+        ],
+        "quaternion": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "provenance": {
+        "level": "inferred",
+        "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Native arm attachment from the full assembly; screw pattern unverified."
+      }
+    }
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 173.7398622047244,
+        "source": "Sum of three wheel effort bounds / wheel radius.",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 48.397682904472894,
+        "source": "Sum of hub efforts times their individual yaw levers.",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 4.565436798372268,
+        "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf Acceleration divided by 2 pi times speed.",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 1.3760530637474273,
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/hardware/README.md URDF has no inertials. Estimate 0.896 kg printed body from signed STL volume and wall area, 15% infill, 0.84 mm sides, 1 mm caps and 1.27 g/cm³ filament from https://github.com/timqian/bambot/releases/tag/v0.0.1. Add three 55 g servos and three 105 g wheels (https://www.vexrobotics.com/wheels.html). Controller, wires and fasteners are unweighed. Use the component mesh shapes for inertia.",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 0.66,
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/hardware/README.md Native mounted arm demonstrated lower bound from six 55 g follower servos per arm, excluding all printed arm parts. https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf",
+      "level": "inferred"
+    },
+    "drive": {
+      "value": "omni",
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "radial_omni",
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.48799907222098127,
+        0.5550114716419685
+      ],
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Combined mesh bounds.",
+      "level": "model"
+    },
+    "height_m": {
+      "value": 0.5751834329886796,
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Combined mesh bounds.",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          -0.28,
+          -0.006666666666666682
+        ],
+        [
+          0.13999999999999999,
+          -0.23666666666666666
+        ],
+        [
+          0.13999999999999999,
+          0.24333333333333332
+        ]
+      ],
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.0508,
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf",
+      "level": "model"
+    },
+    "wheel_torque_Nm": {
+      "value": 2.941995,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf 12 V stall rating of 30 kgf cm.",
+      "level": "datasheet"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.03905990900657161,
+        0.04102077435081445,
+        0.05183860438950873
+      ],
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Aggregate corrected component tensors at neutral.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "OpenStax University Physics vol. 1 table 6.1 rubber sliding on dry concrete.",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.2749593598102935,
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Minimum absolute rolling yaw lever.",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          -17.04769596387417,
+          9.84260317800277,
+          5.526237129463102
+        ],
+        [
+          17.04769596387417,
+          9.84260317800277,
+          5.412585823037274
+        ],
+        [
+          0.0,
+          -19.685039369945944,
+          5.511811023584865
+        ]
+      ],
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Radial axles, tangent rolling directions projected at each hub.",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 4.71238898038469,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf 12 V no-load speed 45 rpm.",
+      "level": "datasheet"
+    },
+    "wheel_mode": {
+      "value": "pending",
+      "source": "The native wheels have fused roller geometry without passive roller joints. The wheel controller requires one child roller hinge per powered hub.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 0.23938936020354223,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf Drive no-load speed times radius.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 6.867,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf Lower of dry adhesion and 1.5 hub efforts / mass / wheel radius for radial omni geometry.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 0.8527301434932306,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf Rim speed over largest projected yaw lever.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 24.460978091879994,
+      "source": "https://cdn.robotshop.com/media/F/Fit/RB-Fit-155/pdf/feetech_12v_30kg_cm_magnetic_encoding_servo_sts321_specification_pdf.pdf Linear acceleration over the same lever.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "housing",
+        "position": [
+          0.235,
+          -0.3416666666666667,
+          0.7508
+        ],
+        "level": "inferred",
+        "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Native arm attachment from the full assembly; screw pattern unverified."
+      },
+      {
+        "id": "rail_left",
+        "body": "housing",
+        "position": [
+          0.22999999999999998,
+          0.008333333333333331,
+          0.7508
+        ],
+        "level": "inferred",
+        "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Native arm attachment from the full assembly; screw pattern unverified."
+      },
+      {
+        "id": "rail_right",
+        "body": "housing",
+        "position": [
+          0.235,
+          -0.3416666666666667,
+          0.7508
+        ],
+        "level": "inferred",
+        "source": "https://github.com/timqian/bambot/tree/eba23eb2f4db4e0761911f983cd1a9f72e247a7b/website/public/URDFs/bambot_v0_base.urdf Native arm attachment from the full assembly; screw pattern unverified."
+      }
+    ]
+  }
+}

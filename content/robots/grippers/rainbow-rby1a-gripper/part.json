@@ -1,0 +1,109 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/rainbow-rby1a-gripper",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "rainbow:rby1a-wrist",
+        "source": "content/robots/mobile_manipulators/rainbow-rby1a: stock wrist interface",
+        "level": "model"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/rainbow-rby1a: root origin sits on link_left_arm_6 flange face, +Z into end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "stroke_m": {
+      "value": 0.1,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml: dual fingers 50 mm each = 100 mm stroke",
+      "level": "model"
+    },
+    "grip_force_N": {
+      "value": 80.0,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml: left/right_finger_act forcerange 80 N",
+      "level": "model"
+    },
+    "open_ctrl": {
+      "value": -0.05,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 0.53368998,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 2,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tcp",
+        "site": "tcp",
+        "source": "content/robots/mobile_manipulators/rainbow-rby1a: tcp_left",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "actuator_limits": {
+    "left_finger_act": {
+      "joint": "gripper_finger_l1",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.15,
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 80.0,
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/c78175e2/rainbow_robotics_rby1/rby1a_1.2.xml",
+        "level": "model"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/rainbow-rby1a-gripper/part.json",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "parallel-jaw"
+  ]
+}

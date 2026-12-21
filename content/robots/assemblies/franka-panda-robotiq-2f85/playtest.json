@@ -1,0 +1,175 @@
+{
+  "rated_payload_kg": {
+    "value": 3.0,
+    "source": "Franka Emika Panda manufacturer manual, Technical Data: https://panda-safe-hrc.readthedocs.io/en/latest/_downloads/deab6dbdb4210b88c2db1053111209f6/FrankaPandaManual.pdf"
+  },
+  "grasp_objects": [
+    {
+      "shape": "cylinder",
+      "size_m": {
+        "value": [
+          0.033,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    },
+    {
+      "shape": "box",
+      "size_m": {
+        "value": [
+          0.066,
+          0.066,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    }
+  ],
+  "grasp_position_m": {
+    "value": [
+      0.45,
+      0.0,
+      0.1
+    ],
+    "source": "tests/integration/test_panda_2f85_acceptance.py: original grasp target"
+  },
+  "gripper": {
+    "stroke_m": {
+      "value": 0.085,
+      "source": "Robotiq 2F-85 nominal stroke; third_party/robot_library/README.md"
+    },
+    "open": {
+      "value": 0.0,
+      "source": "Native 2f85.xml fingers_actuator ctrlrange"
+    },
+    "closed": {
+      "value": 255.0,
+      "source": "Native 2f85.xml fingers_actuator ctrlrange"
+    }
+  },
+  "rollout": {
+    "format": "droid-recording",
+    "actions": {
+      "joint1": {
+        "column": "joint_position",
+        "units": "rad",
+        "index": 0
+      },
+      "joint2": {
+        "column": "joint_position",
+        "units": "rad",
+        "index": 1
+      },
+      "joint3": {
+        "column": "joint_position",
+        "units": "rad",
+        "index": 2
+      },
+      "joint4": {
+        "column": "joint_position",
+        "units": "rad",
+        "index": 3
+      },
+      "joint5": {
+        "column": "joint_position",
+        "units": "rad",
+        "index": 4
+      },
+      "joint6": {
+        "column": "joint_position",
+        "units": "rad",
+        "index": 5
+      },
+      "joint7": {
+        "column": "joint_position",
+        "units": "rad",
+        "index": 6
+      }
+    },
+    "states": {
+      "joint1": {
+        "column": "joint_positions",
+        "units": "rad",
+        "index": 0
+      },
+      "joint2": {
+        "column": "joint_positions",
+        "units": "rad",
+        "index": 1
+      },
+      "joint3": {
+        "column": "joint_positions",
+        "units": "rad",
+        "index": 2
+      },
+      "joint4": {
+        "column": "joint_positions",
+        "units": "rad",
+        "index": 3
+      },
+      "joint5": {
+        "column": "joint_positions",
+        "units": "rad",
+        "index": 4
+      },
+      "joint6": {
+        "column": "joint_positions",
+        "units": "rad",
+        "index": 5
+      },
+      "joint7": {
+        "column": "joint_positions",
+        "units": "rad",
+        "index": 6
+      }
+    },
+    "gripper": {
+      "action": {
+        "column": "gripper_position",
+        "units": "normalized",
+        "scale": {
+          "value": 255.0,
+          "source": "src/ars/agent_workflows/real2sim_agent/droid.py: ars.droid-recording.v1; third_party/robot_library/README.md gripper mapping"
+        }
+      },
+      "state": {
+        "column": "gripper_position",
+        "units": "normalized",
+        "scale": {
+          "value": 0.8,
+          "source": "Native robotiq_2f85 driver joint 0..0.8 rad calibrated to normalized closure; this reports driver-angle tracking"
+        }
+      },
+      "measurement_joint": "gripper__right_driver_joint"
+    },
+    "ee_pose": {
+      "column": "cartesian_position",
+      "position_indices": [
+        0,
+        1,
+        2
+      ],
+      "rotation_indices": [
+        3,
+        4,
+        5
+      ],
+      "position_scale": {
+        "value": 1.0,
+        "source": "src/ars/agent_workflows/real2sim_agent/droid.py: ars.droid-recording.v1; third_party/robot_library/README.md gripper mapping"
+      },
+      "rotation": "euler_xyz",
+      "rotation_units": "rad",
+      "frame": "recorded robot-base EE; fixed TCP transform fitted"
+    }
+  }
+}

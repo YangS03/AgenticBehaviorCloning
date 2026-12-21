@@ -1,0 +1,158 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "ARX L5 / X5",
+    "hardware": "EC-A4310, DM-J4310 and DM-J4340 drives",
+    "firmware": "arx5-sdk, joint_controller_6"
+  },
+  "sources": {
+    "sdk": {
+      "url": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h",
+      "note": "gains, torque and command speed limits of joint_controller_6 and cartesian_controller_6; an SDK of the community, not of the maker"
+    },
+    "motors": {
+      "url": "https://docs.openarm.dev/1.0/hardware/specifications/motor/",
+      "note": "Damiao motors: peak torque"
+    }
+  },
+  "groups": {
+    "arm": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ]
+  },
+  "default_mode": "MIT",
+  "simulated_as": "MuJoCo position actuators with these kp and kd, cut to the torque limit; full gravity compensation. The control stack keeps the speed limit. The gripper is described in the README.",
+  "modes": {
+    "MIT": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "joint1": 80,
+          "joint2": 70,
+          "joint3": 70,
+          "joint4": 30,
+          "joint5": 30,
+          "joint6": 20
+        },
+        "unit": "N*m/rad",
+        "source": "sdk",
+        "level": "firmware",
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "joint1": 2,
+          "joint2": 2,
+          "joint3": 2,
+          "joint4": 1,
+          "joint5": 1,
+          "joint6": 0.7
+        },
+        "unit": "N*m*s/rad",
+        "source": "sdk",
+        "level": "firmware",
+        "note": "arm only"
+      }
+    },
+    "MIT, gains of the Cartesian controller": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "joint1": 200,
+          "joint2": 200,
+          "joint3": 200,
+          "joint4": 120,
+          "joint5": 80,
+          "joint6": 60
+        },
+        "unit": "N*m/rad",
+        "source": "sdk",
+        "level": "firmware",
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "joint1": 5,
+          "joint2": 5,
+          "joint3": 5,
+          "joint4": 1,
+          "joint5": 1,
+          "joint6": 1
+        },
+        "unit": "N*m*s/rad",
+        "source": "sdk",
+        "level": "firmware",
+        "note": "arm only"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "joint1": 5,
+        "joint2": 5,
+        "joint3": 5.5,
+        "joint4": 5.5,
+        "joint5": 5,
+        "joint6": 5
+      },
+      "unit": "rad/s",
+      "source": "sdk",
+      "level": "firmware",
+      "note": "limit of the command speed, arm only"
+    },
+    "torque": {
+      "value": {
+        "joint1": 30,
+        "joint2": 40,
+        "joint3": 30,
+        "joint4": 15,
+        "joint5": 10,
+        "joint6": 10
+      },
+      "unit": "N*m",
+      "source": "sdk",
+      "level": "firmware",
+      "note": "clip of the SDK, arm only"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "the host: gravity torque of its model",
+      "unit": "",
+      "source": "sdk",
+      "level": "firmware"
+    }
+  },
+  "not_modelled": [
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "rotor inertia and joint friction",
+      "instead": "none in the model"
+    },
+    {
+      "what": "heat model and temperature thresholds as built into the arm",
+      "instead": "motor heat is not simulated"
+    }
+  ],
+  "simulation": {
+    "viscous_friction": {
+      "value": {
+        "arm": 0
+      },
+      "unit": "N*m*s/rad",
+      "source": "none on top of kd: a current-controlled drive has no other damping below its speed limit, which the control stack keeps",
+      "level": "chosen",
+      "note": "arm only"
+    }
+  }
+}

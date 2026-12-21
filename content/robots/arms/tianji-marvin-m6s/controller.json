@@ -1,0 +1,310 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Tianji Marvin Pro, two M6S arms with TJ grippers",
+    "hardware": "M6-S CCS-696, 7 joints with torque sensors",
+    "firmware": "controller 100343014"
+  },
+  "sources": {
+    "teleop": {
+      "url": "https://github.com/DJN2001/marvin-teleop/blob/HEAD/config/marvin_speed.yaml",
+      "note": "third-party project that drives and measured a real M6S, controller 100343014: gains of the vendor example, limits, rates and delay"
+    },
+    "sdk": {
+      "url": "https://github.com/slabpanic/pymarvin/blob/HEAD/pymarvin/fx_robot.py",
+      "note": "third-party binding of the vendor SDK: control modes"
+    },
+    "product_page": {
+      "url": "https://en.tianjizn.com/products/marvin-series/",
+      "note": "M6S CCS-696: every joint 180 deg/s"
+    },
+    "urdf": {
+      "url": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Dual-arm_URDF/M6_CCS.tar.gz",
+      "note": "effort of the URDF of the maker"
+    },
+    "mjcf": {
+      "url": "https://github.com/tianjizn/robot-assets/releases/download/Marvin_Pro_V3_URDF/Marvin_pro_V3.0_M6_696_D405GA_TJgripper.tar.gz",
+      "note": "MJCF of the maker: gripper gains and force"
+    }
+  },
+  "groups": {
+    "arm": ["right_joint1", "right_joint2", "right_joint3", "right_joint4", "right_joint5", "right_joint6", "right_joint7", "left_joint1", "left_joint2", "left_joint3", "left_joint4", "left_joint5", "left_joint6", "left_joint7"],
+    "shoulder": ["right_joint1", "left_joint1", "right_joint2", "left_joint2"],
+    "elbow": ["right_joint3", "left_joint3", "right_joint4", "left_joint4"],
+    "wrist": ["right_joint5", "left_joint5", "right_joint6", "left_joint6", "right_joint7", "left_joint7"],
+    "gripper": ["right_finger_a_joint", "left_finger_a_joint"]
+  },
+  "default_mode": {
+    "arm": "joint impedance",
+    "gripper": "gripper"
+  },
+  "recommended_mode": {
+    "name": {
+      "arm": "joint impedance",
+      "gripper": "gripper"
+    },
+    "reason": "the joint impedance of the robot with published stiffness; the damping of the arm is our choice"
+  },
+  "simulated_as": "MuJoCo position actuators with the stiffness of the example of the maker and a speed gain that gives the measured delay, cut to the torque limits; every link is weightless.",
+  "simulation": {
+    "kd": {
+      "value": {
+        "right_joint1": 34.32,
+        "left_joint1": 34.32,
+        "right_joint2": 34.32,
+        "left_joint2": 34.32,
+        "right_joint3": 34.32,
+        "left_joint3": 34.32,
+        "right_joint4": 27.48,
+        "left_joint4": 27.48,
+        "right_joint5": 20.64,
+        "left_joint5": 20.64,
+        "right_joint6": 20.64,
+        "left_joint6": 20.64,
+        "right_joint7": 13.8,
+        "left_joint7": 13.8
+      },
+      "unit": "N*m*s/rad",
+      "source": "kp times the measured delay of 0.12 s; the damping ratio alone does not give a speed gain",
+      "level": "chosen",
+      "note": "arm only"
+    },
+    "rotor_inertia": {
+      "value": {
+        "right_joint1": 0.14832,
+        "left_joint1": 0.14832,
+        "right_joint2": 0.14832,
+        "left_joint2": 0.14832,
+        "right_joint3": 0.067,
+        "left_joint3": 0.067,
+        "right_joint4": 0.067,
+        "left_joint4": 0.067,
+        "right_joint5": 0.088,
+        "left_joint5": 0.088,
+        "right_joint6": 0.088,
+        "left_joint6": 0.088,
+        "right_joint7": 0.088,
+        "left_joint7": 0.088,
+        "gripper": 0.0002
+      },
+      "unit": "kg*m^2",
+      "source": "model of the maker (MJCF)",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "joint impedance": {
+      "kind": "joint_impedance",
+      "law": "torque = K (q_target - q) + damping (dq_target - dq) + gravity torque, computed in the controller",
+      "kp": {
+        "value": {
+          "right_joint1": 286,
+          "left_joint1": 286,
+          "right_joint2": 286,
+          "left_joint2": 286,
+          "right_joint3": 286,
+          "left_joint3": 286,
+          "right_joint4": 229,
+          "left_joint4": 229,
+          "right_joint5": 172,
+          "left_joint5": 172,
+          "right_joint6": 172,
+          "left_joint6": 172,
+          "right_joint7": 115,
+          "left_joint7": 115
+        },
+        "unit": "N*m/rad",
+        "source": "teleop: 5, 5, 5, 4, 3, 3, 2 N*m/deg, the example of the maker",
+        "level": "firmware",
+        "note": "arm only"
+      },
+      "kp_range": {
+        "value": [0, 573],
+        "unit": "N*m/rad",
+        "source": "teleop: at most 10 N*m/deg",
+        "level": "firmware"
+      },
+      "damping_ratio": {
+        "value": {
+          "right_joint1": 0.3,
+          "left_joint1": 0.3,
+          "right_joint2": 0.3,
+          "left_joint2": 0.3,
+          "right_joint3": 0.3,
+          "left_joint3": 0.3,
+          "right_joint4": 0.2,
+          "left_joint4": 0.2,
+          "right_joint5": 0.2,
+          "left_joint5": 0.2,
+          "right_joint6": 0.2,
+          "left_joint6": 0.2,
+          "right_joint7": 0.2,
+          "left_joint7": 0.2
+        },
+        "unit": "1",
+        "source": "teleop",
+        "level": "firmware",
+        "note": "arm only"
+      },
+      "tracking_delay_s": {
+        "value": 0.12,
+        "unit": "s",
+        "source": "teleop",
+        "level": "measured",
+        "range": [0.1, 0.14]
+      },
+      "steady_state_error": {
+        "value": 0.0056,
+        "unit": "rad",
+        "source": "teleop: 0.32 degrees",
+        "level": "measured",
+        "note": "largest at rest; 1.9 degrees behind while moving at 14 deg/s"
+      },
+      "note": "The teleoperation project itself drives the arm with twice these gains."
+    },
+    "position": {
+      "kind": "position_servo",
+      "law": "the controller follows the joint targets with its own position loop"
+    },
+    "cartesian impedance": {
+      "kind": "cartesian_impedance",
+      "law": "tool force = stiffness times pose error plus damping"
+    },
+    "force": {
+      "kind": "torque",
+      "law": "the controller keeps a set force"
+    },
+    "gripper": {
+      "kind": "position_servo",
+      "law": "force = kp (x_target - x) - kd dx, one motor for both fingers",
+      "kp": {
+        "value": 20000,
+        "unit": "N/m",
+        "source": "mjcf",
+        "level": "firmware"
+      },
+      "kd": {
+        "value": 300,
+        "unit": "N*s/m",
+        "source": "mjcf",
+        "level": "firmware"
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 200,
+      "unit": "Hz",
+      "source": "teleop",
+      "level": "measured"
+    },
+    "feedback_hz": {
+      "value": 1000,
+      "unit": "Hz",
+      "source": "teleop",
+      "level": "measured"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "right_joint1": 3.1416,
+        "left_joint1": 3.1416,
+        "right_joint2": 3.1416,
+        "left_joint2": 3.1416,
+        "right_joint3": 3.1416,
+        "left_joint3": 3.1416,
+        "right_joint4": 3.1416,
+        "left_joint4": 3.1416,
+        "right_joint5": 3.1416,
+        "left_joint5": 3.1416,
+        "right_joint6": 3.1416,
+        "left_joint6": 3.1416,
+        "right_joint7": 3.1416,
+        "left_joint7": 3.1416,
+        "gripper": 0.2
+      },
+      "unit": "rad/s",
+      "source": "product_page; gripper: force over kd of the model, m/s",
+      "level": "datasheet"
+    },
+    "torque": {
+      "value": {
+        "right_joint1": 108,
+        "left_joint1": 108,
+        "right_joint2": 108,
+        "left_joint2": 108,
+        "right_joint3": 66,
+        "left_joint3": 66,
+        "right_joint4": 66,
+        "left_joint4": 66,
+        "right_joint5": 18,
+        "left_joint5": 18,
+        "right_joint6": 18,
+        "left_joint6": 18,
+        "right_joint7": 18,
+        "left_joint7": 18,
+        "gripper": 60
+      },
+      "unit": "N*m",
+      "source": "urdf; gripper: mjcf, 30 N per finger",
+      "level": "firmware",
+      "note": "the 66 of joints 3 and 4 may be a peak: the controller of a real arm reports 35"
+    },
+    "torque_continuous": {
+      "value": {
+        "right_joint1": 108,
+        "left_joint1": 108,
+        "right_joint2": 108,
+        "left_joint2": 108,
+        "right_joint3": 35,
+        "left_joint3": 35,
+        "right_joint4": 35,
+        "left_joint4": 35,
+        "right_joint5": 18,
+        "left_joint5": 18,
+        "right_joint6": 18,
+        "left_joint6": 18,
+        "right_joint7": 18,
+        "left_joint7": 18
+      },
+      "unit": "N*m",
+      "source": "teleop: read from the controller",
+      "level": "measured",
+      "note": "arm only"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "device: the controller holds the weight of the arm",
+      "unit": "",
+      "source": "teleop",
+      "level": "measured"
+    },
+    "payload": {
+      "value": "mass and centre of the tool can be set",
+      "unit": "",
+      "source": "teleop",
+      "level": "measured"
+    }
+  },
+  "not_modelled": ["the protective stop: the real arm stops when it is blocked or hit, the simulated arm keeps pushing up to its torque limit"],
+  "not_published": [
+    {
+      "what": "gains, rates and delay on a page of the maker",
+      "instead": "the numbers of a third-party project that drives a real arm"
+    },
+    {
+      "what": "peak torque of joints 3 and 4",
+      "instead": "66 N*m, the effort of the URDF"
+    },
+    {
+      "what": "rotor inertia",
+      "instead": "the values in the model of the maker"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

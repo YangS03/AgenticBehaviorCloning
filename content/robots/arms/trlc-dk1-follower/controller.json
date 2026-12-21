@@ -1,0 +1,204 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "TRLC DK-1 follower",
+    "hardware": "Damiao DM-J4340 (joints 1-3) and DM-J4310 (joints 4-6, gripper)",
+    "firmware": "trlc_dk1_control 12f5368a"
+  },
+  "sources": {
+    "config": {
+      "url": "https://github.com/robot-learning-co/trlc-dk1/blob/12f5368aefd0381461f2c7ffbb5611b4e8c90de9/trlc_dk1_control/config.py",
+      "note": "gains, gravity feed-forward, gripper force; an earlier version had kp 80, 70, 60 on joints 1-3"
+    },
+    "motors": {
+      "url": "https://docs.openarm.dev/1.0/hardware/specifications/motor/",
+      "note": "Damiao motors: peak torque, no-load speed, gear"
+    }
+  },
+  "groups": {
+    "arm": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "gripper_finger": [
+      "gripper_left"
+    ]
+  },
+  "default_mode": {
+    "arm": "MIT",
+    "gripper_finger": "gripper"
+  },
+  "simulated_as": "MuJoCo position actuators with these kp and kd, cut to the peak torque; gravity compensation as described in provenance.json.",
+  "modes": {
+    "MIT": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "joint1": 100,
+          "joint2": 100,
+          "joint3": 100,
+          "joint4": 20,
+          "joint5": 20,
+          "joint6": 10
+        },
+        "unit": "N*m/rad",
+        "source": "config",
+        "level": "firmware",
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "joint1": 5,
+          "joint2": 5,
+          "joint3": 4,
+          "joint4": 1,
+          "joint5": 1,
+          "joint6": 1
+        },
+        "unit": "N*m*s/rad",
+        "source": "config",
+        "level": "firmware",
+        "note": "arm only"
+      }
+    },
+    "gripper": {
+      "kind": "gripper_force_speed",
+      "law": "position target of the gripper drive with a torque limit",
+      "holds_force_after_stop": {
+        "value": true,
+        "unit": "",
+        "source": "config",
+        "level": "firmware"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "joint1": 5.445,
+        "joint2": 5.445,
+        "joint3": 5.445,
+        "joint4": 20.944,
+        "joint5": 20.944,
+        "joint6": 20.944
+      },
+      "unit": "rad/s",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "no-load speed, arm only"
+    },
+    "torque": {
+      "value": {
+        "joint1": 27,
+        "joint2": 27,
+        "joint3": 27,
+        "joint4": 7,
+        "joint5": 7,
+        "joint6": 7
+      },
+      "unit": "N*m",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "peak torque, arm only"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "the host: gravity torque of its model",
+      "unit": "",
+      "source": "config",
+      "level": "firmware"
+    }
+  },
+  "not_modelled": [
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "rotor inertia, joint friction, gains of the gripper",
+      "instead": "values of the pack model"
+    },
+    {
+      "what": "heat model and temperature thresholds as built into the arm",
+      "instead": "motor heat is not simulated"
+    }
+  ],
+  "motors": {
+    "type": {
+      "value": {
+        "joint1": "Damiao DM-J4340",
+        "joint2": "Damiao DM-J4340",
+        "joint3": "Damiao DM-J4340",
+        "joint4": "Damiao DM-J4310-2EC",
+        "joint5": "Damiao DM-J4310-2EC",
+        "joint6": "Damiao DM-J4310-2EC"
+      },
+      "unit": "",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "arm only"
+    },
+    "gear_ratio": {
+      "value": {
+        "joint1": 40,
+        "joint2": 40,
+        "joint3": 40,
+        "joint4": 10,
+        "joint5": 10,
+        "joint6": 10
+      },
+      "unit": "1",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "arm only"
+    },
+    "rated_torque": {
+      "value": {
+        "joint1": 9,
+        "joint2": 9,
+        "joint3": 9,
+        "joint4": 3,
+        "joint5": 3,
+        "joint6": 3
+      },
+      "unit": "N*m",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "arm only"
+    }
+  },
+  "simulation": {
+    "kp": {
+      "value": {
+        "gripper_finger": 2400
+      },
+      "unit": "N/m",
+      "source": "servo of the pack model",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "kd": {
+      "value": {
+        "gripper_finger": 30
+      },
+      "unit": "N*s/m",
+      "source": "servo of the pack model",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "torque": {
+      "value": {
+        "gripper_finger": 114.2857
+      },
+      "unit": "N",
+      "source": "servo of the pack model",
+      "level": "chosen",
+      "note": "gripper only"
+    }
+  }
+}

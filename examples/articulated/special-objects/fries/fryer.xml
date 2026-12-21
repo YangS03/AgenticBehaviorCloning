@@ -1,0 +1,38 @@
+<mujoco model="fryer">
+  <!-- Fryer: the basket rides a spring slide; dipping it in the oil cooks the fries (behavior.py). Fry colour and the
+       bubbles are the behaviour look (behavior.json); oil, fries and bubbles are decoration. -->
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="vat">
+      <geom name="bottom" type="box" pos="0 0 0.005" size="0.1 0.08 0.005" rgba="0.55 0.56 0.58 1"/>
+      <geom name="front" type="box" pos="0 -0.075 0.06" size="0.1 0.005 0.05" rgba="0.6 0.61 0.63 1"/>
+      <geom name="back" type="box" pos="0 0.075 0.06" size="0.1 0.005 0.05" rgba="0.6 0.61 0.63 1"/>
+      <geom name="left" type="box" pos="-0.095 0 0.06" size="0.005 0.07 0.05" rgba="0.6 0.61 0.63 1"/>
+      <geom name="right" type="box" pos="0.095 0 0.06" size="0.005 0.07 0.05" rgba="0.6 0.61 0.63 1"/>
+      <geom name="oil" type="box" pos="0 0 0.045" size="0.09 0.07 0.035" contype="0" conaffinity="0" mass="0.01" rgba="0.85 0.62 0.15 1"/>
+      <geom name="bubble_0" type="sphere" pos="-0.05 -0.03 0.082" size="0.004" contype="0" conaffinity="0" mass="0.001" rgba="0.95 0.85 0.5 1"/>
+      <geom name="bubble_1" type="sphere" pos="0.04 0.035 0.082" size="0.005" contype="0" conaffinity="0" mass="0.001" rgba="0.95 0.85 0.5 1"/>
+      <geom name="bubble_2" type="sphere" pos="0.055 -0.02 0.082" size="0.006" contype="0" conaffinity="0" mass="0.001" rgba="0.95 0.85 0.5 1"/>
+      <geom name="bubble_3" type="sphere" pos="-0.045 0.04 0.082" size="0.004" contype="0" conaffinity="0" mass="0.001" rgba="0.95 0.85 0.5 1"/>
+      <geom name="bubble_4" type="sphere" pos="0.0 -0.045 0.082" size="0.005" contype="0" conaffinity="0" mass="0.001" rgba="0.95 0.85 0.5 1"/>
+      <geom name="bubble_5" type="sphere" pos="-0.06 0.0 0.082" size="0.006" contype="0" conaffinity="0" mass="0.001" rgba="0.95 0.85 0.5 1"/>
+    </body>
+    <body name="basket" pos="0 0 0.16">
+      <joint name="lift" type="slide" axis="0 0 1" range="-0.09 0" stiffness="40" springref="0.06" damping="5"/>
+      <geom name="floor" type="box" pos="0 0 -0.045" size="0.075 0.055 0.002" mass="0.05" rgba="0.3 0.3 0.32 1"/>
+      <geom name="wall_f" type="box" pos="0 -0.055 -0.025" size="0.075 0.002 0.02" mass="0.01" rgba="0.3 0.3 0.32 1"/>
+      <geom name="wall_b" type="box" pos="0 0.055 -0.025" size="0.075 0.002 0.02" mass="0.01" rgba="0.3 0.3 0.32 1"/>
+      <geom name="wall_l" type="box" pos="-0.075 0 -0.025" size="0.002 0.055 0.02" mass="0.01" rgba="0.3 0.3 0.32 1"/>
+      <geom name="wall_r" type="box" pos="0.075 0 -0.025" size="0.002 0.055 0.02" mass="0.01" rgba="0.3 0.3 0.32 1"/>
+      <geom name="post" type="box" pos="0.077 0 0.0275" size="0.003 0.005 0.0325" mass="0.01" rgba="0.3 0.3 0.32 1"/>
+      <geom name="handle" type="box" pos="0.12 0 0.06" size="0.045 0.006 0.004" mass="0.02" rgba="0.15 0.1 0.08 1"/>
+      <geom name="fry_0" type="box" pos="-0.030 -0.020 -0.035" euler="0 0.20 0.30" size="0.03 0.004 0.004" contype="0" conaffinity="0" mass="0.005" rgba="0.95 0.88 0.55 1"/>
+      <geom name="fry_1" type="box" pos="-0.010 0.015 -0.031" euler="0 0.25 -0.50" size="0.03 0.004 0.004" contype="0" conaffinity="0" mass="0.005" rgba="0.95 0.88 0.55 1"/>
+      <geom name="fry_2" type="box" pos="0.015 -0.010 -0.027" euler="0 0.15 1.10" size="0.03 0.004 0.004" contype="0" conaffinity="0" mass="0.005" rgba="0.95 0.88 0.55 1"/>
+      <geom name="fry_3" type="box" pos="0.030 0.020 -0.035" euler="0 0.30 0.10" size="0.03 0.004 0.004" contype="0" conaffinity="0" mass="0.005" rgba="0.95 0.88 0.55 1"/>
+      <geom name="fry_4" type="box" pos="0.000 0.000 -0.031" euler="0 0.20 -1.20" size="0.03 0.004 0.004" contype="0" conaffinity="0" mass="0.005" rgba="0.95 0.88 0.55 1"/>
+      <geom name="fry_5" type="box" pos="-0.025 0.025 -0.027" euler="0 0.10 0.80" size="0.03 0.004 0.004" contype="0" conaffinity="0" mass="0.005" rgba="0.95 0.88 0.55 1"/>
+      <geom name="fry_6" type="box" pos="0.025 -0.025 -0.035" euler="0 0.25 -0.20" size="0.03 0.004 0.004" contype="0" conaffinity="0" mass="0.005" rgba="0.95 0.88 0.55 1"/>
+    </body>
+  </worldbody>
+</mujoco>

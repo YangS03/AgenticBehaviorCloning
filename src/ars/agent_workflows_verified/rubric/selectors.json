@@ -1,0 +1,34 @@
+{
+ "about": "Item records name one selector in `applies`. A selector applies when every literal in `all` holds for the profile's features; `!name` negates. A feature a profile does not list takes its `default`, else false. The first literal that fails gives the n/a reason.",
+ "features": {
+  "has_video": {"means": "the inputs include a source video", "absent": "no source video"},
+  "has_scan": {"means": "the inputs include a scan mesh with posed images", "absent": "no scan input"},
+  "human_video": {"means": "the video shows a person doing the task", "absent": "no human demonstration video"},
+  "robot_task": {"means": "configured robots must do the task", "absent": "no robot task"},
+  "has_trial": {"means": "one physical trial must succeed", "absent": "no trial or plan"},
+  "has_plan": {"means": "the agent drives the trial and writes a teacher plan", "absent": "no teacher plan; a replay follows recorded joint targets"},
+  "replay": {"means": "a recorded robot trajectory is replayed", "absent": "no recorded base replay"},
+  "compose_robot": {"means": "the agent identifies the recorded robot in the videos and composes it; no robot is named or provisioned", "absent": "robots come from the task's Robots line"},
+  "observes_motion": {"means": "the inputs show objects moving or deforming", "absent": "static scan has no observed motion"},
+  "cameras_inferred": {"means": "cameras and metric scale are inferred from the inputs", "absent": "calibrated cameras and metric frame supplied"},
+  "multi_object": {"means": "the scene has several task objects (not in V1)", "absent": "N/A in V1: single-object scope"},
+  "mobile_root": {"means": "the embodiment may compose a listed arm onto a mobile support root (wheeled chassis, quadruped or humanoid) when the video shows relocation between work sites", "absent": "the listed robots keep fixed bases"},
+  "knowledge_tree": {"means": "the agent has the knowledge tree: its tools, guides and the task tree that names its nodes", "absent": "not in this profile", "default": true}
+ },
+ "selectors": {
+  "always": {"all": []},
+  "scan": {"all": ["has_scan"]},
+  "human_video": {"all": ["human_video"]},
+  "robot_task": {"all": ["robot_task"]},
+  "trial": {"all": ["has_trial"]},
+  "plan": {"all": ["has_trial", "has_plan"]},
+  "replay": {"all": ["replay"]},
+  "observed_motion": {"all": ["observes_motion"]},
+  "inferred_cameras": {"all": ["cameras_inferred"]},
+  "multi_object": {"all": ["multi_object"]},
+  "mobile_root": {"all": ["human_video", "robot_task", "mobile_root"]},
+  "human_task": {"all": ["human_video", "robot_task"]},
+  "human_plan": {"all": ["human_video", "has_trial", "has_plan"]},
+  "human_plan_tree": {"all": ["human_video", "has_trial", "has_plan", "knowledge_tree"]}
+ }
+}

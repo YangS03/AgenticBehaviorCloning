@@ -1,0 +1,318 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Enactic OpenArm v1 follower, left arm",
+    "hardware": "Damiao DM-J8009P-2EC (joints 1-2), DM-J4340 (3-4), DM-J4310-2EC (5-7, gripper)",
+    "firmware": "gains as LeRobot sends them"
+  },
+  "sources": {
+    "lerobot": {
+      "url": "https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/openarm_follower/config_openarm_follower.py",
+      "note": "gains; speed target 0 and no feed-forward. Set by LeRobot, not by the maker"
+    },
+    "teleop": {
+      "url": "https://github.com/enactic/openarm_teleop/blob/c0e3521fe920694a3c7020ce4936a52ac87a99bc/config/follower.yaml",
+      "note": "gains and identified friction of the follower in the teleoperation of the maker"
+    },
+    "ros2": {
+      "url": "https://github.com/enactic/openarm_ros2/blob/1bc420ce10d7859dbb6a57354d606e8e9facb3c6/openarm_hardware/include/openarm_hardware/openarm_simple_hardware.hpp",
+      "note": "default gains of the ROS 2 driver of the maker"
+    },
+    "motors": {
+      "url": "https://docs.openarm.dev/1.0/hardware/specifications/motor/",
+      "note": "Damiao motors: peak torque, no-load speed, gear"
+    }
+  },
+  "groups": {
+    "arm": [
+      "openarm_left_joint1",
+      "openarm_left_joint2",
+      "openarm_left_joint3",
+      "openarm_left_joint4",
+      "openarm_left_joint5",
+      "openarm_left_joint6",
+      "openarm_left_joint7"
+    ],
+    "gripper_finger": [
+      "openarm_left_finger_joint1"
+    ]
+  },
+  "default_mode": {
+    "arm": "MIT",
+    "gripper_finger": "gripper"
+  },
+  "simulated_as": "MuJoCo position actuators with these kp and kd, cut to the peak torque, and the friction the maker identified. No gravity compensation: like the real arm it sags a little under its weight.",
+  "modes": {
+    "MIT": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "openarm_left_joint1": 240,
+          "openarm_left_joint2": 240,
+          "openarm_left_joint3": 240,
+          "openarm_left_joint4": 240,
+          "openarm_left_joint5": 24,
+          "openarm_left_joint6": 31,
+          "openarm_left_joint7": 25
+        },
+        "unit": "N*m/rad",
+        "source": "lerobot",
+        "level": "firmware",
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "openarm_left_joint1": 5,
+          "openarm_left_joint2": 5,
+          "openarm_left_joint3": 3,
+          "openarm_left_joint4": 5,
+          "openarm_left_joint5": 0.3,
+          "openarm_left_joint6": 0.3,
+          "openarm_left_joint7": 0.3
+        },
+        "unit": "N*m*s/rad",
+        "source": "lerobot",
+        "level": "firmware",
+        "note": "arm only"
+      }
+    },
+    "MIT, teleoperation of the maker": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "openarm_left_joint1": 240,
+          "openarm_left_joint2": 240,
+          "openarm_left_joint3": 240,
+          "openarm_left_joint4": 240,
+          "openarm_left_joint5": 24,
+          "openarm_left_joint6": 31,
+          "openarm_left_joint7": 25
+        },
+        "unit": "N*m/rad",
+        "source": "teleop",
+        "level": "firmware",
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "openarm_left_joint1": 3,
+          "openarm_left_joint2": 3,
+          "openarm_left_joint3": 3,
+          "openarm_left_joint4": 3,
+          "openarm_left_joint5": 0.2,
+          "openarm_left_joint6": 0.2,
+          "openarm_left_joint7": 0.2
+        },
+        "unit": "N*m*s/rad",
+        "source": "teleop",
+        "level": "firmware",
+        "note": "arm only"
+      }
+    },
+    "MIT, ROS 2 driver of the maker": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, computed inside each drive",
+      "kp": {
+        "value": {
+          "openarm_left_joint1": 70,
+          "openarm_left_joint2": 70,
+          "openarm_left_joint3": 70,
+          "openarm_left_joint4": 60,
+          "openarm_left_joint5": 10,
+          "openarm_left_joint6": 10,
+          "openarm_left_joint7": 10
+        },
+        "unit": "N*m/rad",
+        "source": "ros2",
+        "level": "firmware",
+        "note": "arm only"
+      },
+      "kd": {
+        "value": {
+          "openarm_left_joint1": 2.75,
+          "openarm_left_joint2": 2.5,
+          "openarm_left_joint3": 2,
+          "openarm_left_joint4": 2,
+          "openarm_left_joint5": 0.7,
+          "openarm_left_joint6": 0.6,
+          "openarm_left_joint7": 0.5
+        },
+        "unit": "N*m*s/rad",
+        "source": "ros2",
+        "level": "firmware",
+        "note": "arm only"
+      }
+    },
+    "gripper": {
+      "kind": "gripper_force_speed",
+      "law": "position target of the gripper drive with a torque limit",
+      "holds_force_after_stop": {
+        "value": true,
+        "unit": "",
+        "source": "lerobot",
+        "level": "firmware"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "openarm_left_joint1": 16.755,
+        "openarm_left_joint2": 16.755,
+        "openarm_left_joint3": 5.445,
+        "openarm_left_joint4": 5.445,
+        "openarm_left_joint5": 20.944,
+        "openarm_left_joint6": 20.944,
+        "openarm_left_joint7": 20.944
+      },
+      "unit": "rad/s",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "no-load speed, arm only"
+    },
+    "torque": {
+      "value": {
+        "openarm_left_joint1": 40,
+        "openarm_left_joint2": 40,
+        "openarm_left_joint3": 27,
+        "openarm_left_joint4": 27,
+        "openarm_left_joint5": 7,
+        "openarm_left_joint6": 7,
+        "openarm_left_joint7": 7
+      },
+      "unit": "N*m",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "peak torque, arm only"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "nobody in the follower: the drive holds the weight with its position error",
+      "unit": "",
+      "source": "teleop",
+      "level": "firmware"
+    }
+  },
+  "not_modelled": [
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "rotor inertia",
+      "instead": "values of the pack model"
+    },
+    {
+      "what": "heat model and temperature thresholds as built into the arm",
+      "instead": "motor heat is not simulated"
+    }
+  ],
+  "motors": {
+    "type": {
+      "value": {
+        "openarm_left_joint1": "Damiao DM-J8009P-2EC",
+        "openarm_left_joint2": "Damiao DM-J8009P-2EC",
+        "openarm_left_joint3": "Damiao DM-J4340",
+        "openarm_left_joint4": "Damiao DM-J4340",
+        "openarm_left_joint5": "Damiao DM-J4310-2EC",
+        "openarm_left_joint6": "Damiao DM-J4310-2EC",
+        "openarm_left_joint7": "Damiao DM-J4310-2EC"
+      },
+      "unit": "",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "arm only"
+    },
+    "gear_ratio": {
+      "value": {
+        "openarm_left_joint1": 9,
+        "openarm_left_joint2": 9,
+        "openarm_left_joint3": 40,
+        "openarm_left_joint4": 40,
+        "openarm_left_joint5": 10,
+        "openarm_left_joint6": 10,
+        "openarm_left_joint7": 10
+      },
+      "unit": "1",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "arm only"
+    },
+    "rated_torque": {
+      "value": {
+        "openarm_left_joint1": 20,
+        "openarm_left_joint2": 20,
+        "openarm_left_joint3": 9,
+        "openarm_left_joint4": 9,
+        "openarm_left_joint5": 3,
+        "openarm_left_joint6": 3,
+        "openarm_left_joint7": 3
+      },
+      "unit": "N*m",
+      "source": "motors",
+      "level": "datasheet",
+      "note": "arm only"
+    },
+    "viscous_friction": {
+      "value": {
+        "openarm_left_joint1": 0.063,
+        "openarm_left_joint2": 0.063,
+        "openarm_left_joint3": 0.604,
+        "openarm_left_joint4": 0.813,
+        "openarm_left_joint5": 0.029,
+        "openarm_left_joint6": 0.072,
+        "openarm_left_joint7": 0.084
+      },
+      "unit": "N*m*s/rad",
+      "source": "teleop",
+      "level": "firmware",
+      "note": "arm only"
+    },
+    "joint_friction": {
+      "value": {
+        "openarm_left_joint1": 0.306,
+        "openarm_left_joint2": 0.306,
+        "openarm_left_joint3": 0.4,
+        "openarm_left_joint4": 0.166,
+        "openarm_left_joint5": 0.05,
+        "openarm_left_joint6": 0.093,
+        "openarm_left_joint7": 0.172
+      },
+      "unit": "N*m",
+      "source": "teleop",
+      "level": "firmware",
+      "note": "arm only"
+    }
+  },
+  "simulation": {
+    "kp": {
+      "value": {
+        "gripper_finger": 14161.25
+      },
+      "unit": "N/m",
+      "source": "servo of the pack model",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "kd": {
+      "value": {
+        "gripper_finger": 169.935
+      },
+      "unit": "N*s/m",
+      "source": "servo of the pack model",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "torque": {
+      "value": {
+        "gripper_finger": 166.6
+      },
+      "unit": "N",
+      "source": "servo of the pack model",
+      "level": "chosen",
+      "note": "gripper only"
+    }
+  }
+}

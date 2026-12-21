@@ -1,0 +1,354 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Trossen (Interbotix) WidowX-250 S",
+    "hardware": "7 x XM430-W350 (two on shoulder and elbow), 2 x XL430-W250; 12 V",
+    "firmware": "Interbotix configuration 0bb2b0e"
+  },
+  "sources": {
+    "config": {
+      "url": "https://github.com/Interbotix/interbotix_ros_manipulators/blob/0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9/interbotix_ros_xsarms/interbotix_xsarm_control/config/wx250s.yaml",
+      "note": "shadow motors, Velocity Limit 131, no gains: the factory values hold"
+    },
+    "modes": {
+      "url": "https://github.com/Interbotix/interbotix_ros_manipulators/blob/0bb2b0e6d0e619bff02cf74dbd5af5681dcf80c9/interbotix_ros_xsarms/interbotix_xsarm_control/config/modes.yaml",
+      "note": "arm in position mode, gripper in PWM mode"
+    },
+    "aloha": {
+      "url": "https://github.com/tonyzhaozh/aloha/tree/06369f03cd8e0a47e16d3a90167853fd33af7557/aloha_scripts",
+      "note": "robot_utils.py and constants.py; ALOHA drives the arms of the same family with these settings"
+    },
+    "law": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "note": "control table of the X series: position gain / 128, PWM limit 885"
+    },
+    "XL430-W250": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "note": "stall torque 1.5 N*m, no-load speed 61 rpm at 12 V"
+    },
+    "XM430-W350": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+      "note": "stall torque 4.1 N*m, no-load speed 46 rpm at 12 V"
+    },
+    "bam": {
+      "url": "https://github.com/Rhoban/bam/tree/main/bam/params",
+      "note": "model m1 identified on real XL330 and MX-64 servos"
+    }
+  },
+  "default_mode": {
+    "arm": "position (operating mode 3)",
+    "gripper": "PWM (operating mode 16)"
+  },
+  "recommended_mode": {
+    "name": {
+      "arm": "position (operating mode 3)",
+      "gripper": "PWM (operating mode 16)"
+    },
+    "reason": "the position servo of the robot with the gains of its drives; it sags under load as the real one does"
+  },
+  "simulated_as": "MuJoCo position actuators: kp from the position register, force limit = stall torque, and the back-EMF of the motor as joint damping, so a joint reaches no more than its no-load speed. No gravity compensation: like the real arm it sags under its weight and a load.",
+  "modes": {
+    "position (operating mode 3)": {
+      "kind": "register_servo",
+      "law": "PWM = P/128 x position error in encoder ticks (4096 per turn), at most 100 % (885); motor voltage = PWM x supply. No current or torque loop, so the torque falls with the speed (back-EMF)",
+      "kp": {
+        "value": {
+          "waist": 18.8756,
+          "shoulder": 37.7512,
+          "elbow": 37.7512,
+          "forearm_roll": 18.8756,
+          "wrist_angle": 18.8756,
+          "wrist_rotate": 5.5246
+        },
+        "unit": "N*m/rad",
+        "source": "law: P/128 x 651.9 ticks/rad / 885 x stall torque (XL430-W250, XM430-W350)",
+        "level": "derived",
+        "note": "the gripper has its own mode"
+      },
+      "kd": {
+        "value": {
+          "waist": 0,
+          "shoulder": 0,
+          "elbow": 0,
+          "forearm_roll": 0,
+          "wrist_angle": 0,
+          "wrist_rotate": 0
+        },
+        "unit": "N*m*s/rad",
+        "source": "law: the back-EMF is motors.viscous_friction, the D register is left out",
+        "level": "derived",
+        "note": "the gripper has its own mode"
+      },
+      "registers": {
+        "value": [
+          [
+            "Position P Gain XM430",
+            800
+          ],
+          [
+            "Position P Gain XL430",
+            640
+          ],
+          [
+            "Position I Gain",
+            0
+          ],
+          [
+            "Position D Gain",
+            0
+          ],
+          [
+            "Velocity Limit",
+            131
+          ]
+        ],
+        "unit": "",
+        "source": "config",
+        "level": "firmware",
+        "note": "kp and kd leave out I and D"
+      },
+      "profile_speed": {
+        "value": 0,
+        "unit": "rad/s",
+        "source": "aloha",
+        "level": "firmware",
+        "note": "0 = a target goes straight to the servo, as ALOHA sets it; the Interbotix driver itself starts with a time profile of 2 s"
+      }
+    },
+    "PWM (operating mode 16)": {
+      "kind": "gripper_force_speed",
+      "law": "a constant motor voltage closes or opens the fingers until they are blocked; there is no position loop",
+      "holds_force_after_stop": {
+        "value": true,
+        "unit": "",
+        "source": "modes",
+        "level": "firmware"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "waist": 3.142,
+        "shoulder": 3.142,
+        "elbow": 3.142,
+        "forearm_roll": 3.142,
+        "wrist_angle": 3.142,
+        "wrist_rotate": 3.142,
+        "left_finger": 0.035
+      },
+      "unit": "rad/s",
+      "source": "config",
+      "level": "firmware",
+      "note": "Velocity Limit 131 x 0.229 rpm; the gripper in m/s: 6.388 rad/s without load x horn radius 14 mm x PWM 350 / 885, an upper estimate"
+    },
+    "torque": {
+      "value": {
+        "waist": 4.1,
+        "shoulder": 8.2,
+        "elbow": 8.2,
+        "forearm_roll": 4.1,
+        "wrist_angle": 4.1,
+        "wrist_rotate": 1.5,
+        "left_finger": 35
+      },
+      "unit": "N*m",
+      "source": "XL430-W250, XM430-W350",
+      "level": "datasheet",
+      "note": "stall torque of both motors where two drive a joint; the gripper in N on both fingers, from the MuJoCo Menagerie model"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "nobody: the servo holds the weight with its position error",
+      "unit": "",
+      "source": "law",
+      "level": "datasheet"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": {
+        "waist": "XM430-W350",
+        "shoulder": "2 x XM430-W350",
+        "elbow": "2 x XM430-W350",
+        "forearm_roll": "XM430-W350",
+        "wrist_angle": "XM430-W350",
+        "wrist_rotate": "XL430-W250"
+      },
+      "unit": "",
+      "source": "config",
+      "level": "firmware",
+      "note": "the gripper has its own mode"
+    },
+    "peak_torque": {
+      "value": {
+        "waist": 4.1,
+        "shoulder": 8.2,
+        "elbow": 8.2,
+        "forearm_roll": 4.1,
+        "wrist_angle": 4.1,
+        "wrist_rotate": 1.5
+      },
+      "unit": "N*m",
+      "source": "XL430-W250, XM430-W350",
+      "level": "datasheet",
+      "note": "stall torque"
+    },
+    "peak_current": {
+      "value": {
+        "waist": 2.3,
+        "shoulder": 4.6,
+        "elbow": 4.6,
+        "forearm_roll": 2.3,
+        "wrist_angle": 2.3,
+        "wrist_rotate": 1.4
+      },
+      "unit": "A",
+      "source": "XL430-W250, XM430-W350",
+      "level": "datasheet",
+      "note": "stall current"
+    },
+    "no_load_speed": {
+      "value": {
+        "waist": 4.817,
+        "shoulder": 4.817,
+        "elbow": 4.817,
+        "forearm_roll": 4.817,
+        "wrist_angle": 4.817,
+        "wrist_rotate": 6.388
+      },
+      "unit": "rad/s",
+      "source": "XL430-W250, XM430-W350",
+      "level": "datasheet",
+      "note": "the gripper has its own mode"
+    },
+    "rotor_inertia": {
+      "value": {
+        "waist": 0.012,
+        "shoulder": 0.024,
+        "elbow": 0.024,
+        "forearm_roll": 0.012,
+        "wrist_angle": 0.012,
+        "wrist_rotate": 0.005
+      },
+      "unit": "kg*m^2",
+      "source": "bam: XL430 between XL330 and MX-64; XM430 as the measured MX-64 (same size class); two motors count twice",
+      "level": "estimated",
+      "range": [
+        0.0016,
+        0.06
+      ],
+      "note": "the gripper has its own mode"
+    },
+    "joint_friction": {
+      "value": {
+        "waist": 0.09,
+        "shoulder": 0.18,
+        "elbow": 0.18,
+        "forearm_roll": 0.09,
+        "wrist_angle": 0.09,
+        "wrist_rotate": 0.05
+      },
+      "unit": "N*m",
+      "source": "bam: XL430 between XL330 and MX-64; XM430 as the measured MX-64 (same size class); two motors count twice",
+      "level": "estimated",
+      "range": [
+        0.019,
+        0.4
+      ],
+      "note": "the gripper has its own mode"
+    },
+    "viscous_friction": {
+      "value": {
+        "waist": 0.8511,
+        "shoulder": 1.7023,
+        "elbow": 1.7023,
+        "forearm_roll": 0.8511,
+        "wrist_angle": 0.8511,
+        "wrist_rotate": 0.2348
+      },
+      "unit": "N*m*s/rad",
+      "source": "XL430-W250, XM430-W350: stall torque / no-load speed (back-EMF of the motor)",
+      "level": "derived",
+      "note": "the gripper has its own mode"
+    }
+  },
+  "not_modelled": [
+    "the I and D registers",
+    "the overload protection: a real servo switches its torque off when it is blocked too long",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "gripper force",
+      "instead": "35 N on both fingers together, as in the MuJoCo Menagerie model"
+    },
+    {
+      "what": "rotor inertia and friction of the joints",
+      "instead": "values of measured servos of the same family"
+    },
+    {
+      "what": "heat model and derating of the servos",
+      "instead": "motor heat is not simulated"
+    }
+  ],
+  "groups": {
+    "arm": [
+      "waist",
+      "shoulder",
+      "elbow",
+      "forearm_roll",
+      "wrist_angle",
+      "wrist_rotate"
+    ],
+    "gripper": [
+      "left_finger"
+    ]
+  },
+  "simulation": {
+    "kp": {
+      "value": {
+        "gripper": 200
+      },
+      "unit": "N/m",
+      "source": "servo of the pack model: the real gripper has no position loop",
+      "level": "chosen",
+      "note": "gripper only"
+    },
+    "kd": {
+      "value": {
+        "gripper": 9.148231
+      },
+      "unit": "N*s/m",
+      "source": "critically damped servo of the pack model",
+      "level": "chosen",
+      "note": "gripper only"
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 50,
+      "unit": "Hz",
+      "source": "aloha",
+      "level": "firmware"
+    },
+    "feedback_hz": {
+      "value": 100,
+      "unit": "Hz",
+      "source": "config",
+      "level": "firmware"
+    }
+  },
+  "protection": {
+    "fault": {
+      "value": {
+        "wrist_rotate": 72
+      },
+      "unit": "degC",
+      "source": "XL430-W250",
+      "level": "datasheet",
+      "note": "factory Temperature Limit; read only for the XL430"
+    }
+  }
+}

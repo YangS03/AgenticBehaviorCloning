@@ -1,0 +1,110 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "arm": [
+      "joint2_to_joint1",
+      "joint3_to_joint2",
+      "joint4_to_joint3",
+      "joint5_to_joint4",
+      "joint6_to_joint5",
+      "joint6output_to_joint6"
+    ],
+    "gripper": [
+      "gripper_controller",
+      "gripper_left3_to_gripper_left1",
+      "gripper_base_to_gripper_left2",
+      "gripper_base_to_gripper_right3",
+      "gripper_right3_to_gripper_right1",
+      "gripper_base_to_gripper_right2"
+    ]
+  },
+  "channels": {
+    "arm": {
+      "actuators": [
+        "joint2_to_joint1",
+        "joint3_to_joint2",
+        "joint4_to_joint3",
+        "joint5_to_joint4",
+        "joint6_to_joint5",
+        "joint6output_to_joint6"
+      ],
+      "meaning": "native joint position in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "gripper"
+      ],
+      "meaning": "native crank angle in radians; -0.78 closed, 0.15 open Grip force: servo force = kp*(target - q), clipped at forcerange (existing 0.069 N m limit = 2 x 1.47 N datasheet grip x crank lever, this provenance gripper); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    }
+  },
+  "tcp": {
+    "body": "gripper_base",
+    "position": [
+      -0.00061,
+      0.08108,
+      -0.0082
+    ],
+    "quaternion": [
+      -0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "tcp_frames": {
+    "default": {
+      "site": "ars_tcp",
+      "joints": [
+        "joint2_to_joint1",
+        "joint3_to_joint2",
+        "joint4_to_joint3",
+        "joint5_to_joint4",
+        "joint6_to_joint5",
+        "joint6output_to_joint6"
+      ],
+      "actuators": [
+        "joint2_to_joint1",
+        "joint3_to_joint2",
+        "joint4_to_joint3",
+        "joint5_to_joint4",
+        "joint6_to_joint5",
+        "joint6output_to_joint6"
+      ],
+      "gripper": [
+        "gripper"
+      ]
+    }
+  },
+  "gripper_tips": {
+    "gripper": {
+      "left_tip": {
+        "body": "gripper_left1",
+        "position": [
+          0.018705,
+          0.040229,
+          -0.00851
+        ],
+        "quaternion": [
+          0.470047,
+          0.528257,
+          0.472043,
+          0.526474
+        ]
+      },
+      "right_tip": {
+        "body": "gripper_right1",
+        "position": [
+          -0.019919,
+          0.040315,
+          -0.008527
+        ],
+        "quaternion": [
+          -0.526477,
+          -0.47204,
+          0.528255,
+          0.47005
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/robotnik-summit-xl",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 3636.3636363636365,
+        "source": "Sum of the four bounded tractive efforts.",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 854.5454545454545,
+        "source": "Opposed drive forces at half-gauge.",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 0.3978873577297384,
+        "source": "Full-speed acceleration time converted to a servo pole.",
+        "level": "inferred"
+      }
+    }
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00 Upper chassis mounting face. Accessory pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.31
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00 Upper chassis mounting face.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "drive": {
+      "value": "skid",
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "conventional",
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 45,
+      "source": "https://robotnik.eu/wp-content/uploads/2020/06/Robotnik_DATASHEET_SUMMIT-XL_EN-Copia.pdf",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 20,
+      "source": "https://robotnik.eu/wp-content/uploads/2020/06/Robotnik_DATASHEET_SUMMIT-XL_EN-Copia.pdf",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.72,
+        0.613
+      ],
+      "source": "https://robotnik.eu/wp-content/uploads/2020/06/Robotnik_DATASHEET_SUMMIT-XL_EN-Copia.pdf",
+      "level": "datasheet"
+    },
+    "wheelbase_m": {
+      "value": 0.458,
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00",
+      "level": "model"
+    },
+    "track_gauge_m": {
+      "value": 0.47,
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.11,
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00",
+      "level": "model"
+    },
+    "traction_mu": {
+      "value": 1,
+      "source": "OpenStax University Physics I, Table 6.1, static dry rubber on concrete.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 100,
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00 rubber_wheel joint effort.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1,
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/blob/bb11a00/summit_xl_navigation/config/base_local_planner_params.yaml",
+      "level": "model"
+    },
+    "max_accel_m_s2": {
+      "value": 2.5,
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/blob/bb11a00/summit_xl_navigation/config/base_local_planner_params.yaml",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1,
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/blob/bb11a00/summit_xl_navigation/config/base_local_planner_params.yaml",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 3.2,
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/blob/bb11a00/summit_xl_navigation/config/base_local_planner_params.yaml",
+      "level": "inferred"
+    },
+    "velocity_time_constant_s": {
+      "value": 0.02,
+      "source": "50 Hz body velocity feedback interval in the framework skid bench.",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.229,
+          0.235
+        ],
+        [
+          -0.229,
+          0.235
+        ],
+        [
+          -0.229,
+          -0.235
+        ],
+        [
+          0.229,
+          -0.235
+        ]
+      ],
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00 Convex hull of nominal support contacts.",
+      "level": "model"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.229,
+          0.235
+        ],
+        [
+          0.229,
+          -0.235
+        ],
+        [
+          -0.229,
+          0.235
+        ],
+        [
+          -0.229,
+          -0.235
+        ]
+      ],
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00 Four hub centers.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        1.867408333333,
+        2.154099333333,
+        3.7375410000000007
+      ],
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00 Corrected link inertias about the assembly COM.",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.235,
+      "source": "Half the driven wheel contact gauge.",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          9.090909090909092,
+          0,
+          -2.1363636363636362
+        ],
+        [
+          9.090909090909092,
+          0,
+          2.1363636363636362
+        ],
+        [
+          9.090909090909092,
+          0,
+          -2.1363636363636362
+        ],
+        [
+          9.090909090909092,
+          0,
+          2.1363636363636362
+        ]
+      ],
+      "source": "Left and right rolling-speed bounds at the four hub centres.",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 9.090909090909092,
+      "source": "Rated translation speed divided by rolling radius.",
+      "level": "inferred"
+    },
+    "wheel_mode": {
+      "value": "pending",
+      "source": "turn unloads a wheel; stop unloads a wheel",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.31
+        ],
+        "source": "https://github.com/RobotnikAutomation/summit_xl_common/tree/bb11a00 Upper chassis mounting face.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

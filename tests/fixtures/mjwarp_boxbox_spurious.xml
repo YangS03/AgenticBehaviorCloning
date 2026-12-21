@@ -1,0 +1,18 @@
+<!-- MuJoCo-Warp box-box collider: one spurious deep contact.
+     ARX L5 finger collision plate (box, 4 mm thick) closing on the 56 mm playtest box; the finger pose is one of 1500 random
+     poses (seed 0) around the CUDA playtest state where MuJoCo-Warp reported a 29 mm contact. MuJoCo 3.15 C: 4 contacts,
+     1.05-1.15 mm. MuJoCo-Warp 3.15 on an RTX 5090 D (NATIVECCD disabled as ARS does, NATIVECCD on, or MULTICCD off): the
+     same contacts plus one at 28.5 mm, deeper than the plate is thick. Used by tests/integration/test_mjwarp_boxbox_contact.py. -->
+<mujoco model="mjwarp-boxbox-spurious">
+  <option timestep="0.005" gravity="0 0 0"/>
+  <worldbody>
+    <body name="finger" pos="0.35126412774271243 -0.027719110370189537 0.09940173542289825" quat="0.8651500582977306 -0.009248111413693456 0.501495004759188 -0.0006415827876179734">
+      <freejoint/>
+      <geom name="finger" type="box" size="0.019999999552965164 0.0020000000949949026 0.005249999929219484" mass="0.07"/>
+    </body>
+    <body name="object" pos="0.3500034511089325 0.0007180821849033237 0.06027218699455261" quat="0.9999821231084735 -0.005979356848545409 2.6230040138978754e-05 -8.193448630261137e-06">
+      <freejoint/>
+      <geom name="object" type="box" size="0.02800142765045166 0.02800142765045166 0.05999999865889549" mass="0.35"/>
+    </body>
+  </worldbody>
+</mujoco>

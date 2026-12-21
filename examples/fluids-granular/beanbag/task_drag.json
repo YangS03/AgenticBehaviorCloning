@@ -1,0 +1,61 @@
+{
+  "schema": "ars.task.v1",
+  "name": "beanbag_drag",
+  "scene": "drag.json",
+  "scene_sha256": "0a10abb0fb49c4424f42bdd4ac8d2e733114543db6e2a6c715482f88a9a01dd1",
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "hold_for",
+        "seconds": 0.4,
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "beanbag_shape",
+                "subject": "bag",
+                "stat": "x",
+                "lower": 0.25,
+                "upper": 0.65
+              },
+              {
+                "kind": "body_axis",
+                "subject": "rig/left",
+                "index": 2,
+                "lower": 0.5,
+                "upper": 0.8
+              },
+              {
+                "kind": "beanbag_shape",
+                "subject": "bag",
+                "stat": "leaks",
+                "lower": 0,
+                "upper": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "beanbag_shape",
+            "subject": "bag",
+            "stat": "leaks",
+            "lower": 0,
+            "upper": 0
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 300,
+  "seed": 0,
+  "instructions": [
+    "Pinch and drag the granular beanbag at least 0.25 m along +x, release and lift the jaw clear, and hold for 0.4 s without leaking any beads."
+  ],
+  "terminate_on_success": true
+}

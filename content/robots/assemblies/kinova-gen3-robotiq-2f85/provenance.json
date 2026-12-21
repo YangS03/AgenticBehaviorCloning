@@ -1,0 +1,525 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "mount": {
+    "flange": {
+      "value": {
+        "body": "bracelet_link",
+        "position": [
+          0,
+          0,
+          -0.061525
+        ],
+        "quaternion": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "level": "datasheet",
+      "source": "https://github.com/Kinovarobotics/ros_kortex/blob/c3280d8a6a6b5d96590d51538e3f265710a6c77d/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro: end_effector_link (the interface face the gripper base is fixed to) at bracelet_link xyz 0 0 -0.061525; frame axes of Menagerie pinch_site (https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/kinova_gen3/gen3.xml pos 0 0 -0.061525 quat wxyz 0 1 0 0), which the mount position and quaternion are given against. Cited because pinch_site is the arm TCP, which faces.resolve does not take as a flange"
+    },
+    "position": {
+      "value": [
+        0,
+        0,
+        -0.0108
+      ],
+      "source": "https://github.com/Kinovarobotics/ros_kortex/blob/noetic-devel/kortex_description/grippers/robotiq_2f_85/urdf/robotiq_arg2f.xacro; align vendor base frame at flange: subtract Menagerie base_mount 0.007 + base 0.0038 m"
+    },
+    "quaternion": {
+      "value": [
+        0,
+        0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "source": "https://github.com/Kinovarobotics/ros_kortex/blob/noetic-devel/kortex_description/grippers/robotiq_2f_85/urdf/robotiq_arg2f.xacro; +90 deg vendor gripper base minus native -90 deg = +180 deg adapter"
+    },
+    "omit_geometry": {
+      "value": [
+        "base_mount"
+      ],
+      "source": "https://github.com/Kinovarobotics/ros_kortex/blob/c3280d8a6a6b5d96590d51538e3f265710a6c77d/kortex_description/grippers/robotiq_2f_85/urdf/robotiq_arg2f.xacro: gripper_base_joint (\"added by Kinova\") fixes robotiq_arg2f_base_link to end_effector_link at xyz 0 0 0 with no coupling between the Gen3 interface and the gripper base; Menagerie base_mount (https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml) is the ISO 9409-1 coupling under the gripper base, which this mounting does not have"
+    },
+    "tcp_body": {
+      "value": "base_mount",
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml"
+    },
+    "tcp_position": {
+      "value": [
+        0,
+        0,
+        0.13447
+      ],
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml; midpoint of pad_box2 distal faces at q=0"
+    },
+    "site_groups": {
+      "value": {
+        "assembly_tcp": 4,
+        "gripper__ars_gripper_left_tip": 4,
+        "gripper__ars_gripper_right_tip": 4
+      },
+      "source": "Kinova Gen3 + 2F85 site display groups"
+    }
+  },
+  "mount_sha256": "ead506571a483eedab0d08ea7ca01644fe90a7db21d953baa917bc7353711ab0",
+  "components": [
+    {
+      "ir_sha256": "f302acc58f12593eeb9aecbc24a558c80639928c89364ee98b796038eb6e4dba",
+      "source": {
+        "source": "local_robot",
+        "revision": "57c0d94cc52ba90c50f08dcac8cacfb952dd1d6b9765ceec4c8e12fad01e6e0c",
+        "files": {
+          "kinova-gen3/model.xml": "f4479e9501785df0f91ab0e6c263b4c81de6cda4fc09e12cda5df955e22fa511"
+        },
+        "references": {
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/base_link.stl": "3e38517e653d58f4160cfdcee34c9dea983d8b3ecb8f2c147444f58235335260",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/bracelet_no_vision_link.stl": "5b2ec7dafbf6a3c9a2cac717d18132a8a1efd9fcb8f2c40d9c12c8ece7323ec8",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/bracelet_with_vision_link.stl": "8bb05e420a88532b4eee3948a0047fb8e7f341c3e5cc971d54e97e2aaffcf878",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/forearm_link.stl": "a00d96d2c7ec37e9fe4c5fb6d3fa2b4386dfd48fea5ac25632f4cb83b3505105",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/half_arm_1_link.stl": "8df461a71780d8e2d09104a507584424279d85173adf14867e359f7e58b3bba7",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/half_arm_2_link.stl": "8a9f38de21648804b3ab7076ec73726031f2ade7c95eb2541d070553e025407b",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/shoulder_link.stl": "a98e232e5197f09e9cd520e7a450c21bcec74bc49e2a19ce7cf86c5dc25f2e18",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/spherical_wrist_1_link.stl": "0b97a5e3b2de535344f8e8d4176d77f0cdb3455b235f35430fa0413208856e66",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/spherical_wrist_2_link.stl": "12271fb7d0ee78fb5642424cf5078be20f0476061e74203db964b674031ce879",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/CHANGELOG.md": "746d61716116c13eea9c375452d727ef1e39cecb26842028707a88b6781d7aec",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/gen3.png": "d8a159fb3714699ca7b7e359f0895a82a3032105d435a9fb091008e65c2e62a1",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/gen3.xml": "7eb65b8238a649ee3d39d5826f27a091d2e6a6cbb53e179a006b2201dae64438",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/LICENSE": "50ee431dbfbfcc53d976d3a5a2918e2fff4236f7f3c492d405e98a3f72106736",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/README.md": "74ae79d0852be720af732284d8316b883258913623c4126524ea015c287d5c29",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/scene.xml": "04c1c30b0568bdba56f49f5f382d4d9cd8522026cdbce660196753919265db4a"
+        },
+        "entry": "kinova-gen3/model.xml",
+        "pack_id": "kinova-gen3",
+        "manifest_sha256": "809a45c53c3a5e1d66487086df176c46785e764141dafd596147c56147ffa67f",
+        "actuator_limits": {
+          "joint_1": {
+            "joint": "joint_1",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 1.3963,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            },
+            "max_effort": {
+              "value": 39,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            }
+          },
+          "joint_2": {
+            "joint": "joint_2",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 1.3963,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            },
+            "max_effort": {
+              "value": 39,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            }
+          },
+          "joint_3": {
+            "joint": "joint_3",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 1.3963,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            },
+            "max_effort": {
+              "value": 39,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            }
+          },
+          "joint_4": {
+            "joint": "joint_4",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 1.3963,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            },
+            "max_effort": {
+              "value": 39,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            }
+          },
+          "joint_5": {
+            "joint": "joint_5",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 1.2218,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            },
+            "max_effort": {
+              "value": 9,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            }
+          },
+          "joint_6": {
+            "joint": "joint_6",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 1.2218,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            },
+            "max_effort": {
+              "value": 9,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            }
+          },
+          "joint_7": {
+            "joint": "joint_7",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 1.2218,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            },
+            "max_effort": {
+              "value": 9,
+              "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+              "level": "model"
+            }
+          }
+        },
+        "asset_digests": {
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/base_link.stl": "3e38517e653d58f4160cfdcee34c9dea983d8b3ecb8f2c147444f58235335260",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/shoulder_link.stl": "a98e232e5197f09e9cd520e7a450c21bcec74bc49e2a19ce7cf86c5dc25f2e18",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/half_arm_1_link.stl": "8df461a71780d8e2d09104a507584424279d85173adf14867e359f7e58b3bba7",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/half_arm_2_link.stl": "8a9f38de21648804b3ab7076ec73726031f2ade7c95eb2541d070553e025407b",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/forearm_link.stl": "a00d96d2c7ec37e9fe4c5fb6d3fa2b4386dfd48fea5ac25632f4cb83b3505105",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/spherical_wrist_1_link.stl": "0b97a5e3b2de535344f8e8d4176d77f0cdb3455b235f35430fa0413208856e66",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/spherical_wrist_2_link.stl": "12271fb7d0ee78fb5642424cf5078be20f0476061e74203db964b674031ce879",
+          "../../../../third_party/mujoco_menagerie/kinova_gen3/assets/bracelet_with_vision_link.stl": "8bb05e420a88532b4eee3948a0047fb8e7f341c3e5cc971d54e97e2aaffcf878"
+        }
+      },
+      "provenance": {
+        "schema": "ars.robot-provenance.v1",
+        "references": [
+          {
+            "path": "../../../../third_party/mujoco_menagerie",
+            "files": {
+              "kinova_gen3/assets/base_link.stl": "3e38517e653d58f4160cfdcee34c9dea983d8b3ecb8f2c147444f58235335260",
+              "kinova_gen3/assets/bracelet_no_vision_link.stl": "5b2ec7dafbf6a3c9a2cac717d18132a8a1efd9fcb8f2c40d9c12c8ece7323ec8",
+              "kinova_gen3/assets/bracelet_with_vision_link.stl": "8bb05e420a88532b4eee3948a0047fb8e7f341c3e5cc971d54e97e2aaffcf878",
+              "kinova_gen3/assets/forearm_link.stl": "a00d96d2c7ec37e9fe4c5fb6d3fa2b4386dfd48fea5ac25632f4cb83b3505105",
+              "kinova_gen3/assets/half_arm_1_link.stl": "8df461a71780d8e2d09104a507584424279d85173adf14867e359f7e58b3bba7",
+              "kinova_gen3/assets/half_arm_2_link.stl": "8a9f38de21648804b3ab7076ec73726031f2ade7c95eb2541d070553e025407b",
+              "kinova_gen3/assets/shoulder_link.stl": "a98e232e5197f09e9cd520e7a450c21bcec74bc49e2a19ce7cf86c5dc25f2e18",
+              "kinova_gen3/assets/spherical_wrist_1_link.stl": "0b97a5e3b2de535344f8e8d4176d77f0cdb3455b235f35430fa0413208856e66",
+              "kinova_gen3/assets/spherical_wrist_2_link.stl": "12271fb7d0ee78fb5642424cf5078be20f0476061e74203db964b674031ce879",
+              "kinova_gen3/CHANGELOG.md": "746d61716116c13eea9c375452d727ef1e39cecb26842028707a88b6781d7aec",
+              "kinova_gen3/gen3.png": "d8a159fb3714699ca7b7e359f0895a82a3032105d435a9fb091008e65c2e62a1",
+              "kinova_gen3/gen3.xml": "7eb65b8238a649ee3d39d5826f27a091d2e6a6cbb53e179a006b2201dae64438",
+              "kinova_gen3/LICENSE": "50ee431dbfbfcc53d976d3a5a2918e2fff4236f7f3c492d405e98a3f72106736",
+              "kinova_gen3/README.md": "74ae79d0852be720af732284d8316b883258913623c4126524ea015c287d5c29",
+              "kinova_gen3/scene.xml": "04c1c30b0568bdba56f49f5f382d4d9cd8522026cdbce660196753919265db4a"
+            }
+          }
+        ],
+        "conversion": "Preserve pinned Menagerie geometry. Exclude base_link/shoulder_link: the rotating joint-1 bearing housings overlap by 12.045 mm at home; this adjacent pair is rigid in relative translation. All other collision pairs retained.",
+        "files": {
+          "kinova-gen3/model.xml": "f4479e9501785df0f91ab0e6c263b4c81de6cda4fc09e12cda5df955e22fa511"
+        },
+        "license": "BSD-3-Clause"
+      }
+    },
+    {
+      "ir_sha256": "6a7ce35996ce86f76b353b255d8724851de0b2f31989d72ae1d1f24a1f66a9fb",
+      "source": {
+        "source": "local_robot",
+        "revision": "a5e699cdf0f1633c8c6f0ba3a5c19d9fbfdc4327fb08c86c26bf54c9947863b1",
+        "files": {
+          "robotiq-2f85/model.xml": "e18415264b7166255783de735fd5ebba98acb210aec37aeb4ad978c0c0b4cf79"
+        },
+        "references": {
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/2f85.png": "cce07123183ffe562768aadcdbaa487336c0c2a485c2a26c47697750630bc912",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/2f85.xml": "d48aca5f9151798ffd38111ce4e8b2081f3ec2d4f525161b33643451580010de",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/CHANGELOG.md": "38082db6de93a95ef85a319c2a8cac8b1dbcff597a718d8cdf843c339e7b23a6",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/LICENSE": "3d5edd18d1e22a17666e9bb84270171ed5ac90b192d24e0177fd171708ea2316",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/README.md": "a10f34027d417f8f7b9102b74b42976031f0246f3090444728ab322bc4632aaf",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/base.stl": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/base_mount.stl": "87971dfdd6e5311b5a723e7b73c4701ebf5c2364df671500f30dfc1c53c8e61a",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/coupler.stl": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/driver.stl": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/follower.stl": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/pad.stl": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/silicone_pad.stl": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/spring_link.stl": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/scene.xml": "dbc7255f3e1a5539e59cffac3000a49f19aa3cae384061aa74ec787e6a5760ff"
+        },
+        "entry": "robotiq-2f85/model.xml",
+        "pack_id": "robotiq-2f85",
+        "manifest_sha256": "422ee4c43c49f1be117de6889c598c3ac7e599237950823cc90e823d56de007b",
+        "actuator_limits": {
+          "fingers_actuator": {
+            "tendon": "split",
+            "speed_unit": "mm/s",
+            "effort_unit": "N",
+            "max_speed": {
+              "value": 150,
+              "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 235,
+              "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+              "level": "datasheet"
+            },
+            "coordinate": "total finger opening width; effort is the sum of both finger normal forces",
+            "stroke": {
+              "value": 85,
+              "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+              "level": "datasheet"
+            }
+          }
+        },
+        "asset_digests": {
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/base_mount.stl": "87971dfdd6e5311b5a723e7b73c4701ebf5c2364df671500f30dfc1c53c8e61a",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/base.stl": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/driver.stl": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/coupler.stl": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/follower.stl": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/pad.stl": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/silicone_pad.stl": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f",
+          "../../../../third_party/mujoco_menagerie/robotiq_2f85/assets/spring_link.stl": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283"
+        }
+      },
+      "provenance": {
+        "schema": "ars.robot-provenance.v1",
+        "references": [
+          {
+            "path": "../../../../third_party/mujoco_menagerie",
+            "files": {
+              "robotiq_2f85/2f85.png": "cce07123183ffe562768aadcdbaa487336c0c2a485c2a26c47697750630bc912",
+              "robotiq_2f85/2f85.xml": "d48aca5f9151798ffd38111ce4e8b2081f3ec2d4f525161b33643451580010de",
+              "robotiq_2f85/CHANGELOG.md": "38082db6de93a95ef85a319c2a8cac8b1dbcff597a718d8cdf843c339e7b23a6",
+              "robotiq_2f85/LICENSE": "3d5edd18d1e22a17666e9bb84270171ed5ac90b192d24e0177fd171708ea2316",
+              "robotiq_2f85/README.md": "a10f34027d417f8f7b9102b74b42976031f0246f3090444728ab322bc4632aaf",
+              "robotiq_2f85/assets/base.stl": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453",
+              "robotiq_2f85/assets/base_mount.stl": "87971dfdd6e5311b5a723e7b73c4701ebf5c2364df671500f30dfc1c53c8e61a",
+              "robotiq_2f85/assets/coupler.stl": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c",
+              "robotiq_2f85/assets/driver.stl": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112",
+              "robotiq_2f85/assets/follower.stl": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7",
+              "robotiq_2f85/assets/pad.stl": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d",
+              "robotiq_2f85/assets/silicone_pad.stl": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f",
+              "robotiq_2f85/assets/spring_link.stl": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283",
+              "robotiq_2f85/scene.xml": "dbc7255f3e1a5539e59cffac3000a49f19aa3cae384061aa74ec787e6a5760ff"
+            }
+          }
+        ],
+        "files": {
+          "robotiq-2f85/model.xml": "e18415264b7166255783de735fd5ebba98acb210aec37aeb4ad978c0c0b4cf79"
+        },
+        "force_calibration": {
+          "force_limit_Nm": 9.175812847764337,
+          "maximum_N": 234.99999998852468,
+          "target_N": 235,
+          "dt_s": 0.005,
+          "fixture_center_m": [
+            0.0,
+            0.0,
+            0.13209499999999996
+          ],
+          "fixture_quaternion_xyzw": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "measurements": [
+            {
+              "width_m": 0.02,
+              "force_N": {
+                "left_pad2": 11.176003147090432,
+                "right_pad1": 102.43503048181672,
+                "left_pad1": 97.81468560428686
+              },
+              "total_N": 211.42571923319403,
+              "peak_total_N": 211.4262208481959,
+              "actuator_Nm": 9.175812847764337,
+              "q": [
+                0.739761931452668,
+                -0.4770630188499017,
+                0.37015026886922614,
+                0.25612206708964685,
+                0.7397084495415251,
+                -0.45615386163963306,
+                0.3908337227529415,
+                0.20722689783515727
+              ]
+            },
+            {
+              "width_m": 0.04,
+              "force_N": {
+                "left_pad2": 117.49999999426169,
+                "right_pad2": 117.49999999426299
+              },
+              "total_N": 234.99999998852468,
+              "peak_total_N": 235.11673908146594,
+              "actuator_Nm": 9.175812847764337,
+              "q": [
+                0.5197001833801593,
+                -0.2747370608004723,
+                0.3059110808110084,
+                0.07066810770588516,
+                0.5197001833801593,
+                -0.2747370608004724,
+                0.30591108081100804,
+                0.07066810770588675
+              ]
+            },
+            {
+              "width_m": 0.066,
+              "force_N": {
+                "left_pad2": 107.79797793959659,
+                "right_pad2": 107.79797793959582
+              },
+              "total_N": 215.59595587919242,
+              "peak_total_N": 215.63558850003284,
+              "actuator_Nm": 9.175812847764337,
+              "q": [
+                0.22500046909938165,
+                -0.09874122329832333,
+                0.14327403732578378,
+                -0.0008790933164743496,
+                0.22500046909938162,
+                -0.0987412232983233,
+                0.1432740373257837,
+                -0.00087909331647439
+              ]
+            }
+          ]
+        },
+        "license": "BSD-2-Clause",
+        "conversion": "Menagerie 6da8b971 model and meshes. Position servo kp=140 kv=5, filterexact target time constant 0.15 s, driver damping=3.505 N*m*s/rad. Force limit retains the 235 N total-finger fixture calibration.",
+        "speed_calibration": {
+          "driver_damping_Nm_s_rad": 3.505,
+          "max_speed_mm_s": 150,
+          "source": "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf (2025-05)",
+          "force_definition": "sum of both finger normal forces",
+          "force_mapping_N_per_Nm": 25.61081006106801,
+          "method": "57.3 * 9.175812847764337 / 150 = 3.505 motor damping estimate. The target filter limits the initial force rise of the compliant linkage; 5/2 ms compiled-model step checks enforce 157.5 mm/s peak and >=142.5 mm/s midstroke average. Position gain 140, filter time constant 0.15 s and damping 3.505 are fitted to the 5/2 ms step checks, not manual parameters.",
+          "target_filter_s": 0.15,
+          "position_gain": 140,
+          "validation": [
+            {
+              "timestep_s": 0.005,
+              "peak_mm_s": 156.99523984634956,
+              "average_mm_s": 143.54441573480952,
+              "stall_total_N": 234.67250447377242,
+              "reverse_force_samples": 0
+            },
+            {
+              "timestep_s": 0.002,
+              "peak_mm_s": 156.98232158216197,
+              "average_mm_s": 144.61004271729283,
+              "stall_total_N": 229.21453515005072,
+              "reverse_force_samples": 0
+            }
+          ],
+          "level": "calibrated"
+        }
+      }
+    }
+  ],
+  "mount_documents": {},
+  "flange_face": {
+    "rule": "cited offset",
+    "level": "datasheet",
+    "source": "https://github.com/Kinovarobotics/ros_kortex/blob/c3280d8a6a6b5d96590d51538e3f265710a6c77d/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro: end_effector_link (the interface face the gripper base is fixed to) at bracelet_link xyz 0 0 -0.061525; frame axes of Menagerie pinch_site (https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/kinova_gen3/gen3.xml pos 0 0 -0.061525 quat wxyz 0 1 0 0), which the mount position and quaternion are given against. Cited because pinch_site is the arm TCP, which faces.resolve does not take as a flange",
+    "frame": {
+      "body": "bracelet_link",
+      "position": [
+        0,
+        0,
+        -0.061525
+      ],
+      "quaternion": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "declared": {
+      "source": "https://github.com/Kinovarobotics/ros_kortex/blob/c3280d8a6a6b5d96590d51538e3f265710a6c77d/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro: end_effector_link (the interface face the gripper base is fixed to) at bracelet_link xyz 0 0 -0.061525; frame axes of Menagerie pinch_site (https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/kinova_gen3/gen3.xml pos 0 0 -0.061525 quat wxyz 0 1 0 0), which the mount position and quaternion are given against. Cited because pinch_site is the arm TCP, which faces.resolve does not take as a flange",
+      "level": "datasheet"
+    }
+  },
+  "references": [
+    {
+      "path": "../../../../third_party/mujoco_menagerie",
+      "files": {
+        "kinova_gen3/assets/base_link.stl": "3e38517e653d58f4160cfdcee34c9dea983d8b3ecb8f2c147444f58235335260",
+        "kinova_gen3/assets/bracelet_no_vision_link.stl": "5b2ec7dafbf6a3c9a2cac717d18132a8a1efd9fcb8f2c40d9c12c8ece7323ec8",
+        "kinova_gen3/assets/bracelet_with_vision_link.stl": "8bb05e420a88532b4eee3948a0047fb8e7f341c3e5cc971d54e97e2aaffcf878",
+        "kinova_gen3/assets/forearm_link.stl": "a00d96d2c7ec37e9fe4c5fb6d3fa2b4386dfd48fea5ac25632f4cb83b3505105",
+        "kinova_gen3/assets/half_arm_1_link.stl": "8df461a71780d8e2d09104a507584424279d85173adf14867e359f7e58b3bba7",
+        "kinova_gen3/assets/half_arm_2_link.stl": "8a9f38de21648804b3ab7076ec73726031f2ade7c95eb2541d070553e025407b",
+        "kinova_gen3/assets/shoulder_link.stl": "a98e232e5197f09e9cd520e7a450c21bcec74bc49e2a19ce7cf86c5dc25f2e18",
+        "kinova_gen3/assets/spherical_wrist_1_link.stl": "0b97a5e3b2de535344f8e8d4176d77f0cdb3455b235f35430fa0413208856e66",
+        "kinova_gen3/assets/spherical_wrist_2_link.stl": "12271fb7d0ee78fb5642424cf5078be20f0476061e74203db964b674031ce879",
+        "kinova_gen3/CHANGELOG.md": "746d61716116c13eea9c375452d727ef1e39cecb26842028707a88b6781d7aec",
+        "kinova_gen3/gen3.png": "d8a159fb3714699ca7b7e359f0895a82a3032105d435a9fb091008e65c2e62a1",
+        "kinova_gen3/gen3.xml": "7eb65b8238a649ee3d39d5826f27a091d2e6a6cbb53e179a006b2201dae64438",
+        "kinova_gen3/LICENSE": "50ee431dbfbfcc53d976d3a5a2918e2fff4236f7f3c492d405e98a3f72106736",
+        "kinova_gen3/README.md": "74ae79d0852be720af732284d8316b883258913623c4126524ea015c287d5c29",
+        "kinova_gen3/scene.xml": "04c1c30b0568bdba56f49f5f382d4d9cd8522026cdbce660196753919265db4a"
+      }
+    },
+    {
+      "path": "../../../..",
+      "files": {
+        "content/robots/arms/kinova-gen3/kinova-gen3/model.xml": "f4479e9501785df0f91ab0e6c263b4c81de6cda4fc09e12cda5df955e22fa511"
+      }
+    },
+    {
+      "path": "../../../../third_party/mujoco_menagerie",
+      "files": {
+        "robotiq_2f85/2f85.png": "cce07123183ffe562768aadcdbaa487336c0c2a485c2a26c47697750630bc912",
+        "robotiq_2f85/2f85.xml": "d48aca5f9151798ffd38111ce4e8b2081f3ec2d4f525161b33643451580010de",
+        "robotiq_2f85/CHANGELOG.md": "38082db6de93a95ef85a319c2a8cac8b1dbcff597a718d8cdf843c339e7b23a6",
+        "robotiq_2f85/LICENSE": "3d5edd18d1e22a17666e9bb84270171ed5ac90b192d24e0177fd171708ea2316",
+        "robotiq_2f85/README.md": "a10f34027d417f8f7b9102b74b42976031f0246f3090444728ab322bc4632aaf",
+        "robotiq_2f85/assets/base.stl": "1c7b9f2bd92d705fc4e897c94e905973a3c05f406845e942229433deb7041453",
+        "robotiq_2f85/assets/base_mount.stl": "87971dfdd6e5311b5a723e7b73c4701ebf5c2364df671500f30dfc1c53c8e61a",
+        "robotiq_2f85/assets/coupler.stl": "d5ee95e62f8415bf5b6e503c831a958f5fc1990bf9b2865329ec38a28932727c",
+        "robotiq_2f85/assets/driver.stl": "bbd6e868b1778bead60d2516c7ede581d7ad4e431744b1828757d6ea5129c112",
+        "robotiq_2f85/assets/follower.stl": "633793332c081641ce200df27a40643cc293b29956e3cb5cb29cb811c33ef1c7",
+        "robotiq_2f85/assets/pad.stl": "4af1fa8d9bb285abecbf5dfc88e74cb30f059a7a074c2030dc35e9ee4316019d",
+        "robotiq_2f85/assets/silicone_pad.stl": "ca20c0fa61e6d3ce7b04bed25360e048e31dfd88ace04187aa6d9e8f4ca3fd0f",
+        "robotiq_2f85/assets/spring_link.stl": "4fb74a8a0d76c0e471cf19fd48bc676fd5b19123798e7a39eb6aa56869354283",
+        "robotiq_2f85/scene.xml": "dbc7255f3e1a5539e59cffac3000a49f19aa3cae384061aa74ec787e6a5760ff"
+      }
+    },
+    {
+      "path": "../../../..",
+      "files": {
+        "content/robots/grippers/robotiq-2f85/robotiq-2f85/model.xml": "e18415264b7166255783de735fd5ebba98acb210aec37aeb4ad978c0c0b4cf79"
+      }
+    }
+  ],
+  "files": {
+    "kinova-gen3-robotiq-2f85/model.xml": "50c3708d9b80ece4ee3a82b5f76cc447862d671677c49a690e14ba80a7cf11ed"
+  },
+  "license": "BSD-2-Clause (google-deepmind/mujoco_menagerie/robotiq_2f85); BSD-3-Clause (google-deepmind/mujoco_menagerie/kinova_gen3)"
+}

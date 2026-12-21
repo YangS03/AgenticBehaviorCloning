@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "control_hz": 50,
+  "substeps": 6,
+  "solver_iterations": 20,
+  "mujoco_integrator": "euler",
+  "ground_height": 0.0,
+  "ground_friction": 0.85,
+  "contact_gap": 0.0,
+  "bodies": [],
+  "statics": [],
+  "objects": [
+    {
+      "name": "studio",
+      "pack": "packs/studio/manifest.json",
+      "pack_sha256": "3d9559f1229f297bea7904551468873e9b683516d2e36fd7b082fcc529f8e87e",
+      "source_root": "packs",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "pedestals",
+      "pack": "packs/pedestals/manifest.json",
+      "pack_sha256": "0e35db6b416d0abb361fd13f33c36c99909f3737d5e01aeabd69b5218d12dd52",
+      "source_root": "packs",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "vessel",
+      "pack": "packs/vessel/manifest.json",
+      "pack_sha256": "82647594408322fc383de17166685e225147ebc3ca180fabb76f9f95d178918b",
+      "source_root": "packs",
+      "position": [
+        0.675,
+        0.35,
+        0.7140000000000001
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "robots": [
+    {
+      "name": "anymal",
+      "pack": "../../../content/robots/quadrupeds/anybotics-anymal-c-loco/manifest.json",
+      "source_root": "../../../content/robots/quadrupeds/anybotics-anymal-c-loco",
+      "base": "physics",
+      "position": [
+        -0.82,
+        0.35,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "lighting": {
+    "key_light": false,
+    "environment": {
+      "hdr": "../../../content/environments/kloofendal_overcast_2k.hdr",
+      "multiplier": 1.08,
+      "rotation_deg": 20.0
+    },
+    "lights": [
+      {
+        "type": "directional",
+        "direction": [
+          0.34,
+          -0.78,
+          -0.52
+        ],
+        "color": [
+          0.95,
+          0.975,
+          1.0
+        ],
+        "intensity_lux": 30.0,
+        "angular_diameter_deg": 12.0
+      },
+      {
+        "type": "area",
+        "position": [
+          -1.47,
+          2.58,
+          1.76
+        ],
+        "size": 1.15,
+        "size_y": 1.65,
+        "quaternion": [
+          0.7071068,
+          0.0,
+          0.0,
+          0.7071068
+        ],
+        "color": [
+          0.91,
+          0.96,
+          1.0
+        ],
+        "intensity_lm": 1180.0,
+        "camera_visible": false
+      },
+      {
+        "type": "area",
+        "position": [
+          0.4,
+          2.58,
+          1.76
+        ],
+        "size": 1.2,
+        "size_y": 1.65,
+        "quaternion": [
+          0.7071068,
+          0.0,
+          0.0,
+          0.7071068
+        ],
+        "color": [
+          0.91,
+          0.96,
+          1.0
+        ],
+        "intensity_lm": 1280.0,
+        "camera_visible": false
+      },
+      {
+        "type": "area",
+        "position": [
+          0.1,
+          -0.25,
+          2.84
+        ],
+        "size": 2.4,
+        "size_y": 2.0,
+        "quaternion": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "color": [
+          0.95,
+          0.97,
+          1.0
+        ],
+        "intensity_lm": 200.0,
+        "camera_visible": false
+      },
+      {
+        "type": "spot",
+        "position": [
+          0.36,
+          1.5,
+          1.62
+        ],
+        "direction": [
+          0.28,
+          -0.62,
+          -0.73
+        ],
+        "range": 4.5,
+        "inner_deg": 16.0,
+        "outer_deg": 42.0,
+        "color": [
+          1.0,
+          0.85,
+          0.62
+        ],
+        "intensity_cd": 380.0
+      }
+    ],
+    "view": {
+      "tone_mapper": "Neutral",
+      "exposure_ev": -0.06
+    }
+  },
+  "camera_rig": {
+    "schema": "ars.camera-rig.v1",
+    "cameras": [
+      {
+        "id": "hero",
+        "model": "pinhole",
+        "width": 960,
+        "height": 600,
+        "intrinsics": {
+          "fx": 572.0417244452209,
+          "fy": 572.0417244452209,
+          "cx": 479.5,
+          "cy": 299.5
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            -2.45,
+            -2.15,
+            1.54
+          ],
+          "quaternion": [
+            0.688059959063304,
+            -0.36522425949538195,
+            0.2939880590318984,
+            -0.5538553549046101
+          ]
+        }
+      },
+      {
+        "id": "ref_match",
+        "model": "pinhole",
+        "width": 800,
+        "height": 500,
+        "intrinsics": {
+          "fx": 460.1473628884038,
+          "fy": 460.1473628884038,
+          "cx": 399.5,
+          "cy": 249.5
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            -0.55,
+            -0.15,
+            1.28
+          ],
+          "quaternion": [
+            0.5777464028222468,
+            -0.4634517600240283,
+            0.42041317441453036,
+            -0.5240938111972725
+          ]
+        }
+      },
+      {
+        "id": "pedestals",
+        "model": "pinhole",
+        "width": 960,
+        "height": 600,
+        "intrinsics": {
+          "fx": 685.5110432362151,
+          "fy": 685.5110432362151,
+          "cx": 479.5,
+          "cy": 299.5
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            -1.65,
+            -0.38,
+            1.46
+          ],
+          "quaternion": [
+            0.5759160847075308,
+            -0.567747476018263,
+            0.4129414911140156,
+            -0.41888279001001383
+          ]
+        }
+      }
+    ]
+  }
+}

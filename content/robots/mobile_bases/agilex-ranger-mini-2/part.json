@@ -1,0 +1,235 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/agilex-ranger-mini-2",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Top deck bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          6.750593683121556e-08,
+          2.0180014730452182e-07,
+          0.22450021935183753
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_mini/ranger_mini_v2 Area centroid of the dominant upper horizontal deck surface.",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "rail_left",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Top deck bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          -7.971042273947528e-05,
+          0.18732245955009433,
+          0.22450025938676252
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_mini/ranger_mini_v2 Centre of the corresponding outer upper CAD deck band.",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "rail_right",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Top deck bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          -5.128976180188933e-18,
+          -0.18734175103525624,
+          0.22450025387396205
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_mini/ranger_mini_v2 Centre of the corresponding outer upper CAD deck band.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 64.5,
+      "source": "https://www.majurobotics.com/agilex/catalog.pdf",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 80,
+      "source": "https://www.majurobotics.com/agilex/catalog.pdf",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.738,
+        0.5
+      ],
+      "source": "https://www.majurobotics.com/agilex/catalog.pdf",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.338,
+      "source": "https://www.majurobotics.com/agilex/catalog.pdf",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "swerve",
+      "source": "https://www.majurobotics.com/agilex/catalog.pdf",
+      "level": "datasheet"
+    },
+    "wheel_type": {
+      "value": "steerable_hub",
+      "source": "https://www.majurobotics.com/agilex/catalog.pdf",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": 0.1,
+      "source": "https://www.majurobotics.com/agilex/catalog.pdf",
+      "level": "datasheet"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        2.1834872448408214,
+        3.980324146774791,
+        5.231447269757043
+      ],
+      "source": "Neutral module tensors about assembly COM using the parallel axis theorem.",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.247,
+          0.182
+        ],
+        [
+          -0.247,
+          0.182
+        ],
+        [
+          -0.247,
+          -0.182
+        ],
+        [
+          0.247,
+          -0.182
+        ]
+      ],
+      "source": "https://www.majurobotics.com/agilex/catalog.pdf Rated 494 mm wheelbase and 364 mm track.",
+      "level": "datasheet"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "https://westonrobot.github.io/docs-legacy/robot_user_guide/agilex/ranger_mini_v2.0.html Published 5.4 km/h; the older catalog prints 1.5 km/h.",
+      "level": "datasheet"
+    },
+    "wheel_torque_Nm": {
+      "value": 23.333333333333332,
+      "source": "https://www.majurobotics.com/agilex/catalog.pdf Four 350 W hub motors; each rated power divided by axle speed at the published top speed.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Rubber sliding on dry concrete. Exceeds tan(15 degrees) = 0.268.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 6.867,
+      "source": "min(4 wheel torques / wheel radius / curb mass, traction_mu * g).",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 4.889003060850413,
+      "source": "Rated wheel speed divided by module distance to the chassis centre.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 22.38185601257319,
+      "source": "Maximum tangential acceleration divided by module radius.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://www.majurobotics.com/agilex/catalog.pdf",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          6.750593683121556e-08,
+          2.0180014730452182e-07,
+          0.22450021935183753
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_mini/ranger_mini_v2 Area centroid of the dominant upper horizontal deck surface.",
+        "level": "inferred"
+      },
+      {
+        "id": "rail_left",
+        "body": "chassis",
+        "position": [
+          -7.971042273947528e-05,
+          0.18732245955009433,
+          0.22450025938676252
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_mini/ranger_mini_v2 Centre of the corresponding outer upper CAD deck band.",
+        "level": "inferred"
+      },
+      {
+        "id": "rail_right",
+        "body": "chassis",
+        "position": [
+          -5.128976180188933e-18,
+          -0.18734175103525624,
+          0.22450025387396205
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_mini/ranger_mini_v2 Centre of the corresponding outer upper CAD deck band.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

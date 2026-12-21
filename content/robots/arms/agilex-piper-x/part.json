@@ -1,0 +1,183 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/agilex-piper-x",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 1.5,
+      "source": "AgileX PiPER X listing (1.5 kg, 669 mm): https://openelab.io/products/agilex-piper-x-robot-arm",
+      "level": "listing"
+    },
+    "mass_kg": {
+      "value": 4.85655408133,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 8,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.93383,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "agilex",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.669,
+      "source": "AgileX PiPER X listing: https://openelab.io/products/agilex-piper-x-robot-arm",
+      "level": "listing"
+    },
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/agilex-piper-x/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "agilex.piper-x",
+      "source": "https://github.com/agilexrobotics/agx_arm_urdf",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper"
+  ],
+  "actuator_limits": {
+    "joint1_motor": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.0,
+        "source": "https://github.com/agilexrobotics/piper_sdk/blob/b847e5393a7ce6ff8508d713eca7bdd3a42421b4/CHANGELOG.MD (upper end of the speed parameter, arm only; the speed of the joints is not published)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 32.0,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command; arm only. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    },
+    "joint2_motor": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.0,
+        "source": "https://github.com/agilexrobotics/piper_sdk/blob/b847e5393a7ce6ff8508d713eca7bdd3a42421b4/CHANGELOG.MD (upper end of the speed parameter, arm only; the speed of the joints is not published)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 20.0,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command; arm only. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    },
+    "joint3_motor": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.0,
+        "source": "https://github.com/agilexrobotics/piper_sdk/blob/b847e5393a7ce6ff8508d713eca7bdd3a42421b4/CHANGELOG.MD (upper end of the speed parameter, arm only; the speed of the joints is not published)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 32.0,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command; arm only. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    },
+    "joint4_motor": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.0,
+        "source": "https://github.com/agilexrobotics/piper_sdk/blob/b847e5393a7ce6ff8508d713eca7bdd3a42421b4/CHANGELOG.MD (upper end of the speed parameter, arm only; the speed of the joints is not published)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 10.294,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command; arm only. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    },
+    "joint5_motor": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.0,
+        "source": "https://github.com/agilexrobotics/piper_sdk/blob/b847e5393a7ce6ff8508d713eca7bdd3a42421b4/CHANGELOG.MD (upper end of the speed parameter, arm only; the speed of the joints is not published)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 6.506,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command; arm only. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    },
+    "joint6_motor": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.0,
+        "source": "https://github.com/agilexrobotics/piper_sdk/blob/b847e5393a7ce6ff8508d713eca7bdd3a42421b4/CHANGELOG.MD (upper end of the speed parameter, arm only; the speed of the joints is not published)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 6.506,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command; arm only. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

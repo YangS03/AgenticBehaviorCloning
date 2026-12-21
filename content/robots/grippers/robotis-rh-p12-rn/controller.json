@@ -1,0 +1,90 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "ROBOTIS RH-P12-RN",
+    "hardware": "RH-P12-RN",
+    "firmware": "e-Manual, current page"
+  },
+  "sources": {
+    "manual": {
+      "url": "https://emanual.robotis.com/docs/en/platform/rh_p12_rn/",
+      "note": "e-Manual: 170 N, 75 mm/s, 109 mm; current-based position control"
+    },
+    "pack": {
+      "url": "",
+      "note": "README.md of this pack: calibration on a 50 mm block"
+    }
+  },
+  "default_mode": "position",
+  "recommended_mode": {
+    "name": "position",
+    "reason": "the mode in which the goal current sets the grip force; the gains are our choice"
+  },
+  "simulated_as": "A position servo on gripper_l_joint1, cut at the drive torque that presses each finger with 170 N. The control stack limits the speed of the target.",
+  "simulation": {
+    "kp": {
+      "value": 250,
+      "unit": "N*m/rad",
+      "source": "not published in physical units; reaches the force limit 0.07 rad past the target",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": 12.5,
+      "unit": "N*m*s/rad",
+      "source": "not published in physical units",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "position": {
+      "kind": "register_servo",
+      "law": "current-based position control: the goal current sets the grip force",
+      "force_range": {
+        "value": [
+          null,
+          170
+        ],
+        "unit": "N",
+        "source": "manual",
+        "level": "datasheet",
+        "note": "largest force, taken per finger"
+      },
+      "speed_range": {
+        "value": [
+          null,
+          0.075
+        ],
+        "unit": "m/s",
+        "source": "manual",
+        "level": "datasheet",
+        "note": "opening width per second"
+      },
+      "stroke": {
+        "value": 0.109,
+        "unit": "m",
+        "source": "manual",
+        "level": "datasheet"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": 0.757,
+      "unit": "rad/s",
+      "source": "manual: 75 mm/s over 109 mm, 1.1 rad",
+      "level": "derived"
+    },
+    "torque": {
+      "value": 18.4,
+      "unit": "N*m",
+      "source": "manual: 170 N per finger; pack: measured on a 50 mm block",
+      "level": "derived"
+    }
+  },
+  "not_published": [
+    {
+      "what": "gains in physical units, torque per ampere at the finger",
+      "instead": "the servo gains above; motors are not simulated"
+    }
+  ]
+}

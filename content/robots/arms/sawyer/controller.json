@@ -1,0 +1,285 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Rethink Sawyer",
+    "hardware": "7 series elastic joints",
+    "firmware": "Intera SDK"
+  },
+  "sources": {
+    "arm_control": {
+      "url": "http://web.archive.org/web/2020id_/http://sdk.rethinkrobotics.com/intera/Arm_Control_Systems",
+      "note": "modes, rates, time-out and compensation"
+    },
+    "urdf": {
+      "url": "https://github.com/RethinkRobotics/sawyer_robot/blob/master/sawyer_description/urdf/sawyer_base.urdf.xacro",
+      "note": "joint limits"
+    },
+    "moveit": {
+      "url": "https://github.com/RethinkRobotics/sawyer_moveit/blob/master/sawyer_moveit_config/config/joint_limits.yaml",
+      "note": "planning settings of the maker"
+    },
+    "springs_example": {
+      "url": "https://github.com/RethinkRobotics/intera_sdk/blob/master/intera_examples/cfg/SawyerJointSpringsExample.cfg",
+      "note": "joint springs example of the maker"
+    }
+  },
+  "groups": {
+    "large": ["right_j0", "right_j1", "right_j2", "right_j3"],
+    "wrist": ["right_j4", "right_j5", "right_j6"]
+  },
+  "default_mode": "model_pd",
+  "recommended_mode": {
+    "name": "position",
+    "reason": "the position control of the robot: it follows with a short delay and holds the target under load"
+  },
+  "simulated_as": "One MuJoCo actuator per joint. Without `controller_mode` it is the servo of the pack model (model_pd); a scene that chooses position gets the gains of that mode. Every link is weightless in every mode.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "large": 800,
+        "wrist": 500
+      },
+      "unit": "N*m/rad",
+      "source": "model of MuJoCo Menagerie",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": {
+        "large": 80,
+        "wrist": 50
+      },
+      "unit": "N*m*s/rad",
+      "source": "model of MuJoCo Menagerie",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": 1,
+      "unit": "kg*m^2",
+      "source": "model of MuJoCo Menagerie",
+      "level": "chosen"
+    },
+    "joint_friction": {
+      "value": {
+        "large": 0.3,
+        "wrist": 0.1
+      },
+      "unit": "N*m",
+      "source": "model of MuJoCo Menagerie",
+      "level": "chosen"
+    },
+    "viscous_friction": {
+      "value": 0.1,
+      "unit": "N*m*s/rad",
+      "source": "model of MuJoCo Menagerie",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it."
+    },
+    "position": {
+      "kind": "position_servo",
+      "law": "torque = kp (target - q) + ki integral(target - q) - kd speed, cut at limits.torque; the integral part at integral_limit",
+      "kp": {
+        "value": {
+          "right_j0": 1950.0,
+          "right_j1": 1470.0,
+          "right_j2": 675.0,
+          "right_j3": 597.0,
+          "right_j4": 414.0,
+          "right_j5": 403.0,
+          "right_j6": 400.0
+        },
+        "unit": "N*m/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.1 s, damping ratio 1",
+        "level": "estimated",
+        "range": [100.0, 7800.0],
+        "note": "the maker publishes no gains of the inner loop; the range is a delay of 0.05 to 0.2 s"
+      },
+      "kd": {
+        "value": {
+          "right_j0": 194.0,
+          "right_j1": 147.0,
+          "right_j2": 67.4,
+          "right_j3": 59.6,
+          "right_j4": 41.3,
+          "right_j5": 40.2,
+          "right_j6": 39.9
+        },
+        "unit": "N*m*s/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.1 s, damping ratio 1",
+        "level": "estimated",
+        "range": [20.0, 390.0]
+      },
+      "ki": {
+        "value": {
+          "right_j0": 3890.0,
+          "right_j1": 2950.0,
+          "right_j2": 1350.0,
+          "right_j3": 1190.0,
+          "right_j4": 829.0,
+          "right_j5": 806.0,
+          "right_j6": 800.0
+        },
+        "unit": "N*m/(rad*s)",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.1 s, damping ratio 1, kp / ki = 0.5 s",
+        "level": "estimated",
+        "range": [200.0, 16000.0]
+      },
+      "integral_limit": {
+        "value": {
+          "right_j0": 12.0,
+          "right_j1": 12.0,
+          "right_j2": 12.0,
+          "right_j3": 12.0,
+          "right_j4": 2.0,
+          "right_j5": 2.0,
+          "right_j6": 2.0
+        },
+        "unit": "N*m",
+        "source": "torque of a quarter of the rated payload (4 kg) at full reach (1.26 m), wrists at 0.2 m",
+        "level": "estimated",
+        "range": [0, 49.0],
+        "note": "bounded because the protective stop of the arm is not simulated: it limits what the integral part adds when the arm is blocked"
+      },
+      "holds_weight": {
+        "value": true,
+        "unit": "",
+        "source": "arm_control",
+        "level": "datasheet"
+      },
+      "integral": {
+        "value": true,
+        "unit": "",
+        "source": "arm_control",
+        "level": "datasheet"
+      },
+      "tracking_delay_s": {
+        "value": 0.1,
+        "unit": "s",
+        "source": "soft series springs between motor and link; not published",
+        "level": "estimated",
+        "range": [0.05, 0.2]
+      }
+    },
+    "velocity": {
+      "kind": "velocity_servo",
+      "law": "the controller follows joint speed targets"
+    },
+    "torque": {
+      "kind": "torque",
+      "law": "joint torque command plus the gravity torque of the controller",
+      "note": "The joint springs example of the maker uses 10, 15, 5, 5, 3, 2, 1.5 N*m/rad (springs_example)."
+    },
+    "trajectory": {
+      "kind": "position_servo",
+      "law": "the controller follows a timed joint path with inertia feed-forward"
+    },
+    "interaction": {
+      "kind": "cartesian_impedance",
+      "law": "force = stiffness times pose error plus damping, or a force command, per axis of the tool",
+      "stiffness": {
+        "value": [1300, 1300, 1300, 30, 30, 30],
+        "unit": "",
+        "source": "arm_control",
+        "level": "datasheet",
+        "note": "the largest values it accepts"
+      },
+      "note": "Default damping 8 N*s/m; nullspace stiffness up to 10 N*m/rad."
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 800,
+      "unit": "Hz",
+      "source": "arm_control",
+      "level": "datasheet",
+      "note": "100 Hz by default"
+    },
+    "inner_loop_hz": {
+      "value": 1000,
+      "unit": "Hz",
+      "source": "arm_control",
+      "level": "datasheet"
+    },
+    "watchdog_s": {
+      "value": 0.2,
+      "unit": "s",
+      "source": "arm_control",
+      "level": "datasheet"
+    },
+    "watchdog_action": {
+      "value": "holds the position",
+      "unit": "",
+      "source": "arm_control",
+      "level": "datasheet"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "right_j0": 1.74,
+        "right_j1": 1.328,
+        "right_j2": 1.957,
+        "right_j3": 1.957,
+        "right_j4": 3.485,
+        "right_j5": 3.485,
+        "right_j6": 4.545
+      },
+      "unit": "rad/s",
+      "source": "urdf",
+      "level": "firmware"
+    },
+    "torque": {
+      "value": {
+        "right_j0": 80,
+        "right_j1": 80,
+        "right_j2": 40,
+        "right_j3": 40,
+        "wrist": 9
+      },
+      "unit": "N*m",
+      "source": "urdf",
+      "level": "firmware"
+    },
+    "acceleration": {
+      "value": {
+        "right_j0": 3.5,
+        "right_j1": 2.5,
+        "right_j2": 5,
+        "right_j3": 5,
+        "wrist": 5
+      },
+      "unit": "rad/s^2",
+      "source": "moveit",
+      "level": "firmware",
+      "note": "setting of the motion planner"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "device: the controller holds the weight of the arm",
+      "unit": "",
+      "source": "arm_control",
+      "level": "datasheet"
+    }
+  },
+  "not_modelled": ["the springs and the motors behind them as separate parts", "the protective stop: the real arm stops when it is blocked or hit, the simulated arm keeps pushing up to its torque limit"],
+  "not_published": [
+    {
+      "what": "gains of the position loop",
+      "instead": "estimated gains that give a delay of 0.1 s; an integral part bounded at integral_limit"
+    },
+    {
+      "what": "rotor inertia",
+      "instead": "1 kg*m^2, from MuJoCo Menagerie"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

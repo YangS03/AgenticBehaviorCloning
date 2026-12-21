@@ -1,0 +1,61 @@
+{
+ "area": "CAM",
+ "title": "Camera/scale",
+ "items": [
+  {
+   "id": "CAM-01",
+   "level": "report",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "inferred_cameras",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.video:run",
+   "text": "Source-frame reprojection errors (per frame count, median and max px) and their provenance are reported for every selected frame.",
+   "domain": "selected source frames with correspondences",
+   "measure": "reprojection error per frame (count, median, max px) and provenance",
+   "threshold_source": "none (reported)",
+   "impact": "record",
+   "rework_cost": "record",
+   "evidence": "V:correspondences,cameras,camera_evidence,frames,indexes;E:seq"
+  },
+  {
+   "id": "CAM-02",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "inferred_cameras",
+   "task_relevant_only": false,
+   "thresholds": [
+    "CAM-02"
+   ],
+   "checker": "checks.video:run",
+   "text": "The scene scale rests on at least two independent known-size sources, each with an inferred level, a non-negative uncertainty and frames in the video index; each size error is reported against CAM-02.size_error_max_pct.",
+   "domain": "scale rows of the recovered video cameras",
+   "measure": "per known-size object |modeled/known - 1| in %, from at least two independent scale sources",
+   "threshold_source": "CAM-02.size_error_max_pct (null, unmeasured for cameras_inferred profiles)",
+   "impact": "evaluation",
+   "rework_cost": "recheck",
+   "evidence": "V:scale,frames,indexes"
+  },
+  {
+   "id": "CAM-03",
+   "level": "hint",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "robot_task",
+   "task_relevant_only": false,
+   "thresholds": [
+    "CAM-03"
+   ],
+   "checker": "checks.task:run",
+   "text": "Every designated camera image at the initial state has luma mean at least CAM-03.luma_mean_min and luma std at least CAM-03.luma_std_min (0-1 scale), with at most CAM-03.near_fraction_max of pixels within CAM-03.near_m of the camera.",
+   "domain": "each designated camera at the initial state",
+   "measure": "luma mean, luma std (0-1) and share of pixels nearer than CAM-03.near_m",
+   "threshold_source": "CAM-03 luma_mean_min 0.03, luma_std_min 0.01, near_m 0.02, near_fraction_max 0.25",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "S:camera_rig;cameras/<id>.png"
+  }
+ ]
+}

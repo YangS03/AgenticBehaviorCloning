@@ -1,0 +1,66 @@
+<mujoco model="husarion-rosbot-xl">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="rosbot_xl_body" file="rosbot_xl_body.obj" scale="1 1 1" />
+    <mesh name="rosbot_xl_wheel_b" file="rosbot_xl_wheel_b.obj" scale="1 1 1" />
+    <mesh name="rosbot_xl_wheel_a" file="rosbot_xl_wheel_a.obj" scale="1 1 1" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <geom type="mesh" mesh="rosbot_xl_body" pos="0 0 0.048" group="2" contype="0" conaffinity="0" rgba=".30 .32 .34 1" quat="1 0 0 0" />
+      <inertial pos="0 0 0.0838" mass="3.78" fullinertia="0.0150444 0.0116748 0.0221184 -2.264554476e-05 1.123166952e-05 6.412278924e-05" />
+      <geom type="box" size="0.133 0.106 0.041725" pos="0 0 0.089725" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      <body name="carrier0" pos="0.085 0.124 0.048">
+        <joint name="suspension0" type="slide" axis="0 0 1" stiffness="4071.15" damping="127.35565005134244" />
+        <body name="drive0">
+          <joint name="wheel0" axis="0 1 0" />
+          <inertial mass="0.045899999999999996" pos="0 0 0" diaginertia="3.13956e-05 5.28768e-05 3.13956e-05" />
+          <geom type="mesh" mesh="rosbot_xl_wheel_b" pos="0 0 0" group="2" contype="0" conaffinity="0" rgba=".15 .15 .15 1" quat="-1.034115535551072e-13 0 0 1" />
+          <geom name="contact0" type="sphere" size="0.048" priority="1" friction="0.7 0.001 0.0001" group="3" contype="0" conaffinity="1" rgba="0 0 0 0" />
+        </body>
+        <inertial mass="0.0051" pos="0 0 0" diaginertia="3.4884e-06 5.8752e-06 3.4884e-06" />
+      </body>
+      <body name="carrier1" pos="0.085 -0.124 0.048">
+        <joint name="suspension1" type="slide" axis="0 0 1" stiffness="4071.15" damping="127.35565005134244" />
+        <body name="drive1">
+          <joint name="wheel1" axis="0 1 0" />
+          <inertial mass="0.045899999999999996" pos="0 0 0" diaginertia="3.13956e-05 5.28768e-05 3.13956e-05" />
+          <geom type="mesh" mesh="rosbot_xl_wheel_a" pos="0 0 0" group="2" contype="0" conaffinity="0" rgba=".15 .15 .15 1" quat="-1.034115535551072e-13 0 0 1" />
+          <geom name="contact1" type="sphere" size="0.048" priority="1" friction="0.7 0.001 0.0001" group="3" contype="0" conaffinity="1" rgba="0 0 0 0" />
+        </body>
+        <inertial mass="0.0051" pos="0 0 0" diaginertia="3.4884e-06 5.8752e-06 3.4884e-06" />
+      </body>
+      <body name="carrier2" pos="-0.085 0.124 0.048">
+        <joint name="suspension2" type="slide" axis="0 0 1" stiffness="4071.15" damping="127.35565005134244" />
+        <body name="drive2">
+          <joint name="wheel2" axis="0 1 0" />
+          <inertial mass="0.045899999999999996" pos="0 0 0" diaginertia="3.13956e-05 5.28768e-05 3.13956e-05" />
+          <geom type="mesh" mesh="rosbot_xl_wheel_a" pos="0 0 0" group="2" contype="0" conaffinity="0" rgba=".15 .15 .15 1" quat="1 0 0 0" />
+          <geom name="contact2" type="sphere" size="0.048" priority="1" friction="0.7 0.001 0.0001" group="3" contype="0" conaffinity="1" rgba="0 0 0 0" />
+        </body>
+        <inertial mass="0.0051" pos="0 0 0" diaginertia="3.4884e-06 5.8752e-06 3.4884e-06" />
+      </body>
+      <body name="carrier3" pos="-0.085 -0.124 0.048">
+        <joint name="suspension3" type="slide" axis="0 0 1" stiffness="4071.15" damping="127.35565005134244" />
+        <body name="drive3">
+          <joint name="wheel3" axis="0 1 0" />
+          <inertial mass="0.045899999999999996" pos="0 0 0" diaginertia="3.13956e-05 5.28768e-05 3.13956e-05" />
+          <geom type="mesh" mesh="rosbot_xl_wheel_b" pos="0 0 0" group="2" contype="0" conaffinity="0" rgba=".15 .15 .15 1" quat="1 0 0 0" />
+          <geom name="contact3" type="sphere" size="0.048" priority="1" friction="0.7 0.001 0.0001" group="3" contype="0" conaffinity="1" rgba="0 0 0 0" />
+        </body>
+        <inertial mass="0.0051" pos="0 0 0" diaginertia="3.4884e-06 5.8752e-06 3.4884e-06" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="0.11473920000000001" forcerange="-2 2" ctrlrange="-16.6666666667 16.6666666667" />
+    <velocity name="motor1" joint="wheel1" kv="0.11473920000000001" forcerange="-2 2" ctrlrange="-16.6666666667 16.6666666667" />
+    <velocity name="motor2" joint="wheel2" kv="0.11473920000000001" forcerange="-2 2" ctrlrange="-16.6666666667 16.6666666667" />
+    <velocity name="motor3" joint="wheel3" kv="0.11473920000000001" forcerange="-2 2" ctrlrange="-16.6666666667 16.6666666667" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

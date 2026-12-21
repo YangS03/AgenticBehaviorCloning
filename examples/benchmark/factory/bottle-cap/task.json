@@ -1,0 +1,152 @@
+{
+  "schema": "ars.task.v2",
+  "name": "bottle-cap",
+  "scene": "scene.json",
+  "scene_sha256": "aeb2be8c6e4fc6581aa196afa063d8a33e5c1639503cb9acc6c7c902f8eda7b6",
+  "max_steps": 18000,
+  "seed": 0,
+  "instructions": [
+    "Unscrew the red cap of the brown bottle with your two hands. Put the cap on the bench and let go of it. Keep the bottle upright, standing on the bench or held in a hand, and do not drop it. Leave the cap and the bottle still for half a second."
+  ],
+  "text": "Unscrew the red cap of the brown bottle with your two hands. Put the cap on the bench and let go of it. Keep the bottle upright, standing on the bench or held in a hand, and do not drop it. Leave the cap and the bottle still for half a second.",
+  "roles": [
+    {
+      "role": "student",
+      "tier": 3
+    }
+  ],
+  "budgets": {
+    "sim_steps": 18000
+  },
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "sequence",
+        "of": [
+          {
+            "kind": "object_state",
+            "subject": "bottle_cap.engaged",
+            "lower": 1
+          },
+          {
+            "kind": "hold_for",
+            "seconds": 0.5,
+            "of": [
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "object_state",
+                    "subject": "bottle_cap.unscrewed",
+                    "lower": 1
+                  },
+                  {
+                    "kind": "contact_force",
+                    "subject": "bottle_cap/body",
+                    "other": "bench",
+                    "lower": 0.03
+                  },
+                  {
+                    "kind": "contact_force",
+                    "subject": "bottle_cap/body",
+                    "other": "left_arm",
+                    "upper": 0
+                  },
+                  {
+                    "kind": "contact_force",
+                    "subject": "bottle_cap/body",
+                    "other": "right_arm",
+                    "upper": 0
+                  },
+                  {
+                    "kind": "object_link_axis",
+                    "subject": "reagent_bottle/base",
+                    "index": 2,
+                    "axis": 2,
+                    "lower": 0.9848
+                  },
+                  {
+                    "kind": "body_speed",
+                    "subject": "bottle_cap/body",
+                    "upper": 0.02
+                  },
+                  {
+                    "kind": "body_speed",
+                    "subject": "reagent_bottle/base",
+                    "upper": 0.02
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "object_link_axis",
+            "subject": "reagent_bottle/base",
+            "index": 2,
+            "axis": 2,
+            "lower": 0.866
+          }
+        ]
+      },
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "body_speed",
+            "subject": "reagent_bottle/base",
+            "upper": 0.7
+          }
+        ]
+      },
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "contact_force",
+            "subject": "reagent_bottle/base",
+            "other": "bench",
+            "upper": 200
+          }
+        ]
+      }
+    ]
+  },
+  "start_state": {
+    "objects": [
+      {
+        "bodies": [
+          "reagent_bottle",
+          "bottle_cap"
+        ],
+        "x_m": [
+          -0.01,
+          0.01
+        ],
+        "y_m": [
+          -0.01,
+          0.01
+        ],
+        "yaw_deg": [
+          -20.0,
+          20.0
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "arms": {
+      "left": {
+        "robot": "left_arm"
+      },
+      "right": {
+        "robot": "right_arm"
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "ROBOTIS FFW-SG2 swerve base",
+    "hardware": "robotis-ffw-sg2",
+    "firmware": "not stated"
+  },
+  "sources": {
+    "maker": {
+      "url": "https://github.com/ROBOTIS-GIT/ai_worker/blob/HEAD/ffw_description/ros2_control/ffw_sg2_rev1_follower/ffw_sg2_base.ros2_control.xacro"
+    },
+    "source_2": {
+      "url": "https://github.com/ROBOTIS-GIT/ai_worker/blob/HEAD/ffw_bringup/config/ffw_sg2_rev1_follower/ffw_sg2_follower_ai_hardware_controller.yaml"
+    }
+  },
+  "default_mode": "velocity command",
+  "recommended_mode": {
+    "name": "velocity command",
+    "reason": "The real base takes speed commands, and the default model already does."
+  },
+  "simulated_as": "The wanted speed runs through the speed and acceleration limits of the base and becomes wheel speeds; velocity actuators drive the wheels up to their torque limit.",
+  "modes": {
+    "velocity command": {
+      "kind": "base_velocity",
+      "law": "wheel speed PI, the integral part is not simulated",
+      "registers": {
+        "value": [
+          ["P", 100000],
+          ["I", 2300000],
+          ["FF", 50000],
+          ["current_limit", 2000]
+        ],
+        "unit": "",
+        "source": "maker",
+        "level": "firmware",
+        "note": "in the units of the controller"
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 100,
+      "unit": "Hz",
+      "source": "source_2",
+      "level": "firmware"
+    },
+    "watchdog_s": {
+      "value": 1.0,
+      "unit": "s",
+      "source": "source_2",
+      "level": "firmware"
+    }
+  },
+  "base": {},
+  "not_published": [
+    {
+      "what": "largest speed, forward acceleration limit, turning speed limit, turning acceleration limit",
+      "instead": "the values and sources in part.json"
+    },
+    {
+      "what": "delay",
+      "instead": "nothing: no delay"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

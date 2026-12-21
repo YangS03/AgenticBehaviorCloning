@@ -1,0 +1,102 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "arm": [
+      "l_shoulder_pitch",
+      "l_shoulder_roll",
+      "l_elbow_yaw",
+      "l_elbow_pitch",
+      "l_wrist_roll",
+      "l_wrist_pitch",
+      "l_wrist_yaw"
+    ],
+    "gripper": [
+      "l_hand_finger_proximal_mimic",
+      "l_hand_finger",
+      "l_hand_finger_distal_mimic",
+      "l_hand_finger_proximal",
+      "l_hand_finger_distal"
+    ]
+  },
+  "channels": {
+    "arm": {
+      "actuators": [
+        "l_shoulder_pitch",
+        "l_shoulder_roll",
+        "l_elbow_yaw",
+        "l_elbow_pitch",
+        "l_wrist_roll",
+        "l_wrist_pitch",
+        "l_wrist_yaw"
+      ],
+      "meaning": "native joint position in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "l_hand_finger"
+      ],
+      "meaning": "native motor angle in radians; larger opens Grip force: servo force = kp*(target - q), clipped at forcerange (existing 0.997 N m cap = 50 N total normal-force budget, this provenance physical_gripper); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    }
+  },
+  "tcp": {
+    "site": "grasp_tcp"
+  },
+  "tcp_frames": {
+    "default": {
+      "site": "grasp_tcp",
+      "joints": [
+        "l_shoulder_pitch",
+        "l_shoulder_roll",
+        "l_elbow_yaw",
+        "l_elbow_pitch",
+        "l_wrist_roll",
+        "l_wrist_pitch",
+        "l_wrist_yaw"
+      ],
+      "actuators": [
+        "l_shoulder_pitch",
+        "l_shoulder_roll",
+        "l_elbow_yaw",
+        "l_elbow_pitch",
+        "l_wrist_roll",
+        "l_wrist_pitch",
+        "l_wrist_yaw"
+      ],
+      "gripper": [
+        "l_hand_finger"
+      ]
+    }
+  },
+  "gripper_tips": {
+    "gripper": {
+      "left_tip": {
+        "body": "l_hand_distal_link",
+        "position": [
+          -3e-05,
+          -0.012213,
+          0.027923
+        ],
+        "quaternion": [
+          -0.48176439102181784,
+          0.5175934201022819,
+          -0.5172984198628464,
+          -0.4820813912791096
+        ]
+      },
+      "right_tip": {
+        "body": "l_hand_distal_mimic_link",
+        "position": [
+          -6.6e-05,
+          -0.012214,
+          0.027937
+        ],
+        "quaternion": [
+          0.517298,
+          -0.482081,
+          0.481765,
+          0.517593
+        ]
+      }
+    }
+  }
+}

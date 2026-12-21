@@ -1,0 +1,222 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/pollen-reachy2-zuuu",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Adapter bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "zuuu",
+        "position": [
+          0.0,
+          0.0,
+          0.13175000800719844
+        ]
+      },
+      "provenance": {
+        "level": "inferred",
+        "source": "Upper surface of the dominant horizontal deck at 0.239 m above the floor in the Pollen Robotics mobile_base_visual mesh. https://github.com/pollen-robotics/reachy2_mujoco/tree/f6d8284e812d3b96b557e2e844d55bd09d6e3ee6/reachy2_mujoco/description/mjcf/assets/meshes/reachy2/mobile_base_visual.obj"
+      }
+    }
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 371.42857142857144,
+        "source": "Sum of three wheel effort bounds / wheel radius.",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 67.04285714285714,
+        "source": "Sum of hub efforts times their individual yaw levers.",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 1.5303359912682244,
+        "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/config/nav2_params.yaml Acceleration divided by 2 pi times speed.",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 25.0,
+      "source": "https://www.pollen-robotics.com/wp-content/uploads/2024/10/Reachy2-Dual-arms-with-mobile-base-Datasheet.pdf Scale the 21.76 kg URDF chassis, wheels and sensors together to the 25 kg datasheet tare.",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 80,
+      "source": "https://www.pollen-robotics.com/wp-content/uploads/2024/10/Reachy2-Dual-arms-with-mobile-base-Datasheet.pdf",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "omni",
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/urdf/zuuu_description.urdf.xacro",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "radial_omni",
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/urdf/zuuu_description.urdf.xacro",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.5,
+        0.5
+      ],
+      "source": "https://www.pollen-robotics.com/wp-content/uploads/2024/10/Reachy2-Dual-arms-with-mobile-base-Datasheet.pdf",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.25,
+      "source": "https://www.pollen-robotics.com/wp-content/uploads/2024/10/Reachy2-Dual-arms-with-mobile-base-Datasheet.pdf",
+      "level": "datasheet"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          -0.1805,
+          -2.2104874724609726e-17
+        ],
+        [
+          0.09025000000000001,
+          -0.15631758538309115
+        ],
+        [
+          0.09025000000000001,
+          0.15631758538309115
+        ]
+      ],
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/urdf/zuuu_description.urdf.xacro",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.105,
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/urdf/zuuu_description.urdf.xacro",
+      "level": "model"
+    },
+    "wheel_torque_Nm": {
+      "value": 13.0,
+      "source": "https://www.pollen-robotics.com/wp-content/uploads/2024/10/Reachy2-Dual-arms-with-mobile-base-Datasheet.pdf",
+      "level": "datasheet"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.20656271289039332,
+        0.3486227641630873,
+        0.22438757310120852
+      ],
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/urdf/zuuu_description.urdf.xacro Aggregate corrected component tensors at neutral.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "OpenStax University Physics vol. 1 table 6.1 rubber sliding on dry concrete.",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.1805,
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/urdf/zuuu_description.urdf.xacro Minimum absolute rolling yaw lever.",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          8.247860988423225,
+          4.761904761904763,
+          1.7190476190476192
+        ],
+        [
+          -8.247860988423225,
+          4.761904761904763,
+          1.7190476190476192
+        ],
+        [
+          1.1663302849022411e-15,
+          -9.523809523809524,
+          1.7190476190476192
+        ]
+      ],
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/urdf/zuuu_description.urdf.xacro Radial axles, tangent rolling directions projected at each hub.",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 12.042771838760874,
+      "source": "https://www.pollen-robotics.com/wp-content/uploads/2024/10/Reachy2-Dual-arms-with-mobile-base-Datasheet.pdf Rated loaded wheel speed 115 rpm.",
+      "level": "inferred"
+    },
+    "wheel_mode": {
+      "value": "pending",
+      "source": "Vendor model has one continuous hinge per wheel and no roller hinges. The wheel controller requires a child roller for each powered hinge.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 0.26,
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/config/nav2_params.yaml Configured default.",
+      "level": "model"
+    },
+    "max_accel_m_s2": {
+      "value": 2.5,
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/config/nav2_params.yaml Configured default.",
+      "level": "model"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.0,
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/config/nav2_params.yaml Configured default.",
+      "level": "model"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 3.2,
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/config/nav2_params.yaml Configured default.",
+      "level": "model"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/urdf/zuuu_description.urdf.xacro",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "zuuu",
+        "position": [
+          0.0,
+          0.0,
+          0.13175000800719844
+        ],
+        "level": "inferred",
+        "source": "https://github.com/pollen-robotics/zuuu_description/tree/a17793e5e25af6425524a337c0cc0e95f9e1d995/urdf/zuuu_description.urdf.xacro Centre of upper surface, inferred from datasheet height."
+      }
+    ]
+  }
+}

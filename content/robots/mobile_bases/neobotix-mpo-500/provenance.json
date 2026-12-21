@@ -1,0 +1,117 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source": "https://github.com/neobotix/neo_mpo_500-2/tree/8f0c77caf34bf815f17a8acac9db5732997433a2",
+  "source_sha256": {
+    "meshes/MPO-500-BODY-NEW.dae": "6f0329a218fdd824e95039d0ff55fbcaf69d0e9cc27e0a694d703b24c0384cc6",
+    "meshes/MPO-500-WHEEL.dae": "7ccaf3d1fb48d60a617fa6f4a566f09877016ae9bc334324fbd6e2e9dc0f56e1",
+    "xacros/mpo_500_body.urdf.xacro": "39890d1e27f082f061299001086c99d7a4440b16b4b468f8da21616a271eb733",
+    "xacros/mpo_500_omni_wheel_macro.xacro": "718ce346c9157e3d01584db1f2f4dd4597231093c1687660f4449d133d758fd0"
+  },
+  "mass_before_kg": {
+    "value": 68.0,
+    "source": "https://github.com/neobotix/neo_mpo_500-2/tree/8f0c77caf34bf815f17a8acac9db5732997433a2",
+    "level": "model"
+  },
+  "mass_after_kg": {
+    "value": 105.0,
+    "source": "https://www.neobotix-robots.com/media/images/downloads/Datenbl%C3%A4tter/Data-Sheet_MPO-500.pdf",
+    "level": "datasheet"
+  },
+  "cause": "The model contains a round 64 kg body and four 1 kg wheels. The standard published configuration weighs 105 kg. Preserve the 1 kg wheel masses and assign the remaining 101 kg to the housing; module and battery contributions are not itemized. The single repeated housing inertia is replaced using the CAD housing envelope about its centre. Tyre tensors use the published radius and CAD width.",
+  "files": {
+    "neobotix-mpo-500/model.xml": "c6617b43deea0aa6f55bef886dd910c5103294611af39bc75d2da8887d133bae",
+    "neobotix-mpo-500/assets/BODY-NEW.obj": "6db616ba21267fe2ef2eadfe6c408a4dbcf7d8d84cbe58c9bdafd08a5aaeffc6",
+    "neobotix-mpo-500/assets/WHEEL.obj": "d283fdf6726690b1b57c38e427066ea93dbfaf143164bcfd007c084bb490f52f",
+    "neobotix-mpo-500/assets/materials/BODY-NEW_dae0_0.obj": "7fe4bfd0fdd3e5e52e65d2eabb62e707b5c06889a1da73e2401ac750d331a4e2",
+    "neobotix-mpo-500/assets/materials/BODY-NEW_dae0_1.obj": "89f75cbde9059387509029536ecc14bbff7af8d4f1f0ce67c0290bf648f526c5",
+    "neobotix-mpo-500/assets/materials/BODY-NEW_dae0_2.obj": "b2f17a1c6a7ddd500d92f85f32f8f95fff58776de82d2f3549edc0381b741857",
+    "neobotix-mpo-500/assets/materials/BODY-NEW_dae0_3.obj": "43eb48a72ef9cb3cb1399ecea9177e0daa52cf8b9a6f6df4ee361c4fb2af5080",
+    "neobotix-mpo-500/assets/materials/BODY-NEW_dae0_4.obj": "20dbd11e3322a7ab9b8a49766c5cc4a358bb7df993a726faacca2ff115bbbf40",
+    "neobotix-mpo-500/assets/materials/BODY-NEW_dae0_5.obj": "75b09a275c1b83164c7bd6bd2d38ac1ce9a9f7a0fdd202c0c1ccf6a8d1f4f6ef",
+    "neobotix-mpo-500/assets/materials/WHEEL_dae0_0.obj": "c4fe297f81d2c5713471fc8a8ff3093d5e2de6c83c902174112766ed6a374729",
+    "neobotix-mpo-500/assets/materials/WHEEL_dae0_1.obj": "d06f34cf19761009048f70014e4e552d5937f28eaeb6a68e3ee421d193339672"
+  },
+  "mesh_processing": {
+    "neobotix-mpo-500/assets/WHEEL.obj": {
+      "tool": "NumPy vertex clustering, trimesh 4.12.2",
+      "target_faces": 10000,
+      "cells_on_longest_axis": 53,
+      "representative": "vertex centroid",
+      "original_sha256": "8e68030cd13848430aabcd029ebc87ecb35a22e19507e39697a89098773f56c3",
+      "original_faces": 45182,
+      "faces": 9257,
+      "orientation": {
+        "tool": "tools/robots/orient_visual_meshes.py (ars.world.assets.winding.orient_outward)",
+        "flipped_faces": 1164,
+        "before_sha256": "eab99a9b82f1124f1a639a891a026ac8ff4a4b8a8b5e813657d565e3f15dffb4",
+        "back_share_before": 0.0302,
+        "back_share_after": 0.0036
+      }
+    }
+  },
+  "visual_material_conversion": {
+    "tool": "tools/robots/convert_dae.py",
+    "meshes": {
+      "BODY-NEW": {
+        "source": "MPO-500-BODY-NEW.dae",
+        "sha256": "6f0329a218fdd824e95039d0ff55fbcaf69d0e9cc27e0a694d703b24c0384cc6",
+        "transforms": [
+          {
+            "perm": [
+              2,
+              0,
+              1
+            ],
+            "k": [
+              -0.001,
+              0.001,
+              -0.001
+            ],
+            "shift": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "slots": [
+          "254,254,255",
+          "178,0,0",
+          "221,221,13",
+          "191,191,191",
+          "64,64,64",
+          "33,138,33"
+        ]
+      },
+      "WHEEL": {
+        "source": "MPO-500-WHEEL.dae",
+        "sha256": "7ccaf3d1fb48d60a617fa6f4a566f09877016ae9bc334324fbd6e2e9dc0f56e1",
+        "transforms": [
+          {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "k": [
+              0.001,
+              0.001,
+              0.001
+            ],
+            "shift": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "slots": [
+          "_91_191_191",
+          "__0_0"
+        ]
+      }
+    },
+    "processing": "Opaque pack finish. Per-slot Blender collapse targets the prior triangle budget with a 24-face minimum where available. If bounds move beyond 2.5% of the slot extent, use bounded vertex clustering or retain source detail."
+  },
+  "license": "none found (neobotix/neo_mpo_500-2 and neo_mpo_700-2)"
+}

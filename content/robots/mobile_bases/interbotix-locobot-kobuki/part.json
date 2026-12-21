@@ -1,0 +1,183 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/interbotix-locobot-kobuki",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "https://github.com/Interbotix/interbotix_ros_rovers/tree/b1b5a18/interbotix_ros_xslocobots/interbotix_xslocobot_descriptions arms/mobile_arm.urdf.xacro, Kobuki arm_base_link_joint for WX arms. Bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.097277,
+          0,
+          0.10795
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/Interbotix/interbotix_ros_rovers/tree/b1b5a18/interbotix_ros_xslocobots/interbotix_xslocobot_descriptions arms/mobile_arm.urdf.xacro, Kobuki arm_base_link_joint for WX arms.",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "drive": {
+      "value": "differential",
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 2.9719949999999997,
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description Small battery equipped base mass. Plus the vendor deck mass. https://github.com/Interbotix/interbotix_ros_rovers/tree/b1b5a18/interbotix_ros_xslocobots/interbotix_xslocobot_descriptions",
+      "level": "model"
+    },
+    "payload_kg": {
+      "value": 4.428005,
+      "source": "https://kobuki.readthedocs.io/en/devel/specifications.html Hard-floor rating less installed deck mass.",
+      "level": "inferred"
+    },
+    "wheel_radius_m": {
+      "value": 0.035,
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description",
+      "level": "model"
+    },
+    "track_gauge_m": {
+      "value": 0.23,
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 0.3,
+      "source": "https://github.com/kobuki-base/kobuki_velocity_smoother Default smoother speed, hardware maximum 0.7 m/s.",
+      "level": "model"
+    },
+    "max_yaw_rad_s": {
+      "value": 3.5,
+      "source": "https://github.com/kobuki-base/kobuki_velocity_smoother",
+      "level": "model"
+    },
+    "max_accel_m_s2": {
+      "value": 0.6460306965523159,
+      "source": "https://github.com/kobuki-base/kobuki_velocity_smoother 0.8 m/s² on the stock base, fixed drive force with fitted deck.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 5.4,
+      "source": "https://github.com/kobuki-base/kobuki_velocity_smoother",
+      "level": "model"
+    },
+    "traction_mu": {
+      "value": 1.0,
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description kobuki_gazebo.urdf.xacro drive mu1/mu2.",
+      "level": "model"
+    },
+    "wheel_torque_Nm": {
+      "value": 0.033600000000000005,
+      "source": "Stock mass times smoother acceleration and wheel radius, shared by two drives.",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          -0.135,
+          0.0
+        ],
+        [
+          0.0,
+          -0.115
+        ],
+        [
+          0.115,
+          0.0
+        ],
+        [
+          0.0,
+          0.115
+        ]
+      ],
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description and https://github.com/Interbotix/interbotix_ros_rovers/tree/b1b5a18/interbotix_ros_xslocobots/interbotix_xslocobot_descriptions Convex hull of nominal support contacts.",
+      "level": "model"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.0,
+          0.115
+        ],
+        [
+          0.0,
+          -0.115
+        ]
+      ],
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description and https://github.com/Interbotix/interbotix_ros_rovers/tree/b1b5a18/interbotix_ros_xslocobots/interbotix_xslocobot_descriptions Compiled nominal tyre centres.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.027035902737855874,
+        0.02657613952615752,
+        0.042431463321634964
+      ],
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description and https://github.com/Interbotix/interbotix_ros_rovers/tree/b1b5a18/interbotix_ros_xslocobots/interbotix_xslocobot_descriptions Corrected link inertias about the assembly COM.",
+      "level": "inferred"
+    },
+    "footprint_m": {
+      "value": [
+        0.351806,
+        0.349994
+      ],
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description and https://github.com/Interbotix/interbotix_ros_rovers/tree/b1b5a18/interbotix_ros_xslocobots/interbotix_xslocobot_descriptions Axis-aligned XY extents of the assembled chassis visuals at the home pose.",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "conventional",
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description and https://github.com/Interbotix/interbotix_ros_rovers/tree/b1b5a18/interbotix_ros_xslocobots/interbotix_xslocobot_descriptions Driven tyres on independently actuated wheel hinges.",
+      "level": "model"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/kobuki-base/kobuki_ros/tree/e1fbf7b/kobuki_description and https://github.com/Interbotix/interbotix_ros_rovers/tree/b1b5a18/interbotix_ros_xslocobots/interbotix_xslocobot_descriptions",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0.097277,
+          0,
+          0.10795
+        ],
+        "source": "https://github.com/Interbotix/interbotix_ros_rovers/tree/b1b5a18/interbotix_ros_xslocobots/interbotix_xslocobot_descriptions arms/mobile_arm.urdf.xacro, Kobuki arm_base_link_joint for WX arms.",
+        "level": "model"
+      }
+    ]
+  }
+}

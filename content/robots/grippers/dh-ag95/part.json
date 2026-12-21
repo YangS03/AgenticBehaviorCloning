@@ -1,0 +1,115 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/dh-ag95",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "AG-95 standard flange plate mounts on an ISO 9409-1-50-4-M6 tool flange with M6x12 screws and a 6 mm pin: https://funduinoshop.com/media/pdf/99/df/20/AG-95-Gripper-User-Guide.pdf Fig. 2.1",
+        "level": "datasheet"
+      },
+      "frame": {
+        "body": "gripper_base_link",
+        "position": [
+          0,
+          0,
+          -0.0035
+        ]
+      },
+      "provenance": {
+        "source": "content/robots/grippers/dh-ag95: the gripper base lowest vertex is 3.5 mm below the base frame (official meshes; content/robots/assemblies/dobot-cr5a-dh-ag95/mount.json); that plane is the mating face, +Z toward the fingers",
+        "level": "derived"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 1.0,
+      "source": "AG-95 user manual (1 kg, 0-95 mm stroke, 45-160 N): https://uploads.unchainedrobotics.de/media/file_upload/AG-95-User-Manual_v1_e6dd104d.pdf",
+      "level": "datasheet"
+    },
+    "stroke_m": {
+      "value": 0.095,
+      "source": "AG-95 user manual: https://uploads.unchainedrobotics.de/media/file_upload/AG-95-User-Manual_v1_e6dd104d.pdf",
+      "level": "datasheet"
+    },
+    "grip_force_N": {
+      "value": 160,
+      "source": "AG-95 user manual: https://uploads.unchainedrobotics.de/media/file_upload/AG-95-User-Manual_v1_e6dd104d.pdf",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 3.0,
+      "source": "AG-95 listing (3 kg payload): https://unchainedrobotics.de/en/products/gripper/dh-robotics-ag-95",
+      "level": "listing"
+    },
+    "mass_kg": {
+      "value": 0.989418,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 8,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "dh-robotics",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/dh-ag95/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "dh-robotics.ag.ag-95",
+      "source": "https://github.com/DH-Robotics/dh_gripper_ros",
+      "level": "datasheet"
+    }
+  },
+  "labels": [],
+  "actuator_limits": {
+    "gripper_finger1_joint_position": {
+      "joint": "gripper_finger1_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 0.9063,
+        "source": "AG-95 user manual, 136 mm/s closing speed (https://uploads.unchainedrobotics.de/media/file_upload/AG-95-User-Manual_v1_e6dd104d.pdf) x 0.6396 rad / 95.98 mm, the drive angle over the full opening",
+        "level": "derived"
+      },
+      "max_effort": {
+        "value": 25.156,
+        "source": "force range of the pack: 160 N per finger (AG-95 user manual) measured on a 50 mm block, see README.md",
+        "level": "derived"
+      }
+    }
+  }
+}

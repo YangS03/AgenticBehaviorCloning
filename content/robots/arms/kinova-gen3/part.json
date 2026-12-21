@@ -1,0 +1,213 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/kinova-gen3",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": "kinova:gen3-base-4xM6",
+        "source": "Kinova Gen3 User Guide R07 Figure 20: base mounting interface, diameter 83 B.C., 4 x M6x1.0 depth 16 mm: https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "Kinova Gen3 User Guide R07 (Mechanical interface, Fig. 38): the tool side is the interface module (4 screws, key hole, optional 4 mm dowel); Kinova's reference adapter \"converts the interface module bolting pattern to the ISO 9409-1-A50\" pattern, modelled as the ISO face: https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "pinch_site"
+      },
+      "provenance": {
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/kinova_gen3/gen3.xml pinch_site (bracelet_link 0 0 -0.061525, 180 deg about X) = kortex_description end_effector_link, the interface face",
+        "level": "datasheet"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 2.0,
+          "level": "datasheet",
+          "source": "Kinova Gen3 User Guide R07 table 25, 7 DoF full-range continuous load without gripper: https://www.kinovarobotics.com/uploads/User-Guide-Gen3-R07.pdf"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "Kinova Kortex joint position control holds the commanded pose under load: https://uploads.unchainedrobotics.de/media/file_upload/EN-UG-014-Gen3-Ultra-lightweight-user-guide-r9.1_18fd91ee.pdf",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 8.1879,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 7,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.1877883623402925,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "kinova",
+    "ars:morphology": "serial-7r",
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/arms/kinova-gen3/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "kinova.gen3",
+      "source": "https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2024_EN.pdf",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "joint_1": {
+      "joint": "joint_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.3963,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 39,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      }
+    },
+    "joint_2": {
+      "joint": "joint_2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.3963,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 39,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      }
+    },
+    "joint_3": {
+      "joint": "joint_3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.3963,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 39,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      }
+    },
+    "joint_4": {
+      "joint": "joint_4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.3963,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 39,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      }
+    },
+    "joint_5": {
+      "joint": "joint_5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.2218,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 9,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      }
+    },
+    "joint_6": {
+      "joint": "joint_6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.2218,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 9,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      }
+    },
+    "joint_7": {
+      "joint": "joint_7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.2218,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 9,
+        "source": "https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro (official Kinova URDF joint limits: large actuators 1.3963 rad/s 39 N*m, small 1.2218 rad/s 9 N*m)",
+        "level": "model"
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "flange": {
+    "value": {
+      "body": "bracelet_link",
+      "position": [
+        0,
+        0,
+        -0.061525
+      ],
+      "quaternion": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "level": "datasheet",
+    "source": "https://github.com/Kinovarobotics/ros_kortex/blob/c3280d8a6a6b5d96590d51538e3f265710a6c77d/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro: end_effector_link (the interface face the gripper base is fixed to) at bracelet_link xyz 0 0 -0.061525; frame axes of Menagerie pinch_site (https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/kinova_gen3/gen3.xml pos 0 0 -0.061525 quat wxyz 0 1 0 0), which the mount position and quaternion are given against. Cited because pinch_site is the arm TCP, which faces.resolve does not take as a flange"
+  },
+  "position": {
+    "value": [
+      0,
+      0,
+      -0.0108
+    ],
+    "source": "https://github.com/Kinovarobotics/ros_kortex/blob/noetic-devel/kortex_description/grippers/robotiq_2f_85/urdf/robotiq_arg2f.xacro; align vendor base frame at flange: subtract Menagerie base_mount 0.007 + base 0.0038 m"
+  },
+  "quaternion": {
+    "value": [
+      0,
+      0,
+      1.0,
+      6.123233995736766e-17
+    ],
+    "source": "https://github.com/Kinovarobotics/ros_kortex/blob/noetic-devel/kortex_description/grippers/robotiq_2f_85/urdf/robotiq_arg2f.xacro; +90 deg vendor gripper base minus native -90 deg = +180 deg adapter"
+  },
+  "omit_geometry": {
+    "value": [
+      "base_mount"
+    ],
+    "source": "https://github.com/Kinovarobotics/ros_kortex/blob/c3280d8a6a6b5d96590d51538e3f265710a6c77d/kortex_description/grippers/robotiq_2f_85/urdf/robotiq_arg2f.xacro: gripper_base_joint (\"added by Kinova\") fixes robotiq_arg2f_base_link to end_effector_link at xyz 0 0 0 with no coupling between the Gen3 interface and the gripper base; Menagerie base_mount (https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml) is the ISO 9409-1 coupling under the gripper base, which this mounting does not have"
+  },
+  "tcp_body": {
+    "value": "base_mount",
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml"
+  },
+  "tcp_position": {
+    "value": [
+      0,
+      0,
+      0.13447
+    ],
+    "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/6da8b971844845de6ab27315aacc3a3fea4ddb8e/robotiq_2f85/2f85.xml; midpoint of pad_box2 distal faces at q=0"
+  },
+  "site_groups": {
+    "value": {
+      "assembly_tcp": 4,
+      "gripper__ars_gripper_left_tip": 4,
+      "gripper__ars_gripper_right_tip": 4
+    },
+    "source": "Kinova Gen3 + 2F85 site display groups"
+  }
+}

@@ -1,0 +1,74 @@
+<mujoco model="rig">
+  <asset>
+    <mesh name="pull" file="pull.obj" />
+    <mesh name="pullcap" file="pullcap.obj" />
+    <mesh name="left" file="left.obj" />
+    <mesh name="leftstem" file="leftstem.obj" />
+    <mesh name="right" file="right.obj" />
+    <mesh name="rightstem" file="rightstem.obj" />
+    <mesh name="press" file="press.obj" />
+    <mesh name="presscap" file="presscap.obj" />
+    <mesh name="north" file="north.obj" />
+    <mesh name="northcap" file="northcap.obj" />
+    <mesh name="south" file="south.obj" />
+    <mesh name="southcap" file="southcap.obj" />
+  </asset>
+  <compiler angle="radian" fusestatic="false" />
+  <default>
+    <geom type="box" friction="1.5 .005 .0001" />
+  </default>
+  <worldbody>
+    <body name="lower" pos="-.22 -.04 .48">
+      <inertial pos=".51 0 .24" mass="1" diaginertia=".01 .01 .01" />
+      <joint name="lower" type="slide" axis="0 0 -1" range="-.1 .58" />
+      <body name="pull">
+      <joint name="pull" type="slide" axis="1 0 0" range="-.02 0.48" />
+      <geom name="pull" pos=".51 0 .24" size=".08 .1 .02" mass="6" group="3" />
+      <body name="left" pos=".51 .095 .118">
+        <joint name="left" type="slide" axis="0 -1 0" range="-.02 0.095" />
+        <geom name="left" pos="0 0 0" size=".042 .015 .048" mass="2" group="3" />
+        <geom name="left_visual" pos="0.0 0.0 0.0" type="mesh" mesh="left" rgba=".065 .105 .16 1" density="0" group="1" contype="0" conaffinity="0" />
+        <geom name="leftstem_visual" pos="0 0 .077" type="mesh" mesh="leftstem" rgba=".94 .45 .09 1" density="0" group="1" contype="0" conaffinity="0" />
+      </body>
+      <body name="right" pos=".51 -.095 .118">
+        <joint name="right" type="slide" axis="0 1 0" range="-.02 0.095" />
+        <geom name="right" pos="0 0 0" size=".042 .015 .048" mass="2" group="3" />
+        <geom name="right_visual" pos="0.0 0.0 0.0" type="mesh" mesh="right" rgba=".065 .105 .16 1" density="0" group="1" contype="0" conaffinity="0" />
+        <geom name="rightstem_visual" pos="0 0 .077" type="mesh" mesh="rightstem" rgba=".94 .45 .09 1" density="0" group="1" contype="0" conaffinity="0" />
+      </body>
+      <geom name="pull_visual" pos="0.51 0.0 0.24" type="mesh" mesh="pull" rgba=".44 .54 .62 1" density="0" group="1" contype="0" conaffinity="0" />
+      <geom name="pullcap_visual" pos="0.51 0.0 0.26" type="mesh" mesh="pullcap" rgba=".065 .105 .16 1" density="0" group="1" contype="0" conaffinity="0" />
+    </body>
+    </body>
+    <body name="press" pos="0 0 .79">
+      <joint name="press" type="slide" axis="0 0 -1" range="-.02 0.45" />
+      <geom name="press" pos="0 0 0" size=".18 .18 .1" mass="10" group="3" />
+      <geom name="press_visual" pos="0.0 0.0 0.0" type="mesh" mesh="press" rgba=".44 .54 .62 1" density="0" group="1" contype="0" conaffinity="0" />
+      <geom name="presscap_visual" pos="0.0 0.0 0.1" type="mesh" mesh="presscap" rgba=".065 .105 .16 1" density="0" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="north" pos="0 .54 .25">
+      <joint name="north" type="slide" axis="0 -1 0" range="-.02 0.35" />
+      <geom name="north" pos="0 0 0" size=".42 .02 .21" mass="6" group="3" />
+      <geom name="north_visual" pos="0.0 0.0 0.0" type="mesh" mesh="north" rgba=".44 .54 .62 1" density="0" group="1" contype="0" conaffinity="0" />
+      <geom name="northcap_visual" pos="0.0 0.0 0.21" type="mesh" mesh="northcap" rgba=".065 .105 .16 1" density="0" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="south" pos="0 -.54 .25">
+      <joint name="south" type="slide" axis="0 1 0" range="-.02 0.35" />
+      <geom name="south" pos="0 0 0" size=".42 .02 .21" mass="6" group="3" />
+      <geom name="south_visual" pos="0.0 0.0 0.0" type="mesh" mesh="south" rgba=".44 .54 .62 1" density="0" group="1" contype="0" conaffinity="0" />
+      <geom name="southcap_visual" pos="0.0 0.0 0.21" type="mesh" mesh="southcap" rgba=".065 .105 .16 1" density="0" group="1" contype="0" conaffinity="0" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="lower" joint="lower" kp="20000" kv="650" ctrlrange="-.1 .58" />
+    <position name="pull" joint="pull" kp="15000" kv="500" ctrlrange="-.02 0.48" />
+    <position name="left" joint="left" kp="7000" kv="150" ctrlrange="-.02 0.095" />
+    <position name="right" joint="right" kp="7000" kv="150" ctrlrange="-.02 0.095" />
+    <position name="press" joint="press" kp="20000" kv="650" ctrlrange="-.02 0.45" />
+    <position name="north" joint="north" kp="15000" kv="500" ctrlrange="-.02 0.35" />
+    <position name="south" joint="south" kp="15000" kv="500" ctrlrange="-.02 0.35" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

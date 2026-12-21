@@ -1,0 +1,82 @@
+{
+ "area": "COL",
+ "title": "Collision",
+ "items": [
+  {
+   "id": "COL-01",
+   "level": "warning",
+   "unit": "per link",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.static:run",
+   "text": "Every body with a visual geom has at least one collision geom, or the sidecar `visual_only` lists it with a reason; a Goal object or an object the robot touched has a collision geom on every visual body.",
+   "domain": "every body with a visual geom; Goal objects and objects the robot touched do not take visual_only",
+   "measure": "static MJCF read: collision geoms per visual body, sidecar visual_only",
+   "threshold_source": "at least 1 collision geom (no number)",
+   "impact": "evaluation",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:body,geom;O:visual_only",
+   "fix": "Give each visual link collision geometry, or record `visual_only: {<body>: <reason>}` in its sidecar (far background only). Goal objects and objects the robot touched need collision on every visual body: visual_only does not excuse them at the seal.",
+   "doc": "refs/scene.md#collision-joints-and-deformables"
+  },
+  {
+   "id": "COL-02",
+   "level": "warning",
+   "unit": "per link",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "COL-02"
+   ],
+   "checker": "checks.mj:run",
+   "text": "The collision surface of every task-relevant link deviates at most COL-02.deviation_max_m from its visual surface.",
+   "domain": "task-relevant links",
+   "measure": "surface deviation between collision and visual meshes (both directions), worst sample point reported",
+   "threshold_source": "COL-02.deviation_max_m 0.005 m (existing value)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:body,geom,asset.mesh"
+  },
+  {
+   "id": "COL-05",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "COL-05"
+   ],
+   "checker": "checks.static:run",
+   "text": "Every object collides through convex pieces only, at most COL-05.max_convex_pieces per object.",
+   "domain": "every object",
+   "measure": "count of convex collision pieces per object and convex volume deficit",
+   "threshold_source": "COL-05.max_convex_pieces 64, volume_deficit_max_frac 0.001",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:body,geom,asset.mesh"
+  },
+  {
+   "id": "COL-06",
+   "level": "hint",
+   "unit": "per link",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "COL-06"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Every handle-role geom keeps a gap of at least COL-06.handle_gap_min_m behind it.",
+   "domain": "geoms tagged handle",
+   "measure": "gap behind each handle",
+   "threshold_source": "COL-06.handle_gap_min_m 0.015 m",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:geom;O:parts"
+  }
+ ]
+}

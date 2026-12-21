@@ -1,0 +1,52 @@
+<mujoco model="irobot-create-3">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <material name="caster_ball" rgba="0.62 0.63 0.64 1" metallic="1" roughness="0.3" /><mesh name="body_visual" file="body_visual.obj" />
+    <mesh name="bumper_visual" file="bumper_visual.obj" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <inertial pos=".0228 0 .0742" mass="2.3" diaginertia="0.0161552 0.0161552 0.0309304" />
+      <geom name="housing_collision" type="cylinder" size=".164 .03" pos="0 0 .0492" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" />
+      <body name="bumper" pos="0 0 .0392">
+        <inertial pos=".08 0 .02" mass=".1" fullinertia=".0013483753405 .0002521736852 .0015442525386 .0000000454352 .0000014434849 -.0000000006721" />
+        <geom type="mesh" mesh="bumper_visual" pos="0 0 0" euler="0 0 0" rgba=".23 .23 .25 1" group="2" contype="0" conaffinity="0" />
+      </body>
+      <geom type="mesh" mesh="body_visual" pos="0 0 .0392" euler="0 0 1.57079632679" rgba=".23 .23 .25 1" group="2" contype="0" conaffinity="0" />
+      <body name="carrier0" pos="0 0.1165 0.0402">
+        <joint name="drop0" type="slide" axis="0 0 -1" range="0 .03" springref=".03" stiffness="450" damping="50" frictionloss=".1" />
+        <inertial pos="0 0 0" mass=".05" diaginertia="2.08333333333e-05 2.08333333333e-05 2.08333333333e-05" />
+        <body name="drive0">
+          <joint name="wheel0" axis="0 1 0" />
+          <inertial pos="0 0 0" mass=".2" diaginertia="6.7653125e-05 0.00012780625 6.7653125e-05" />
+          <geom type="cylinder" size="0.03575 0.0075" zaxis="0 1 0" rgba=".10 .10 .10 1" group="2" contype="0" conaffinity="0" />
+          <geom name="contact0" type="sphere" size="0.03575" friction="1 .001 .0001" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="carrier1" pos="0 -0.1165 0.0402">
+        <joint name="drop1" type="slide" axis="0 0 -1" range="0 .03" springref=".03" stiffness="450" damping="50" frictionloss=".1" />
+        <inertial pos="0 0 0" mass=".05" diaginertia="2.08333333333e-05 2.08333333333e-05 2.08333333333e-05" />
+        <body name="drive1">
+          <joint name="wheel1" axis="0 1 0" />
+          <inertial pos="0 0 0" mass=".2" diaginertia="6.7653125e-05 0.00012780625 6.7653125e-05" />
+          <geom type="cylinder" size="0.03575 0.0075" zaxis="0 1 0" rgba=".10 .10 .10 1" group="2" contype="0" conaffinity="0" />
+          <geom name="contact1" type="sphere" size="0.03575" friction="1 .001 .0001" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="front_ball" pos=".125 0 .0139">
+        <joint name="ball" type="ball" />
+        <inertial pos="0 0 0" mass=".01" diaginertia=".0000004 .0000004 .0000004" />
+        <geom name="contact2" type="sphere" size=".01" priority="1" friction=".1 .0001 .00001" material="caster_ball" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="1.8595809374999996" ctrlrange="-8.55944055944 8.55944055944" forcerange="-0.046814625 0.046814625" />
+    <velocity name="motor1" joint="wheel1" kv="1.8595809374999996" ctrlrange="-8.55944055944 8.55944055944" forcerange="-0.046814625 0.046814625" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

@@ -1,0 +1,166 @@
+{
+  "schema": "ars.task.v1",
+  "name": "pen_letter_write_and_return",
+  "scene": "scene.json",
+  "scene_sha256": "4b9f9a8e9ae765f3b123aff2184e24d3ee64f795cc3619b77882cbec7cded19a",
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "object_link_axis",
+            "subject": "water_cup/part0",
+            "frame": "world",
+            "index": 2,
+            "axis": 2,
+            "lower": 0.94,
+            "upper": 1.0
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "surface_canvas",
+                "subject": "letter_canvas",
+                "metric": "total_ink",
+                "lower": 0.0001
+              },
+              {
+                "kind": "surface_canvas",
+                "subject": "letter_canvas",
+                "metric": "target_recall",
+                "lower": 0.99
+              },
+              {
+                "kind": "surface_canvas",
+                "subject": "letter_canvas",
+                "metric": "target_precision",
+                "lower": 0.75
+              }
+            ]
+          },
+          {
+            "kind": "hold_for",
+            "seconds": 0.5,
+            "of": [
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "all",
+                    "of": [
+                      {
+                        "kind": "surface_canvas",
+                        "subject": "letter_canvas",
+                        "metric": "total_ink",
+                        "lower": 0.0001
+                      },
+                      {
+                        "kind": "surface_canvas",
+                        "subject": "letter_canvas",
+                        "metric": "target_recall",
+                        "lower": 0.99
+                      },
+                      {
+                        "kind": "surface_canvas",
+                        "subject": "letter_canvas",
+                        "metric": "target_precision",
+                        "lower": 0.75
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "all",
+                    "of": [
+                      {
+                        "kind": "point_in_region",
+                        "subject": "pen/pen",
+                        "points": [
+                          [
+                            0.0,
+                            0.0,
+                            -0.076
+                          ]
+                        ],
+                        "region": {
+                          "cylinder": [
+                            0.02,
+                            0.022
+                          ]
+                        },
+                        "position": [
+                          0.315,
+                          -0.095,
+                          0.767
+                        ],
+                        "stat": "fraction",
+                        "lower": 1.0,
+                        "upper": 1.0
+                      },
+                      {
+                        "kind": "point_in_region",
+                        "subject": "pen/pen",
+                        "points": [
+                          [
+                            0.0,
+                            0.0,
+                            0.0
+                          ]
+                        ],
+                        "region": {
+                          "cylinder": [
+                            0.022,
+                            0.035
+                          ]
+                        },
+                        "position": [
+                          0.315,
+                          -0.095,
+                          0.825
+                        ],
+                        "stat": "fraction",
+                        "lower": 1.0,
+                        "upper": 1.0
+                      },
+                      {
+                        "kind": "object_link_axis",
+                        "subject": "pen/pen",
+                        "frame": "world",
+                        "index": 2,
+                        "axis": 2,
+                        "lower": 0.984808,
+                        "upper": 1.0
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "contact_force",
+                    "subject": "right_arm",
+                    "targets": [
+                      "pen"
+                    ],
+                    "lower": 0.0,
+                    "upper": 0.0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 4200,
+  "seed": 0,
+  "terminate_on_success": true,
+  "instructions": [
+    "Pick up the fountain pen from the holder, write 'ARS' on the paper sheet without knocking over the water mug, then return the pen upright into the holder and release it for 0.5 s."
+  ]
+}

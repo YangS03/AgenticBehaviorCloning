@@ -1,0 +1,165 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/galaxea-r1",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Native hole pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          -0.032845,
+          0.0,
+          0.301
+        ]
+      },
+      "provenance": {
+        "level": "model",
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf Native torso_joint1 connection to upper body."
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 62.245,
+      "source": "https://docs.galaxea-ai.com/Guide/R1/R1_Hardware_Guide/ Proportional tare allocation: 66.23000 kg source base / 102.14600 kg source whole robot times 96 kg published operating weight. Apply the same factor to each retained tensor. No measured bare-base rating.",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 33.755,
+      "source": "https://docs.galaxea-ai.com/Guide/R1/R1_Hardware_Guide/ https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf Lower of native upper-body CAD mass and whole robot operating mass less inferred chassis mass; represents demonstrated native load.",
+      "level": "inferred"
+    },
+    "drive": {
+      "value": "swerve",
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "steerable_hub",
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        0.6359999999999999,
+        0.7000000000000001
+      ],
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf Conservative enclosure of housing and steering sweep.",
+      "level": "inferred"
+    },
+    "height_m": {
+      "value": 0.34650000715255735,
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf Uppermost housing vertex relative to wheel contact plane.",
+      "level": "inferred"
+    },
+    "wheel_radius_m": {
+      "value": 0.07,
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf Radial distance about transformed drive-axle CAD centre.",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.21516,
+          -0.28
+        ],
+        [
+          0.21516,
+          0.28
+        ],
+        [
+          -0.28084,
+          0.0
+        ]
+      ],
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf Neutral hub centres.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        2.4969920315608856,
+        2.4988776156432326,
+        4.538315213009875
+      ],
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf Aggregate about neutral COM; mass allocation as above.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "OpenStax University Physics vol. 1 table 6.1, rubber sliding on dry concrete. Indoor configuration; no climb rating used.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 2.24,
+      "source": "https://docs.galaxea-ai.com/Guide/R1/R1_Software_Guide_ros1/ Effective effort to accelerate whole native robot at common linear acceleration cap, bounded by adhesion, distributed over hubs.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "https://docs.galaxea-ai.com/Guide/R1/R1_Software_Guide_ros1/",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "source": "https://docs.galaxea-ai.com/Guide/R1/R1_Software_Guide_ros1/ Scalar translation bound; Galaxea x 2.5 and y 1.0.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 3.0,
+      "source": "https://docs.galaxea-ai.com/Guide/R1/R1_Software_Guide_ros1/",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 1.0,
+      "source": "https://docs.galaxea-ai.com/Guide/R1/R1_Software_Guide_ros1/ Use lower documented yaw acceleration where interface table and summary differ.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          -0.032845,
+          0.0,
+          0.301
+        ],
+        "level": "model",
+        "source": "https://github.com/userguide-galaxea/robot_descriptions/tree/72008ea950a4c9258387d30821a7d8d8a2b588ca/r1_description/urdf/r1_v2_1_0.urdf Native torso_joint1 connection to upper body."
+      }
+    ]
+  }
+}

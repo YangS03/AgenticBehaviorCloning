@@ -1,0 +1,19 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/limxdynamics/robot-description/blob/8e44031d1e7aebb54e493f100c9d10a6963d9855/pointfoot/WF_TRON1A/xml/robot.xml",
+  "licence": "Model, meshes, policy and encoder: LimX Dynamics, Apache-2.0 (https://github.com/limxdynamics/robot-description/blob/8e44031d1e7aebb54e493f100c9d10a6963d9855/LICENSE, https://github.com/limxdynamics/tron1-rl-deploy-python/blob/f15f78343a6ac0e908720a26b3dc4d8a5efc6843/LICENSE).",
+  "conversion": "LimX robot-description pointfoot/WF_TRON1A/xml/robot.xml (8e44031) kinematics, inertials, the primitive collision set (base box, leg cylinders, hub-motor cylinders, wheel cylinders r 0.127) and the binary STL meshes unchanged. Motors replaced by the servos tron1-rl-isaaclab wheelfoot_cfg.py trains: legs position kp 40 kv 2.5 at +-80 N m, wheels velocity kv 0.8 at +-40 N m. A collision twin (convex hull) of every non-wheel visual mesh that only meets the world (contype 0) is added so every visual body collides as on the real robot; at rest only the wheel cylinders touch the floor. Self-collision stays on as in training. Free joint floating_base, imu site at the base origin, home keyframe at the stance the policy settles to at a zero twist in ARS (legs bent, base tilted about 2.5 deg in roll and pitch; the policy default pose, all joints 0, stands 11 cm higher and makes it lurch on start) with the wheels on z = 0. Contact margins removed (ARS runs MuJoCo-Warp without them). Removed: floor, lights, cameras, skybox, sensors, solver options (the ARS scene sets them).",
+  "files": {
+    "limx-tron1-wf-loco/meshes/abad_L_Link.STL": "9eb73a043ef1b8f8425f422cbb9a4d7364fbe93182fe232eefed52a748acb815",
+    "limx-tron1-wf-loco/meshes/abad_R_Link.STL": "fbfdd2d0801e73c71a0c514f34f5d4190c43f344c58fda108f1eae9997ca3917",
+    "limx-tron1-wf-loco/meshes/base_Link.STL": "a0e4a75a180f51b5593220fec14cec3272ff744b289de0844f8845ca1be34548",
+    "limx-tron1-wf-loco/meshes/hip_L_Link.STL": "d9c5699d6948d2778c4206284e76531d9ed008c3d3205ba902abd4bdc9715117",
+    "limx-tron1-wf-loco/meshes/hip_R_Link.STL": "9f70593a70c75e68969a5e41dbabcba9dba71b8b06a45bbac8134a94a88fd39b",
+    "limx-tron1-wf-loco/meshes/knee_L_Link.STL": "119f2f177a7f90475fae071d4683bcc1b6c5164a1f5c606e20fbb85264806baf",
+    "limx-tron1-wf-loco/meshes/knee_R_Link.STL": "83c4acc7127b0c6f3d51e8ea5818c78e19a5dfaf61f06a06ccdc72ea04eb385a",
+    "limx-tron1-wf-loco/meshes/wheel_L_Link.STL": "cd7687ae258efd83aa6c89ff9e7b496193c9a174787abf0d6338f95b6f621bf3",
+    "limx-tron1-wf-loco/meshes/wheel_R_Link.STL": "d816f9a69097a7c6dc2b8d3c0310183bea26514fc778a1677146f3c2d6e1ee91",
+    "limx-tron1-wf-loco/model.xml": "85d9f96578eb57f5d5c7f246cc4ff4f56d6ad9923c68b309b756e47d5b4da7ef"
+  },
+  "license": "Apache-2.0 (limxdynamics/robot-description); Apache-2.0 (limxdynamics/tron1-rl-deploy-python)"
+}

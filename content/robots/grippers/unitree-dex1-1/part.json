@@ -1,0 +1,144 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/unitree-dex1-1",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "unitree:g1-wrist",
+        "source": "Unitree Dex1-1 product page lists G1/H2/R1 compatibility (550 g, 90 mm stroke, 5-120 N grip force): https://www.unitree.com/Dex1-1/ ; no bolt pattern published",
+        "level": "datasheet"
+      },
+      "frame": {
+        "body": "Dex1_base_link",
+        "position": [
+          -0.0049,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0.70710678,
+          0,
+          0.70710678
+        ]
+      },
+      "pin": {
+        "angle_deg": {
+          "value": 0,
+          "source": "inferred: port +Z = Dex1 +X (fingers out along the wrist tool axis), port +X = Dex1 -Z, so Dex1 axes equal the wrist_yaw_link axes: jaws open along wrist Y (the axis along which the Dex3 thumb opposes the fingers), camera (+Z) along wrist +Z (up with the forearm level); no published pin",
+          "level": "inferred"
+        }
+      },
+      "provenance": {
+        "source": "content/robots/grippers/unitree-dex1-1 (unitree_ros 157ff950 dex1_1.urdf): Dex1_base_link mesh rear face at x = -0.0049 m is the mating face (same face the unitree-z1-dex1 mount uses)",
+        "level": "derived"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 0.55,
+      "source": "Unitree Dex1-1 specifications (550 g, 90 mm stroke, 5-120 N grip force, 50-375 mm/s): https://www.unitree.com/Dex1-1/",
+      "level": "datasheet"
+    },
+    "stroke_m": {
+      "value": 0.09,
+      "source": "Unitree Dex1-1 specifications (550 g, 90 mm stroke, 5-120 N grip force, 50-375 mm/s): https://www.unitree.com/Dex1-1/",
+      "level": "datasheet"
+    },
+    "grip_force_N": {
+      "value": 120,
+      "source": "Unitree Dex1-1 specifications (550 g, 90 mm stroke, 5-120 N grip force, 50-375 mm/s): https://www.unitree.com/Dex1-1/",
+      "level": "datasheet"
+    },
+    "open_ctrl": {
+      "value": 1.0,
+      "source": "content/robots/grippers/unitree-dex1-1/semantics.json channel gripper: ctrl 1 = open (90 mm)",
+      "level": "datasheet"
+    },
+    "closed_ctrl": {
+      "value": 0.0,
+      "source": "content/robots/grippers/unitree-dex1-1/semantics.json channel gripper: ctrl 0 = closed",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.570772,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 2,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "tendon"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the actuation checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tool",
+        "body": "Dex1_base_link",
+        "position": [
+          0.14326,
+          0,
+          0
+        ],
+        "source": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/dexterous_hand_description/dex1_1/dex1_1.urdf fingertip midpoint: finger joint x 0.0633 + finger STL max x 0.0799584",
+        "level": "derived"
+      }
+    ],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "unitree",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2
+  },
+  "labels": [
+    "wrist camera included"
+  ],
+  "actuator_limits": {
+    "fingers_actuator": {
+      "tendon": "opening",
+      "speed_unit": "mm/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 375,
+        "source": "Unitree Dex1-1 specifications (50-375 mm/s): https://www.unitree.com/Dex1-1/",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 120,
+        "source": "Unitree Dex1-1 specifications (5-120 N grip force): https://www.unitree.com/Dex1-1/",
+        "level": "datasheet"
+      },
+      "coordinate": "opening tendon (ctrl 0 closed .. 1 open, 90 mm); effort is the grip force per finger, the pack limits each finger to 120 N",
+      "stroke": {
+        "value": 90,
+        "source": "Unitree Dex1-1 specifications (stroke 90 mm): https://www.unitree.com/Dex1-1/",
+        "level": "datasheet"
+      }
+    }
+  }
+}

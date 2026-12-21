@@ -1,0 +1,1538 @@
+{
+ "schema": "ars.robot-mount-adapter.v1",
+ "id": "mir-250-aloha",
+ "parent": {
+  "pack": "content/robots/mobile_bases/mir-250",
+  "port": "top_plate"
+ },
+ "child": {
+  "pack": "content/robots/assemblies/aloha",
+  "port": "base"
+ },
+ "params": {
+  "height_m": {
+   "default": 0.45,
+   "min": 0.35,
+   "max": 0.55,
+   "unit": "m",
+   "why": "arm plate top above the MiR deck; default puts the arm bases 0.75 m above the floor (table height, deck 0.30 m); range = what passes the task reach and post deflection checks"
+  },
+  "arm_x_m": {
+   "default": 0.26,
+   "min": 0.18,
+   "max": 0.28,
+   "unit": "m",
+   "why": "arm base line along the deck (default 0.14 m behind the deck front edge at 0.40 m); the posts sit at arm_x_m +/- 0.04 and the front feet at arm_x_m + 0.06; max keeps the front feet on the deck"
+  },
+  "rail_y_m": {
+   "default": 0.2,
+   "min": 0.15,
+   "max": 0.24,
+   "unit": "m",
+   "why": "half spacing of the two floor rails / post lines across the deck; max keeps the 80 mm feet on the 0.58 m wide deck (at 0.25 they reach 0.4 mm past its edge: footprint.feet fails), min keeps the rails clear of the deck centre"
+  },
+  "arm_spacing_m": {
+   "default": 0.938,
+   "min": 0.938,
+   "max": 0.938,
+   "unit": "m",
+   "why": "distance between the two arm bases: fixed by the aloha pack (its two arm bases are 0.938 m apart); a different spacing needs a different child pack"
+  },
+  "yaw_deg": {
+   "default": 90.0,
+   "min": 90.0,
+   "max": 90.0,
+   "unit": "deg",
+   "why": "fixed: the pack's arm axis (its X) must lie along the crossbars (parent Y)"
+  }
+ },
+ "values": {
+  "height_m": 0.45,
+  "arm_x_m": 0.26,
+  "rail_y_m": 0.2,
+  "arm_spacing_m": 0.938,
+  "yaw_deg": 90.0
+ },
+ "mount": {
+  "offset_m": [
+   0.26,
+   0.0,
+   0.45
+  ],
+  "yaw_deg": 90.0,
+  "foot_overhang_m": 0.0,
+  "overhang_reason": "the aloha pack fixes its two arm bases 0.938 m apart, wider than the MiR250 (0.58 m); Mobile ALOHA likewise carries its arms on extrusion arms reaching past the base sides",
+  "payload_kg": {
+   "value": 0.75,
+   "source": "Trossen ViperX 300 S payload 750 g per arm (Trossen ViperX 300 S specifications)"
+  },
+  "source": "designed: arm plates at height_m on the line arm_x_m, posts at +/- rail_y_m (PARAMS)"
+ },
+ "geometry": [
+  {
+   "name": "foot_l_rear",
+   "type": "box",
+   "size": [
+    0.04,
+    0.04,
+    0.004
+   ],
+   "pos": [
+    -0.1,
+    0.2,
+    0.004
+   ],
+   "mass": 0.13824,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "foot_l_front",
+   "type": "box",
+   "size": [
+    0.04,
+    0.04,
+    0.004
+   ],
+   "pos": [
+    0.32,
+    0.2,
+    0.004
+   ],
+   "mass": 0.13824,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "rail_l",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.23
+   ],
+   "pos": [
+    0.11000000000000001,
+    0.2,
+    0.028
+   ],
+   "quat": [
+    0.7071067811865476,
+    0.0,
+    0.7071067811865475,
+    0.0
+   ],
+   "mass": 0.7958000000000001,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "post_l0",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.17600000000000002
+   ],
+   "pos": [
+    0.22,
+    0.2,
+    0.224
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.6089600000000001,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "post_l0_foot_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.18000000000000002,
+    0.2,
+    0.05
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "post_l0_foot_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.198,
+    0.2,
+    0.068
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "post_l1",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.17600000000000002
+   ],
+   "pos": [
+    0.3,
+    0.2,
+    0.224
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.6089600000000001,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "post_l1_foot_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.25999999999999995,
+    0.2,
+    0.05
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "post_l1_foot_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.27799999999999997,
+    0.2,
+    0.068
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "brace_l",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.08485281374238571
+   ],
+   "pos": [
+    0.14,
+    0.2,
+    0.10799999999999998
+   ],
+   "quat": [
+    0.9238795325112867,
+    0.0,
+    0.3826834323650899,
+    0.0
+   ],
+   "mass": 0.29359073554865456,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "foot_r_rear",
+   "type": "box",
+   "size": [
+    0.04,
+    0.04,
+    0.004
+   ],
+   "pos": [
+    -0.1,
+    -0.2,
+    0.004
+   ],
+   "mass": 0.13824,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "foot_r_front",
+   "type": "box",
+   "size": [
+    0.04,
+    0.04,
+    0.004
+   ],
+   "pos": [
+    0.32,
+    -0.2,
+    0.004
+   ],
+   "mass": 0.13824,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "rail_r",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.23
+   ],
+   "pos": [
+    0.11000000000000001,
+    -0.2,
+    0.028
+   ],
+   "quat": [
+    0.7071067811865476,
+    0.0,
+    0.7071067811865475,
+    0.0
+   ],
+   "mass": 0.7958000000000001,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "post_r0",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.17600000000000002
+   ],
+   "pos": [
+    0.22,
+    -0.2,
+    0.224
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.6089600000000001,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "post_r0_foot_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.18000000000000002,
+    -0.2,
+    0.05
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "post_r0_foot_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.198,
+    -0.2,
+    0.068
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "post_r1",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.17600000000000002
+   ],
+   "pos": [
+    0.3,
+    -0.2,
+    0.224
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass": 0.6089600000000001,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "post_r1_foot_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.25999999999999995,
+    -0.2,
+    0.05
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "post_r1_foot_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.27799999999999997,
+    -0.2,
+    0.068
+   ],
+   "quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "brace_r",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.08485281374238571
+   ],
+   "pos": [
+    0.14,
+    -0.2,
+    0.10799999999999998
+   ],
+   "quat": [
+    0.9238795325112867,
+    0.0,
+    0.3826834323650899,
+    0.0
+   ],
+   "mass": 0.29359073554865456,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "cross_rear",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.18000000000000002
+   ],
+   "pos": [
+    -0.08,
+    0.0,
+    0.028
+   ],
+   "quat": [
+    0.7071067811865476,
+    -0.7071067811865475,
+    0.0,
+    0.0
+   ],
+   "mass": 0.6228,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "cross_front",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.18000000000000002
+   ],
+   "pos": [
+    0.32,
+    0.0,
+    0.028
+   ],
+   "quat": [
+    0.7071067811865476,
+    -0.7071067811865475,
+    0.0,
+    0.0
+   ],
+   "mass": 0.6228,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_l0",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.265
+   ],
+   "pos": [
+    0.22,
+    0.265,
+    0.42
+   ],
+   "quat": [
+    0.7071067811865476,
+    -0.7071067811865475,
+    0.0,
+    0.0
+   ],
+   "mass": 0.9169,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_l0_knee_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.22,
+    0.24,
+    0.39799999999999996
+   ],
+   "quat": [
+    0.0,
+    0.7071067811865475,
+    0.7071067811865475,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_l0_knee_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.22,
+    0.222,
+    0.37999999999999995
+   ],
+   "quat": [
+    0.0,
+    0.7071067811865475,
+    0.7071067811865475,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_r0",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.265
+   ],
+   "pos": [
+    0.22,
+    -0.265,
+    0.42
+   ],
+   "quat": [
+    0.7071067811865476,
+    0.7071067811865475,
+    0.0,
+    0.0
+   ],
+   "mass": 0.9169,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_r0_knee_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.22,
+    -0.24,
+    0.39799999999999996
+   ],
+   "quat": [
+    -0.0,
+    0.7071067811865475,
+    -0.7071067811865475,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_r0_knee_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.22,
+    -0.222,
+    0.37999999999999995
+   ],
+   "quat": [
+    -0.0,
+    0.7071067811865475,
+    -0.7071067811865475,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_l1",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.265
+   ],
+   "pos": [
+    0.3,
+    0.265,
+    0.42
+   ],
+   "quat": [
+    0.7071067811865476,
+    -0.7071067811865475,
+    0.0,
+    0.0
+   ],
+   "mass": 0.9169,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_l1_knee_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.3,
+    0.24,
+    0.39799999999999996
+   ],
+   "quat": [
+    0.0,
+    0.7071067811865475,
+    0.7071067811865475,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_l1_knee_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.3,
+    0.222,
+    0.37999999999999995
+   ],
+   "quat": [
+    0.0,
+    0.7071067811865475,
+    0.7071067811865475,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_r1",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.265
+   ],
+   "pos": [
+    0.3,
+    -0.265,
+    0.42
+   ],
+   "quat": [
+    0.7071067811865476,
+    0.7071067811865475,
+    0.0,
+    0.0
+   ],
+   "mass": 0.9169,
+   "rgba": [
+    0.78,
+    0.8,
+    0.83,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_r1_knee_a",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.002
+   ],
+   "pos": [
+    0.3,
+    -0.24,
+    0.39799999999999996
+   ],
+   "quat": [
+    -0.0,
+    0.7071067811865475,
+    -0.7071067811865475,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "crossbar_r1_knee_b",
+   "type": "box",
+   "size": [
+    0.002,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0.3,
+    -0.222,
+    0.37999999999999995
+   ],
+   "quat": [
+    -0.0,
+    0.7071067811865475,
+    -0.7071067811865475,
+    0.0
+   ],
+   "mass": 0.01728,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "arm_plate_a",
+   "type": "box",
+   "size": [
+    0.08,
+    0.07,
+    0.005
+   ],
+   "pos": [
+    0.26,
+    0.469,
+    0.445
+   ],
+   "mass": 0.6048,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "arm_plate_b",
+   "type": "box",
+   "size": [
+    0.08,
+    0.07,
+    0.005
+   ],
+   "pos": [
+    0.26,
+    -0.469,
+    0.445
+   ],
+   "mass": 0.6048,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "foot_l_rear",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.008,
+   "size_m": [
+    0.08,
+    0.08
+   ],
+   "top_m": 0.008,
+   "holes": [
+    [
+     -0.12000000000000001,
+     0.23,
+     0.009
+    ],
+    [
+     -0.08,
+     0.17,
+     0.009
+    ]
+   ],
+   "side": "parent"
+  },
+  {
+   "name": "foot_l_front",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.008,
+   "size_m": [
+    0.08,
+    0.08
+   ],
+   "top_m": 0.008,
+   "holes": [
+    [
+     0.3,
+     0.23,
+     0.009
+    ],
+    [
+     0.34,
+     0.17,
+     0.009
+    ]
+   ],
+   "side": "parent"
+  },
+  {
+   "name": "rail_l",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "member",
+   "start": [
+    -0.12,
+    0.2,
+    0.028
+   ],
+   "end": [
+    0.34,
+    0.2,
+    0.028
+   ],
+   "length_m": 0.46
+  },
+  {
+   "name": "post_l0",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "post",
+   "start": [
+    0.22,
+    0.2,
+    0.048
+   ],
+   "end": [
+    0.22,
+    0.2,
+    0.4
+   ],
+   "length_m": 0.35200000000000004
+  },
+  {
+   "name": "post_l0_foot",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.2,
+    0.2,
+    0.048
+   ]
+  },
+  {
+   "name": "post_l1",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "post",
+   "start": [
+    0.3,
+    0.2,
+    0.048
+   ],
+   "end": [
+    0.3,
+    0.2,
+    0.4
+   ],
+   "length_m": 0.35200000000000004
+  },
+  {
+   "name": "post_l1_foot",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.27999999999999997,
+    0.2,
+    0.048
+   ]
+  },
+  {
+   "name": "brace_l",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "member",
+   "start": [
+    0.07999999999999999,
+    0.2,
+    0.048
+   ],
+   "end": [
+    0.2,
+    0.2,
+    0.16799999999999998
+   ],
+   "length_m": 0.16970562748477142
+  },
+  {
+   "name": "foot_r_rear",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.008,
+   "size_m": [
+    0.08,
+    0.08
+   ],
+   "top_m": 0.008,
+   "holes": [
+    [
+     -0.12000000000000001,
+     -0.17,
+     0.009
+    ],
+    [
+     -0.08,
+     -0.23,
+     0.009
+    ]
+   ],
+   "side": "parent"
+  },
+  {
+   "name": "foot_r_front",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.008,
+   "size_m": [
+    0.08,
+    0.08
+   ],
+   "top_m": 0.008,
+   "holes": [
+    [
+     0.3,
+     -0.17,
+     0.009
+    ],
+    [
+     0.34,
+     -0.23,
+     0.009
+    ]
+   ],
+   "side": "parent"
+  },
+  {
+   "name": "rail_r",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "member",
+   "start": [
+    -0.12,
+    -0.2,
+    0.028
+   ],
+   "end": [
+    0.34,
+    -0.2,
+    0.028
+   ],
+   "length_m": 0.46
+  },
+  {
+   "name": "post_r0",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "post",
+   "start": [
+    0.22,
+    -0.2,
+    0.048
+   ],
+   "end": [
+    0.22,
+    -0.2,
+    0.4
+   ],
+   "length_m": 0.35200000000000004
+  },
+  {
+   "name": "post_r0_foot",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.2,
+    -0.2,
+    0.048
+   ]
+  },
+  {
+   "name": "post_r1",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "post",
+   "start": [
+    0.3,
+    -0.2,
+    0.048
+   ],
+   "end": [
+    0.3,
+    -0.2,
+    0.4
+   ],
+   "length_m": 0.35200000000000004
+  },
+  {
+   "name": "post_r1_foot",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.27999999999999997,
+    -0.2,
+    0.048
+   ]
+  },
+  {
+   "name": "brace_r",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "member",
+   "start": [
+    0.07999999999999999,
+    -0.2,
+    0.048
+   ],
+   "end": [
+    0.2,
+    -0.2,
+    0.16799999999999998
+   ],
+   "length_m": 0.16970562748477142
+  },
+  {
+   "name": "cross_rear",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "member",
+   "start": [
+    -0.08,
+    -0.18000000000000002,
+    0.028
+   ],
+   "end": [
+    -0.08,
+    0.18000000000000002,
+    0.028
+   ],
+   "length_m": 0.36000000000000004
+  },
+  {
+   "name": "cross_front",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "member",
+   "start": [
+    0.32,
+    -0.18000000000000002,
+    0.028
+   ],
+   "end": [
+    0.32,
+    0.18000000000000002,
+    0.028
+   ],
+   "length_m": 0.36000000000000004
+  },
+  {
+   "name": "crossbar_l0",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "cantilever",
+   "start": [
+    0.22,
+    0.0,
+    0.42
+   ],
+   "end": [
+    0.22,
+    0.53,
+    0.42
+   ],
+   "length_m": 0.53,
+   "span_m": 0.26899999999999996
+  },
+  {
+   "name": "crossbar_l0_knee",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.22,
+    0.22,
+    0.39999999999999997
+   ]
+  },
+  {
+   "name": "crossbar_r0",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "cantilever",
+   "start": [
+    0.22,
+    0.0,
+    0.42
+   ],
+   "end": [
+    0.22,
+    -0.53,
+    0.42
+   ],
+   "length_m": 0.53,
+   "span_m": 0.26899999999999996
+  },
+  {
+   "name": "crossbar_r0_knee",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.22,
+    -0.22,
+    0.39999999999999997
+   ]
+  },
+  {
+   "name": "crossbar_l1",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "cantilever",
+   "start": [
+    0.3,
+    0.0,
+    0.42
+   ],
+   "end": [
+    0.3,
+    0.53,
+    0.42
+   ],
+   "length_m": 0.53,
+   "span_m": 0.26899999999999996
+  },
+  {
+   "name": "crossbar_l1_knee",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.3,
+    0.22,
+    0.39999999999999997
+   ]
+  },
+  {
+   "name": "crossbar_r1",
+   "kind": "member",
+   "profile": "HFS8-4040",
+   "role": "cantilever",
+   "start": [
+    0.3,
+    0.0,
+    0.42
+   ],
+   "end": [
+    0.3,
+    -0.53,
+    0.42
+   ],
+   "length_m": 0.53,
+   "span_m": 0.26899999999999996
+  },
+  {
+   "name": "crossbar_r1_knee",
+   "kind": "bracket",
+   "material": "aluminium",
+   "corner": [
+    0.3,
+    -0.22,
+    0.39999999999999997
+   ]
+  },
+  {
+   "name": "arm_plate_a",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.01,
+   "size_m": [
+    0.16,
+    0.14
+   ],
+   "top_m": 0.45,
+   "holes": [
+    [
+     0.3000000000000001,
+     0.419,
+     0.0066
+    ],
+    [
+     0.22000000000000008,
+     0.419,
+     0.0066
+    ],
+    [
+     0.30000000000000016,
+     0.519,
+     0.0066
+    ],
+    [
+     0.22000000000000014,
+     0.519,
+     0.0066
+    ]
+   ],
+   "side": "child"
+  },
+  {
+   "name": "arm_plate_b",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.01,
+   "size_m": [
+    0.16,
+    0.14
+   ],
+   "top_m": 0.45,
+   "holes": [
+    [
+     0.2999999999999999,
+     -0.519,
+     0.0066
+    ],
+    [
+     0.2199999999999999,
+     -0.519,
+     0.0066
+    ],
+    [
+     0.29999999999999993,
+     -0.419,
+     0.0066
+    ],
+    [
+     0.21999999999999992,
+     -0.419,
+     0.0066
+    ]
+   ],
+   "side": "child"
+  }
+ ],
+ "mass_kg": 11.566861471097308,
+ "com_m": [
+  0.2106508124128571,
+  1.3546534025914714e-18,
+  0.24477622784306716
+ ],
+ "task": null,
+ "references": [
+  {
+   "url": "https://docs.trossenrobotics.com/aloha_docs/1.0/getting_started/mobile/hardware_setup.html",
+   "copied": "Mobile ALOHA layout: extrusion podium bolted to the base top plate, the two follower arms on horizontal extrusion arms facing forward at table height"
+  },
+  {
+   "url": "https://vention.com/designs/ur5-base-for-mir-75500",
+   "copied": "MiR integration practice: an extrusion ladder frame on the MiR top with gusset plates at the MiR top holes"
+  },
+  {
+   "url": "https://uk.misumi-ec.com/pdf/fa/2014/P2_0629-0630_F40_EN.pdf",
+   "copied": "HFS8-4040 section: 1.73 kg/m, I = 10.4e4 mm^4"
+  }
+ ],
+ "licence": "Pages read only, no files downloaded; layout and dimensions re-drawn here (facts, not copied geometry). Vention and Trossen designs (c) their owners; MiSUMi catalogue values used as data.",
+ "notes": "Arm base hole pattern (4 x M6 on 100 x 80 mm) is designed: no published ViperX 300 S base drawing on disk; verify against the vendor drawing before building. Parent holes: M8 through the MiR top cover at the foot plates (designed).",
+ "section": {
+  "HFS8-4040": {
+   "area_m2": 0.00064,
+   "inertia_m4": 1.04e-07,
+   "source": "MiSUMi HFS8 series 40 x 40 catalogue table: mass 1.73 kg/m, area 640 mm^2, Ix = Iy = 10.4 x 10^4 mm^4: https://uk.misumi-ec.com/pdf/fa/2014/P2_0629-0630_F40_EN.pdf",
+   "level": "datasheet"
+  }
+ },
+ "modulus": {
+  "aluminium": 69000000000.0,
+  "steel": 200000000000.0,
+  "source": "Young modulus: aluminium 6063-T5 69 GPa, structural steel 200 GPa (handbook values, e.g. ASM / EN 1993-1-1 3.2.6)"
+ },
+ "review": {
+  "verdict": "accept",
+  "reviewer": null,
+  "date": null
+ }
+}

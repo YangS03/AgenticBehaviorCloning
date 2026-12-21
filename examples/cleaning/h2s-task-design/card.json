@@ -1,0 +1,26 @@
+{
+  "schema": "ars.h2s-task-card.v1",
+  "statement": "Pick up the sponge and wipe the brown stain off the table. Leave both bottles standing.",
+  "difficulty": "The sponge must cover the whole stain while the arm passes right beside two light bottles that tip over easily.",
+  "human_s": 20,
+  "steps": [
+    {"id": "lift", "text": "The sponge is lifted at least 2 cm off the table.",
+     "goal": {"kind": "object_link_axis", "subject": "sponge/pad", "index": 2, "lower": 0.537, "upper": 1.0},
+     "video": {"frames": [150, 195], "contacts": ["c3"]}},
+    {"id": "wipe", "text": "At most a tenth of the stain is left on the table.",
+     "goal": {"kind": "surface_clean", "surface": "table", "threshold": 0.1},
+     "video": {"frames": [195, 376], "contacts": ["c3"]}}
+  ],
+  "keep": [
+    {"id": "upright", "text": "Both bottles stand upright, tilted less than 15 degrees.",
+     "goal": {"kind": "all", "of": [
+       {"kind": "object_link_axis", "subject": "left_bottle", "index": 2, "axis": 2, "lower": 0.966, "upper": 1.0},
+       {"kind": "object_link_axis", "subject": "right_bottle", "index": 2, "axis": 2, "lower": 0.966, "upper": 1.0}]},
+     "video": {"frames": [0, 40]}}
+  ],
+  "adjustments": [
+    {"id": "a1", "kind": "keep_instead", "text": "The bottles stay on the table and must stay upright.",
+     "why": "The person only moved them aside to make room; the video is about the clean table, and the bottles stand clear of the stain.",
+     "frames": [0, 40], "replaces": {"contacts": ["c1", "c2"], "nodes": ["a"]}, "keep": "upright"}
+  ]
+}

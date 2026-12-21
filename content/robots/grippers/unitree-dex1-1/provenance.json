@@ -1,0 +1,267 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/dexterous_hand_description/dex1_1/dex1_1.urdf",
+  "upstream_commit": "157ff950351e5f535e03c5d85a16b7d594b3dbcc",
+  "license": "BSD-3-Clause",
+  "original_files": {
+    "upstream/dex1_1.urdf": "17af519c155ee210cd21d17ee72398c2b67ed3fcb871f0696c6fced6d21f30f8",
+    "upstream/LICENSE": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+    "upstream/meshes/Camera.STL": "9ac57a9bc1fe9f8a1aff2b679626f61bbb3a8e7c789cb330a07ae000be8a66b3",
+    "upstream/meshes/Dex1_base_link.STL": "a4e95f91e1b3a349580080bf01d34307221c6be1462c01900392e677dbf668e5",
+    "upstream/meshes/Dex1_finger_link_1.STL": "f34639c388f4a0b14670b7076307c76aae927dd076b426887d4677adf82790a8",
+    "upstream/meshes/Dex1_finger_link_2.STL": "ee154ad8f5209d23387d85bed5622319151615e31bec0bd12fc44eccfa29603d"
+  },
+  "conversion": "hand-written MJCF from the upstream URDF (inertials, joint frames, axes, meshes unchanged); stroke, force, gains, coupling, jaw collision and friction from the cited parameters",
+  "parameters": {
+    "stroke_m_per_finger": {
+      "value": 0.045,
+      "source": "https://www.unitree.com/Dex1-1/ stroke 90 mm; G1 Dex1 URDF (unitree_ros g1_29dof_mode_15) range -0.020..0.0245 m = 89 mm; standalone dex1_1.urdf 0..0.041 m (82 mm) kept as original"
+    },
+    "grip_force_N_per_jaw": {
+      "value": 120.0,
+      "source": "https://www.unitree.com/Dex1-1/ grip force 5-120 N (max); tendon coef 1 applies it to each jaw; G1 URDF 20 N not used (simulation value below the datasheet minimum friction load: 5 kg vertical needs mu*2F >= 49 N)"
+    },
+    "position_gain": {
+      "value": {
+        "kp_finger_N_per_m": 146679.01234567905,
+        "kp_tendon_N_per_m": 73339.50617283952
+      },
+      "source": "inferred: unifolm-world-model-action gripper.py kp=10 N.m/rad at the output joint, MAX_DIST=5.45 rad = 45 mm per finger -> r=0.00825688 m/rad, kp/r^2"
+    },
+    "joint_damping_N_s_per_m": {
+      "value": 733.3950617283953,
+      "source": "inferred: gripper.py kd=0.05 N.m.s/rad / r^2; free speed 120 N / d = 0.1636 m/s per finger = 327 mm/s jaw speed, inside the product 50-375 mm/s"
+    },
+    "contact_excludes": {
+      "value": "base-finger1, base-finger2, finger1-finger2",
+      "source": "carriages slide inside the base and pass each other in separate tracks; the convex jaw/carriage hulls overlap by up to 2 mm across q<0.024 m and would jam the stroke; closure end stop = upstream joint lower limit 0"
+    },
+    "finger_armature_kg": {
+      "value": 2.0,
+      "source": "inferred: reflected motor inertia at the pinion, J_out = 2 kg * r^2 = 1.4e-4 kg.m2; with 0 / 0.5 kg the heavily damped finger and the stiff pad contact keep a 1.8 / 0.47 mm limit cycle while squeezing (contact force dropping to 0 N); >= 1 kg holds a steady 120 N per jaw; free closing speed is set by the damping and unchanged"
+    },
+    "jaw_contact": {
+      "value": {
+        "friction": "0.7 0.005 0.0001",
+        "condim": 4,
+        "priority": 1,
+        "solref": "0.004 1",
+        "solimp": "0.95 0.999 0.001"
+      },
+      "source": "same pad contact class as Menagerie robotiq_2f85/2f85.xml:47-53 (friction 0.7, priority 1); with 120 N per jaw the friction-limited vertical load is 17 kg vs the datasheet 5 kg (steel block, implies mu_steel ~0.2): optimistic for low-friction objects. Peak sampled pad penetration on the 10 g plate at 120 N per jaw and 5 ms was 1.053 mm."
+    },
+    "tcp_x_m": {
+      "value": 0.1432584,
+      "source": "finger joint origin x 0.0633 + finger STL max x 0.0799584"
+    }
+  },
+  "jaw_collision": {
+    "method": "CoACD on finger_link_1.STL (threshold 0.02, max 24 hulls, resolution 1000, preprocess 80, seed 0); finger 2 = Rx(180) mirror (vertex sets equal)",
+    "mirror_equal": true,
+    "seconds": 148.0856809616089,
+    "pieces": 24,
+    "mesh_volume": 2.772392419577258e-05,
+    "hull_volume": 3.7075581790208606e-05,
+    "bounds_mesh": [
+      [
+        -0.010999999940395355,
+        -0.04091568663716316,
+        -0.0251578688621521
+      ],
+      [
+        0.07995840162038803,
+        0.03708431497216225,
+        0.008942131884396076
+      ]
+    ],
+    "bounds_hulls": [
+      [
+        -0.011312194084851512,
+        -0.04122835830235161,
+        -0.02547053954381706
+      ],
+      [
+        0.08021730741659017,
+        0.03739698663735069,
+        0.009254801210675234
+      ]
+    ],
+    "uncovered_p95_m": 0.0,
+    "uncovered_max_m": 7.285984612685759e-08,
+    "overfill_p95_m": 0.0022974850820030725,
+    "overfill_max_m": 0.005737453401768011
+  },
+  "jaw_pads": {
+    "method": "finger*_hull12 (the CoACD piece over the finger pad) has contype/conaffinity 0; six boxes per finger replace it. Their inner faces lie on the pad plane fitted to the inner-facing triangles of Dex1_finger_link_1.STL (y = -25.296 + 0.01709 x mm, 0.979 deg about the finger z axis, rms 0.0455 mm); pad_root covers the rectangular part, pad_1..pad_5 step inside the tapered tip (each step takes the outline width at its tip end); back faces at the hull12 back face y = -29.0 mm. Finger 2 = the same boxes mirrored (y and z negated)",
+    "boxes_mm_finger_link_1": [
+      {
+        "geom": "pad_root",
+        "x": [
+          29.0,
+          51.0
+        ],
+        "z": [
+          -23.85,
+          2.22
+        ]
+      },
+      {
+        "geom": "pad_1",
+        "x": [
+          51.0,
+          56.75
+        ],
+        "z": [
+          -21.84,
+          0.5
+        ]
+      },
+      {
+        "geom": "pad_2",
+        "x": [
+          56.75,
+          62.5
+        ],
+        "z": [
+          -19.44,
+          -1.89
+        ]
+      },
+      {
+        "geom": "pad_3",
+        "x": [
+          62.5,
+          68.25
+        ],
+        "z": [
+          -17.03,
+          -4.27
+        ]
+      },
+      {
+        "geom": "pad_4",
+        "x": [
+          68.25,
+          74.0
+        ],
+        "z": [
+          -14.62,
+          -6.66
+        ]
+      },
+      {
+        "geom": "pad_5",
+        "x": [
+          74.0,
+          79.75
+        ],
+        "z": [
+          -12.21,
+          -9.04
+        ]
+      }
+    ],
+    "deviation": "the boxes stay inside the pad outline (up to 1.3 mm short of it at the tapered edges); hull12 stood 0.34-0.9 mm proud of the pad with a faceted face",
+    "reason": "MuJoCo-Warp 3.15 multi-contact recovers one contact point for a cylinder side on the faceted hull12 face once the cylinder tilts 0.3 deg or more (12 mm cylinder squeezed at 120 N: 246-250 of 250 closed steps one point); on box faces both engines keep multi-point contact per jaw, 0 single-point steps at 0-3 deg tilt"
+  },
+  "files": {
+    "unitree-dex1-1/meshes/Camera.STL": "9ac57a9bc1fe9f8a1aff2b679626f61bbb3a8e7c789cb330a07ae000be8a66b3",
+    "unitree-dex1-1/meshes/Dex1_base_link.STL": "a4e95f91e1b3a349580080bf01d34307221c6be1462c01900392e677dbf668e5",
+    "unitree-dex1-1/meshes/Dex1_finger_link_1.STL": "f34639c388f4a0b14670b7076307c76aae927dd076b426887d4677adf82790a8",
+    "unitree-dex1-1/meshes/Dex1_finger_link_2.STL": "ee154ad8f5209d23387d85bed5622319151615e31bec0bd12fc44eccfa29603d",
+    "unitree-dex1-1/meshes/finger1_hull0.obj": "5e88395f75f0859aed3d68a9ef4f2b2180fafcf22f17596fda42b7d8dafd52a2",
+    "unitree-dex1-1/meshes/finger1_hull1.obj": "c35317f0d69b1fdde2218262d1f07e1034ec44307eb23f6e77956dd777c851ac",
+    "unitree-dex1-1/meshes/finger1_hull10.obj": "1ef429c274fe9698489dfd24104f1d45139e84941add95bb686b8f04cf0f8075",
+    "unitree-dex1-1/meshes/finger1_hull11.obj": "1d84bfc8a340aa238f50d1c191d82b36a0d03562202cbebb630f201031c1711c",
+    "unitree-dex1-1/meshes/finger1_hull12.obj": "718d52fc75fe133ee9508be5274c56884f156f6969210e71e749420d90634058",
+    "unitree-dex1-1/meshes/finger1_hull13.obj": "0d2ba0f35835e2e9a6b48eda70f8fdf2a9e692d00051487d29683efa9119385c",
+    "unitree-dex1-1/meshes/finger1_hull14.obj": "184efff854f3f816afee5b48602dbb1bc7a633a04850d2e4681b162965721f82",
+    "unitree-dex1-1/meshes/finger1_hull15.obj": "b66df1fd846a61ca7a6decea15dcb41576d7ab87a3960046bb073f52a7c48b75",
+    "unitree-dex1-1/meshes/finger1_hull16.obj": "ee10be528ac279840d7bac92a3e5a5e142fd4b0806508009ee85564b0afac494",
+    "unitree-dex1-1/meshes/finger1_hull17.obj": "edf8d5a1311a83d219a7b1f485c1654ed76e9c879f91f278fb9f9fc42269ab27",
+    "unitree-dex1-1/meshes/finger1_hull18.obj": "3681f1b2c72d5c1b4a0f99b04cf9dfa7debc43406cd417e19bcb7a0f845162ac",
+    "unitree-dex1-1/meshes/finger1_hull19.obj": "593d12867611e6fb90dba9a81d093882d474205482b7a2a897ab56c2b4b7f0e7",
+    "unitree-dex1-1/meshes/finger1_hull2.obj": "6698fc5267373cdc79f0dc1dbd7efeed0ec4e123f0e98335d3e7657c0354a174",
+    "unitree-dex1-1/meshes/finger1_hull20.obj": "565cd8d0aa6c6df5c70ba8a18e1397f12a478fbab25ab00979cc512ceef90f7d",
+    "unitree-dex1-1/meshes/finger1_hull21.obj": "442181613281e041d4409e80c7c932e156b9cc5d8b8dadb371acb3a317b12f4a",
+    "unitree-dex1-1/meshes/finger1_hull22.obj": "b426934f941a65c392974695d075aafdb675f690dbe05e0784b10f16122b5ae1",
+    "unitree-dex1-1/meshes/finger1_hull23.obj": "0174f47a4702addeeecf39fe0f0eb4fe05094f0c883775351c1a7478f7cddf6e",
+    "unitree-dex1-1/meshes/finger1_hull3.obj": "bd0a50c91d3207288cfc193942bdaa23200455e694e70acadbb29a8361e0b558",
+    "unitree-dex1-1/meshes/finger1_hull4.obj": "b5f714d9b2f17af963f8cac860efa1abc6382397f958189dee031aa22b5bfff7",
+    "unitree-dex1-1/meshes/finger1_hull5.obj": "b5bee22d7bde75610e58e20fdd28954c9e480a047a38159b1ef9285b12a5ee8c",
+    "unitree-dex1-1/meshes/finger1_hull6.obj": "8268cd15bc823aefbf9383df36e8d5c2d386c807edf5be34c511b90b57b1d150",
+    "unitree-dex1-1/meshes/finger1_hull7.obj": "4d15953517081a2405296049d07ecc38c3ee37cab9ba9243054c64fe5a09f2f6",
+    "unitree-dex1-1/meshes/finger1_hull8.obj": "32990aa764584a5f9da770a222cc997b5ac9b0eb8ebdf58122ce11a99d19595d",
+    "unitree-dex1-1/meshes/finger1_hull9.obj": "87465eb867bed2942b352a70bc828512b2ccb9285d2a5f5a8af05350545322b7",
+    "unitree-dex1-1/meshes/finger2_hull0.obj": "8408d1277fb266dd720b913cd99addf609d4395d001737c330d70d620b3dd8cc",
+    "unitree-dex1-1/meshes/finger2_hull1.obj": "7812a2c3c750af39c1ff25cb2bf893bfce5631d508816e7f565d942ff39f52d2",
+    "unitree-dex1-1/meshes/finger2_hull10.obj": "c4cbdf304faceebf057258fb094836cafa98c8dd33366dcbe86716afcdd75e92",
+    "unitree-dex1-1/meshes/finger2_hull11.obj": "e83816dd20f7acb18ba8ac6379b31eaafffc4cb9f8b41d69aa76201872eda4e2",
+    "unitree-dex1-1/meshes/finger2_hull12.obj": "49790495b064c448b7ef5596686811797100db2726d30871a488288d9de07f1a",
+    "unitree-dex1-1/meshes/finger2_hull13.obj": "62bdcf4966388501d29a017dc56cb60e594631de7a355edd42331d9aeb02afe8",
+    "unitree-dex1-1/meshes/finger2_hull14.obj": "2e53f7bce578e54c9bbaf692faae8e4346e63b7e4633970fd385c80a0633e69e",
+    "unitree-dex1-1/meshes/finger2_hull15.obj": "00c5ecb49c06bcf736ca4677919083717a528c533b6ef7bff3eb3996e88242e8",
+    "unitree-dex1-1/meshes/finger2_hull16.obj": "91859c4db87fd23c5ac058439be6941e61b5a28425759942d1ad85ed750caf95",
+    "unitree-dex1-1/meshes/finger2_hull17.obj": "35a2e0c1a54ff767735a57912cf97413b14d2760de74766c848375c6ae868c13",
+    "unitree-dex1-1/meshes/finger2_hull18.obj": "37380c4a0e5f3c972900bca7d64f0f5cfc9433767ccdb46c5435b7eb68fca174",
+    "unitree-dex1-1/meshes/finger2_hull19.obj": "d31a804f5019cd21dbe809b63797eae75e3a60b14e90c1ddf3429538c4e4e697",
+    "unitree-dex1-1/meshes/finger2_hull2.obj": "1a46171e48d3d3b4930c50d662e6f089c59084c4ce8970cb65b842b82279eb41",
+    "unitree-dex1-1/meshes/finger2_hull20.obj": "1c6c6edb117f62ac9fee91d5ed69a08fe0d01695344010cc59acaf83fc068c5c",
+    "unitree-dex1-1/meshes/finger2_hull21.obj": "c28957933d7f50808f1dabe2b9f05abd7f2c386d2f2c2cef087d85327cff5eb1",
+    "unitree-dex1-1/meshes/finger2_hull22.obj": "5de8dce7744e65f37ea19d1b887e52ba840679ee1a36c56483f452d35029afdb",
+    "unitree-dex1-1/meshes/finger2_hull23.obj": "d280a1bea3448216a11ba556215b153837e60a7dec95f2c80416222f62c2f170",
+    "unitree-dex1-1/meshes/finger2_hull3.obj": "291d639104d763f06b30a767943058f05f8a7971ff4142b8acfa2728ffebe79b",
+    "unitree-dex1-1/meshes/finger2_hull4.obj": "133f2b5678bd5e5a13a7fdbb9d6d29879a79008b917323a8854c03a8d8e0bf67",
+    "unitree-dex1-1/meshes/finger2_hull5.obj": "939df4f2917c281b7dde103191b2ebd9b8b747a7fe2aac578c3a762c0fdae7ff",
+    "unitree-dex1-1/meshes/finger2_hull6.obj": "ffd8a53a5f2483883b6d4b764a846f76f8572e36794d92691aa03f61b4a57f1b",
+    "unitree-dex1-1/meshes/finger2_hull7.obj": "34fd0037de189033df57fd28fd94834684cdebd34baa34bac42a826f2ef2523e",
+    "unitree-dex1-1/meshes/finger2_hull8.obj": "7e6c75fff9701dbdab441a26b30fe52c723b812a117c4a9d3c6acf945f350009",
+    "unitree-dex1-1/meshes/finger2_hull9.obj": "d457e7c683a95154ec92695a9e83fb48eba6a1b5eb416c2940e9a2d73465893e",
+    "unitree-dex1-1/model.xml": "b1c658b6692d567f8e5f156cb7a49f60feacee7dca6783bb3536f22d7b9bf7fd"
+  },
+  "look": {
+    "materials": {
+      "dex1_black": {
+        "rgba": [
+          0.07,
+          0.07,
+          0.08,
+          1
+        ],
+        "metallic": 0.3,
+        "roughness": 0.45
+      },
+      "dex1_camera": {
+        "rgba": [
+          0.05,
+          0.05,
+          0.055,
+          1
+        ],
+        "metallic": 0.0,
+        "roughness": 0.6
+      }
+    },
+    "geoms": [
+      {
+        "name": "^camera",
+        "material": "dex1_camera"
+      },
+      {
+        "mesh": ".",
+        "material": "dex1_black"
+      }
+    ],
+    "source": "https://www.unitree.com/Dex1-1/ (product photos): black anodised body and jaws"
+  },
+  "controller": {
+    "source": "controller.json, which cites the source of every value",
+    "changed": "gains of the current vendor code (kp 5 instead of 10), converted with the full opening per motor turn",
+    "model_values_before": {
+      "fingers_actuator": {
+        "kp": 73339.5,
+        "finger_damping": 733.395
+      }
+    }
+  }
+}

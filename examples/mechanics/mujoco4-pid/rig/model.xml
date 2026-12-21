@@ -1,0 +1,39 @@
+<mujoco model="pid-vs-servo">
+  <!-- Two identical 4 kg lever loads. Left: MuJoCo 4 <pid> with the servo's kp and kv plus an integral term (ki, imax)
+       and a setpoint slew limit (slewmax). Right: the classic <position> servo, kp 400 kv 40. See README.md. -->
+  <compiler angle="radian"/>
+  <default><geom contype="0" conaffinity="0"/></default>
+  <asset>
+    <material name="frame" rgba=".35 .37 .40 1"/>
+    <material name="motor" rgba=".15 .15 .17 1"/>
+    <material name="pid" rgba=".20 .65 .35 1"/>
+    <material name="servo" rgba=".20 .45 .80 1"/>
+  </asset>
+  <worldbody>
+    <body name="stand">
+      <geom name="base" type="box" pos="0 0 .02" size=".2 .55 .02" material="frame"/>
+      <geom name="pid_post" type="box" pos="-.06 -.3 .32" size=".02 .02 .3" material="frame"/>
+      <geom name="servo_post" type="box" pos="-.06 .3 .32" size=".02 .02 .3" material="frame"/>
+      <geom name="pid_housing" type="cylinder" pos="0 -.36 .62" zaxis="0 1 0" size=".02 .035" material="motor"/>
+      <geom name="servo_housing" type="cylinder" pos="0 .36 .62" zaxis="0 1 0" size=".02 .035" material="motor"/>
+      <body name="pid_arm" pos="0 -.3 .62">
+        <joint name="pid_joint" type="hinge" axis="0 -1 0" damping="3"/>
+        <geom name="pid_rod" type="capsule" fromto="0 0 0 0 0 -.4" size=".012" mass=".5" material="pid"/>
+        <geom name="pid_load" type="sphere" pos="0 0 -.4" size=".045" mass="4" material="pid"/>
+      </body>
+      <body name="servo_arm" pos="0 .3 .62">
+        <joint name="servo_joint" type="hinge" axis="0 -1 0" damping="3"/>
+        <geom name="servo_rod" type="capsule" fromto="0 0 0 0 0 -.4" size=".012" mass=".5" material="servo"/>
+        <geom name="servo_load" type="sphere" pos="0 0 -.4" size=".045" mass="4" material="servo"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <!-- input="pos": ctrl is the joint angle. ki 800 N m/(rad s); imax 25 N m caps the integral force; slewmax 1.2 rad/s
+         rate-limits the setpoint the PID tracks, so a step command becomes a ramp. -->
+    <pid name="pid" joint="pid_joint" kp="400" kv="40" ki="800" imax="25" slewmax="1.2" input="pos"
+         ctrlrange="-3.1416 3.1416"/>
+    <position name="servo" joint="servo_joint" kp="400" kv="40" ctrlrange="-3.1416 3.1416"/>
+  </actuator>
+  <keyframe><key name="home"/></keyframe>
+</mujoco>

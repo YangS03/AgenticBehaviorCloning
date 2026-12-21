@@ -1,0 +1,888 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/ARXroboticsX/ARX_Model/tree/a45e8dbb/AC%20one/URDF",
+  "upstream_commit": "a45e8dbb",
+  "license": "none found: no licence file found at the source (the official ARX_Model repository, ARXroboticsX/ARX_Model, public download from ARX's own GitHub organisation)",
+  "upstream_files": [
+    {
+      "path": "AC one/URDF/AC one.7z",
+      "sha256": "d238e12107afbef5d0eca4cc36d1bf37ffdcef27e27a28a5fd30f35265e53ea0",
+      "bytes": 1741383
+    },
+    {
+      "path": "AC one/URDF/无手柄AC one.7z",
+      "sha256": "645ad9df9f194d9785fb3ae7a2a31f3b7183fd801ea311b6d80b917bf4bf7b3f",
+      "bytes": 1388885
+    }
+  ],
+  "notes": [
+    "ARX AC one: two 6-DoF arms with parallel grippers on ARX's box base (arms at (-0.016, +-0.25, 0.0215) m in the official base_link frame).",
+    "Joint PD gains: ARX5 SDK ControllerConfigFactory joint_controller defaults (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h), as content/robots/arx-l5; level inferred for the AC one.",
+    "Arm armature: DM4340/DM4310 rotor inertia from I2RT's YAM model classes (URDF efforts 27/7 N*m match those motors); inferred.",
+    "Joint damping 0: a current-controlled drive has no damping below its speed limit; the speed limits are in part.json (controller.json).",
+    "Head camera: only a STEP file upstream (AC one/head_camera.STEP), no URDF link; not modelled."
+  ],
+  "file_sources": {
+    "arx-ac-one/meshes/base_link.stl": {
+      "from": "AC one/URDF/meshes/base_link.STL",
+      "processing": "Blender collapse decimation 40194 -> 20000 faces"
+    },
+    "arx-ac-one/meshes/base_link_c0.stl": {
+      "from": "AC one/URDF/meshes/base_link.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/base_link_c1.stl": {
+      "from": "AC one/URDF/meshes/base_link.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/base_link_c2.stl": {
+      "from": "AC one/URDF/meshes/base_link.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/base_link_c3.stl": {
+      "from": "AC one/URDF/meshes/base_link.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/base_link_c4.stl": {
+      "from": "AC one/URDF/meshes/base_link.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/base_link_c5.stl": {
+      "from": "AC one/URDF/meshes/base_link.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/base_link_c6.stl": {
+      "from": "AC one/URDF/meshes/base_link.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/base_link_c7.stl": {
+      "from": "AC one/URDF/meshes/base_link.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link1.stl": {
+      "from": "AC one/URDF/meshes/left_link1.STL",
+      "processing": "copied (re-exported binary STL)"
+    },
+    "arx-ac-one/meshes/left_link1_c0.stl": {
+      "from": "AC one/URDF/meshes/left_link1.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link1_c1.stl": {
+      "from": "AC one/URDF/meshes/left_link1.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link1_c2.stl": {
+      "from": "AC one/URDF/meshes/left_link1.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link1_c3.stl": {
+      "from": "AC one/URDF/meshes/left_link1.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link1_c4.stl": {
+      "from": "AC one/URDF/meshes/left_link1.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link1_c5.stl": {
+      "from": "AC one/URDF/meshes/left_link1.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link1_c6.stl": {
+      "from": "AC one/URDF/meshes/left_link1.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link1_c7.stl": {
+      "from": "AC one/URDF/meshes/left_link1.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link2.stl": {
+      "from": "AC one/URDF/meshes/left_link2.STL",
+      "processing": "Blender collapse decimation 48756 -> 12000 faces"
+    },
+    "arx-ac-one/meshes/left_link2_c0.stl": {
+      "from": "AC one/URDF/meshes/left_link2.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link2_c1.stl": {
+      "from": "AC one/URDF/meshes/left_link2.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link2_c2.stl": {
+      "from": "AC one/URDF/meshes/left_link2.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link2_c3.stl": {
+      "from": "AC one/URDF/meshes/left_link2.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link2_c4.stl": {
+      "from": "AC one/URDF/meshes/left_link2.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link2_c5.stl": {
+      "from": "AC one/URDF/meshes/left_link2.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link2_c6.stl": {
+      "from": "AC one/URDF/meshes/left_link2.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link2_c7.stl": {
+      "from": "AC one/URDF/meshes/left_link2.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link3.stl": {
+      "from": "AC one/URDF/meshes/left_link3.STL",
+      "processing": "Blender collapse decimation 20780 -> 12000 faces"
+    },
+    "arx-ac-one/meshes/left_link3_c0.stl": {
+      "from": "AC one/URDF/meshes/left_link3.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link3_c1.stl": {
+      "from": "AC one/URDF/meshes/left_link3.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link3_c2.stl": {
+      "from": "AC one/URDF/meshes/left_link3.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link3_c3.stl": {
+      "from": "AC one/URDF/meshes/left_link3.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link3_c4.stl": {
+      "from": "AC one/URDF/meshes/left_link3.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link3_c5.stl": {
+      "from": "AC one/URDF/meshes/left_link3.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link3_c6.stl": {
+      "from": "AC one/URDF/meshes/left_link3.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link3_c7.stl": {
+      "from": "AC one/URDF/meshes/left_link3.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link4.stl": {
+      "from": "AC one/URDF/meshes/left_link4.STL",
+      "processing": "copied (re-exported binary STL)"
+    },
+    "arx-ac-one/meshes/left_link4_c0.stl": {
+      "from": "AC one/URDF/meshes/left_link4.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link4_c1.stl": {
+      "from": "AC one/URDF/meshes/left_link4.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link4_c2.stl": {
+      "from": "AC one/URDF/meshes/left_link4.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link4_c3.stl": {
+      "from": "AC one/URDF/meshes/left_link4.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link4_c4.stl": {
+      "from": "AC one/URDF/meshes/left_link4.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link4_c5.stl": {
+      "from": "AC one/URDF/meshes/left_link4.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link4_c6.stl": {
+      "from": "AC one/URDF/meshes/left_link4.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link4_c7.stl": {
+      "from": "AC one/URDF/meshes/left_link4.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link5.stl": {
+      "from": "AC one/URDF/meshes/left_link5.STL",
+      "processing": "Blender collapse decimation 15408 -> 12000 faces"
+    },
+    "arx-ac-one/meshes/left_link5_c0.stl": {
+      "from": "AC one/URDF/meshes/left_link5.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link5_c1.stl": {
+      "from": "AC one/URDF/meshes/left_link5.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link5_c2.stl": {
+      "from": "AC one/URDF/meshes/left_link5.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link5_c3.stl": {
+      "from": "AC one/URDF/meshes/left_link5.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link5_c4.stl": {
+      "from": "AC one/URDF/meshes/left_link5.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link5_c5.stl": {
+      "from": "AC one/URDF/meshes/left_link5.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link5_c6.stl": {
+      "from": "AC one/URDF/meshes/left_link5.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link5_c7.stl": {
+      "from": "AC one/URDF/meshes/left_link5.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link6.stl": {
+      "from": "AC one/URDF/meshes/left_link6.STL",
+      "processing": "Blender collapse decimation 22976 -> 12000 faces"
+    },
+    "arx-ac-one/meshes/left_link6_c0.stl": {
+      "from": "AC one/URDF/meshes/left_link6.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link6_c1.stl": {
+      "from": "AC one/URDF/meshes/left_link6.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link6_c2.stl": {
+      "from": "AC one/URDF/meshes/left_link6.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link6_c3.stl": {
+      "from": "AC one/URDF/meshes/left_link6.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link6_c4.stl": {
+      "from": "AC one/URDF/meshes/left_link6.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link6_c5.stl": {
+      "from": "AC one/URDF/meshes/left_link6.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link6_c6.stl": {
+      "from": "AC one/URDF/meshes/left_link6.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link6_c7.stl": {
+      "from": "AC one/URDF/meshes/left_link6.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link7.stl": {
+      "from": "AC one/URDF/meshes/left_link7.STL",
+      "processing": "copied (re-exported binary STL)"
+    },
+    "arx-ac-one/meshes/left_link7_c0.stl": {
+      "from": "AC one/URDF/meshes/left_link7.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link7_c1.stl": {
+      "from": "AC one/URDF/meshes/left_link7.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link7_c2.stl": {
+      "from": "AC one/URDF/meshes/left_link7.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link7_c3.stl": {
+      "from": "AC one/URDF/meshes/left_link7.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link7_c4.stl": {
+      "from": "AC one/URDF/meshes/left_link7.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link7_c5.stl": {
+      "from": "AC one/URDF/meshes/left_link7.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link7_c6.stl": {
+      "from": "AC one/URDF/meshes/left_link7.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link7_c7.stl": {
+      "from": "AC one/URDF/meshes/left_link7.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link8.stl": {
+      "from": "AC one/URDF/meshes/left_link8.STL",
+      "processing": "copied (re-exported binary STL)"
+    },
+    "arx-ac-one/meshes/left_link8_c0.stl": {
+      "from": "AC one/URDF/meshes/left_link8.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link8_c1.stl": {
+      "from": "AC one/URDF/meshes/left_link8.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link8_c2.stl": {
+      "from": "AC one/URDF/meshes/left_link8.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link8_c3.stl": {
+      "from": "AC one/URDF/meshes/left_link8.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link8_c4.stl": {
+      "from": "AC one/URDF/meshes/left_link8.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link8_c5.stl": {
+      "from": "AC one/URDF/meshes/left_link8.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link8_c6.stl": {
+      "from": "AC one/URDF/meshes/left_link8.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/left_link8_c7.stl": {
+      "from": "AC one/URDF/meshes/left_link8.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link11.stl": {
+      "from": "AC one/URDF/meshes/right_link11.STL",
+      "processing": "copied (re-exported binary STL)"
+    },
+    "arx-ac-one/meshes/right_link11_c0.stl": {
+      "from": "AC one/URDF/meshes/right_link11.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link11_c1.stl": {
+      "from": "AC one/URDF/meshes/right_link11.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link11_c2.stl": {
+      "from": "AC one/URDF/meshes/right_link11.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link11_c3.stl": {
+      "from": "AC one/URDF/meshes/right_link11.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link11_c4.stl": {
+      "from": "AC one/URDF/meshes/right_link11.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link11_c5.stl": {
+      "from": "AC one/URDF/meshes/right_link11.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link11_c6.stl": {
+      "from": "AC one/URDF/meshes/right_link11.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link11_c7.stl": {
+      "from": "AC one/URDF/meshes/right_link11.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link12.stl": {
+      "from": "AC one/URDF/meshes/right_link12.STL",
+      "processing": "Blender collapse decimation 48756 -> 12000 faces"
+    },
+    "arx-ac-one/meshes/right_link12_c0.stl": {
+      "from": "AC one/URDF/meshes/right_link12.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link12_c1.stl": {
+      "from": "AC one/URDF/meshes/right_link12.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link12_c2.stl": {
+      "from": "AC one/URDF/meshes/right_link12.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link12_c3.stl": {
+      "from": "AC one/URDF/meshes/right_link12.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link12_c4.stl": {
+      "from": "AC one/URDF/meshes/right_link12.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link12_c5.stl": {
+      "from": "AC one/URDF/meshes/right_link12.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link12_c6.stl": {
+      "from": "AC one/URDF/meshes/right_link12.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link12_c7.stl": {
+      "from": "AC one/URDF/meshes/right_link12.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link13.stl": {
+      "from": "AC one/URDF/meshes/right_link13.STL",
+      "processing": "Blender collapse decimation 20780 -> 12000 faces"
+    },
+    "arx-ac-one/meshes/right_link13_c0.stl": {
+      "from": "AC one/URDF/meshes/right_link13.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link13_c1.stl": {
+      "from": "AC one/URDF/meshes/right_link13.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link13_c2.stl": {
+      "from": "AC one/URDF/meshes/right_link13.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link13_c3.stl": {
+      "from": "AC one/URDF/meshes/right_link13.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link13_c4.stl": {
+      "from": "AC one/URDF/meshes/right_link13.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link13_c5.stl": {
+      "from": "AC one/URDF/meshes/right_link13.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link13_c6.stl": {
+      "from": "AC one/URDF/meshes/right_link13.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link13_c7.stl": {
+      "from": "AC one/URDF/meshes/right_link13.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link14.stl": {
+      "from": "AC one/URDF/meshes/right_link14.STL",
+      "processing": "copied (re-exported binary STL)"
+    },
+    "arx-ac-one/meshes/right_link14_c0.stl": {
+      "from": "AC one/URDF/meshes/right_link14.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link14_c1.stl": {
+      "from": "AC one/URDF/meshes/right_link14.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link14_c2.stl": {
+      "from": "AC one/URDF/meshes/right_link14.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link14_c3.stl": {
+      "from": "AC one/URDF/meshes/right_link14.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link14_c4.stl": {
+      "from": "AC one/URDF/meshes/right_link14.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link14_c5.stl": {
+      "from": "AC one/URDF/meshes/right_link14.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link14_c6.stl": {
+      "from": "AC one/URDF/meshes/right_link14.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link14_c7.stl": {
+      "from": "AC one/URDF/meshes/right_link14.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link15.stl": {
+      "from": "AC one/URDF/meshes/right_link15.STL",
+      "processing": "Blender collapse decimation 15408 -> 12000 faces"
+    },
+    "arx-ac-one/meshes/right_link15_c0.stl": {
+      "from": "AC one/URDF/meshes/right_link15.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link15_c1.stl": {
+      "from": "AC one/URDF/meshes/right_link15.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link15_c2.stl": {
+      "from": "AC one/URDF/meshes/right_link15.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link15_c3.stl": {
+      "from": "AC one/URDF/meshes/right_link15.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link15_c4.stl": {
+      "from": "AC one/URDF/meshes/right_link15.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link15_c5.stl": {
+      "from": "AC one/URDF/meshes/right_link15.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link15_c6.stl": {
+      "from": "AC one/URDF/meshes/right_link15.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link15_c7.stl": {
+      "from": "AC one/URDF/meshes/right_link15.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link16.stl": {
+      "from": "AC one/URDF/meshes/right_link16.STL",
+      "processing": "Blender collapse decimation 22976 -> 12000 faces"
+    },
+    "arx-ac-one/meshes/right_link16_c0.stl": {
+      "from": "AC one/URDF/meshes/right_link16.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link16_c1.stl": {
+      "from": "AC one/URDF/meshes/right_link16.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link16_c2.stl": {
+      "from": "AC one/URDF/meshes/right_link16.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link16_c3.stl": {
+      "from": "AC one/URDF/meshes/right_link16.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link16_c4.stl": {
+      "from": "AC one/URDF/meshes/right_link16.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link16_c5.stl": {
+      "from": "AC one/URDF/meshes/right_link16.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link16_c6.stl": {
+      "from": "AC one/URDF/meshes/right_link16.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link16_c7.stl": {
+      "from": "AC one/URDF/meshes/right_link16.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link17.stl": {
+      "from": "AC one/URDF/meshes/right_link17.STL",
+      "processing": "copied (re-exported binary STL)"
+    },
+    "arx-ac-one/meshes/right_link17_c0.stl": {
+      "from": "AC one/URDF/meshes/right_link17.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link17_c1.stl": {
+      "from": "AC one/URDF/meshes/right_link17.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link17_c2.stl": {
+      "from": "AC one/URDF/meshes/right_link17.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link17_c3.stl": {
+      "from": "AC one/URDF/meshes/right_link17.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link17_c4.stl": {
+      "from": "AC one/URDF/meshes/right_link17.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link17_c5.stl": {
+      "from": "AC one/URDF/meshes/right_link17.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link17_c6.stl": {
+      "from": "AC one/URDF/meshes/right_link17.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link17_c7.stl": {
+      "from": "AC one/URDF/meshes/right_link17.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link18.stl": {
+      "from": "AC one/URDF/meshes/right_link18.STL",
+      "processing": "copied (re-exported binary STL)"
+    },
+    "arx-ac-one/meshes/right_link18_c0.stl": {
+      "from": "AC one/URDF/meshes/right_link18.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link18_c1.stl": {
+      "from": "AC one/URDF/meshes/right_link18.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link18_c2.stl": {
+      "from": "AC one/URDF/meshes/right_link18.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link18_c3.stl": {
+      "from": "AC one/URDF/meshes/right_link18.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link18_c4.stl": {
+      "from": "AC one/URDF/meshes/right_link18.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link18_c5.stl": {
+      "from": "AC one/URDF/meshes/right_link18.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link18_c6.stl": {
+      "from": "AC one/URDF/meshes/right_link18.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/meshes/right_link18_c7.stl": {
+      "from": "AC one/URDF/meshes/right_link18.STL",
+      "processing": "CoACD convex decomposition (threshold 0.04, max 8 hulls) of the decimated official mesh"
+    },
+    "arx-ac-one/model.xml": {
+      "from": "AC one/URDF/urdf/acone.urdf",
+      "processing": "URDF bodies, inertials, joint axes/ranges and visual colours converted to MJCF; base raised 0.085 m so the box bottom is the model origin; actuators, gravity compensation, finger mirror equality, pad/TCP sites and home added (see part.json sources)"
+    }
+  },
+  "files": {
+    "arx-ac-one/meshes/base_link.stl": "7292a7f33bce47c8200134098b47238dbee00719bccdfb2c058900f60f4c5261",
+    "arx-ac-one/meshes/base_link_c0.stl": "e54afde67c75769de4d96c01e954a7ed69744ae3c5ca28a3727c4a41fb121580",
+    "arx-ac-one/meshes/base_link_c1.stl": "16aecb3d0de74ab00e73bcc8899e62e03d8fa978897125ec8e9cf764d75c6dd1",
+    "arx-ac-one/meshes/base_link_c2.stl": "4ea48c5fed2d3f4ab8192f901f826c7b765a773a32b148ebcd1ad0ccf9ff084b",
+    "arx-ac-one/meshes/base_link_c3.stl": "8957e57cd37a846c7747276730201761f780330dd716bf95cb94f3413a979de9",
+    "arx-ac-one/meshes/base_link_c4.stl": "70a74a8d5923a011a97666cd9f0c14708117ae6b06e89ebf8844b6c2934f9fb6",
+    "arx-ac-one/meshes/base_link_c5.stl": "75f47bd65736ce2ed28b4d414e8fac41f46afd60da4b867f2a28e209cf6cb4f5",
+    "arx-ac-one/meshes/base_link_c6.stl": "28028d69729e84f2824e685bd13389ff9dac5a3fb77867a889f407bee5a5609f",
+    "arx-ac-one/meshes/base_link_c7.stl": "d4e2f2ee683cd3fe423dbd1ae13b15eede22a1590442777bc662ef2fe1e5d1b0",
+    "arx-ac-one/meshes/left_link1.stl": "3b6ea64ea5e1e7086a415026b9e3af4b97477bdac29f38899c38ebf81e689876",
+    "arx-ac-one/meshes/left_link1_c0.stl": "8e72cb8015764fb5f225e82a436afad82c16a44f1e3c69a6059f5ad10a607e0e",
+    "arx-ac-one/meshes/left_link1_c1.stl": "ccdf08c3fd3d41d29a65e802143af9fac43e3a395f33f6c5c2f2bbb9547de54d",
+    "arx-ac-one/meshes/left_link1_c2.stl": "2c0b4cf04d3014c420f11ad981368a9693ffa51afa8bcc8e0ed82a382ef899fa",
+    "arx-ac-one/meshes/left_link1_c3.stl": "b3e18415e0b266435d432d6595b40b9ba86fbdb9de78c0d8af91723e3818d92e",
+    "arx-ac-one/meshes/left_link1_c4.stl": "594ec71bcb757cc08eb94469eca6742524e083d47188f7fd291fc9dfd256ed9c",
+    "arx-ac-one/meshes/left_link1_c5.stl": "e77b2f62b76465b45b449de8f51c13fe5afad6504fd32cb1dda715922b4c5662",
+    "arx-ac-one/meshes/left_link1_c6.stl": "d2ce679b7dc376ed9c9c9a3e400973810f75fca80bbc86a15010e635b3cbbcaa",
+    "arx-ac-one/meshes/left_link1_c7.stl": "dfd202d80453173dc6667ad40b9ee65fca5d9f7b1ae75b9f6751c61bb494bbc5",
+    "arx-ac-one/meshes/left_link2.stl": "788e2c7e80089c4d14a30cce1da24d205e27ddee9757b317c009a634346c75e8",
+    "arx-ac-one/meshes/left_link2_c0.stl": "cbb447a83ea6f3a2b9144bed9b2415fffa5b397769f3f71f3718b93307eb3cbc",
+    "arx-ac-one/meshes/left_link2_c1.stl": "4e687ccea9f4bc7795f1b235d35e341d841c2cbb4ad60fe0b87cb9c1b8660dd3",
+    "arx-ac-one/meshes/left_link2_c2.stl": "ffc3176d589cd806dfbcf53d9a94c11990e0a7f851c16d33fd2ccf4ec7329a57",
+    "arx-ac-one/meshes/left_link2_c3.stl": "200ddb777eb819e9d40a85b389bd2d77a250b5676973eabb6217454e13851a93",
+    "arx-ac-one/meshes/left_link2_c4.stl": "6a6b3b9a9f06c99baf1b5b138757f654d46fcae77ce54054e88d21b4efc11d61",
+    "arx-ac-one/meshes/left_link2_c5.stl": "6fb6507605f2598d47b02b1bdbbb2cc494eea14ff9a67bac89c2d592f95c5f3e",
+    "arx-ac-one/meshes/left_link2_c6.stl": "69121762de8e33c609fb5420ab79f4a3849061510e5e0ced316740521917d38c",
+    "arx-ac-one/meshes/left_link2_c7.stl": "20eff762a835df0ce9a6230c9cb4199864369036eb73394ae5c3e35e4aa55419",
+    "arx-ac-one/meshes/left_link3.stl": "54d6f915d2cce6974370c8400d306e58d060ad618d6bd9ebb1e115e5ba4fc848",
+    "arx-ac-one/meshes/left_link3_c0.stl": "b2017fa94824d7dbbbdae28bf3905d8ae97157300875879d04c973a2a544e01c",
+    "arx-ac-one/meshes/left_link3_c1.stl": "13cdb0b8656bce1f6e8d0c762924544904d531d2f2507d51165002b36f9a0c99",
+    "arx-ac-one/meshes/left_link3_c2.stl": "5749bbf6858f70074fd1c579727a0321f78827458e6ba8b8acb819ccdeba1eb0",
+    "arx-ac-one/meshes/left_link3_c3.stl": "cd2479a89a810fc8211386c16336587afa36010d397559c4227f9e7e4339a4be",
+    "arx-ac-one/meshes/left_link3_c4.stl": "67fe9a43ddf8ea35755c56eaa4c85f4b453435f82c4ade875398b2cab677832b",
+    "arx-ac-one/meshes/left_link3_c5.stl": "14fbd33b45b060e159646170973a2c5d9358301dc736bcbd5f7fbcbece644326",
+    "arx-ac-one/meshes/left_link3_c6.stl": "a56f832c683a7c3eaede8fbbba071bfb4cdbbfbd4a1ffde6ec52d2af9c9896f8",
+    "arx-ac-one/meshes/left_link3_c7.stl": "3a0ac3fbf93c35385db649004f1cef13ccbbde1a77ebdeeea267d11ee4147eff",
+    "arx-ac-one/meshes/left_link4.stl": "19848733cf1798eb8defac31e095e985c5708541c720f0840240b922a98716f3",
+    "arx-ac-one/meshes/left_link4_c0.stl": "a6f46203df9611dd30f45c68abba1213a73f60a92d7241f29a0ce925629f3735",
+    "arx-ac-one/meshes/left_link4_c1.stl": "16b928f566b8d6545113a2ca22980da71f4cbe2acaf1411318b5f0bd53134b76",
+    "arx-ac-one/meshes/left_link4_c2.stl": "186e0df3e934cda39831dc518a9bcc5b21459c1fd5ffb1e8c4856111ddc83432",
+    "arx-ac-one/meshes/left_link4_c3.stl": "e2f26119f7949907a13ebff16bb0172539c7901dfc481b4ee91f36bb276087d6",
+    "arx-ac-one/meshes/left_link4_c4.stl": "7106f696c55eb435e8ebc530f9c77f9a7fa3160dbe1a1429e94ce90da941d436",
+    "arx-ac-one/meshes/left_link4_c5.stl": "f0787df9f76ae60bb1e8290ab7ae93b5bf1d7903d9175bb6e3fa972fc3903e69",
+    "arx-ac-one/meshes/left_link4_c6.stl": "f550fda388295a613de72c9b7f37f0320c426ed1b45d881e6aaf1244a7a3e9e5",
+    "arx-ac-one/meshes/left_link4_c7.stl": "0f35ac968389828bbc87425df8f7a1d8cb3a286ea74ab3990df444636f1ad996",
+    "arx-ac-one/meshes/left_link5.stl": "aaf2684ae305225a53c04305c2c5b3f210c8cd2a64d0abde654d677e004d1088",
+    "arx-ac-one/meshes/left_link5_c0.stl": "d70646584ecefa82dfd1ac3f8abea3d174768d5a825088434a6ab5ecc5f92c7c",
+    "arx-ac-one/meshes/left_link5_c1.stl": "615b9a8a06c375fa5a94767f28a3cea0a079bf4008bc514cb6a22a971a277411",
+    "arx-ac-one/meshes/left_link5_c2.stl": "477020da6af8f37cde8d5e3d9a2ed3e95d7afc7336f372d378bd4726b5d419cf",
+    "arx-ac-one/meshes/left_link5_c3.stl": "84c16e8b3da565de76523b3670fd0fe741cbe1775b360e00c85948f8a193d8be",
+    "arx-ac-one/meshes/left_link5_c4.stl": "e2b1c211e0ac2edf33615d2ac88f26ed1dfeeca1dd526fc3157de661b33ff6eb",
+    "arx-ac-one/meshes/left_link5_c5.stl": "5ddd6f542eaa5641b6fc1111def7acdcbbce16ab60efa9aa9b91cceb32852858",
+    "arx-ac-one/meshes/left_link5_c6.stl": "15be44df9fac3a5e0883930f59b3403adca1e4824073b1d74b45bbc13846d8e4",
+    "arx-ac-one/meshes/left_link5_c7.stl": "4fad3818033ddf0ce278818cf2f2e34b65039c2dda81ad0c3d7973e26087f35d",
+    "arx-ac-one/meshes/left_link6.stl": "c5add8336447e1216bd3d562d22cb3d86d4cd1730b8934e44d9ac49768de80fd",
+    "arx-ac-one/meshes/left_link6_c0.stl": "51b46a36e445cea66134279605220c42fd41496951940018faabbef95259cfb5",
+    "arx-ac-one/meshes/left_link6_c1.stl": "4e185234eea86e8890abff5ecd6e8b0d13a19a366e9164f8a5d86679860e9c7b",
+    "arx-ac-one/meshes/left_link6_c2.stl": "40ed3d44b55639b757c8607a5e94217dc51c4b7a1398fd5834470550b0d60452",
+    "arx-ac-one/meshes/left_link6_c3.stl": "e122922b52d14824d3aeb10cfff253e5187c0b0945537965487641aed98a0bb6",
+    "arx-ac-one/meshes/left_link6_c4.stl": "5c690bba5f6880f61c0ea2d47d9698bb464b9d30a0b113c23e0e39f02513a79d",
+    "arx-ac-one/meshes/left_link6_c5.stl": "585403f7daa7421cae9c54f86ec926f5c8271bdf8c8d51c4ddc92b8b862d29b5",
+    "arx-ac-one/meshes/left_link6_c6.stl": "b1dd0973685373bb0f2aa1af64561db73a65316d64e2f723b083602b39010def",
+    "arx-ac-one/meshes/left_link6_c7.stl": "3b2d29491468ec2181111de40329958e37ae2799f6ed379185b967a968932931",
+    "arx-ac-one/meshes/left_link7.stl": "d2e40c05bd3eab94f98fb69b0925f88e787833497e1047796bb41c8aae6e340e",
+    "arx-ac-one/meshes/left_link7_c0.stl": "0ca85a8e4b090f80eb651ea0eb417b7419842bb6ecf36c3567d94a5e9d823d90",
+    "arx-ac-one/meshes/left_link7_c1.stl": "59a7b58d79dd3d2020d2674a77e5aa39f568f5017bb7d52d1688e078404e8558",
+    "arx-ac-one/meshes/left_link7_c2.stl": "e8ac811f628072bfb068b699c09a0a6295f4dd16ad416e9e08a038c03f9e85e7",
+    "arx-ac-one/meshes/left_link7_c3.stl": "37005bfea7b3f4a4eb744a9fc6d39590ccb569aabd339ca72524ba41d94518eb",
+    "arx-ac-one/meshes/left_link7_c4.stl": "3abfd0f72447a8f19f487c35250a87e6fcc7b7df4460118655424ef8768c1919",
+    "arx-ac-one/meshes/left_link7_c5.stl": "89e2f8a9201a737bbc66d18b5bebbc0fc3a55d5c9bfc2cbb092bf49e1cf0b42b",
+    "arx-ac-one/meshes/left_link7_c6.stl": "940c60469b900feadb93af2b638ceb5e17b18dfa88b2c996f2354a6fc8d39369",
+    "arx-ac-one/meshes/left_link7_c7.stl": "f1e53f58dafdcbebfc1625aabb39b7ee2eb2ac016bd93f8bfc6c32d9fafbd282",
+    "arx-ac-one/meshes/left_link8.stl": "55453c662a004cef77ea17c9f909f58d6a556533121ec261189054c72b9a438f",
+    "arx-ac-one/meshes/left_link8_c0.stl": "e87d3ff42d0fc9fc7e79335c4d0481d071b919c15be99ce70ca8b2136d4be368",
+    "arx-ac-one/meshes/left_link8_c1.stl": "aed57846c57539ecc60193773acde8a4932f2041aea9fc2269bb7c751e1ffbfa",
+    "arx-ac-one/meshes/left_link8_c2.stl": "70bbb39443f374df20adb7a26fa537c65d1cdde0f91e989e3f52e5953219b310",
+    "arx-ac-one/meshes/left_link8_c3.stl": "d1c117d55339f1492714e19a1a23c56de699710dddef059c6b3875c97f8e534e",
+    "arx-ac-one/meshes/left_link8_c4.stl": "abb277116bf2a1f1f7cf02072c68da277bd01a11ab6db2d3081dde165757530d",
+    "arx-ac-one/meshes/left_link8_c5.stl": "de90532a87cde2cb37a63e0bd959782642e676ca255618821b3602211493e4fa",
+    "arx-ac-one/meshes/left_link8_c6.stl": "0b3a0dc77db7aeb240f4739b4bd2ecf40548615c85e3d6aacbce40f227bb2b57",
+    "arx-ac-one/meshes/left_link8_c7.stl": "3e4a0e2f72622e115eb41ddadb94ed3b1df2dbc3b4cafb16c3c7931f4b874d5f",
+    "arx-ac-one/meshes/right_link11.stl": "1e5aaa9a973e9cc5ae7ec5cf6c45876ce5ad3be95772a341c0f81d9d79a09eb6",
+    "arx-ac-one/meshes/right_link11_c0.stl": "8e72cb8015764fb5f225e82a436afad82c16a44f1e3c69a6059f5ad10a607e0e",
+    "arx-ac-one/meshes/right_link11_c1.stl": "ccdf08c3fd3d41d29a65e802143af9fac43e3a395f33f6c5c2f2bbb9547de54d",
+    "arx-ac-one/meshes/right_link11_c2.stl": "2c0b4cf04d3014c420f11ad981368a9693ffa51afa8bcc8e0ed82a382ef899fa",
+    "arx-ac-one/meshes/right_link11_c3.stl": "b3e18415e0b266435d432d6595b40b9ba86fbdb9de78c0d8af91723e3818d92e",
+    "arx-ac-one/meshes/right_link11_c4.stl": "594ec71bcb757cc08eb94469eca6742524e083d47188f7fd291fc9dfd256ed9c",
+    "arx-ac-one/meshes/right_link11_c5.stl": "e77b2f62b76465b45b449de8f51c13fe5afad6504fd32cb1dda715922b4c5662",
+    "arx-ac-one/meshes/right_link11_c6.stl": "d2ce679b7dc376ed9c9c9a3e400973810f75fca80bbc86a15010e635b3cbbcaa",
+    "arx-ac-one/meshes/right_link11_c7.stl": "dfd202d80453173dc6667ad40b9ee65fca5d9f7b1ae75b9f6751c61bb494bbc5",
+    "arx-ac-one/meshes/right_link12.stl": "f6de43ac983991916c3926977817a50c086b44127a4dbf1fda0af5ed776e3a48",
+    "arx-ac-one/meshes/right_link12_c0.stl": "cbb447a83ea6f3a2b9144bed9b2415fffa5b397769f3f71f3718b93307eb3cbc",
+    "arx-ac-one/meshes/right_link12_c1.stl": "4e687ccea9f4bc7795f1b235d35e341d841c2cbb4ad60fe0b87cb9c1b8660dd3",
+    "arx-ac-one/meshes/right_link12_c2.stl": "ffc3176d589cd806dfbcf53d9a94c11990e0a7f851c16d33fd2ccf4ec7329a57",
+    "arx-ac-one/meshes/right_link12_c3.stl": "200ddb777eb819e9d40a85b389bd2d77a250b5676973eabb6217454e13851a93",
+    "arx-ac-one/meshes/right_link12_c4.stl": "6a6b3b9a9f06c99baf1b5b138757f654d46fcae77ce54054e88d21b4efc11d61",
+    "arx-ac-one/meshes/right_link12_c5.stl": "6fb6507605f2598d47b02b1bdbbb2cc494eea14ff9a67bac89c2d592f95c5f3e",
+    "arx-ac-one/meshes/right_link12_c6.stl": "69121762de8e33c609fb5420ab79f4a3849061510e5e0ced316740521917d38c",
+    "arx-ac-one/meshes/right_link12_c7.stl": "20eff762a835df0ce9a6230c9cb4199864369036eb73394ae5c3e35e4aa55419",
+    "arx-ac-one/meshes/right_link13.stl": "1821d86fd33b63517e63b5449e58816c8c4d6c04583dddf02dddbf958653ca80",
+    "arx-ac-one/meshes/right_link13_c0.stl": "b2017fa94824d7dbbbdae28bf3905d8ae97157300875879d04c973a2a544e01c",
+    "arx-ac-one/meshes/right_link13_c1.stl": "13cdb0b8656bce1f6e8d0c762924544904d531d2f2507d51165002b36f9a0c99",
+    "arx-ac-one/meshes/right_link13_c2.stl": "5749bbf6858f70074fd1c579727a0321f78827458e6ba8b8acb819ccdeba1eb0",
+    "arx-ac-one/meshes/right_link13_c3.stl": "cd2479a89a810fc8211386c16336587afa36010d397559c4227f9e7e4339a4be",
+    "arx-ac-one/meshes/right_link13_c4.stl": "67fe9a43ddf8ea35755c56eaa4c85f4b453435f82c4ade875398b2cab677832b",
+    "arx-ac-one/meshes/right_link13_c5.stl": "14fbd33b45b060e159646170973a2c5d9358301dc736bcbd5f7fbcbece644326",
+    "arx-ac-one/meshes/right_link13_c6.stl": "a56f832c683a7c3eaede8fbbba071bfb4cdbbfbd4a1ffde6ec52d2af9c9896f8",
+    "arx-ac-one/meshes/right_link13_c7.stl": "3a0ac3fbf93c35385db649004f1cef13ccbbde1a77ebdeeea267d11ee4147eff",
+    "arx-ac-one/meshes/right_link14.stl": "d60de16fb6215f2383c2a71b1028c194b3ecc213a13c3a69a28ee12b97089fe9",
+    "arx-ac-one/meshes/right_link14_c0.stl": "a6f46203df9611dd30f45c68abba1213a73f60a92d7241f29a0ce925629f3735",
+    "arx-ac-one/meshes/right_link14_c1.stl": "16b928f566b8d6545113a2ca22980da71f4cbe2acaf1411318b5f0bd53134b76",
+    "arx-ac-one/meshes/right_link14_c2.stl": "186e0df3e934cda39831dc518a9bcc5b21459c1fd5ffb1e8c4856111ddc83432",
+    "arx-ac-one/meshes/right_link14_c3.stl": "e2f26119f7949907a13ebff16bb0172539c7901dfc481b4ee91f36bb276087d6",
+    "arx-ac-one/meshes/right_link14_c4.stl": "7106f696c55eb435e8ebc530f9c77f9a7fa3160dbe1a1429e94ce90da941d436",
+    "arx-ac-one/meshes/right_link14_c5.stl": "f0787df9f76ae60bb1e8290ab7ae93b5bf1d7903d9175bb6e3fa972fc3903e69",
+    "arx-ac-one/meshes/right_link14_c6.stl": "f550fda388295a613de72c9b7f37f0320c426ed1b45d881e6aaf1244a7a3e9e5",
+    "arx-ac-one/meshes/right_link14_c7.stl": "0f35ac968389828bbc87425df8f7a1d8cb3a286ea74ab3990df444636f1ad996",
+    "arx-ac-one/meshes/right_link15.stl": "e3f22f572cb9432b73abe051a996d308ed633b541e4aee97556f3be5aeca0efb",
+    "arx-ac-one/meshes/right_link15_c0.stl": "d70646584ecefa82dfd1ac3f8abea3d174768d5a825088434a6ab5ecc5f92c7c",
+    "arx-ac-one/meshes/right_link15_c1.stl": "615b9a8a06c375fa5a94767f28a3cea0a079bf4008bc514cb6a22a971a277411",
+    "arx-ac-one/meshes/right_link15_c2.stl": "477020da6af8f37cde8d5e3d9a2ed3e95d7afc7336f372d378bd4726b5d419cf",
+    "arx-ac-one/meshes/right_link15_c3.stl": "84c16e8b3da565de76523b3670fd0fe741cbe1775b360e00c85948f8a193d8be",
+    "arx-ac-one/meshes/right_link15_c4.stl": "e2b1c211e0ac2edf33615d2ac88f26ed1dfeeca1dd526fc3157de661b33ff6eb",
+    "arx-ac-one/meshes/right_link15_c5.stl": "5ddd6f542eaa5641b6fc1111def7acdcbbce16ab60efa9aa9b91cceb32852858",
+    "arx-ac-one/meshes/right_link15_c6.stl": "15be44df9fac3a5e0883930f59b3403adca1e4824073b1d74b45bbc13846d8e4",
+    "arx-ac-one/meshes/right_link15_c7.stl": "4fad3818033ddf0ce278818cf2f2e34b65039c2dda81ad0c3d7973e26087f35d",
+    "arx-ac-one/meshes/right_link16.stl": "d648480de5d9f3c6a86c87dd3a665108bee7dba8b9feb02b60b4f285a1db672e",
+    "arx-ac-one/meshes/right_link16_c0.stl": "51d345478d2b5ee6e228b55eecc3cb40506b3f1ae08d38bb707b3f8aae2c162d",
+    "arx-ac-one/meshes/right_link16_c1.stl": "9b4c9e9e4d80e57c68743e5302178640762a13bd45c89cf9f33f4597cbb22a41",
+    "arx-ac-one/meshes/right_link16_c2.stl": "a7b5a8b5169514821787977681e1e041e884fcdb83008eb2cb2bddbcace25e9c",
+    "arx-ac-one/meshes/right_link16_c3.stl": "ad9f11a79545a45b45fb1c88f3984546b06713a62e1848f90d63d2b921cff11b",
+    "arx-ac-one/meshes/right_link16_c4.stl": "93175fecc90579f0f29308a754ddbe2ff2f9bd2998e177e4fe2efcfb3a11ea0b",
+    "arx-ac-one/meshes/right_link16_c5.stl": "49d1b7287831b15ce5a955b548f37db3aa3cda492118ca7be390ba384cd9bebe",
+    "arx-ac-one/meshes/right_link16_c6.stl": "0e91969fa8a5ff14f559ae726de07393b0ed55b62a27db88ed50a5afae659044",
+    "arx-ac-one/meshes/right_link16_c7.stl": "5fdf0521a6b85e0e750dc17913e8b8a2429ef162026ee80906a330ede74c9fd2",
+    "arx-ac-one/meshes/right_link17.stl": "a0d42cc7860f7ff63f55fffeee4d30386dcaad7d42aa765dcd577d7b93ccc81e",
+    "arx-ac-one/meshes/right_link17_c0.stl": "0ca85a8e4b090f80eb651ea0eb417b7419842bb6ecf36c3567d94a5e9d823d90",
+    "arx-ac-one/meshes/right_link17_c1.stl": "59a7b58d79dd3d2020d2674a77e5aa39f568f5017bb7d52d1688e078404e8558",
+    "arx-ac-one/meshes/right_link17_c2.stl": "e8ac811f628072bfb068b699c09a0a6295f4dd16ad416e9e08a038c03f9e85e7",
+    "arx-ac-one/meshes/right_link17_c3.stl": "37005bfea7b3f4a4eb744a9fc6d39590ccb569aabd339ca72524ba41d94518eb",
+    "arx-ac-one/meshes/right_link17_c4.stl": "3abfd0f72447a8f19f487c35250a87e6fcc7b7df4460118655424ef8768c1919",
+    "arx-ac-one/meshes/right_link17_c5.stl": "89e2f8a9201a737bbc66d18b5bebbc0fc3a55d5c9bfc2cbb092bf49e1cf0b42b",
+    "arx-ac-one/meshes/right_link17_c6.stl": "940c60469b900feadb93af2b638ceb5e17b18dfa88b2c996f2354a6fc8d39369",
+    "arx-ac-one/meshes/right_link17_c7.stl": "f1e53f58dafdcbebfc1625aabb39b7ee2eb2ac016bd93f8bfc6c32d9fafbd282",
+    "arx-ac-one/meshes/right_link18.stl": "6bec32ec2739853d5de4bbc5b626ab741c73db0b9ef193f6f7155ee9af6c02b6",
+    "arx-ac-one/meshes/right_link18_c0.stl": "e87d3ff42d0fc9fc7e79335c4d0481d071b919c15be99ce70ca8b2136d4be368",
+    "arx-ac-one/meshes/right_link18_c1.stl": "aed57846c57539ecc60193773acde8a4932f2041aea9fc2269bb7c751e1ffbfa",
+    "arx-ac-one/meshes/right_link18_c2.stl": "70bbb39443f374df20adb7a26fa537c65d1cdde0f91e989e3f52e5953219b310",
+    "arx-ac-one/meshes/right_link18_c3.stl": "d1c117d55339f1492714e19a1a23c56de699710dddef059c6b3875c97f8e534e",
+    "arx-ac-one/meshes/right_link18_c4.stl": "abb277116bf2a1f1f7cf02072c68da277bd01a11ab6db2d3081dde165757530d",
+    "arx-ac-one/meshes/right_link18_c5.stl": "de90532a87cde2cb37a63e0bd959782642e676ca255618821b3602211493e4fa",
+    "arx-ac-one/meshes/right_link18_c6.stl": "0b3a0dc77db7aeb240f4739b4bd2ecf40548615c85e3d6aacbce40f227bb2b57",
+    "arx-ac-one/meshes/right_link18_c7.stl": "3e4a0e2f72622e115eb41ddadb94ed3b1df2dbc3b4cafb16c3c7931f4b874d5f",
+    "arx-ac-one/model.xml": "9983960eb8ba40213ae1e8460f8bfb7ae74fc7496858c9eae64d343cce1e90ed"
+  },
+  "controller": {
+    "source": "controller.json, which cites the source of every value; applied by tools/robots/apply_controller.py",
+    "model_values_before": {
+      "left_joint1": {
+        "kp": 80.0,
+        "kd": 2.0,
+        "torque_limit": 27.0,
+        "damping": 4.90909,
+        "armature": 0.032
+      },
+      "left_joint2": {
+        "kp": 70.0,
+        "kd": 2.0,
+        "torque_limit": 27.0,
+        "damping": 4.90909,
+        "armature": 0.032
+      },
+      "left_joint3": {
+        "kp": 70.0,
+        "kd": 2.0,
+        "torque_limit": 27.0,
+        "damping": 4.90909,
+        "armature": 0.032
+      },
+      "left_joint4": {
+        "kp": 30.0,
+        "kd": 1.0,
+        "torque_limit": 7.0,
+        "damping": 0.35,
+        "armature": 0.0018
+      },
+      "left_joint5": {
+        "kp": 30.0,
+        "kd": 1.0,
+        "torque_limit": 7.0,
+        "damping": 0.35,
+        "armature": 0.0018
+      },
+      "left_joint6": {
+        "kp": 20.0,
+        "kd": 0.7,
+        "torque_limit": 7.0,
+        "damping": 0.35,
+        "armature": 0.0018
+      },
+      "right_joint11": {
+        "kp": 80.0,
+        "kd": 2.0,
+        "torque_limit": 27.0,
+        "damping": 4.90909,
+        "armature": 0.032
+      },
+      "right_joint12": {
+        "kp": 70.0,
+        "kd": 2.0,
+        "torque_limit": 27.0,
+        "damping": 4.90909,
+        "armature": 0.032
+      },
+      "right_joint13": {
+        "kp": 70.0,
+        "kd": 2.0,
+        "torque_limit": 27.0,
+        "damping": 4.90909,
+        "armature": 0.032
+      },
+      "right_joint14": {
+        "kp": 30.0,
+        "kd": 1.0,
+        "torque_limit": 7.0,
+        "damping": 0.35,
+        "armature": 0.0018
+      },
+      "right_joint15": {
+        "kp": 30.0,
+        "kd": 1.0,
+        "torque_limit": 7.0,
+        "damping": 0.35,
+        "armature": 0.0018
+      },
+      "right_joint16": {
+        "kp": 20.0,
+        "kd": 0.7,
+        "torque_limit": 7.0,
+        "damping": 0.35,
+        "armature": 0.0018
+      }
+    }
+  }
+}

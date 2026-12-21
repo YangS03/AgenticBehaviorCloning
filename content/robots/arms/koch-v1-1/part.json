@@ -1,0 +1,174 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/koch-v1-1",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.344538925453412,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.3905694192515928,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "koch",
+    "ars:morphology": "serial-5r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.serial.5r",
+      "source": "content/robots/arms/koch-v1-1/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "koch.v1-1",
+      "source": "https://github.com/AlexanderKoch-Koch/low_cost_robot",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper",
+    "desktop"
+  ],
+  "actuator_limits": {
+    "base_rotation": {
+      "joint": "base_rotation",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.388,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (no-load speed)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.5,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (stall torque)",
+        "level": "datasheet"
+      }
+    },
+    "pitch": {
+      "joint": "pitch",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.388,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (no-load speed)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1.5,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (stall torque)",
+        "level": "datasheet"
+      }
+    },
+    "elbow": {
+      "joint": "elbow",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 10.786,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (no-load speed)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.52,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (stall torque)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_pitch": {
+      "joint": "wrist_pitch",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 10.786,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (no-load speed)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.52,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (stall torque)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_roll": {
+      "joint": "wrist_roll",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 10.786,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (no-load speed)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.52,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (stall torque)",
+        "level": "datasheet"
+      }
+    },
+    "gripper": {
+      "joint": "gripper",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 10.786,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (no-load speed)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.52,
+        "source": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/, https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/ (stall torque)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

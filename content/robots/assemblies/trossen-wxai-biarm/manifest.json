@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "trossen-wxai-biarm",
+  "source": "mujoco_menagerie",
+  "entry": "trossen_wxai/wxai_follower_biarm.xml",
+  "semantics": "semantics.json",
+  "semantics_sha256": "f4c5c8047825bc36423531e52c523f23be19ec077c749e43b8e05932bb29b2e3",
+  "overrides": [
+    {
+      "kind": "key",
+      "name": "left/",
+      "field": "qpos",
+      "value": [
+        -1.5359e-26,
+        0.0,
+        1.10539,
+        0.652472,
+        -0.000250995,
+        0.000167313,
+        0.02178,
+        0.0217803,
+        -1.5359e-26,
+        0.0,
+        1.10539,
+        0.652472,
+        -0.000250995,
+        0.000167313,
+        0.02178,
+        0.0217803
+      ],
+      "reason": "Upstream wxai_follower_biarm.xml key left/ sets only the left arm to the wxai_follower.xml rest key and leaves the right arm at qpos 0, where it settles 6.9 mm with 3.5 mm link_2/link_5 penetration (timestep_checks.json); both arms now start at the single-arm rest key (wxai_follower.xml keyframe qpos/ctrl)."
+    },
+    {
+      "kind": "key",
+      "name": "left/",
+      "field": "ctrl",
+      "value": [
+        0.0,
+        0,
+        1.10741,
+        0.644028,
+        0,
+        0,
+        0.02178,
+        0.0,
+        0,
+        1.10741,
+        0.644028,
+        0,
+        0,
+        0.02178
+      ],
+      "reason": "Upstream wxai_follower_biarm.xml key left/ sets only the left arm to the wxai_follower.xml rest key and leaves the right arm at qpos 0, where it settles 6.9 mm with 3.5 mm link_2/link_5 penetration (timestep_checks.json); both arms now start at the single-arm rest key (wxai_follower.xml keyframe qpos/ctrl)."
+    }
+  ]
+}

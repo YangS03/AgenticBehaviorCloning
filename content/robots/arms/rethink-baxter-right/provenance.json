@@ -1,0 +1,363 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/RethinkRobotics/baxter_common",
+  "download": null,
+  "original_files": {
+    "arm.urdf": "1e586522e1dcf19a33479a303da3537c5a41425d7e12dcb27ac920691872814e",
+    "baxter_description/meshes/lower_elbow/E1.STL": "8d82652d80f7e449212fb1528b960e0f6bcae85c3997d4613a3a0e1cda5673db",
+    "baxter_description/meshes/lower_forearm/W1.STL": "ebc784f78f7353d7b0287682c1bd24c62bf6d3c87e8ee84ddfb350c45dcc9dc8",
+    "baxter_description/meshes/lower_shoulder/S1.STL": "acc43d8ad81f46d080ea3915e8a45a5ee719e9c94d66622c1a5fb7adc35facc6",
+    "baxter_description/meshes/upper_elbow/E0.STL": "6685cc363e0ad06afeb49ea4a462f76ffdf65f39308e2f86ff179855a77d34a4",
+    "baxter_description/meshes/upper_forearm/W0.STL": "873f7caca17829a2f11f110cbc04aa051c7b221f5b96b04d2db723e7c8adf9f5",
+    "baxter_description/meshes/upper_shoulder/S0.STL": "b66b83af3303764224e2a8ec1b6257082a572c6eb04ddd4ab4a70dbfea1e0017",
+    "baxter_description/meshes/wrist/W2.STL": "17391c5fbee065d6e39feb2b3f77b9e8a0b12a0cd471c4cd4277844a0492ab6d",
+    "rethink_ee_description/meshes/electric_gripper/electric_gripper_base.STL": "7eead46301991faafd9f530a221c10ed2d49c222aee9f5aab13ceb25667e2f1a",
+    "rethink_ee_description/meshes/electric_gripper/fingers/extended_narrow.STL": "cdcb971c8513ba4e8f3f4a2156bec09dea9a137a134d0d519fe031f05795565f",
+    "rethink_ee_description/meshes/electric_gripper/fingers/half_round_tip.STL": "4a38e5377a4806d6d997efa2afae78d37aee10353e7c59dd991b2f41ade85e6b"
+  },
+  "conversion": "Arm subtree plus official side-specific electric end-effector xacro: extended_narrow slot 2; left paddle_tip, right half_round_tip. Same-name official STL replaces DAE. Arm channels are joint position servos; ideal gravity compensation. Remove mass-only endpoint marker. Replace gripper placeholder inertias by mesh-volume estimates. Two adjacent elbow/wrist casing exclusions retained; no nonadjacent exclusions.",
+  "files": {
+    "rethink-baxter-right/meshes/mesh_4a38e5377a4806d6d997efa2afae78d37aee10353e7c59dd991b2f41ade85e6b.stl": "4a38e5377a4806d6d997efa2afae78d37aee10353e7c59dd991b2f41ade85e6b",
+    "rethink-baxter-right/model.xml": "1fb2bb0c1d7f22061f3fe966638e95730b7747b840dde23d5d9a8fe595fcddd3",
+    "rethink-baxter-right/source.urdf": "34d24dcd5a936c75efdb1e720ae1d0f1a9b01635571218d37103b4acc411d0ce"
+  },
+  "upstream_commit": "6c4b0f375fe4e356a3b12df26ef7c0d5e58df86e",
+  "base_offset": {
+    "frame": "torso",
+    "origin": {
+      "rpy": "0 0 -0.7854",
+      "xyz": "0.024645 -0.219645 0.118588"
+    },
+    "source": "https://github.com/RethinkRobotics/baxter_common/blob/6c4b0f375fe4e356a3b12df26ef7c0d5e58df86e/baxter_description/urdf/baxter.urdf"
+  },
+  "xacro": {
+    "version": "2.1.1",
+    "package_resolution": "Only staging copies replace $(find package) with absolute paths; raw upstream unchanged.",
+    "jobs": [
+      {
+        "argv": [
+          "xacro-venv/Scripts/xacro.exe",
+          "xacro-input/rethink-baxter/baxter_description/urdf/left_end_effector.urdf.xacro",
+          "-o",
+          "expanded/left-electric.urdf"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "xacro-venv/Scripts/xacro.exe",
+          "xacro-input/rethink-baxter/baxter_description/urdf/right_end_effector.urdf.xacro",
+          "-o",
+          "expanded/right-electric.urdf"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "xacro-venv/Scripts/xacro.exe",
+          "xacro-input/elite-cs66-wrapper.xacro",
+          "-o",
+          "expanded/elite-cs66.urdf"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "gripper": {
+    "source": "baxter_description/urdf/right_end_effector.urdf.xacro",
+    "mount": "hand -> gripper_base: xyz 0 0 .025, rpy 0 0 0; endpoint z=.1327 from gripper_base",
+    "inferred_inertias": [
+      {
+        "link": "right_gripper_base",
+        "mass_kg": 0.3,
+        "com_m": [
+          -0.001912231249616423,
+          -1.802855144383527e-07,
+          -0.0023214539263501843
+        ],
+        "inertia_kg_m2": [
+          [
+            0.00029297858443597254,
+            -4.828116768517807e-09,
+            -3.503772707643703e-06
+          ],
+          [
+            -4.828116768517807e-09,
+            0.000132167479401021,
+            4.009196234453645e-09
+          ],
+          [
+            -3.503772707643703e-06,
+            4.009196234453645e-09,
+            0.0003067278003735701
+          ]
+        ],
+        "method": "Uniform-density convex hull of official visual STL at unchanged upstream link mass; replaces placeholder inertia."
+      },
+      {
+        "link": "r_gripper_l_finger",
+        "mass_kg": 0.02,
+        "com_m": [
+          -0.0027487557373761227,
+          0.004408220121963194,
+          0.04250573233342991
+        ],
+        "inertia_kg_m2": [
+          [
+            1.9178449069600707e-05,
+            -2.108465523021676e-07,
+            -7.502553795564161e-07
+          ],
+          [
+            -2.108465523021676e-07,
+            1.6440146555524015e-05,
+            -3.0901746254685903e-06
+          ],
+          [
+            -7.502553795564161e-07,
+            -3.0901746254685903e-06,
+            3.2382238472425385e-06
+          ]
+        ],
+        "method": "Uniform-density convex hull of official visual STL at unchanged upstream link mass; replaces placeholder inertia."
+      },
+      {
+        "link": "r_gripper_l_finger_tip",
+        "mass_kg": 0.01,
+        "com_m": [
+          -0.00024323412672738742,
+          -0.0042581720117798325,
+          -0.01546628935084152
+        ],
+        "inertia_kg_m2": [
+          [
+            1.0721367430215636e-06,
+            -9.48092664865515e-12,
+            3.496210640709067e-11
+          ],
+          [
+            -9.48092664865515e-12,
+            1.1308970584187834e-06,
+            1.7238756961981318e-08
+          ],
+          [
+            3.496210640709067e-11,
+            1.7238756961981318e-08,
+            2.138282001943045e-07
+          ]
+        ],
+        "method": "Uniform-density convex hull of official visual STL at unchanged upstream link mass; replaces placeholder inertia."
+      },
+      {
+        "link": "r_gripper_r_finger",
+        "mass_kg": 0.02,
+        "com_m": [
+          0.002748755737376121,
+          -0.004408220121963195,
+          0.0425057323334299
+        ],
+        "inertia_kg_m2": [
+          [
+            1.917844906960072e-05,
+            -2.1084655230216786e-07,
+            7.502553795564155e-07
+          ],
+          [
+            -2.1084655230216786e-07,
+            1.6440146555524022e-05,
+            3.0901746254685903e-06
+          ],
+          [
+            7.502553795564155e-07,
+            3.0901746254685903e-06,
+            3.2382238472425394e-06
+          ]
+        ],
+        "method": "Uniform-density convex hull of official visual STL at unchanged upstream link mass; replaces placeholder inertia."
+      },
+      {
+        "link": "r_gripper_r_finger_tip",
+        "mass_kg": 0.01,
+        "com_m": [
+          0.00024323412672738677,
+          0.0042581720117798325,
+          -0.015466289350841522
+        ],
+        "inertia_kg_m2": [
+          [
+            1.0721367430215632e-06,
+            -9.480926648651495e-12,
+            -3.49621064071053e-11
+          ],
+          [
+            -9.480926648651495e-12,
+            1.1308970584187824e-06,
+            -1.7238756961981437e-08
+          ],
+          [
+            -3.49621064071053e-11,
+            -1.7238756961981437e-08,
+            2.1382820019430455e-07
+          ]
+        ],
+        "method": "Uniform-density convex hull of official visual STL at unchanged upstream link mass; replaces placeholder inertia."
+      }
+    ],
+    "control": "Simulation position servo kp=2000 N/m, kv=20 N s/m; approximately critically damped for the coupled 0.06 kg moving fingers. Single actuator +/-40 N produces at most 20 N per finger at symmetric contact, from upstream 20 N per joint. Stroke 2*.020833=.041666 m; actual aperture depends on cited finger/tip geometry. Friction .8 is an uncalibrated rubber-contact estimate; condim 3.",
+    "dataset_match": "Electric requested by task; dataset cards do not identify electric/vacuum or finger configuration. Official example configurations are not dataset calibration.",
+    "collision_exclusion": "Exclude the two coupled finger carriage bodies: source knuckle boxes touch at their coplanar x=0 faces throughout travel, generating false transverse collision forces. Shafts cannot meet over the declared range; separately attached fingertip collisions remain active."
+  },
+  "dataset_finger_audit": {
+    "status": "unconfirmed",
+    "cards": [
+      "https://huggingface.co/datasets/chuanmew/penn_baxter_lerobot/raw/main/README.md",
+      "https://huggingface.co/datasets/chuanmew/baxter_example_5_lerobot/raw/main/README.md"
+    ],
+    "result": "Both cards contain only MIT license front matter; no paper, photo or finger configuration. Exact-name searches found no source-paper attribution. RoboNet author site includes Baxter/Penn robots, but no evidence links these card names or fixes their slot/tip configuration; no attribution inferred. Vendor electric gripper model/configuration retained as stated, not claimed dataset-exact.",
+    "candidate_author_site": "https://www.robonet.wiki/"
+  },
+  "look": {
+    "materials": {
+      "baxter_red": {
+        "rgba": [
+          0.62,
+          0.06,
+          0.06,
+          1
+        ],
+        "metallic": 0.0,
+        "roughness": 0.35
+      },
+      "baxter_black": {
+        "rgba": [
+          0.05,
+          0.05,
+          0.055,
+          1
+        ],
+        "metallic": 0.0,
+        "roughness": 0.6
+      },
+      "baxter_gripper": {
+        "rgba": [
+          0.07,
+          0.07,
+          0.08,
+          1
+        ],
+        "metallic": 0.3,
+        "roughness": 0.45
+      },
+      "baxter_finger": {
+        "rgba": [
+          0.8,
+          0.81,
+          0.82,
+          1
+        ],
+        "metallic": 1.0,
+        "roughness": 0.35
+      }
+    },
+    "geoms": [
+      {
+        "mesh": "finger_tip",
+        "material": "baxter_finger"
+      },
+      {
+        "mesh": "gripper",
+        "material": "baxter_gripper"
+      },
+      {
+        "mesh": "_wrist_",
+        "material": "baxter_black"
+      },
+      {
+        "mesh": "_visual_",
+        "material": "baxter_red"
+      },
+      {
+        "name": "_hand_(camera|range|accelerometer)_visual",
+        "material": "baxter_black"
+      },
+      {
+        "name": "_visual_collision",
+        "material": "baxter_black"
+      }
+    ],
+    "source": "https://en.wikipedia.org/wiki/Baxter_(robot) (Rethink Robotics product photos): red arm shells, black wrist, cuff and hand camera, black electric gripper with aluminium fingertips"
+  },
+  "references": [
+    {
+      "path": "../rethink-baxter-left",
+      "files": {
+        "rethink-baxter-left/meshes/mesh_17391c5fbee065d6e39feb2b3f77b9e8a0b12a0cd471c4cd4277844a0492ab6d.stl": "17391c5fbee065d6e39feb2b3f77b9e8a0b12a0cd471c4cd4277844a0492ab6d",
+        "rethink-baxter-left/meshes/mesh_6685cc363e0ad06afeb49ea4a462f76ffdf65f39308e2f86ff179855a77d34a4.stl": "6685cc363e0ad06afeb49ea4a462f76ffdf65f39308e2f86ff179855a77d34a4",
+        "rethink-baxter-left/meshes/mesh_7eead46301991faafd9f530a221c10ed2d49c222aee9f5aab13ceb25667e2f1a.stl": "7eead46301991faafd9f530a221c10ed2d49c222aee9f5aab13ceb25667e2f1a",
+        "rethink-baxter-left/meshes/mesh_873f7caca17829a2f11f110cbc04aa051c7b221f5b96b04d2db723e7c8adf9f5.stl": "873f7caca17829a2f11f110cbc04aa051c7b221f5b96b04d2db723e7c8adf9f5",
+        "rethink-baxter-left/meshes/mesh_8d82652d80f7e449212fb1528b960e0f6bcae85c3997d4613a3a0e1cda5673db.stl": "8d82652d80f7e449212fb1528b960e0f6bcae85c3997d4613a3a0e1cda5673db",
+        "rethink-baxter-left/meshes/mesh_acc43d8ad81f46d080ea3915e8a45a5ee719e9c94d66622c1a5fb7adc35facc6.stl": "acc43d8ad81f46d080ea3915e8a45a5ee719e9c94d66622c1a5fb7adc35facc6",
+        "rethink-baxter-left/meshes/mesh_b66b83af3303764224e2a8ec1b6257082a572c6eb04ddd4ab4a70dbfea1e0017.stl": "b66b83af3303764224e2a8ec1b6257082a572c6eb04ddd4ab4a70dbfea1e0017",
+        "rethink-baxter-left/meshes/mesh_cdcb971c8513ba4e8f3f4a2156bec09dea9a137a134d0d519fe031f05795565f.stl": "cdcb971c8513ba4e8f3f4a2156bec09dea9a137a134d0d519fe031f05795565f",
+        "rethink-baxter-left/meshes/mesh_ebc784f78f7353d7b0287682c1bd24c62bf6d3c87e8ee84ddfb350c45dcc9dc8.stl": "ebc784f78f7353d7b0287682c1bd24c62bf6d3c87e8ee84ddfb350c45dcc9dc8"
+      }
+    }
+  ],
+  "physical_controller": {
+    "status": "derived",
+    "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+    "kp_Nm_rad": [
+      843,
+      843,
+      843,
+      843,
+      250,
+      250,
+      250
+    ],
+    "kv_Nms_rad": [
+      84.3,
+      84.3,
+      84.3,
+      84.3,
+      25,
+      25,
+      25
+    ],
+    "force_limit_Nm": [
+      50,
+      50,
+      50,
+      50,
+      15,
+      15,
+      15
+    ],
+    "velocity_limit_rad_s": [
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4
+    ],
+    "rotor_inertia_kg_m2": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "method": "The stiffness is the published stiffness of the spring in series with each joint: it bounds what the output side of the position loop can reach. The speed gain is the stiffness times 0.1 s (estimated), the rotor inertia is estimated. The gains of the position loop are not published."
+  },
+  "license": "BSD-3-Clause"
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source": "https://github.com/RobotnikAutomation/robotnik_description/tree/48b4d3cbe9c9db56cca7b6b1976890547c431d95/urdf/bases/rbvogui",
+  "source_sha256": {
+    "urdf/wheels/steering_wheel/steering_wheel.urdf.xacro": "c73d3c67c456e140af974daefa66fcbd84e846d5104552362e8c336cf6916d4e",
+    "urdf/bodies/rbvogui/rbvogui_body.urdf.xacro": "8b4ff0ebbe5290505b062c8fb5cc4a66057c4a419de24bee15a26af61984b17d",
+    "urdf/bases/rbvogui/rbvogui_base.urdf.xacro": "c3e51cd60327c7bc2e8f71f2156a124f2a594e835bcb083dc70359a6f57e50d5",
+    "meshes/bases/rbvogui/rbvogui_chassis.stl": "58c43c3d7e5fe1535a9176c7a40f6ef7f1238a8d99ae5a34dc9c66cbce165051",
+    "meshes/bases/rbvogui/rbvogui_battery.stl": "9ee6a086c905a9c7c778d4614d7698152a31234f0806cc6fed659c041e13023f",
+    "meshes/bases/rbvogui/rbvogui_base_logos.stl": "b8c87af7fbe8338415175417e510619a13226e411affa5a49903e660420268e6",
+    "meshes/bases/rbvogui/rbvogui_leds.stl": "fcdea8b82cf72ef3e2e529ce52b808d27df269a51f3be8b23c3c8865fc63a562",
+    "meshes/bases/rbvogui/rbvogui_base_docking_contact.stl": "2f2ce69beb72d4d3cf0387ed0c6a5012b0ab639bcb2a763c5b7e8f738fe126d9",
+    "meshes/wheels/steering_wheel/mw_frame_stl_color.dae": "b6617aced3f8192564de565080c4435fc9dbc4fb398ea0ef43a37fea727a13a4",
+    "meshes/wheels/rubber_wheel/rubber_wheel.dae": "528d7ca0bcfa8e082983333bf57ea4083aed98128b67808908857a6947348d9f"
+  },
+  "mass_before_kg": {
+    "value": 100.0,
+    "source": "https://github.com/RobotnikAutomation/robotnik_description/tree/48b4d3cbe9c9db56cca7b6b1976890547c431d95",
+    "level": "model"
+  },
+  "mass_after_kg": {
+    "value": 165,
+    "source": "https://robotnik.eu/wp-content/uploads/2021/06/Robotnik_DATASHEET_RB-VOGUI_EN_010621_compressed.pdf",
+    "level": "datasheet"
+  },
+  "cause": "Vendor fixed masses chassis_link 25 kg, battery_link 45 kg. Housing, battery and covers share a corrected 135 kg after retaining the moving module masses. The vendor does not give an as-built component breakdown. Infer the aggregate fixed-body tensor from its measured housing envelope and corrected mass.",
+  "files": {
+    "robotnik-rb-vogui/model.xml": "bcf8f1f238feb9c6eb9d27522ed84292aee6fd65a936f05b4ee8d493369572c7",
+    "robotnik-rb-vogui/assets/mw_frame_stl_color.obj": "30f1e84d1fad8f5bedc513320f46ed1bbd4ccaff782087ceedd646e702174d12",
+    "robotnik-rb-vogui/assets/rbvogui_base_docking_contact.obj": "8f66dba7d9dcb042c901349734cd9212f30134f16c838fb5f0350fa3033ef524",
+    "robotnik-rb-vogui/assets/rbvogui_base_logos.obj": "488a0b1c5d7e3a3e441306499719cb28ba33a69a2dde9b54d6dba64f9a9b55f6",
+    "robotnik-rb-vogui/assets/rbvogui_battery.obj": "ed7c7ba385230476b226a608ca72062405ddbd1954c4e252d8dc3dca581d299c",
+    "robotnik-rb-vogui/assets/rbvogui_chassis.obj": "fd2d2c3ee7de5115be23cb3410d9cdae4a16c42bd2c47f9e4fb25b081bc7c059",
+    "robotnik-rb-vogui/assets/rbvogui_leds.obj": "9c7a8ecc2f1bebcb1373fccae2260d014c8671959395a280bfc545a5d4ae941d",
+    "robotnik-rb-vogui/assets/rubber_wheel.obj": "2da655af340c66ff4b984c5c22415f12a544cddf5aede2296fcef827ab38ae80",
+    "robotnik-rb-vogui/assets/materials/rubber_wheel_dae0_0.obj": "7adf2248b7be980f45b2484af82b5befd87b3e40a66c8f6355e5c0629a4f46fd",
+    "robotnik-rb-vogui/assets/materials/rubber_wheel_dae0_1.obj": "5877ed3cb911b687067dc92da472979ba99206e14755792d788c299c4a1cbcac"
+  },
+  "module_joint_carriers": "Coincident coordinate carriers use ARS virtual-body mass and isotropic inertia, deducted at the same COM from the original module; neutral assembly mass, COM and tensor are retained.",
+  "mesh_processing": {
+    "robotnik-rb-vogui/assets/rbvogui_base_logos.obj": {
+      "orientation": {
+        "tool": "tools/robots/orient_visual_meshes.py (ars.world.assets.winding.orient_outward)",
+        "flipped_faces": 485,
+        "before_sha256": "a3580985373258006fae766a8bf4aec50a9d29b7d69ee4acef8151072754d631",
+        "back_share_before": 0.0857,
+        "back_share_after": 0.2857
+      }
+    }
+  },
+  "visual_material_conversion": {
+    "tool": "tools/robots/convert_dae.py",
+    "meshes": {
+      "rubber_wheel": {
+        "source": "rubber_wheel.dae",
+        "sha256": "528d7ca0bcfa8e082983333bf57ea4083aed98128b67808908857a6947348d9f",
+        "transforms": [
+          {
+            "perm": [
+              0,
+              1,
+              2
+            ],
+            "k": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "shift": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "slots": [
+          "Material_wheel_cover",
+          "material_rubber_002"
+        ]
+      }
+    },
+    "processing": "Opaque pack finish. Per-slot Blender collapse targets the prior triangle budget with a 24-face minimum where available. If bounds move beyond 2.5% of the slot extent, use bounded vertex clustering or retain source detail."
+  },
+  "license": "BSD-3-Clause"
+}

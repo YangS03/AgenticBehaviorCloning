@@ -1,0 +1,30 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/berkeley_humanoid/xmls/berkeley_humanoid_mjx_feetonly.xml",
+  "licence": "Meshes: MuJoCo Menagerie berkeley_humanoid (BSD-3-Clause, Copyright (c) 2024 Hybrid Robotics, third_party/mujoco_menagerie/berkeley_humanoid/LICENSE). Model (berkeley_humanoid_mjx_feetonly.xml) and training environment: MuJoCo Playground (Apache-2.0, https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/LICENSE). Policy: trained for ARS (Apache-2.0).",
+  "conversion": "MuJoCo Playground berkeley_humanoid_mjx_feetonly.xml (380e5bd) unchanged in kinematics, inertials, joint limits, damping, armature, frictionloss and position servos (kp 35, ankle roll kp 1); meshes from the Menagerie (6da8b97, the same files Playground pins). Training contact (only the foot boxes collide, floor friction 0.6, condim 3) is kept by giving the foot boxes priority 1, friction 0.6, condim 3. Every other Playground collision primitive (torso box, hip, thigh and shin shapes, ankle cylinders) and a convex-hull twin of every visual mesh except the feet meet the world only (contype 0), so self-collision stays off as in training; the foot keeps the trained box (a hull of the foot shell would change the contact patch). Free joint floating_base, imu site at the torso origin as in training, home keyframe = the Playground scene's home pose with the feet on z = 0. Removed: lights, cameras, sensors, solver options (the ARS scene sets them).",
+  "files": {
+    "berkeley-humanoid-loco/model.xml": "9796c2f1ff1b7d325cd3a317e4dca02e2b5a007a8274f5d34d85306735986e7a"
+  },
+  "references": [
+    {
+      "path": "../../../../third_party/mujoco_menagerie",
+      "files": {
+        "berkeley_humanoid/assets/ll_faa.stl": "17377ec6b12f3144e3a9f9d1fdb9e8845d94b6faae5f4ea2e0b2cd785c2011c0",
+        "berkeley_humanoid/assets/ll_ffe.stl": "160ef4e3f8a9ef12768516816bf5a2cb3d0f983d0eadb019ff864eabff8554e5",
+        "berkeley_humanoid/assets/ll_haa.stl": "b1efd0fc5b5eafbd0b653b8d37167404191e636044e6618f11f2dc7e7e3e84d7",
+        "berkeley_humanoid/assets/ll_hfe.stl": "8b1eb85e225774a1be94e6fe30b96975f717bfbb72465a90aef843ffe64717e0",
+        "berkeley_humanoid/assets/ll_hr.stl": "fefe4987b5083997998d54ecbc37c572a0d12386b156e3bf0e1d63640643e07f",
+        "berkeley_humanoid/assets/ll_kfe.stl": "2fc9922c04cb1d448ee7a1e39299b3ceb7b736befc291c8a163a7a6032223a87",
+        "berkeley_humanoid/assets/lr_faa.stl": "75d3f99828e3d6d266a7de3b3e49b6ba3a8957fc8cd03ece2b458577381bb2c8",
+        "berkeley_humanoid/assets/lr_ffe.stl": "3ab76f46df958e447a77572e885d89d53c353dcaab029fe73443a274ee4ab076",
+        "berkeley_humanoid/assets/lr_haa.stl": "7a02529bef9bfa19c5806bd3696628c9b0b7f1f6686129e83464a364668c9f37",
+        "berkeley_humanoid/assets/lr_hfe.stl": "6adf0e5566516a3bb9cd160f708fea8315a4f9822ab8fccc0135118e57548818",
+        "berkeley_humanoid/assets/lr_hr.stl": "fe8a4d5e017234abfbf902c79af944d6f8b53a9b2e222f71281398d0935878fa",
+        "berkeley_humanoid/assets/lr_kfe.stl": "3e5ed0c1d7aaf3ce9502d729f5f4f42e9ef3ebf0296bbbd45e2b4d0b760f2f32",
+        "berkeley_humanoid/assets/torso.stl": "7a1fab7e03010c19f1737be88b4ee8555eb449db8d25ec01e9adf0a8c9decc06"
+      }
+    }
+  ],
+  "license": "Apache-2.0 (google-deepmind/mujoco_playground); BSD-3-Clause (google-deepmind/mujoco_menagerie/berkeley_humanoid)"
+}

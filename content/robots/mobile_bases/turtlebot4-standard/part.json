@@ -1,0 +1,179 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/turtlebot4-standard",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "https://github.com/turtlebot/turtlebot4/tree/7fd29fb/turtlebot4_description Four M4 integration plate screws. Accessory pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.34977
+        ]
+      },
+      "provenance": {
+        "source": "https://turtlebot.github.io/turtlebot4-user-manual/overview/features.html Upper surface of the vendor integration plate mesh. https://github.com/turtlebot/turtlebot4/tree/7fd29fb/turtlebot4_description tower_sensor_plate frame.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "drive": {
+      "value": "differential",
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 3.945,
+      "source": "https://turtlebot.github.io/turtlebot4-user-manual/overview/features.html",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 9,
+      "source": "https://turtlebot.github.io/turtlebot4-user-manual/overview/features.html",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": 0.03575,
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description",
+      "level": "model"
+    },
+    "track_gauge_m": {
+      "value": 0.233,
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 0.306,
+      "source": "https://iroboteducation.github.io/create3_docs/api/safety/ Default safety profile.",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 0.9,
+      "source": "https://iroboteducation.github.io/create3_docs/api/safety/: default acceleration limit of the Create 3",
+      "level": "datasheet"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 7.7253,
+      "source": "Drive acceleration divided by half the wheel separation.",
+      "level": "derived"
+    },
+    "traction_mu": {
+      "value": 1.0,
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description wheel.urdf.xacro mu1 and mu2.",
+      "level": "model"
+    },
+    "wheel_torque_Nm": {
+      "value": 0.063465,
+      "source": "Mass times the acceleration limit and wheel radius, divided between the driven wheels.",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.125,
+          0.0
+        ],
+        [
+          0.0,
+          0.1165
+        ],
+        [
+          0.0,
+          -0.1165
+        ]
+      ],
+      "source": "https://github.com/turtlebot/turtlebot4/tree/7fd29fb/turtlebot4_description and https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Convex hull of nominal support contacts.",
+      "level": "model"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.0,
+          0.1165
+        ],
+        [
+          0.0,
+          -0.1165
+        ]
+      ],
+      "source": "https://github.com/turtlebot/turtlebot4/tree/7fd29fb/turtlebot4_description and https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Compiled nominal tyre centres.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.055072217991077574,
+        0.04563034891358572,
+        0.05101814351262423
+      ],
+      "source": "https://github.com/turtlebot/turtlebot4/tree/7fd29fb/turtlebot4_description and https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Corrected link inertias about the assembly COM.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.9,
+      "source": "https://turtlebot.github.io/turtlebot4-user-manual/overview/features.html",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.342652,
+        0.340765
+      ],
+      "source": "https://github.com/turtlebot/turtlebot4/tree/7fd29fb/turtlebot4_description and https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Axis-aligned XY extents of the assembled chassis visuals at the home pose.",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "conventional",
+      "source": "https://github.com/turtlebot/turtlebot4/tree/7fd29fb/turtlebot4_description and https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Driven tyres on independently actuated wheel hinges.",
+      "level": "model"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the drive checklist passes with every finer one"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/turtlebot/turtlebot4/tree/7fd29fb/turtlebot4_description and https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.34977
+        ],
+        "source": "https://turtlebot.github.io/turtlebot4-user-manual/overview/features.html Upper surface of the vendor integration plate mesh. https://github.com/turtlebot/turtlebot4/tree/7fd29fb/turtlebot4_description tower_sensor_plate frame.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

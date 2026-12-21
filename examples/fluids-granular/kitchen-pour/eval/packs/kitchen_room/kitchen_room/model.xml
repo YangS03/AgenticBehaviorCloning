@@ -1,0 +1,236 @@
+<mujoco model="kitchen_room">
+  <compiler angle="radian" fusestatic="false"/>
+  <asset>
+    <mesh name="hero_prep_board" file="meshes/hero_prep_board.obj"/>
+    <mesh name="hero_robot_pedestal" file="meshes/hero_robot_pedestal.obj"/>
+    <mesh name="warming_tray" file="meshes/warming_tray.obj"/>
+    <mesh name="wall_utensil_rail" file="meshes/wall_utensil_rail.obj"/>
+    <mesh name="arched_cab_handle" file="meshes/arched_cab_handle.obj"/>
+    <mesh name="placemat_woven" file="meshes/placemat_woven.obj"/>
+    <mesh name="window_casing" file="meshes/window_casing.obj"/>
+    <mesh name="blind_slat_curved" file="meshes/blind_slat_curved.obj"/>
+    <mesh name="blind_bottom_rail" file="meshes/blind_bottom_rail.obj"/>
+    <mesh name="counter_bevel_main" file="meshes/counter_bevel_main.obj"/>
+    <mesh name="counter_bevel_peninsula" file="meshes/counter_bevel_peninsula.obj"/>
+    <mesh name="counter_bevel_right" file="meshes/counter_bevel_right.obj"/>
+    <mesh name="cab_door_bevel" file="meshes/cab_door_bevel.obj"/>
+    <mesh name="fallback_jar" file="meshes/fallback_jar.obj"/>
+    <mesh name="lib_prep_bowl" file="meshes/lib_prep_bowl.obj"/>
+    <mesh name="lib_cutting_board" file="meshes/lib_cutting_board.obj"/>
+    <mesh name="lib_salt_shaker" file="meshes/lib_salt_shaker.obj"/>
+    <mesh name="lib_pepper_mill" file="meshes/lib_pepper_mill.obj" scale="0.5000 0.5000 0.5000"/>
+    <mesh name="lib_spice_jar_a" file="meshes/lib_spice_jar_a.obj"/>
+    <mesh name="lib_spice_jar_b" file="meshes/lib_spice_jar_b.obj"/>
+    <mesh name="lib_mason_jar_a" file="meshes/lib_mason_jar_a.obj"/>
+    <mesh name="lib_mason_jar_b" file="meshes/lib_mason_jar_b.obj"/>
+    <mesh name="lib_oil_bottle" file="meshes/lib_oil_bottle.obj" scale="0.8500 0.8500 0.8500"/>
+    <mesh name="lib_stockpot" file="meshes/lib_stockpot.obj" scale="0.8600 0.8600 0.8600"/>
+    <mesh name="lib_slow_cooker" file="meshes/lib_slow_cooker.obj"/>
+    <mesh name="lib_food_proc" file="meshes/lib_food_proc.obj"/>
+    <mesh name="lib_kettle" file="meshes/lib_kettle.obj"/>
+    <mesh name="lib_cooktop" file="meshes/lib_cooktop.obj" scale="1.0000 1.0000 0.3600"/>
+    <mesh name="lib_range_hood" file="meshes/lib_range_hood.obj"/>
+    <mesh name="lib_spoon" file="meshes/lib_spoon.obj"/>
+    <mesh name="lib_spatula" file="meshes/lib_spatula.obj"/>
+    <mesh name="lib_ladle" file="meshes/lib_ladle.obj"/>
+    <mesh name="lib_whisk" file="meshes/lib_whisk.obj"/>
+    <mesh name="lib_outlet" file="meshes/lib_outlet.obj"/>
+    <mesh name="lib_chair" file="meshes/lib_chair.obj"/>
+    <material name="floor_tile" rgba="0.72 0.66 0.58 1"/>
+    <material name="ceiling" rgba="0.88 0.85 0.79 1"/>
+    <material name="wall_tile" rgba="0.86 0.80 0.69 1"/>
+    <material name="wall_shade" rgba="0.34 0.28 0.22 1"/>
+    <material name="win_frame" rgba="0.46 0.24 0.14 1"/>
+    <material name="blind_slat" rgba="0.90 0.85 0.76 1"/>
+    <material name="wood_counter" rgba="0.62 0.44 0.26 1"/>
+    <material name="cream_cab" rgba="0.84 0.78 0.66 1"/>
+    <material name="cab_wood" rgba="0.68 0.50 0.30 1"/>
+    <material name="wood_trim" rgba="0.48 0.28 0.16 1"/>
+    <material name="prep_board" rgba="0.72 0.54 0.34 1"/>
+    <material name="pedestal_alu" rgba="0.32 0.34 0.37 1"/>
+    <material name="dough_vis" rgba="0.90 0.77 0.55 1"/>
+    <material name="beech_wood" rgba="0.74 0.56 0.34 1"/>
+    <material name="placemat_red" rgba="0.66 0.18 0.14 1"/>
+    <material name="steel_brushed" rgba="0.74 0.75 0.77 1"/>
+    <material name="lib_mat" rgba="1 1 1 1"/>
+  </asset>
+  <worldbody>
+    <body name="room">
+      <geom name="floor_main" type="box" pos="0.15 -0.60 -0.02" size="2.10 1.60 0.02" material="floor_tile"/>
+      <geom name="ceiling_main" type="box" pos="0.15 -0.60 2.57" size="2.10 1.60 0.02" material="ceiling"/>
+      <geom name="wall_back_low" type="box" pos="0.15 0.69 0.565" size="1.75 0.03 0.565" material="wall_tile"/>
+      <geom name="wall_back_top" type="box" pos="0.15 0.69 2.405" size="1.75 0.03 0.165" material="wall_tile"/>
+      <geom name="wall_back_left" type="box" pos="-1.28 0.69 1.685" size="0.32 0.03 0.555" material="wall_tile"/>
+      <geom name="wall_back_right" type="box" pos="1.14 0.69 1.685" size="0.74 0.03 0.555" material="wall_tile"/>
+      <geom name="wall_left_rear" type="box" pos="-1.58 0.20 1.28" size="0.03 0.50 1.28" material="wall_tile"/>
+      <geom name="wall_right" type="box" pos="1.88 -0.60 1.28" size="0.03 1.30 1.28" material="wall_tile"/>
+      <geom name="wall_behind_cam" type="box" pos="0.15 -2.20 1.28" size="2.10 0.03 1.28" material="wall_shade"/>
+      <geom name="win_casing" type="mesh" mesh="window_casing" pos="-0.28 0.662 1.112" group="2" contype="0" conaffinity="0" material="win_frame"/>
+      <geom name="blind_slat_00" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.1680" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_01" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.2060" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_02" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.2440" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_03" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.2820" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_04" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.3200" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_05" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.3580" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_06" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.3960" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_07" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.4340" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_08" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.4720" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_09" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.5100" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_10" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.5480" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_11" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.5860" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_12" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.6240" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_13" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.6620" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_14" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.7000" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_15" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.7380" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_16" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.7760" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_17" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.8140" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_18" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.8520" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_19" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.8900" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_20" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.9280" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_21" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 1.9660" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_22" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 2.0040" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_23" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 2.0420" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_24" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 2.0800" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_25" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 2.1180" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_26" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 2.1560" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_slat_27" type="mesh" mesh="blind_slat_curved" pos="-0.28 0.664 2.1940" euler="0.12 0 0" group="2" contype="0" conaffinity="0" material="blind_slat"/>
+      <geom name="blind_bottom_rail" type="mesh" mesh="blind_bottom_rail" pos="-0.28 0.662 1.150" group="2" contype="0" conaffinity="0" material="win_frame"/>
+      <geom name="counter_col_main" type="box" pos="0.325 0.34 0.860" size="1.525 0.32 0.020" group="3" rgba="0 0 0 0"/>
+      <geom name="counter_main" type="mesh" mesh="counter_bevel_main" pos="0.325 0.34 0.860" group="2" contype="0" conaffinity="0" material="wood_counter"/>
+      <geom name="counter_peninsula" type="mesh" mesh="counter_bevel_peninsula" pos="-0.775 -0.40 0.860" group="2" contype="0" conaffinity="0" material="wood_counter"/>
+      <geom name="counter_right_ret" type="mesh" mesh="counter_bevel_right" pos="1.55 -0.45 0.860" group="2" contype="0" conaffinity="0" material="wood_counter"/>
+      <geom name="cab_low_body" type="box" pos="0.35 0.37 0.46" size="1.48 0.28 0.38" material="cream_cab"/>
+      <geom name="cab_low_kick" type="box" pos="0.35 0.42 0.04" size="1.48 0.23 0.04" material="wood_trim"/>
+      <geom name="cab_low_peninsula" type="box" pos="-0.775 -0.40 0.42" size="0.39 0.38 0.42" material="cream_cab"/>
+      <geom name="cab_low_right" type="box" pos="1.56 -0.45 0.46" size="0.28 0.45 0.38" material="cream_cab"/>
+      <geom name="low_door_0" type="mesh" mesh="cab_door_bevel" pos="-0.10 0.080 0.45" group="2" contype="0" conaffinity="0" material="cream_cab"/>
+      <geom name="low_hdl_0" type="mesh" mesh="arched_cab_handle" pos="-0.10 0.070 0.72" group="2" contype="0" conaffinity="0" material="wood_trim"/>
+      <geom name="low_door_1" type="mesh" mesh="cab_door_bevel" pos="0.34 0.080 0.45" group="2" contype="0" conaffinity="0" material="cream_cab"/>
+      <geom name="low_hdl_1" type="mesh" mesh="arched_cab_handle" pos="0.34 0.070 0.72" group="2" contype="0" conaffinity="0" material="wood_trim"/>
+      <geom name="low_door_2" type="mesh" mesh="cab_door_bevel" pos="0.78 0.080 0.45" group="2" contype="0" conaffinity="0" material="cream_cab"/>
+      <geom name="low_hdl_2" type="mesh" mesh="arched_cab_handle" pos="0.78 0.070 0.72" group="2" contype="0" conaffinity="0" material="wood_trim"/>
+      <geom name="low_door_3" type="mesh" mesh="cab_door_bevel" pos="1.22 0.080 0.45" group="2" contype="0" conaffinity="0" material="cream_cab"/>
+      <geom name="low_hdl_3" type="mesh" mesh="arched_cab_handle" pos="1.22 0.070 0.72" group="2" contype="0" conaffinity="0" material="wood_trim"/>
+      <geom name="low_r_door" type="mesh" mesh="cab_door_bevel" pos="1.270 -0.35 0.45" euler="0 0 1.5708" group="2" contype="0" conaffinity="0" material="cream_cab"/>
+      <geom name="low_r_hdl" type="mesh" mesh="arched_cab_handle" pos="1.260 -0.22 0.72" euler="0 0 -1.5708" group="2" contype="0" conaffinity="0" material="wood_trim"/>
+      <geom name="up_cab_1" type="box" pos="0.64 0.48 1.87" size="0.195 0.175 0.39" material="cab_wood"/>
+      <geom name="up_cab_1_hdl" type="mesh" mesh="arched_cab_handle" pos="0.60 0.305 1.56" group="2" contype="0" conaffinity="0" material="wood_trim"/>
+      <geom name="hood_upper" type="box" pos="1.22 0.495 2.04" size="0.295 0.165 0.23" material="cab_wood"/>
+      <geom name="up_cab_2" type="box" pos="1.69 0.48 1.87" size="0.165 0.175 0.39" material="cab_wood"/>
+      <geom name="up_cab_2_hdl" type="mesh" mesh="arched_cab_handle" pos="1.64 0.305 1.56" group="2" contype="0" conaffinity="0" material="wood_trim"/>
+      <body name="prep_board">
+        <geom name="prep_board_col" type="box" pos="0.14 0.25 0.750" size="0.34 0.26 0.146" group="3" rgba="0 0 0 0"/>
+        <geom name="prep_board" type="mesh" mesh="hero_prep_board" pos="0.14000 0.25000 0.88000" group="2" contype="0" conaffinity="0" material="prep_board"/>
+      </body>
+      <geom name="robot_pedestal" type="mesh" mesh="hero_robot_pedestal" pos="-0.46000 0.22000 0.88000" group="2" contype="0" conaffinity="0" material="pedestal_alu"/>
+      <geom name="placemat_red" type="mesh" mesh="placemat_woven" pos="-0.88000 0.36000 0.88000" group="2" contype="0" conaffinity="0" material="placemat_red"/>
+      <geom name="warming_tray" type="mesh" mesh="warming_tray" pos="0.65000 0.28000 0.88000" group="2" contype="0" conaffinity="0" material="steel_brushed"/>
+      <geom name="wall_utensil_rail" type="mesh" mesh="wall_utensil_rail" pos="0.64000 0.66000 1.49000" group="2" contype="0" conaffinity="0" material="steel_brushed"/>
+      <geom name="lib_prep_bowl" type="mesh" mesh="lib_prep_bowl" pos="-0.88000 0.36000 0.88400" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_cutting_board" type="mesh" mesh="lib_cutting_board" pos="-0.78000 -0.32000 0.89150" euler="0.00000 1.57080 0.00000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_chair" type="mesh" mesh="lib_chair" pos="-0.88000 -1.16000 0.00000" euler="0.00000 0.00000 0.35000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_salt_shaker" type="mesh" mesh="lib_salt_shaker" pos="-0.27000 0.50000 0.88000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_pepper_mill" type="mesh" mesh="lib_pepper_mill" pos="-0.18000 0.58000 0.88000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_spice_jar_a" type="mesh" mesh="lib_spice_jar_a" pos="-0.08000 0.59000 0.88000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_spice_jar_b" type="mesh" mesh="lib_spice_jar_b" pos="0.01000 0.59000 0.88000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_mason_jar_a" type="mesh" mesh="lib_mason_jar_a" pos="0.12000 0.58000 0.88000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_mason_jar_b" type="mesh" mesh="lib_mason_jar_b" pos="0.25000 0.59000 0.88000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_oil_bottle" type="mesh" mesh="lib_oil_bottle" pos="0.39000 0.58000 0.88000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_cooktop" type="mesh" mesh="lib_cooktop" pos="1.22000 0.36000 0.88000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_stockpot" type="mesh" mesh="lib_stockpot" pos="1.12000 0.40000 0.92392" euler="0.00000 0.00000 0.25000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_range_hood" type="mesh" mesh="lib_range_hood" pos="1.22000 0.40275 1.66000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_slow_cooker" type="mesh" mesh="lib_slow_cooker" pos="1.67000 0.44000 0.88000" euler="0.00000 0.00000 -0.45000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_food_proc" type="mesh" mesh="lib_food_proc" pos="1.64000 0.06000 0.88000" euler="0.00000 0.00000 -0.60000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_kettle" type="mesh" mesh="lib_kettle" pos="1.56000 -0.34000 0.88000" euler="0.00000 0.00000 -0.90000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_outlet_l" type="mesh" mesh="lib_outlet" pos="0.52000 0.64690 0.96000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_outlet_r" type="mesh" mesh="lib_outlet" pos="0.76000 0.64690 0.96000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_spoon" type="mesh" mesh="lib_spoon" pos="0.49000 0.61800 1.30830" euler="0.00000 1.57080 0.00000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_spatula" type="mesh" mesh="lib_spatula" pos="0.59000 0.61800 1.28800" euler="1.57080 0.00000 0.00000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_ladle" type="mesh" mesh="lib_ladle" pos="0.69000 0.61800 1.28810" euler="0.00000 1.57080 0.00000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="lib_whisk" type="mesh" mesh="lib_whisk" pos="0.79000 0.61800 1.30955" euler="0.00000 1.57080 0.00000" group="2" contype="0" conaffinity="0" material="lib_mat"/>
+      <geom name="win_casing_top_col" type="box" pos="-0.2800 0.6645 2.2380" size="0.7070 0.0575 0.0280" group="3" rgba="0 0 0 0"/>
+      <geom name="win_casing_sill_col" type="box" pos="-0.2800 0.6578 1.1270" size="0.7100 0.0642 0.0150" group="3" rgba="0 0 0 0"/>
+      <geom name="win_casing_left_col" type="box" pos="-0.9733 0.6560 1.7040" size="0.0153 0.0611 0.5620" group="3" rgba="0 0 0 0"/>
+      <geom name="win_casing_right_col" type="box" pos="0.4133 0.6560 1.7041" size="0.0153 0.0611 0.5619" group="3" rgba="0 0 0 0"/>
+      <geom name="blinds_col" type="box" pos="-0.2800 0.6630 1.6760" size="0.6780 0.0170 0.5340" group="3" rgba="0 0 0 0"/>
+      <geom name="counter_peninsula_col" type="box" pos="-0.7750 -0.4000 0.8600" size="0.4250 0.4200 0.0200" group="3" rgba="0 0 0 0"/>
+      <geom name="low_door_0_col" type="box" pos="-0.1000 0.0800 0.4500" size="0.2050 0.0100 0.3500" group="3" rgba="0 0 0 0"/>
+      <geom name="low_hdl_0_col" type="box" pos="-0.1000 0.0532 0.7200" size="0.0524 0.0177 0.0063" group="3" rgba="0 0 0 0"/>
+      <geom name="low_door_1_col" type="box" pos="0.3400 0.0800 0.4500" size="0.2050 0.0100 0.3500" group="3" rgba="0 0 0 0"/>
+      <geom name="low_hdl_1_col" type="box" pos="0.3400 0.0532 0.7200" size="0.0524 0.0177 0.0063" group="3" rgba="0 0 0 0"/>
+      <geom name="low_door_2_col" type="box" pos="0.7800 0.0800 0.4500" size="0.2050 0.0100 0.3500" group="3" rgba="0 0 0 0"/>
+      <geom name="low_hdl_2_col" type="box" pos="0.7800 0.0532 0.7200" size="0.0524 0.0177 0.0063" group="3" rgba="0 0 0 0"/>
+      <geom name="up_cab_1_hdl_col" type="box" pos="0.6000 0.2882 1.5600" size="0.0524 0.0177 0.0063" group="3" rgba="0 0 0 0"/>
+      <geom name="placemat_red_col" type="box" pos="-0.8800 0.3600 0.8820" size="0.2100 0.1500 0.0020" group="3" rgba="0 0 0 0"/>
+      <geom name="warming_tray_col" type="box" pos="0.7028 0.3035 0.8905" size="0.2088 0.1285 0.0105" group="3" rgba="0 0 0 0"/>
+      <geom name="wall_utensil_rail_col" type="box" pos="0.6400 0.6360 1.4775" size="0.2300 0.0240 0.0255" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_prep_bowl_col" type="cylinder" pos="-0.8800 0.3600 0.9140" size="0.0649 0.0300" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_cutting_board_col" type="box" pos="-0.5800 -0.3200 0.8915" size="0.2000 0.1250 0.0115" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_salt_shaker_0_col" type="cylinder" pos="-0.2700 0.4999 0.8937" size="0.0310 0.0137" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_salt_shaker_1_col" type="cylinder" pos="-0.2700 0.4999 0.9211" size="0.0286 0.0137" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_salt_shaker_2_col" type="cylinder" pos="-0.2700 0.4999 0.9486" size="0.0260 0.0137" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_salt_shaker_3_col" type="cylinder" pos="-0.2700 0.4999 0.9760" size="0.0210 0.0137" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_pepper_mill_0_col" type="cylinder" pos="-0.1800 0.5800 0.8987" size="0.0250 0.0188" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_pepper_mill_1_col" type="cylinder" pos="-0.1800 0.5800 0.9362" size="0.0181 0.0188" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_pepper_mill_2_col" type="cylinder" pos="-0.1800 0.5800 0.9737" size="0.0202 0.0188" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_pepper_mill_3_col" type="cylinder" pos="-0.1800 0.5800 1.0112" size="0.0225 0.0188" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_pepper_mill_4_col" type="cylinder" pos="-0.1800 0.5800 1.0487" size="0.0225 0.0188" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_pepper_mill_5_col" type="cylinder" pos="-0.1800 0.5800 1.0862" size="0.0197 0.0188" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spice_jar_a_0_col" type="cylinder" pos="-0.0800 0.5900 0.8970" size="0.0250 0.0170" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spice_jar_a_1_col" type="cylinder" pos="-0.0800 0.5900 0.9309" size="0.0250 0.0170" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spice_jar_a_2_col" type="cylinder" pos="-0.0800 0.5900 0.9648" size="0.0250 0.0170" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spice_jar_b_0_col" type="cylinder" pos="0.0100 0.5900 0.8987" size="0.0181 0.0188" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spice_jar_b_1_col" type="cylinder" pos="0.0100 0.5900 0.9362" size="0.0181 0.0188" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spice_jar_b_2_col" type="cylinder" pos="0.0100 0.5900 0.9737" size="0.0181 0.0188" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spice_jar_b_3_col" type="cylinder" pos="0.0100 0.5900 1.0112" size="0.0197 0.0188" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_mason_jar_a_0_col" type="cylinder" pos="0.1200 0.5800 0.9050" size="0.0450 0.0250" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_mason_jar_a_1_col" type="cylinder" pos="0.1200 0.5800 0.9550" size="0.0450 0.0250" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_mason_jar_a_2_col" type="cylinder" pos="0.1200 0.5800 1.0050" size="0.0429 0.0250" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_mason_jar_b_0_col" type="cylinder" pos="0.2500 0.5900 0.9017" size="0.0350 0.0217" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_mason_jar_b_1_col" type="cylinder" pos="0.2500 0.5900 0.9450" size="0.0350 0.0217" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_mason_jar_b_2_col" type="cylinder" pos="0.2500 0.5900 0.9883" size="0.0346 0.0217" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_oil_bottle_0_col" type="cylinder" pos="0.3900 0.5800 0.8930" size="0.0319 0.0130" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_oil_bottle_1_col" type="cylinder" pos="0.3900 0.5800 0.9190" size="0.0319 0.0130" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_oil_bottle_2_col" type="cylinder" pos="0.3900 0.5800 0.9450" size="0.0319 0.0130" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_oil_bottle_3_col" type="cylinder" pos="0.3900 0.5800 0.9710" size="0.0319 0.0130" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_oil_bottle_4_col" type="cylinder" pos="0.3900 0.5800 0.9970" size="0.0319 0.0130" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_oil_bottle_5_col" type="cylinder" pos="0.3900 0.5800 1.0231" size="0.0319 0.0130" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_oil_bottle_6_col" type="cylinder" pos="0.3900 0.5800 1.0491" size="0.0316 0.0130" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_oil_bottle_7_col" type="cylinder" pos="0.3900 0.5800 1.0751" size="0.0242 0.0130" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_oil_bottle_8_col" type="cylinder" pos="0.3900 0.5800 1.1011" size="0.0115 0.0130" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_oil_bottle_9_col" type="cylinder" pos="0.3900 0.5800 1.1271" size="0.0126 0.0130" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_outlet_l_col" type="box" pos="0.5200 0.6469 1.0150" size="0.0350 0.0131 0.0550" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_outlet_r_col" type="box" pos="0.7600 0.6469 1.0150" size="0.0350 0.0131 0.0550" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spoon_0_col" type="box" pos="0.5015 0.6180 1.1773" size="0.0110 0.0297 0.0187" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spoon_1_col" type="box" pos="0.5003 0.6180 1.2147" size="0.0102 0.0299 0.0187" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spoon_2_col" type="box" pos="0.5026 0.6180 1.2522" size="0.0063 0.0182 0.0187" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spoon_3_col" type="box" pos="0.5008 0.6180 1.2896" size="0.0053 0.0090 0.0187" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spoon_4_col" type="box" pos="0.4989 0.6180 1.3270" size="0.0051 0.0084 0.0187" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spoon_5_col" type="box" pos="0.4970 0.6180 1.3644" size="0.0048 0.0079 0.0187" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spoon_6_col" type="box" pos="0.4952 0.6180 1.4019" size="0.0044 0.0072 0.0187" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spoon_7_col" type="box" pos="0.4937 0.6180 1.4393" size="0.0037 0.0066 0.0187" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spatula_0_col" type="box" pos="0.5900 0.6173 1.1463" size="0.0450 0.0010 0.0283" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spatula_1_col" type="box" pos="0.5900 0.6128 1.2030" size="0.0450 0.0052 0.0283" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spatula_2_col" type="box" pos="0.5900 0.6052 1.2596" size="0.0129 0.0128 0.0283" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spatula_3_col" type="box" pos="0.5900 0.6051 1.3163" size="0.0136 0.0129 0.0283" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spatula_4_col" type="box" pos="0.5900 0.6051 1.3730" size="0.0137 0.0129 0.0283" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_spatula_5_col" type="box" pos="0.5900 0.6056 1.4297" size="0.0133 0.0124 0.0283" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_ladle_0_col" type="box" pos="0.7229 0.6180 1.1395" size="0.0329 0.0076 0.0212" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_ladle_1_col" type="box" pos="0.7568 0.6180 1.1820" size="0.0046 0.0079 0.0212" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_ladle_2_col" type="box" pos="0.7599 0.6180 1.2244" size="0.0021 0.0082 0.0212" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_ladle_3_col" type="box" pos="0.7579 0.6180 1.2669" size="0.0033 0.0085 0.0212" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_ladle_4_col" type="box" pos="0.7537 0.6180 1.3094" size="0.0043 0.0087 0.0212" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_ladle_5_col" type="box" pos="0.7384 0.6176 1.3518" size="0.0144 0.0199 0.0212" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_ladle_6_col" type="box" pos="0.7196 0.6180 1.3943" size="0.0296 0.0450 0.0212" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_ladle_7_col" type="box" pos="0.7196 0.6180 1.4368" size="0.0296 0.0449 0.0212" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_whisk_0_col" type="box" pos="0.8346 0.6179 1.1796" size="0.0316 0.0315 0.0186" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_whisk_1_col" type="box" pos="0.8314 0.6180 1.2168" size="0.0403 0.0399 0.0186" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_whisk_2_col" type="box" pos="0.8307 0.6179 1.2539" size="0.0406 0.0400 0.0186" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_whisk_3_col" type="box" pos="0.8280 0.6181 1.2910" size="0.0321 0.0318 0.0186" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_whisk_4_col" type="box" pos="0.8169 0.6180 1.3281" size="0.0116 0.0096 0.0186" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_whisk_5_col" type="box" pos="0.8112 0.6180 1.3652" size="0.0134 0.0120 0.0186" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_whisk_6_col" type="box" pos="0.8069 0.6179 1.4023" size="0.0147 0.0123 0.0186" group="3" rgba="0 0 0 0"/>
+      <geom name="lib_whisk_7_col" type="box" pos="0.8032 0.6179 1.4395" size="0.0133 0.0122 0.0186" group="3" rgba="0 0 0 0"/>
+    </body>
+  </worldbody>
+</mujoco>

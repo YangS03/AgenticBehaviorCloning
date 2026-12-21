@@ -1,0 +1,37 @@
+<mujoco model="toyota-hsr-base">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".001" integrator="implicitfast" />
+  <asset>
+    <mesh name="base_light" file="base_light.obj" />
+    <mesh name="body_light" file="body_light.obj" />
+    <mesh name="torso_base" file="torso_base.obj" />
+    <mesh name="hull" file="base.stl" />
+    <mesh name="hull_hull" file="base_hull.stl" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <geom type="mesh" mesh="base_light" rgba=".83 .84 .85 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="body_light" rgba=".83 .84 .85 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="torso_base" rgba=".83 .84 .85 1" group="2" contype="0" conaffinity="0" mass="0" />
+      <geom type="mesh" mesh="hull_hull" group="3" rgba="0 0 0 0" contype="0" conaffinity="1" mass="0" />
+      <body name="wheel_body0" pos="-0.11 0.133 0.04">
+        <geom type="cylinder" size="0.04 0.015" zaxis="0 1 0" rgba=".16 .16 .16 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="contact0" type="sphere" size="0.04" condim="1" priority="1" rgba="0 0 0 0" group="3" mass="0" />
+      </body>
+      <body name="wheel_body1" pos="-0.11 -0.133 0.04">
+        <geom type="cylinder" size="0.04 0.015" zaxis="0 1 0" rgba=".16 .16 .16 1" group="2" contype="0" conaffinity="0" mass="0" />
+        <geom name="contact1" type="sphere" size="0.04" condim="1" priority="1" rgba="0 0 0 0" group="3" mass="0" />
+      </body>
+      <body name="wheel_body2" pos="0.1495 0.055 0.03">
+        <geom name="contact2" type="sphere" size="0.03" condim="1" priority="1" rgba=".22 .22 .22 1" group="2" mass="0" />
+      </body>
+      <body name="wheel_body3" pos="0.1495 -0.055 0.03">
+        <geom name="contact3" type="sphere" size="0.03" condim="1" priority="1" rgba=".22 .22 .22 1" group="2" mass="0" />
+      </body>
+      <inertial pos="-0.0213039353974 -0.00172922714469 0.122314139972" mass="22.057389999999998" fullinertia="0.525060308965 0.514939548153 0.319926936819 -0.00993984205772 0.0397544697564 0.0237220270593" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

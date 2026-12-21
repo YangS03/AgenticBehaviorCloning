@@ -1,0 +1,102 @@
+{
+  "joint_groups": {
+    "arm": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll"
+    ]
+  },
+  "home": "default",
+  "channels": {
+    "arm": {
+      "actuators": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll"
+      ],
+      "meaning": "native joint position in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "gripper"
+      ],
+      "meaning": "native gripper input; not normalized Grip force: servo force = kp*(target - q), clipped at forcerange (existing limit kept: gripper 2.94); ctrlrange extends forcerange/kp past each joint stop (manifest ctrlrange override), so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    }
+  },
+  "tcp": {
+    "site": "gripperframe"
+  },
+  "tcp_frames": {
+    "default": {
+      "site": "gripperframe",
+      "joints": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll"
+      ],
+      "actuators": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll"
+      ],
+      "gripper": [
+        "gripper"
+      ]
+    }
+  },
+  "embedded_sensors": {
+    "wrist_cam": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "camera_mount",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "fov_deg": {
+            "value": [
+              92.64105714982273,
+              61
+            ],
+            "level": "inferred",
+            "source": "robotstudio_so101/so101.xml native wrist camera FOV; 720p module per https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module"
+          },
+          "modes": [
+            {
+              "width": 1280,
+              "height": 720,
+              "level": "inferred",
+              "source": "robotstudio_so101/so101.xml native wrist camera FOV; 720p module per https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module",
+              "formula": "Rectilinear projection, square pixels, centred principal point."
+            }
+          ],
+          "site": "wrist_cam__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                -0.00296,
+                0.05436,
+                -0.0531
+              ],
+              "quaternion": [
+                0.9582796540567952,
+                0.004546998358513427,
+                0.0015559994382773024,
+                0.2857918968278578
+              ]
+            },
+            "level": "inferred",
+            "source": "robotstudio_so101/so101.xml camera wrist_cam; 640x480 inferred VGA raster because no resolution is authored"
+          }
+        }
+      }
+    }
+  }
+}

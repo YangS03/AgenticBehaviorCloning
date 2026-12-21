@@ -1,0 +1,185 @@
+# Robot packs: every text file gets a fixed checkout eol, so the bytes a pack hashes are the same on every platform
+# (a pack without a rule breaks cross-platform checkout hashes). LF is the default; rules further down (later lines win) and
+# nested .gitattributes override it for packs hashed over other bytes. tests/unit/test_layering checks every hashed file.
+/content/robots/** text=auto eol=lf
+/src/ars/world/physics/effects/mujoco/adhesion.py text eol=lf
+/src/ars/world/physics/effects/mujoco/cut_meshes.py text eol=lf
+/src/ars/world/physics/backends/mujoco/bvh.py text eol=lf
+/src/ars/world/physics/effects/mujoco/plasticity.py text eol=lf
+/content/robots/arms/franka-panda/*.json text eol=lf
+/content/robots/arms/yam-linear-4310/*.json text eol=lf
+/tests/fixtures/franka-panda.json text eol=lf
+/tests/fixtures/yam-linear-4310.json text eol=lf
+/tests/fixtures/robots/g1-floating6/*.json text eol=lf
+/examples/playground/sgs/scene.json text eol=lf
+/examples/fluids-granular/liquid-pour/*.json text eol=lf
+/examples/fluids-granular/latte-art/*.json text eol=lf
+/examples/fluids-granular/granular-pour/*.json text eol=lf
+/examples/fluids-granular/kitchen-pour/eval/** text=auto eol=lf
+/examples/fluids-granular/surface-fluid-phases/scene.json text eol=lf
+/examples/fluids-granular/dough-press/*.json text eol=lf
+/examples/mechanics/mujoco4-dc-motor/*.json text eol=lf
+/examples/mechanics/mujoco4-plasticity/*.json text eol=lf
+/examples/mechanics/mujoco4-pid/*.json text eol=lf
+/examples/mechanics/mujoco4-tendon-spool/*.json text eol=lf
+/examples/cleaning/cafe-bar/*.json text eol=lf
+/examples/cleaning/cafe-bar/packs/** text=auto eol=lf
+/examples/mobile-robots/living-room/packs/** text=auto eol=lf
+/examples/sensing-render/art-studio/packs/** text=auto eol=lf
+/examples/soft-goods/bedroom/packs/** text=auto eol=lf
+/examples/soft-goods/embroidery-hoop/packs/** text=auto eol=lf
+/examples/soft-goods/pen-letter/packs/** text=auto eol=lf
+/examples/playground/cable-tie/station/** text=auto eol=lf
+/examples/benchmark/study/** text=auto eol=lf
+/examples/benchmark/factory/** text=auto eol=lf
+# Built-in example scene assets: raw bytes, pinned by content/examples/<scene>/SHA256SUMS
+/content/examples/*/** -text
+src/ars/front/editor/web/app.js linguist-generated -diff
+# Files whose SHA-256 is recorded in the repository (robot pack manifests and semantics, task scenes, fixture
+# packs) were hashed over their CRLF working-tree bytes (core.autocrlf=true checkouts). eol=crlf gives every
+# checkout, LF platforms included, those same bytes; the blobs stay LF, so existing CRLF checkouts are unchanged.
+# Packs hashed over LF bytes are listed above with eol=lf. Add a newly hashed text file here or above, never both.
+/content/robots/arms/agilex-piper/manifest.json text eol=crlf
+/content/robots/arms/agilex-piper/semantics.json text eol=crlf
+/content/robots/assemblies/aloha/manifest.json text eol=crlf
+/content/robots/assemblies/aloha/semantics.json text eol=crlf
+/content/robots/arms/dynamixel-2r/manifest.json text eol=crlf
+/content/robots/arms/dynamixel-2r/semantics.json text eol=crlf
+/content/robots/arms/flexiv-rizon4/manifest.json text eol=crlf
+/content/robots/arms/flexiv-rizon4/semantics.json text eol=crlf
+/content/robots/arms/flexiv-rizon4s/manifest.json text eol=crlf
+/content/robots/arms/flexiv-rizon4s/semantics.json text eol=crlf
+/content/robots/arms/franka-fr3-v2/manifest.json text eol=crlf
+/content/robots/arms/franka-fr3-v2/semantics.json text eol=crlf
+/content/robots/arms/franka-fr3/manifest.json text eol=crlf
+/content/robots/arms/franka-fr3/semantics.json text eol=crlf
+/content/robots/arms/franka-panda-nohand/manifest.json text eol=crlf
+/content/robots/arms/franka-panda-nohand/semantics.json text eol=crlf
+/content/robots/arms/low-cost-robot-arm/manifest.json text eol=crlf
+/content/robots/arms/low-cost-robot-arm/semantics.json text eol=crlf
+/content/robots/arms/robotis-omy-3m/manifest.json text eol=crlf
+/content/robots/arms/robotis-omy-3m/semantics.json text eol=crlf
+/content/robots/arms/sawyer/manifest.json text eol=crlf
+/content/robots/arms/sawyer/semantics.json text eol=crlf
+/content/robots/arms/seeed-rebot-devarm/manifest.json text eol=crlf
+/content/robots/arms/seeed-rebot-devarm/semantics.json text eol=crlf
+/content/robots/arms/so-arm100/manifest.json text eol=crlf
+/content/robots/arms/so-arm100/semantics.json text eol=crlf
+/content/robots/arms/so101/manifest.json text eol=crlf
+/content/robots/arms/so101/semantics.json text eol=crlf
+/content/robots/arms/trossen-vx300s/manifest.json text eol=crlf
+/content/robots/arms/trossen-vx300s/semantics.json text eol=crlf
+/content/robots/arms/trossen-wx250s/manifest.json text eol=crlf
+/content/robots/arms/trossen-wx250s/semantics.json text eol=crlf
+/content/robots/assemblies/trossen-wxai-biarm/manifest.json text eol=crlf
+/content/robots/assemblies/trossen-wxai-biarm/semantics.json text eol=crlf
+/content/robots/arms/trossen-wxai/manifest.json text eol=crlf
+/content/robots/arms/trossen-wxai/semantics.json text eol=crlf
+/content/robots/arms/ufactory-lite6/manifest.json text eol=crlf
+/content/robots/arms/ufactory-lite6/semantics.json text eol=crlf
+/content/robots/arms/ufactory-xarm7-nohand/manifest.json text eol=crlf
+/content/robots/arms/ufactory-xarm7-nohand/semantics.json text eol=crlf
+/content/robots/arms/ufactory-xarm7/manifest.json text eol=crlf
+/content/robots/arms/ufactory-xarm7/semantics.json text eol=crlf
+/content/robots/arms/unitree-z1-gripper/manifest.json text eol=crlf
+/content/robots/arms/unitree-z1-gripper/semantics.json text eol=crlf
+/content/robots/arms/unitree-z1/manifest.json text eol=crlf
+/content/robots/arms/unitree-z1/semantics.json text eol=crlf
+/content/robots/arms/ur10e/manifest.json text eol=crlf
+/content/robots/arms/ur10e/semantics.json text eol=crlf
+/content/robots/arms/ur5e/manifest.json text eol=crlf
+/content/robots/arms/ur5e/semantics.json text eol=crlf
+/content/robots/arms/yam/manifest.json text eol=crlf
+/content/robots/arms/yam/semantics.json text eol=crlf
+/tests/fixtures/drop.json text eol=crlf
+/tests/fixtures/joints.json text eol=crlf
+/tests/fixtures/neutral-pack/manifest.json text eol=crlf
+/tests/fixtures/neutral-pack/robot.json text eol=crlf
+/content/robots/sensors/** text=auto eol=lf
+/tests/fixtures/camera-commands.json text eol=lf
+/tests/fixtures/camera-rig.json text eol=lf
+/src/ars/agent_workflows_verified/** text eol=lf
+# S2a humanoid packs: pack files are hashed over CRLF bytes (json, converted .obj meshes); upstream trees keep their raw bytes
+/content/robots/humanoids/unitree-g1-dex3/** text=auto eol=crlf
+/content/robots/humanoids/unitree-g1-inspire-ftp/** text=auto eol=crlf
+/content/robots/humanoids/unitree-g1-brainco/** text=auto eol=crlf
+/content/robots/humanoids/unitree-h1-inspire/** text=auto eol=crlf
+
+# HF LeRobot DIY packs: raw bytes everywhere
+/content/robots/arms/robotis-omx/** -text
+/content/robots/arms/robotis-open-manipulator-x/** -text
+/content/robots/arms/elephant-mycobot-280/** -text
+/content/robots/arms/elephant-mycobot-320/** -text
+# Robot-pack hashed files keep the line endings they were hashed over
+/content/robots/arms/boston-dynamics-spot-arm-fixed/manifest.json text eol=crlf
+/content/robots/arms/boston-dynamics-spot-arm-fixed/semantics.json text eol=crlf
+/content/robots/arms/boston-dynamics-spot-arm-fixed/boston-dynamics-spot-arm-fixed/model.xml text eol=lf
+/content/robots/arms/dlr-edan-surrogate/manifest.json text eol=crlf
+/content/robots/arms/dlr-edan-surrogate/semantics.json text eol=crlf
+/content/robots/arms/dlr-edan-surrogate/dlr-edan-surrogate/model.xml text eol=lf
+/content/robots/arms/hello-robot-stretch-3-fixed/manifest.json text eol=crlf
+/content/robots/arms/hello-robot-stretch-3-fixed/semantics.json text eol=crlf
+/content/robots/arms/hello-robot-stretch-3-fixed/hello-robot-stretch-3-fixed/model.xml text eol=lf
+/content/robots/arms/google-robot-fixed/manifest.json text eol=crlf
+/content/robots/arms/google-robot-fixed/semantics.json text eol=crlf
+/content/robots/arms/koch-v1-1/manifest.json text eol=crlf
+/content/robots/arms/koch-v1-1/semantics.json text eol=crlf
+/content/robots/grippers/rethink-electric-gripper/rethink-electric-gripper/meshes/*.obj text eol=crlf
+/content/robots/arms/enactic-openarm-v1-left/manifest.json text eol=crlf
+/content/robots/arms/enactic-openarm-v1-left/semantics.json text eol=crlf
+/content/robots/arms/enactic-openarm-v1-left/enactic-openarm-v1-left/model.xml text eol=lf
+/content/robots/arms/enactic-openarm-v1-right/manifest.json text eol=crlf
+/content/robots/arms/enactic-openarm-v1-right/semantics.json text eol=crlf
+/content/robots/arms/enactic-openarm-v1-right/enactic-openarm-v1-right/model.xml text eol=lf
+/content/robots/arms/enactic-openarm-v1-left/meshes/** -text
+/examples/playground/rl-reach/scene.json text eol=lf
+
+/src/ars/front/editor/web/vendor/OrbitControls.js text eol=lf
+/src/ars/front/editor/web/vendor/THREE-LICENSE.txt text eol=lf
+/src/ars/front/editor/web/vendor/TransformControls.js text eol=lf
+/src/ars/front/editor/web/vendor/three.core.js text eol=lf
+/src/ars/front/editor/web/vendor/three.module.js text eol=lf
+/src/ars/world/physics/backends/fba/LICENSE.md text eol=lf
+/examples/cleaning/panda-polish/scene.json text eol=lf
+/examples/cleaning/panda-wipe/scene.json text eol=lf
+/examples/cleaning/panda-wipe/proxy/**/*.xml text eol=lf
+/examples/cleaning/panda-wipe/proxy/*.json text eol=lf
+# Render environment maps are binary (content/environments/README.md).
+/content/environments/*.hdr binary
+/examples/articulated/mailer-box/*.json text eol=lf
+/examples/articulated/powered-joint/*.json text eol=lf
+/examples/articulated/robot-mechanisms/models/cabinet/part0_0_powder_coated_grey_steel.obj -text
+/examples/articulated/robot-mechanisms/models/cabinet/part1_0_powder_coated_grey_steel.obj -text
+/examples/articulated/robot-mechanisms/models/cabinet/part1_1_chrome_plated_steel.obj -text
+/examples/articulated/robot-mechanisms/models/cabinet/part1_2_label_paper.obj -text
+/examples/articulated/robot-mechanisms/models/cabinet/part2_0_chrome_plated_steel.obj -text
+/examples/articulated/robot-mechanisms/models/cabinet/part2_1_powder_coated_grey_steel.obj -text
+/examples/articulated/robot-mechanisms/models/cabinet/part2_2_label_paper.obj -text
+/examples/fluids-granular/beanbag/** text eol=lf
+/examples/fluids-granular/contained-release/** text eol=lf
+/examples/fluids-granular/emitters/** text eol=lf
+/examples/fluids-granular/emitters/*/manifest.json text eol=lf
+/examples/fluids-granular/emitters/*/semantics.json text eol=lf
+# Mobile half-humanoid upstream trees: keep raw upstream bytes so reference SHA-256 hashes match on clean checkouts
+/content/robots/mobile_manipulators/agibot-g2/meshes/** -text
+/content/robots/mobile_manipulators/airbot-mmk2/meshes/** -text
+/content/robots/mobile_manipulators/astribot-s1/meshes/** -text
+/content/robots/mobile_manipulators/galaxea-r1-pro-whole/meshes/** -text
+/content/robots/mobile_manipulators/galbot-one-golf/meshes/** -text
+/content/robots/mobile_manipulators/robotis-ffw-sg2-whole/meshes/** -text
+/content/robots/mobile_manipulators/sharpa-d01-w/meshes/** -text
+/content/robots/mobile_manipulators/tianji-gento-skye-v4/meshes/** -text
+content/robots/assemblies/*/mount.json text eol=lf
+/content/robots/arms/google-robot-fixed/google-robot-fixed/model.xml text eol=lf
+/content/robots/arms/trossen-vx300s/model/model.xml text eol=lf
+/content/robots/humanoids/unitree-g1-brainco/unitree-g1-brainco/model.xml text eol=lf
+/content/robots/humanoids/unitree-g1-inspire-ftp/unitree-g1-inspire-ftp/model.xml text eol=lf
+/content/robots/humanoids/unitree-g1-dex3/unitree-g1-dex3/model.xml text eol=lf
+/examples/fluids-granular/tilted-film/manifest.json text eol=lf
+/examples/fluids-granular/tilted-film/semantics.json text eol=lf
+/examples/fluids-granular/squeeze-outflow/*.json text eol=lf
+/examples/mechanics/passive-forces/knob/** text eol=lf
+/examples/soft-goods/porous-sponge/*.json text eol=lf
+/examples/soft-goods/pen-letter/*.json text eol=lf
+/tools/dev/mpm-contact/rig/*.json text eol=lf
+/examples/fluids-granular/kitchen-pour/eval/** text=auto eol=lf

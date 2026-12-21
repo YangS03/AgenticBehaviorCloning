@@ -1,0 +1,427 @@
+{
+  "schema": "ars.physics-acceptance.v1",
+  "purpose": "Cloth S0 rest, slide and drag. Tests only measure and compare these frozen thresholds; never loosen them.",
+  "defaults_measured": {
+    "common": "FBA two_way, full Schur, no lambda cap, contact_stiffness=100 N/m, self contact on, radius=4 mm, spacing=5 mm, density=.3 kg/m^2, tri_ke=25, tri_ka=50, edge_ke=7.5e-6, rayleigh_alpha=4, memory budget=8 GiB.",
+    "rest": "20 x 20 cm / 1681 particles; 30 Hz, 4 substeps, 1 soft iteration; settle 1 s, observe 2 s. Drift is maximum per-particle displacement from the settled state; speed, shell penetration and positive edge strain are maxima over the observation.",
+    "slide": "6 x 6 cm / 169 particles; 60 Hz, 4 substeps, 5 soft iterations, 50 NSN linear iterations, contact_regularization=0. Passive table hinge at its COM, driven by rigid body drag at .09 rad/s. Table friction=.5; scene friction=.25 and 1. Onset is table-relative centroid speed > .02 m/s for three consecutive controls; use actual table angle.",
+    "drag": "Pack robotiq-2f85 on actuated x/z slides, closed through its tendon actuator; no cloth pins/bindings. 6 x 6 cm / 169 particles; 60 Hz, 8 substeps, 5 soft iterations. Table friction=.1; scene friction=.5. Close 1 s, approach 1 s to pad-bottom z=.2075 m above table z=.2 m, hold .5 s, then travel .2 m in 4 s. Centroid follow distance is measured from the end of the press. Arm reaction is the contact force on the gripper/carriage; this is not a Panda controller acceptance or a flat-cloth picking test.",
+    "landing": "10 x 10 cm terry towel (density=.45 kg/m^2, tri_ke=158, tri_ka=135, edge_ke=3e-6, no tri/edge damping, radius=1.6 mm), graded mesh 3.5 mm within 2 cm of the middle and 5 mm elsewhere (625 particles), dropped flat from 3 cm onto the table beside the parked 2F-85 carriage, so every table contact takes FBA's partitioned lite path. contact_stiffness=1000 N/m, rayleigh_alpha=1, self-contact margin 3.2 mm; 60 Hz, 4 substeps, 5 soft iterations; 1.5 s. Landing is the first control with a particle within .5 mm of resting height."
+  },
+  "metrics": [
+    {
+      "scenario": "rest",
+      "metric": "drift_m",
+      "unit": "m",
+      "kind": "max",
+      "threshold": 0.0001,
+      "measured": {
+        "cpu": 3.238767385482788e-05,
+        "cuda": 1.916660403367132e-05
+      },
+      "margin": "Fixed 0.1 mm slack above the 0.0324 mm worst measurement.",
+      "rationale": "A supported cloth must not creep during the two-second observation."
+    },
+    {
+      "scenario": "rest",
+      "metric": "speed_m_s",
+      "unit": "m/s",
+      "kind": "max",
+      "threshold": 0.001,
+      "measured": {
+        "cpu": 2.3604114176123403e-05,
+        "cuda": 2.0795529053430073e-05
+      },
+      "margin": "Fixed 1 mm/s settling floor.",
+      "rationale": "Particles must remain at rest after settling."
+    },
+    {
+      "scenario": "rest",
+      "metric": "penetration_m",
+      "unit": "m",
+      "kind": "max",
+      "threshold": 1e-05,
+      "measured": {
+        "cpu": 2.137850970029831e-06,
+        "cuda": 2.137850970029831e-06
+      },
+      "margin": "At least twice the worst measurement, rounded up to 10 micrometres.",
+      "rationale": "The resting cloth must remain outside the table collision shell."
+    },
+    {
+      "scenario": "rest",
+      "metric": "stretch",
+      "unit": "ratio",
+      "kind": "max",
+      "threshold": 0.0001,
+      "measured": {
+        "cpu": 1.5497207641601562e-06,
+        "cuda": 2.2649765014648438e-06
+      },
+      "margin": "Fixed 0.01% resting-strain floor.",
+      "rationale": "Gravity on a supported flat cloth must not produce appreciable extension."
+    },
+    {
+      "scenario": "rest",
+      "metric": "bounce_events",
+      "unit": "events",
+      "kind": "max",
+      "threshold": 0,
+      "measured": {
+        "cpu": 0,
+        "cuda": 0
+      },
+      "margin": "Exact: no contact loss or upward speed above 1 mm/s after settling.",
+      "rationale": "Detect a hop even when the final cloth position looks settled."
+    },
+    {
+      "scenario": "rest",
+      "metric": "finite",
+      "unit": "boolean",
+      "kind": "min",
+      "threshold": 1,
+      "measured": {
+        "cpu": true,
+        "cuda": true
+      },
+      "margin": "Exact.",
+      "rationale": "All particle positions and velocities must be finite."
+    },
+    {
+      "scenario": "slide",
+      "metric": "tangent_error",
+      "unit": "1",
+      "kind": "max",
+      "threshold": 0.125,
+      "measured": {
+        "cpu": 0.05951688185487092,
+        "cuda": 0.0595169629875294
+      },
+      "margin": "Twice the worst CPU/CUDA error, rounded up to 0.125.",
+      "rationale": "The onset angle must follow sqrt(scene friction * table friction) at both scene friction values."
+    },
+    {
+      "scenario": "slide",
+      "metric": "mu_error",
+      "unit": "1",
+      "kind": "max",
+      "threshold": 1e-12,
+      "measured": {
+        "cpu": 0.0,
+        "cuda": 0.0
+      },
+      "margin": "Floating-point equality to 1e-12.",
+      "rationale": "The scene friction must reach the actual FBA contact rows."
+    },
+    {
+      "scenario": "slide",
+      "metric": "sliding",
+      "unit": "boolean",
+      "kind": "min",
+      "threshold": 1,
+      "measured": {
+        "cpu": true,
+        "cuda": true
+      },
+      "margin": "Exact: onset must occur at both friction values.",
+      "rationale": "An absent onset must not pass an angle comparison."
+    },
+    {
+      "scenario": "slide",
+      "metric": "finite",
+      "unit": "boolean",
+      "kind": "min",
+      "threshold": 1,
+      "measured": {
+        "cpu": true,
+        "cuda": true
+      },
+      "margin": "Exact.",
+      "rationale": "The tilted-table trajectory must remain finite."
+    },
+    {
+      "scenario": "drag",
+      "metric": "follow_error_m",
+      "unit": "m",
+      "kind": "max",
+      "threshold": 0.01,
+      "measured": {
+        "cpu": 6.661117076872669e-05,
+        "cuda": 0.0001167684793472179
+      },
+      "margin": "Fixed 1 cm tolerance, 5% of the commanded 20 cm travel.",
+      "rationale": "The cloth must follow the closed pads without lagging or being launched beyond the motion."
+    },
+    {
+      "scenario": "drag",
+      "metric": "penetration_m",
+      "unit": "m",
+      "kind": "max",
+      "threshold": 0.0005,
+      "measured": {
+        "cpu": 0.0002115285259030042,
+        "cuda": 0.00021233591838776267
+      },
+      "margin": "Twice the worst CPU/CUDA penetration, rounded up to 0.5 mm.",
+      "rationale": "The cloth must not pass through the pads or table."
+    },
+    {
+      "scenario": "drag",
+      "metric": "stretch",
+      "unit": "ratio",
+      "kind": "max",
+      "threshold": 0.05,
+      "measured": {
+        "cpu": 0.016557931900024414,
+        "cuda": 0.015062689781188965
+      },
+      "margin": "Twice the worst CPU/CUDA extension, rounded up to 5%.",
+      "rationale": "Following the pads must not depend on excessive cloth extension."
+    },
+    {
+      "scenario": "drag",
+      "metric": "finite",
+      "unit": "boolean",
+      "kind": "min",
+      "threshold": 1,
+      "measured": {
+        "cpu": true,
+        "cuda": true
+      },
+      "margin": "Exact.",
+      "rationale": "Particle positions, velocities and rigid-body reaction forces must be finite."
+    },
+    {
+      "scenario": "landing",
+      "metric": "rebound_m",
+      "unit": "m",
+      "kind": "max",
+      "threshold": 0.002,
+      "measured": {
+        "cpu": 6.739795207977295e-05,
+        "cuda": 7.073581218719482e-05
+      },
+      "margin": "About 30 times the .07 mm worst measurement; a tenth of the 19 mm rebound without the release.",
+      "rationale": "A landing towel must not hop: real towels and shirts show no visible rebound (ego video EA1-0013)."
+    },
+    {
+      "scenario": "landing",
+      "metric": "settle_s",
+      "unit": "s",
+      "kind": "max",
+      "threshold": 0.25,
+      "measured": {
+        "cpu": 0.0,
+        "cuda": 0.0
+      },
+      "margin": "Real cloth settles within about .2 s; measured 0 s (no particle moves faster than .02 m/s after landing).",
+      "rationale": "Time from landing until no particle moves faster than .02 m/s for the rest of the run."
+    },
+    {
+      "scenario": "landing",
+      "metric": "final_speed_m_s",
+      "unit": "m/s",
+      "kind": "max",
+      "threshold": 0.05,
+      "measured": {
+        "cpu": 0.012391804717481136,
+        "cuda": 0.007560262456536293
+      },
+      "margin": "Four times the .012 m/s worst measurement; the unreleased towel still moves at .34 m/s.",
+      "rationale": "Fastest particle over the last .5 s: a landed towel lies still."
+    },
+    {
+      "scenario": "landing",
+      "metric": "penetration_m",
+      "unit": "m",
+      "kind": "max",
+      "threshold": 0.0001,
+      "measured": {
+        "cpu": 3.451376687735319e-05,
+        "cuda": 2.8121168725192547e-05
+      },
+      "margin": "About three times the .035 mm worst measurement.",
+      "rationale": "The towel must rest on the table, not sink into it."
+    },
+    {
+      "scenario": "landing",
+      "metric": "stretch",
+      "unit": "ratio",
+      "kind": "max",
+      "threshold": 0.001,
+      "measured": {
+        "cpu": 1.9669532775878906e-05,
+        "cuda": 1.8477439880371094e-05
+      },
+      "margin": "About fifty times the 2e-5 worst measurement; the unreleased towel reaches .024.",
+      "rationale": "Landing must not stretch the towel's edges."
+    },
+    {
+      "scenario": "landing",
+      "metric": "landed",
+      "unit": "boolean",
+      "kind": "min",
+      "threshold": 1,
+      "measured": {
+        "cpu": true,
+        "cuda": true
+      },
+      "margin": "Exact.",
+      "rationale": "The towel must reach the table."
+    },
+    {
+      "scenario": "landing",
+      "metric": "finite",
+      "unit": "boolean",
+      "kind": "min",
+      "threshold": 1,
+      "measured": {
+        "cpu": true,
+        "cuda": true
+      },
+      "margin": "Exact.",
+      "rationale": "Particle positions and velocities must be finite."
+    }
+  ],
+  "weak_configuration": {
+    "name": "unloaded_pads",
+    "scenario": "drag",
+    "change": "Raise the pad path 20 mm during press and drag. The carriage motion in x and all solver settings are unchanged.",
+    "measured": {
+      "cpu": {
+        "penetration_m": 6.984919309616089e-09,
+        "stretch": 5.9604644775390625e-06,
+        "finite": true,
+        "arm_force_N": 0.0,
+        "follow_m": 0.0,
+        "follow_error_m": 0.2
+      },
+      "cuda": {
+        "penetration_m": 6.984919309616089e-09,
+        "stretch": 2.7418136596679688e-06,
+        "finite": true,
+        "arm_force_N": 0.0,
+        "follow_m": 1.7634510518504953e-10,
+        "follow_error_m": 0.1999999998236549
+      }
+    }
+  },
+  "observations": {
+    "rest": {
+      "cpu": {
+        "drift_m": 3.238767385482788e-05,
+        "speed_m_s": 2.3604114176123403e-05,
+        "penetration_m": 2.137850970029831e-06,
+        "stretch": 1.5497207641601562e-06,
+        "bounce_events": 0,
+        "finite": true
+      },
+      "cuda": {
+        "penetration_m": 2.137850970029831e-06,
+        "stretch": 2.2649765014648438e-06,
+        "finite": true,
+        "drift_m": 1.916660403367132e-05,
+        "speed_m_s": 2.0795529053430073e-05,
+        "bounce_events": 0
+      }
+    },
+    "slide": {
+      "cpu": {
+        "tangent_error": 0.05951688185487092,
+        "mu_error": 0.0,
+        "sliding": true,
+        "finite": true,
+        "readings": [
+          {
+            "drift_m": 0.021700765937566757,
+            "speed_m_s": 0.025865616276860237,
+            "penetration_m": 7.484114653566465e-07,
+            "stretch": 3.3855438232421875e-05,
+            "bounce_events": 0,
+            "finite": true,
+            "table_angle_rad": 0.3371180500554953,
+            "slip_speed_m_s": 0.02269828039462076,
+            "effective_mu": 0.3535533905932738,
+            "T_over_N": 0.3394713930139571,
+            "slide_angle_rad": 0.3371180500554953,
+            "tangent_error": 0.0030557869413764815
+          },
+          {
+            "drift_m": 0.03708626329898834,
+            "speed_m_s": 0.024650253355503082,
+            "penetration_m": 7.554763423733846e-07,
+            "stretch": 6.330013275146484e-05,
+            "bounce_events": 0,
+            "finite": true,
+            "table_angle_rad": 0.5746790831800263,
+            "slip_speed_m_s": 0.021494939153222155,
+            "effective_mu": 0.7071067811865476,
+            "T_over_N": 0.6419537047833275,
+            "slide_angle_rad": 0.5746790831800263,
+            "tangent_error": 0.05951688185487092
+          }
+        ]
+      },
+      "cuda": {
+        "tangent_error": 0.0595169629875294,
+        "mu_error": 0.0,
+        "finite": true,
+        "sliding": true,
+        "readings": [
+          {
+            "penetration_m": 7.283575196304071e-07,
+            "stretch": 4.875659942626953e-05,
+            "finite": true,
+            "angle_rad": 0.33711800067676145,
+            "slip_speed_m_s": 0.02277121606464894,
+            "sliding": true,
+            "tangent_error": 0.003055842386216201,
+            "mu_error": 0.0
+          },
+          {
+            "penetration_m": 7.294927064638301e-07,
+            "stretch": 5.698204040527344e-05,
+            "finite": true,
+            "angle_rad": 0.5746790260190968,
+            "slip_speed_m_s": 0.0213291896899179,
+            "sliding": true,
+            "tangent_error": 0.0595169629875294,
+            "mu_error": 0.0
+          }
+        ]
+      }
+    },
+    "drag": {
+      "cpu": {
+        "penetration_m": 0.0002115285259030042,
+        "stretch": 0.016557931900024414,
+        "finite": true,
+        "arm_force_N": 0.307566241689047,
+        "follow_m": 0.20006661117076874,
+        "follow_error_m": 6.661117076872669e-05
+      },
+      "cuda": {
+        "penetration_m": 0.00021233591838776267,
+        "stretch": 0.015062689781188965,
+        "finite": true,
+        "arm_force_N": 0.31343468352191156,
+        "follow_m": 0.20011676847934723,
+        "follow_error_m": 0.0001167684793472179
+      }
+    }
+  },
+  "nedo_specific": {
+    "source": "src/ars/world/physics/backends/nedo/solver.json",
+    "rows": [
+      {
+        "row": "rest penetration_m",
+        "limit": "rest_penetration_tolerance * rest_penetration(mass, gravity, radius, ke)",
+        "meaning": "trained cubic law ke p^2 / radius = m g; heaviest particle, contact band, pair stiffness"
+      },
+      {
+        "row": "landing (all metrics incl. settle_s)",
+        "limit": "default iterations from nedo.json; settle_s reported, not asserted (see nedo.py Iterations)"
+      }
+    ]
+  }
+}

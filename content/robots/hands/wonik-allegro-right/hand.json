@@ -1,0 +1,131 @@
+{
+ "schema": "ars.hand-import.v2",
+ "id": "wonik-allegro-right",
+ "source": {
+  "xml": "wonik_allegro/right_hand.xml",
+  "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/wonik_allegro"
+ },
+ "vendor": "wonik",
+ "product": {
+  "value": "wonik.allegro_hand",
+  "source": "https://www.allegrohand.com",
+  "level": "datasheet"
+ },
+ "license": "BSD-2-Clause (Menagerie model, third_party/mujoco_menagerie/wonik_allegro/LICENSE, SimLab 2016)",
+ "mount": {
+  "body": "palm",
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "standard": {
+   "value": null,
+   "source": "Allegro Hand V4: no official wrist bolt pattern found; adapters are generated",
+   "level": "inferred"
+  },
+  "source": "wrist end of the palm (palm geometry to z=-0.095 m, fingers along palm +Z)",
+  "level": "inferred"
+ },
+ "contact_pads": {
+  "radius_m": 0.005,
+  "rolling_length_m": 0.0005,
+  "regions": [
+   {
+    "geoms": [
+     ".//geom[@class='fingertip_collision']",
+     ".//geom[@class='thumbtip_collision']"
+    ],
+    "thickness_m": 0.002,
+    "shore_a": 50,
+    "level": "estimated",
+    "source": "The maker publishes neither material nor thickness of the stock rubber tips. Estimate: a thin layer of ordinary moulded rubber, Shore A 50, so the simpler and stiffer contact."
+   }
+  ],
+  "source": "Stock V3 fingertip material unspecified; pad (coverage provisional). https://github.com/simlabrobotics/allegro_hand_ros"
+ },
+ "fingers": {
+  "index": {
+   "joints": "^ff",
+   "tip_body": "ff_tip"
+  },
+  "middle": {
+   "joints": "^mf",
+   "tip_body": "mf_tip"
+  },
+  "ring": {
+   "joints": "^rf",
+   "tip_body": "rf_tip"
+  },
+  "thumb": {
+   "joints": "^th",
+   "tip_body": "th_tip",
+   "thumb": true
+  }
+ },
+ "grasp": {
+  "open": {
+   "patterns": []
+  },
+  "closed": {
+   "patterns": [
+    [
+     "^(ff|mf|rf)a0$",
+     "home"
+    ],
+    [
+     "^tha0$",
+     1.0
+    ],
+    [
+     "^tha1$",
+     0.5
+    ],
+    [
+     "^tha",
+     0.7
+    ],
+    [
+     "a[123]$",
+     0.75
+    ]
+   ]
+  },
+  "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+  "object": {
+   "value": {
+    "shape": "cylinder",
+    "radius_m": 0.02,
+    "half_height_m": 0.05,
+    "mass_kg": 0.1,
+    "friction": 1.0,
+    "contact": {
+     "priority": 1,
+     "solref": "0.004 1",
+     "solimp": "0.95 0.99 0.0005"
+    },
+    "in_palm_m": [
+     0.0549,
+     0.0,
+     0.0291
+    ]
+   },
+   "source": "designed rigid test cylinder standing on a pedestal of its own footprint; its contact takes precedence over the hand's (priority 1) with solref 0.004 s (two 2 ms steps) and solimp 0.95 0.99 0.5 mm, so the measured depth is the geometry, not solver softness; in_palm_m (palm frame) is a point of a sweep of in_palm_m (+-15 mm, then +-6 mm in 3 mm steps), radius and approach axis around the closed-grasp centre (midpoint of the closed thumb tip and the mean closed finger tip) that met the shared playtest lift/slip/depth bounds",
+   "level": "designed"
+  }
+ },
+ "properties": {
+  "rated_mass_kg": {
+   "value": 1.08,
+   "source": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4 (1.08 kg; sources disagree 1.08-1.5 kg)",
+   "level": "listing"
+  },
+  "payload_kg": {
+   "value": 5.0,
+   "source": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4 (5 kg payload)",
+   "level": "listing"
+  }
+ },
+ "channel_meaning": "Allegro Hand joint position targets in rad, one per actuator in channel order (index, middle, ring, thumb; ctrl = joint angle)",
+ "conversion": "Menagerie 6da8b971 wonik_allegro/right_hand.xml unchanged except: meshes referenced in the submodule, home key (qpos0 clamped into range: thumb thj0 lower limit 0.263 rad), mount/palm/fingertip sites; servo gains, damping and torque limits from controller.json (Allegro Hand V4 driver of Wonik; mesh, masses and joint ranges stay those of the V3 model, because Menagerie has no V4 model and only the V4 controller data are published completely)"
+}

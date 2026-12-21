@@ -1,0 +1,17 @@
+<mujoco model="pinch">
+  <worldbody>
+    <body name="left" pos="-.020 0 .126">
+      <joint name="left" type="slide" axis="1 0 0" range="0 .014" damping="2"/>
+      <geom type="box" size=".003 .018 .013" rgba=".25 .33 .42 1" mass=".08"/>
+    </body>
+    <body name="right" pos=".020 0 .126">
+      <joint name="right" type="slide" axis="-1 0 0" range="0 .014" damping="2"/>
+      <geom type="box" size=".003 .018 .013" rgba=".25 .33 .42 1" mass=".08"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="left" joint="left" kp="400" kv="8" ctrlrange="0 .014"/>
+    <position name="right" joint="right" kp="400" kv="8" ctrlrange="0 .014"/>
+  </actuator>
+  <keyframe><key name="home"/></keyframe>
+</mujoco>

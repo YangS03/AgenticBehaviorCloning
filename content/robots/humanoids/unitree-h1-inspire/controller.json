@@ -1,0 +1,309 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Unitree H1",
+    "hardware": "H1 with 4-joint arms, custom wrist and Inspire hands",
+    "firmware": "not stated; gains of xr_teleoperate 817fb00"
+  },
+  "sources": {
+    "teleop": {
+      "url": "https://github.com/unitreerobotics/xr_teleoperate/blob/817fb00c63cde15e5f24a0f8fa08e1e33ed89d3b/teleop/robot_control/robot_arm.py",
+      "note": "gains per motor class, 250 Hz command loop, limit of the target step"
+    },
+    "teleop_ik": {
+      "url": "https://github.com/unitreerobotics/xr_teleoperate/blob/817fb00c63cde15e5f24a0f8fa08e1e33ed89d3b/teleop/robot_control/robot_arm_ik.py",
+      "note": "gravity torque by inverse dynamics of the arm at the target pose"
+    },
+    "rl_lab": {
+      "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py",
+      "note": "speed and torque limits per motor type"
+    },
+    "motors": {
+      "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree_actuators.py",
+      "note": "torque-speed curve, friction and reflected inertia per motor type"
+    },
+    "product": {
+      "url": "https://www.unitree.com/h1",
+      "note": "largest joint torques"
+    },
+    "rh56dfx": {
+      "url": "https://www.generationrobots.com/en/404369-rh56dfx-robotic-hand.html",
+      "note": "specification table of the RH56DFX hand at a reseller"
+    }
+  },
+  "groups": {
+    "hip": [
+      "left_hip_yaw_joint",
+      "left_hip_roll_joint",
+      "left_hip_pitch_joint",
+      "right_hip_yaw_joint",
+      "right_hip_roll_joint",
+      "right_hip_pitch_joint"
+    ],
+    "knee": [
+      "left_knee_joint",
+      "right_knee_joint"
+    ],
+    "ankle": [
+      "left_ankle_joint",
+      "right_ankle_joint"
+    ],
+    "torso": [
+      "torso_joint"
+    ],
+    "shoulder_pitch_roll": [
+      "left_shoulder_pitch_joint",
+      "left_shoulder_roll_joint",
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint"
+    ],
+    "shoulder_yaw_elbow": [
+      "left_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_joint"
+    ],
+    "wrist": [
+      "left_hand_joint",
+      "right_hand_joint"
+    ],
+    "hand_thumb_turn": [
+      "L_thumb_proximal_yaw_joint",
+      "R_thumb_proximal_yaw_joint"
+    ],
+    "hand_thumb_bend": [
+      "L_thumb_proximal_pitch_joint",
+      "R_thumb_proximal_pitch_joint"
+    ],
+    "hand_fingers": [
+      "L_index_proximal_joint",
+      "L_middle_proximal_joint",
+      "L_ring_proximal_joint",
+      "L_pinky_proximal_joint",
+      "R_index_proximal_joint",
+      "R_middle_proximal_joint",
+      "R_ring_proximal_joint",
+      "R_pinky_proximal_joint"
+    ]
+  },
+  "default_mode": {
+    "hip": "low-level command, teleoperation gains",
+    "knee": "low-level command, teleoperation gains",
+    "ankle": "low-level command, teleoperation gains",
+    "torso": "low-level command, teleoperation gains",
+    "shoulder_pitch_roll": "low-level command, teleoperation gains",
+    "shoulder_yaw_elbow": "low-level command, teleoperation gains",
+    "wrist": "low-level command, teleoperation gains",
+    "hand_thumb_turn": "Inspire hand position command",
+    "hand_thumb_bend": "Inspire hand position command",
+    "hand_fingers": "Inspire hand position command"
+  },
+  "recommended_mode": {
+    "name": {
+      "hip": "low-level command, teleoperation gains",
+      "knee": "low-level command, teleoperation gains",
+      "ankle": "low-level command, teleoperation gains",
+      "torso": "low-level command, teleoperation gains",
+      "shoulder_pitch_roll": "low-level command, teleoperation gains",
+      "shoulder_yaw_elbow": "low-level command, teleoperation gains",
+      "wrist": "low-level command, teleoperation gains",
+      "hand_thumb_turn": "Inspire hand position command",
+      "hand_thumb_bend": "Inspire hand position command",
+      "hand_fingers": "Inspire hand position command"
+    },
+    "reason": "the joint command of the robot with the gains of the teleoperation code of the maker, for arm work on held legs; the Inspire hand has no simulated mode of its own: its position command that stops at a set grip force runs on unpublished gains, so the servo of the pack stands in",
+    "other": [
+      {
+        "mode": "walking policy",
+        "when": "a walking policy drives the legs"
+      }
+    ]
+  },
+  "simulated_as": "MuJoCo position actuators with these kp and kd, cut to the torque limit. The gravity torque that the host sends for the arms is gravity compensation of the arm and hand bodies; legs and torso get none, as on the robot.",
+  "modes": {
+    "low-level command, teleoperation gains": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (0 - dq) + torque_ff, computed in the motor driver; no integral part",
+      "kp": {
+        "value": {
+          "hip": 300.0,
+          "knee": 300.0,
+          "ankle": 140.0,
+          "torso": 300.0,
+          "shoulder_pitch_roll": 140.0,
+          "shoulder_yaw_elbow": 140.0
+        },
+        "unit": "N*m/rad",
+        "source": "teleop",
+        "level": "firmware",
+        "note": "wrist (a custom Dynamixel servo) and hand have their own controllers"
+      },
+      "kd": {
+        "value": {
+          "hip": 5.0,
+          "knee": 5.0,
+          "ankle": 3.0,
+          "torso": 5.0,
+          "shoulder_pitch_roll": 3.0,
+          "shoulder_yaw_elbow": 3.0
+        },
+        "unit": "N*m*s/rad",
+        "source": "teleop",
+        "level": "firmware",
+        "note": "wrist (a custom Dynamixel servo) and hand have their own controllers"
+      },
+      "target_speed": {
+        "value": "zero",
+        "unit": "",
+        "source": "teleop",
+        "level": "firmware"
+      },
+      "torque_feedforward": {
+        "value": "arms: gravity of the arm model at the target pose, computed on the host; legs and torso: zero",
+        "unit": "",
+        "source": "teleop_ik",
+        "level": "firmware"
+      },
+      "integral": {
+        "value": false,
+        "unit": "",
+        "source": "teleop",
+        "level": "firmware"
+      }
+    },
+    "walking policy": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (0 - dq) + torque_ff, computed in the motor driver; no integral part",
+      "kp": {
+        "value": {
+          "hip": 150,
+          "knee": 200,
+          "ankle": 40,
+          "torso": 300,
+          "shoulder_pitch_roll": 100,
+          "shoulder_yaw_elbow": 50
+        },
+        "unit": "N*m/rad",
+        "source": "https://github.com/unitreerobotics/unitree_rl_gym/blob/main/deploy/deploy_real/configs/h1.yaml",
+        "level": "firmware",
+        "note": "wrist (a custom Dynamixel servo) and hand have their own controllers"
+      },
+      "kd": {
+        "value": {
+          "hip": 2,
+          "knee": 4,
+          "ankle": 2,
+          "torso": 3,
+          "shoulder_pitch_roll": 2,
+          "shoulder_yaw_elbow": 2
+        },
+        "unit": "N*m*s/rad",
+        "source": "https://github.com/unitreerobotics/unitree_rl_gym/blob/main/deploy/deploy_real/configs/h1.yaml",
+        "level": "firmware",
+        "note": "wrist (a custom Dynamixel servo) and hand have their own controllers"
+      }
+    },
+    "Inspire hand position command": {
+      "kind": "gripper_force_speed",
+      "law": "the hand board moves each finger to the commanded position at the commanded speed and stops at the commanded grip force; its gains are not published",
+      "note": "The simulation drives each finger with the kp, kd and torque limit of the pack instead, and the control stack keeps to the speed limit."
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 250,
+      "unit": "Hz",
+      "source": "teleop",
+      "level": "firmware",
+      "note": "rate of the teleoperation loop; the vendor low-level example uses 100 Hz"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "hip": 23,
+        "torso": 23,
+        "knee": 14,
+        "ankle": 9,
+        "shoulder_pitch_roll": 9,
+        "shoulder_yaw_elbow": 20,
+        "hand_thumb_turn": 1.8675,
+        "hand_thumb_bend": 1.2217,
+        "hand_fingers": 4.5379
+      },
+      "unit": "rad/s",
+      "source": "rl_lab",
+      "level": "firmware",
+      "note": "none for the wrist (a custom Dynamixel servo); hand: rh56dfx, thumb turn 107, thumb bend 70, fingers 260 deg/s"
+    },
+    "torque": {
+      "value": {
+        "hip": 200.0,
+        "knee": 300.0,
+        "ankle": 40.0,
+        "torso": 200.0,
+        "shoulder_pitch_roll": 40.0,
+        "shoulder_yaw_elbow": 18.0
+      },
+      "unit": "N*m",
+      "source": "rl_lab",
+      "level": "firmware",
+      "note": "the values of the vendor training files; the product page names larger peaks. wrist (a custom Dynamixel servo) and hand have their own controllers"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "host, arms only",
+      "unit": "",
+      "source": "teleop_ik",
+      "level": "firmware"
+    }
+  },
+  "motors": {
+    "peak_torque": {
+      "value": {
+        "hip": 220,
+        "knee": 360,
+        "ankle": 59,
+        "shoulder_pitch_roll": 75,
+        "shoulder_yaw_elbow": 75
+      },
+      "unit": "N*m",
+      "source": "product",
+      "level": "datasheet",
+      "note": "approximate values of the product page; none for the torso. wrist (a custom Dynamixel servo) and hand have their own controllers"
+    }
+  },
+  "signals": {
+    "temperature": {
+      "value": true,
+      "unit": "",
+      "source": "https://github.com/unitreerobotics/unitree_ros2/blob/master/cyclonedds_ws/src/unitree/unitree_go/msg/MotorState.msg",
+      "level": "firmware"
+    },
+    "torque": {
+      "value": true,
+      "unit": "",
+      "source": "https://github.com/unitreerobotics/unitree_ros2/blob/master/cyclonedds_ws/src/unitree/unitree_go/msg/MotorState.msg",
+      "level": "firmware"
+    }
+  },
+  "not_published": [
+    {
+      "what": "gain limits, torque rate, delay",
+      "instead": "nothing: no limit and no delay"
+    },
+    {
+      "what": "current limit, torque per ampere, winding resistance, continuous torque, temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    },
+    {
+      "what": "reflected inertia of the arm motors, joint friction",
+      "instead": "0.1 kg*m^2 and 1 N*m*s/rad for every joint of the body; the hip and knee motors have 0.063 or 0.160 kg*m^2"
+    },
+    {
+      "what": "controller data of the wrist, gains and joint torque of the hand",
+      "instead": "gains and force limits of the pack, see provenance.json"
+    }
+  ]
+}

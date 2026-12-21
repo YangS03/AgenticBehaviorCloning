@@ -1,0 +1,654 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "mount": {
+    "flange": {
+      "value": {
+        "site": "flange"
+      },
+      "source": "https://github.com/AuboRobot/aubo_robot (last arm link origin)"
+    },
+    "position": {
+      "value": [
+        0,
+        0,
+        0.01
+      ],
+      "source": "AUBO i5 end-effector flange: four M6 threads and a 6 mm locating hole (https://www.aubo-cobot.com/public/assets/aubo/downloadsen/manualdl/AUBO-i5%20%26%20CB-M%20User%20Manual-V4.5.13-20230728.pdf section End-effector Flange, Fig. 6-8; ISO 9409-1-50-4-M6 pattern). No CTAG adapter drawing could be retrieved (vendor CDN refused), so the 10 mm library adapter design is used (inferred)."
+    },
+    "quaternion": {
+      "value": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "source": "inferred: gripper base x/y aligned with the flange x/y; https://huggingface.co/datasets/cindysung/LIBERO-lerobotv21-auboi5h (robot_type aubo_i5_ctag_2f90d, no mounting yaw given); no vendor photo fixes the yaw about the flange axis"
+    },
+    "geometry": {
+      "value": [
+        {
+          "name": "adapter",
+          "type": "cylinder",
+          "size": [
+            0.0315,
+            0.005
+          ],
+          "pos": [
+            0,
+            0,
+            -0.005
+          ],
+          "density": 2700
+        }
+      ],
+      "source": "content/robots/README.md: simulated adapter design (r 31.5 mm = ISO 9409-1-50 63 mm flange, 10 mm thick), plate spans flange z 0-10 mm"
+    },
+    "tcp_body": {
+      "value": "base_link",
+      "source": "gripper base frame of the official ROS description"
+    },
+    "tcp_position": {
+      "value": [
+        -0.0,
+        2e-05,
+        0.20502
+      ],
+      "source": "centre of the fingertip distal faces at the open stroke, measured on the official meshes (content/robots/README.md TCP convention)"
+    }
+  },
+  "mount_sha256": "f60f99e7d425606793f650ce636b5fc7e89c62ce406bf3eed29e36a92f447013",
+  "components": [
+    {
+      "ir_sha256": "5951f171532888010157e2ac6fc5dfa00cc83c5b5de83f7a363888a8ceadd59c",
+      "source": {
+        "source": "local_robot",
+        "revision": "7ddb56cee4d047d6b3242e46dac436188c6c876689f65ee94194d4dda1d11ce3",
+        "files": {
+          "aubo-i5/meshes/mesh_03d096e96a53d59e598f60c2b7aea88d7d50178188fedc46ba1bbd35b0bcd6cf.stl": "03d096e96a53d59e598f60c2b7aea88d7d50178188fedc46ba1bbd35b0bcd6cf",
+          "aubo-i5/meshes/mesh_16929fa10edce879091b162b3831a628134c72ff89e1b9aa690a6e17fe7ed80e.stl": "16929fa10edce879091b162b3831a628134c72ff89e1b9aa690a6e17fe7ed80e",
+          "aubo-i5/meshes/mesh_3c2458d70eee533ef364be8c240db7670c8a29b3f7ea9b3381a0fb4fe79c77d8.stl": "3c2458d70eee533ef364be8c240db7670c8a29b3f7ea9b3381a0fb4fe79c77d8",
+          "aubo-i5/meshes/mesh_58f6a3df2f3d1513ee2cf29faa652a9a71a149ff2b9db280497d98b461509422.stl": "58f6a3df2f3d1513ee2cf29faa652a9a71a149ff2b9db280497d98b461509422",
+          "aubo-i5/meshes/mesh_997de19b24743095d19df2c428e4e71a50f25fae2706d79be834534c8d6d8fc4.stl": "997de19b24743095d19df2c428e4e71a50f25fae2706d79be834534c8d6d8fc4",
+          "aubo-i5/meshes/mesh_e2cf98106750c3b22007918a0014668f0e215fd143020592855a31df504daa0f.stl": "e2cf98106750c3b22007918a0014668f0e215fd143020592855a31df504daa0f",
+          "aubo-i5/meshes/mesh_f63a2350226595b31cc732f595fdb5a97f4ef11504d2c314b7310f9f2d7840ef.stl": "f63a2350226595b31cc732f595fdb5a97f4ef11504d2c314b7310f9f2d7840ef",
+          "aubo-i5/model.xml": "d5c1bbaf2080f849c8097d0529365af28c2fef97f292f8366e1a4f252b572ea7"
+        },
+        "references": {},
+        "entry": "aubo-i5/model.xml",
+        "pack_id": "aubo-i5",
+        "manifest_sha256": "481eb2dee1931a7f51e3f425aac2ce99c7d0d206ec6c4019893c0b1e845ee4dc",
+        "actuator_limits": {
+          "shoulder_joint_position": {
+            "joint": "shoulder_joint",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 3.8397,
+              "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (220 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 207,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "upperArm_joint_position": {
+            "joint": "upperArm_joint",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 3.8397,
+              "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (220 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 207,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "foreArm_joint_position": {
+            "joint": "foreArm_joint",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 3.8397,
+              "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (220 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 207,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "wrist1_joint_position": {
+            "joint": "wrist1_joint",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 4.0143,
+              "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (230 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 34,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "wrist2_joint_position": {
+            "joint": "wrist2_joint",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 4.0143,
+              "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (230 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 34,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "wrist3_joint_position": {
+            "joint": "wrist3_joint",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 4.0143,
+              "source": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf (AUBO brochure 2021, i5 axis movement maximum speed: J1-J3 220, J4-J6 230 deg/s) (230 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 34,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          }
+        },
+        "asset_digests": {
+          "aubo-i5/meshes/mesh_58f6a3df2f3d1513ee2cf29faa652a9a71a149ff2b9db280497d98b461509422.stl": "58f6a3df2f3d1513ee2cf29faa652a9a71a149ff2b9db280497d98b461509422",
+          "aubo-i5/meshes/mesh_f63a2350226595b31cc732f595fdb5a97f4ef11504d2c314b7310f9f2d7840ef.stl": "f63a2350226595b31cc732f595fdb5a97f4ef11504d2c314b7310f9f2d7840ef",
+          "aubo-i5/meshes/mesh_e2cf98106750c3b22007918a0014668f0e215fd143020592855a31df504daa0f.stl": "e2cf98106750c3b22007918a0014668f0e215fd143020592855a31df504daa0f",
+          "aubo-i5/meshes/mesh_997de19b24743095d19df2c428e4e71a50f25fae2706d79be834534c8d6d8fc4.stl": "997de19b24743095d19df2c428e4e71a50f25fae2706d79be834534c8d6d8fc4",
+          "aubo-i5/meshes/mesh_3c2458d70eee533ef364be8c240db7670c8a29b3f7ea9b3381a0fb4fe79c77d8.stl": "3c2458d70eee533ef364be8c240db7670c8a29b3f7ea9b3381a0fb4fe79c77d8",
+          "aubo-i5/meshes/mesh_03d096e96a53d59e598f60c2b7aea88d7d50178188fedc46ba1bbd35b0bcd6cf.stl": "03d096e96a53d59e598f60c2b7aea88d7d50178188fedc46ba1bbd35b0bcd6cf",
+          "aubo-i5/meshes/mesh_16929fa10edce879091b162b3831a628134c72ff89e1b9aa690a6e17fe7ed80e.stl": "16929fa10edce879091b162b3831a628134c72ff89e1b9aa690a6e17fe7ed80e"
+        }
+      },
+      "provenance": {
+        "dae_conversion": "dae-conversion.json",
+        "schema": "ars.robot-provenance.v1",
+        "source_url": "https://github.com/AuboRobot/aubo_robot",
+        "upstream_commit": "32210c0b465bc4eef4de01a0917a878c3b24e799",
+        "license": "BSD-3-Clause",
+        "upstream_files": [
+          {
+            "path": "LICENSE",
+            "sha256": "c15d977d6a57e4732c807ccfb4c5628dbaef1c6596442118a9f228e20f9feaa9",
+            "bytes": 1438,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/LICENSE"
+          },
+          {
+            "path": "aubo_robot/LICENSE",
+            "sha256": "c15d977d6a57e4732c807ccfb4c5628dbaef1c6596442118a9f228e20f9feaa9",
+            "bytes": 1438,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/LICENSE"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/collision/base_link.STL",
+            "sha256": "58f6a3df2f3d1513ee2cf29faa652a9a71a149ff2b9db280497d98b461509422",
+            "bytes": 20484,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/collision/base_link.STL"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/collision/foreArm_Link.STL",
+            "sha256": "997de19b24743095d19df2c428e4e71a50f25fae2706d79be834534c8d6d8fc4",
+            "bytes": 1140884,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/collision/foreArm_Link.STL"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/collision/shoulder_Link.STL",
+            "sha256": "f63a2350226595b31cc732f595fdb5a97f4ef11504d2c314b7310f9f2d7840ef",
+            "bytes": 864684,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/collision/shoulder_Link.STL"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/collision/upperArm_Link.STL",
+            "sha256": "e2cf98106750c3b22007918a0014668f0e215fd143020592855a31df504daa0f",
+            "bytes": 1892484,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/collision/upperArm_Link.STL"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/collision/wrist1_Link.STL",
+            "sha256": "3c2458d70eee533ef364be8c240db7670c8a29b3f7ea9b3381a0fb4fe79c77d8",
+            "bytes": 979084,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/collision/wrist1_Link.STL"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/collision/wrist2_Link.STL",
+            "sha256": "03d096e96a53d59e598f60c2b7aea88d7d50178188fedc46ba1bbd35b0bcd6cf",
+            "bytes": 979084,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/collision/wrist2_Link.STL"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/collision/wrist3_Link.STL",
+            "sha256": "16929fa10edce879091b162b3831a628134c72ff89e1b9aa690a6e17fe7ed80e",
+            "bytes": 649584,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/collision/wrist3_Link.STL"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/visual/base_link.DAE",
+            "sha256": "b8f3ce67831296727697f4fe9f20cc934d4e52d1f48cbd8fc2bb58a99b17e560",
+            "bytes": 95375,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/visual/base_link.DAE"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/visual/foreArm_Link.DAE",
+            "sha256": "f687e3c49e81286477c8134295126ca640a8ce4a2b4abef52112d5dc44909d1c",
+            "bytes": 3834781,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/visual/foreArm_Link.DAE"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/visual/shoulder_Link.DAE",
+            "sha256": "6d25d09d4b0761b8f61413995ae6aedb495fc7a7fa5d99cade954a7d813ae66e",
+            "bytes": 2422926,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/visual/shoulder_Link.DAE"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/visual/upperArm_Link.DAE",
+            "sha256": "2a3beafc3acf44f6c922cb11e7380cee72e5194f8994ae1140db8a68b755f0b2",
+            "bytes": 6279538,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/visual/upperArm_Link.DAE"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/visual/wrist1_Link.DAE",
+            "sha256": "4335915e72a83e761d7d7ec9c85c84b2e51abceba60962f3e7fddd3e302cdc14",
+            "bytes": 3170309,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/visual/wrist1_Link.DAE"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/visual/wrist2_Link.DAE",
+            "sha256": "77c215aa082d96924b14320d3ced947745f00b6893180843491bf19d03bb9985",
+            "bytes": 2990235,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/visual/wrist2_Link.DAE"
+          },
+          {
+            "path": "aubo_robot/aubo_description/meshes/aubo_i5/visual/wrist3_Link.DAE",
+            "sha256": "04b17507acf3e1719ad18cabeafbfdccea8d40e3d79523b61714e3c3fa0d1fa5",
+            "bytes": 2351058,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/meshes/aubo_i5/visual/wrist3_Link.DAE"
+          },
+          {
+            "path": "aubo_robot/aubo_description/package.xml",
+            "sha256": "fd922ca35d2d43b3bde410d22ce08262518da92cf5dc27ffcbc5322903147e99",
+            "bytes": 668,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/package.xml"
+          },
+          {
+            "path": "aubo_robot/aubo_description/urdf/aubo_i5.urdf",
+            "sha256": "0806dbcf2b49bcb2ddef425d5ac727c8b28a74b22b62e43b9eb412cdb87d0c3e",
+            "bytes": 7579,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/urdf/aubo_i5.urdf"
+          },
+          {
+            "path": "aubo_robot/aubo_description/urdf/aubo_i5.urdf.xacro",
+            "sha256": "f2a5ec2274cd5ffdabb9d7e4e5519659102d0d0b7170e0150022e1cbd434ead8",
+            "bytes": 8245,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/urdf/aubo_i5.urdf.xacro"
+          },
+          {
+            "path": "aubo_robot/aubo_description/urdf/aubo_i5_robot.urdf.xacro",
+            "sha256": "7c7023d9d060b45a9be4efa30381fd00119838e8aa2feaf16fb66cf71e98dbb5",
+            "bytes": 571,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/urdf/aubo_i5_robot.urdf.xacro"
+          },
+          {
+            "path": "aubo_robot/aubo_description/urdf/aubo.transmission.xacro",
+            "sha256": "02a97678aa821744361fc1ef3076dcd40bb561d6ca54f27a7094d9e3476f2880",
+            "bytes": 2507,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/urdf/aubo.transmission.xacro"
+          },
+          {
+            "path": "aubo_robot/aubo_description/urdf/aubo.gazebo.xacro",
+            "sha256": "c9ac94d6e001b2e2e7abbf40061719a8a0d59e1d784df50d421bad480051f57f",
+            "bytes": 1893,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/urdf/aubo.gazebo.xacro"
+          },
+          {
+            "path": "aubo_robot/aubo_description/urdf/materials.xacro",
+            "sha256": "37f16f756c2f49923d0c8cc2e4ec716951bd571a69aa017e9399376d6ab02dce",
+            "bytes": 638,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/urdf/materials.xacro"
+          },
+          {
+            "path": "aubo_robot/aubo_description/urdf/common.gazebo.xacro",
+            "sha256": "b94cdac48f8c2498188885405d974eae0369c35759502bc03758df94208a4607",
+            "bytes": 334,
+            "url": "https://github.com/AuboRobot/aubo_robot/blob/32210c0b465bc4eef4de01a0917a878c3b24e799/aubo_robot/aubo_description/urdf/common.gazebo.xacro"
+          }
+        ],
+        "adaptations": [
+          "Visual DAE replaced by the same vendor link collision STL and its origin; raw DAE retained.",
+          "Explicit adjacent-link exclusions follow URDF joints; bearing/slider housings overlap at the mechanical connection. External collisions remain enabled.",
+          "Inferred 100 Nm actuator bound: 5 kg payload x 9.81 m/s2 x 0.886 m reach x 2.3 margin, rounded; not a measured motor peak.",
+          "Link masses, COM and inertia tensors replaced by the official AuboRobot/aubo_description i5 URDF (https://github.com/AuboRobot/aubo_description/blob/47fa5e02fa873f27f7e812d31f31e3f4cf5e56b1/urdf/aubo_i5.urdf); its joint origins equal the aubo_robot URDF used for geometry (checked to 1e-4 rad / 1e-6 m), so link frames are shared. Total 23.527 kg vs 24 kg datasheet (https://www.aubo-cobot.com/public/assets/aubo/downloadsen/manualdl/AUBO-i5%20%26%20CB-M%20User%20Manual-V4.5.13-20230728.pdf Appendix E).",
+          "forcerange = official start_stop (peak) torque 207 Nm (J1-J3) / 34 Nm (J4-J6); rated 133 / 13.5 Nm (https://github.com/AuboRobot/aubo_description/blob/47fa5e02fa873f27f7e812d31f31e3f4cf5e56b1/urdf/aubo_i5.urdf).",
+          "Joint ranges from the manual default: J1/J6 +-360 deg, J2-J5 +-175 deg (https://www.aubo-cobot.com/public/assets/aubo/downloadsen/manualdl/AUBO-i5%20%26%20CB-M%20User%20Manual-V4.5.13-20230728.pdf Appendix E).",
+          "Servo: UR5e-class Menagerie gains for the same 5 kg/0.9 m class (third_party/mujoco_menagerie/universal_robots_ur5e/ur5e.xml (size3 kp=2000 kv=400, size1 kp=500 kv=100, armature 0.1)); not identified on AUBO hardware.",
+          "gravcomp=1 on arm bodies: Hand-guiding/drag-teaching mode and \"Dynamics calibration: determine load and tool center of gravity parameters\" in the AUBO-i5 manual V4.5.13 (https://www.aubo-cobot.com/public/assets/aubo/downloadsen/manualdl/AUBO-i5%20%26%20CB-M%20User%20Manual-V4.5.13-20230728.pdf); hand guiding requires the controller to cancel link gravity."
+        ],
+        "asset_storage": "Self-contained mesh copies: references requires an explicit clean Git source root, not an in-repo raw directory.",
+        "files": {
+          "aubo-i5/meshes/mesh_03d096e96a53d59e598f60c2b7aea88d7d50178188fedc46ba1bbd35b0bcd6cf.stl": "03d096e96a53d59e598f60c2b7aea88d7d50178188fedc46ba1bbd35b0bcd6cf",
+          "aubo-i5/meshes/mesh_16929fa10edce879091b162b3831a628134c72ff89e1b9aa690a6e17fe7ed80e.stl": "16929fa10edce879091b162b3831a628134c72ff89e1b9aa690a6e17fe7ed80e",
+          "aubo-i5/meshes/mesh_3c2458d70eee533ef364be8c240db7670c8a29b3f7ea9b3381a0fb4fe79c77d8.stl": "3c2458d70eee533ef364be8c240db7670c8a29b3f7ea9b3381a0fb4fe79c77d8",
+          "aubo-i5/meshes/mesh_58f6a3df2f3d1513ee2cf29faa652a9a71a149ff2b9db280497d98b461509422.stl": "58f6a3df2f3d1513ee2cf29faa652a9a71a149ff2b9db280497d98b461509422",
+          "aubo-i5/meshes/mesh_997de19b24743095d19df2c428e4e71a50f25fae2706d79be834534c8d6d8fc4.stl": "997de19b24743095d19df2c428e4e71a50f25fae2706d79be834534c8d6d8fc4",
+          "aubo-i5/meshes/mesh_e2cf98106750c3b22007918a0014668f0e215fd143020592855a31df504daa0f.stl": "e2cf98106750c3b22007918a0014668f0e215fd143020592855a31df504daa0f",
+          "aubo-i5/meshes/mesh_f63a2350226595b31cc732f595fdb5a97f4ef11504d2c314b7310f9f2d7840ef.stl": "f63a2350226595b31cc732f595fdb5a97f4ef11504d2c314b7310f9f2d7840ef",
+          "aubo-i5/model.xml": "d5c1bbaf2080f849c8097d0529365af28c2fef97f292f8366e1a4f252b572ea7"
+        },
+        "qualification": "partial: source physical parameters and hardware controller gains/force limits are not fully certified; see README.md",
+        "physics": {
+          "total_kg": 23.527,
+          "datasheet_kg": 24.0,
+          "mass_source": "https://github.com/AuboRobot/aubo_description/blob/47fa5e02fa873f27f7e812d31f31e3f4cf5e56b1/urdf/aubo_i5.urdf",
+          "effort_Nm": [
+            207,
+            207,
+            207,
+            34,
+            34,
+            34
+          ],
+          "effort_source": "https://github.com/AuboRobot/aubo_description/blob/47fa5e02fa873f27f7e812d31f31e3f4cf5e56b1/urdf/aubo_i5.urdf",
+          "gains": {
+            "J1_J3": {
+              "kp": 2000,
+              "kv": 400
+            },
+            "J4_J6": {
+              "kp": 500,
+              "kv": 100
+            },
+            "armature": 0.1,
+            "source": "third_party/mujoco_menagerie/universal_robots_ur5e/ur5e.xml (size3 kp=2000 kv=400, size1 kp=500 kv=100, armature 0.1)"
+          },
+          "gravcomp": "Hand-guiding/drag-teaching mode and \"Dynamics calibration: determine load and tool center of gravity parameters\" in the AUBO-i5 manual V4.5.13 (https://www.aubo-cobot.com/public/assets/aubo/downloadsen/manualdl/AUBO-i5%20%26%20CB-M%20User%20Manual-V4.5.13-20230728.pdf); hand guiding requires the controller to cancel link gravity."
+        }
+      }
+    },
+    {
+      "ir_sha256": "28867b5a449f8af086e9ef68654e779751e67643bdbe0c9e41e6f8b25aa38b13",
+      "source": {
+        "source": "local_robot",
+        "revision": "0c1d988bc2d5522b0f47ec8e84ef5ebc5da3e3a8a84ca5e29060e80b1443258d",
+        "files": {
+          "changingtek-ctag2f90d/meshes/mesh_136475599e901768a0195df51634cb3f007d0d5a0c647855056aac31dc62a73b.stl": "136475599e901768a0195df51634cb3f007d0d5a0c647855056aac31dc62a73b",
+          "changingtek-ctag2f90d/meshes/mesh_20770c538e80122778df0a01a2e700f505622df612e1eee1d02bfe1bc93c55f8.stl": "20770c538e80122778df0a01a2e700f505622df612e1eee1d02bfe1bc93c55f8",
+          "changingtek-ctag2f90d/meshes/mesh_32bdad2620e3c36b10c629874af985048c91300705b6f6c9000665406c9cfdae.stl": "32bdad2620e3c36b10c629874af985048c91300705b6f6c9000665406c9cfdae",
+          "changingtek-ctag2f90d/meshes/mesh_3da3d82555c1f56b038481f5bc6c6d2b4379a27dc4717a63ba57a39b7a26b76e.stl": "3da3d82555c1f56b038481f5bc6c6d2b4379a27dc4717a63ba57a39b7a26b76e",
+          "changingtek-ctag2f90d/meshes/mesh_753902189a92f1f8c3b0027002439b4fd78df3da08ca697a65b5cf134415c692.stl": "753902189a92f1f8c3b0027002439b4fd78df3da08ca697a65b5cf134415c692",
+          "changingtek-ctag2f90d/meshes/mesh_a4c3248cf9f2c925d18aa9bb2e3659ef0d6a703252b006a3d9f1bc8ec2e917fb.stl": "a4c3248cf9f2c925d18aa9bb2e3659ef0d6a703252b006a3d9f1bc8ec2e917fb",
+          "changingtek-ctag2f90d/meshes/mesh_dc86b6a32e9471c70a3d61c32647e94ef1757a49af21b81167c1723a8c95f9eb.stl": "dc86b6a32e9471c70a3d61c32647e94ef1757a49af21b81167c1723a8c95f9eb",
+          "changingtek-ctag2f90d/model.xml": "ab8c4035b6a04577c691d24a2f31252bdfec3a1aad2aa39d4e4a5d632fbf4f03"
+        },
+        "references": {},
+        "entry": "changingtek-ctag2f90d/model.xml",
+        "pack_id": "changingtek-ctag2f90d",
+        "manifest_sha256": "cbb2f67f3c536bb10da4e99696265fe9208f3be7d58766fcae14b926827c8462",
+        "asset_digests": {
+          "changingtek-ctag2f90d/meshes/mesh_dc86b6a32e9471c70a3d61c32647e94ef1757a49af21b81167c1723a8c95f9eb.stl": "dc86b6a32e9471c70a3d61c32647e94ef1757a49af21b81167c1723a8c95f9eb",
+          "changingtek-ctag2f90d/meshes/mesh_3da3d82555c1f56b038481f5bc6c6d2b4379a27dc4717a63ba57a39b7a26b76e.stl": "3da3d82555c1f56b038481f5bc6c6d2b4379a27dc4717a63ba57a39b7a26b76e",
+          "changingtek-ctag2f90d/meshes/mesh_a4c3248cf9f2c925d18aa9bb2e3659ef0d6a703252b006a3d9f1bc8ec2e917fb.stl": "a4c3248cf9f2c925d18aa9bb2e3659ef0d6a703252b006a3d9f1bc8ec2e917fb",
+          "changingtek-ctag2f90d/meshes/mesh_753902189a92f1f8c3b0027002439b4fd78df3da08ca697a65b5cf134415c692.stl": "753902189a92f1f8c3b0027002439b4fd78df3da08ca697a65b5cf134415c692",
+          "changingtek-ctag2f90d/meshes/mesh_20770c538e80122778df0a01a2e700f505622df612e1eee1d02bfe1bc93c55f8.stl": "20770c538e80122778df0a01a2e700f505622df612e1eee1d02bfe1bc93c55f8",
+          "changingtek-ctag2f90d/meshes/mesh_32bdad2620e3c36b10c629874af985048c91300705b6f6c9000665406c9cfdae.stl": "32bdad2620e3c36b10c629874af985048c91300705b6f6c9000665406c9cfdae",
+          "changingtek-ctag2f90d/meshes/mesh_136475599e901768a0195df51634cb3f007d0d5a0c647855056aac31dc62a73b.stl": "136475599e901768a0195df51634cb3f007d0d5a0c647855056aac31dc62a73b"
+        }
+      },
+      "provenance": {
+        "schema": "ars.robot-provenance.v1",
+        "source_url": "https://gitee.com/Ice_Panda/changingtek",
+        "upstream_commit": "dd27be09df77be843c15a1133b0e11130b31a7b2",
+        "license": "BSD-2-Clause",
+        "upstream_files": [
+          {
+            "path": "LICENSE",
+            "sha256": "5a5e953f50ee538ccef1325fc3c4d913fc01c16885c372b87db509592c6a86bc",
+            "bytes": 1318,
+            "url": "https://gitee.com/Ice_Panda/changingtek/blob/dd27be09df77be843c15a1133b0e11130b31a7b2/LICENSE"
+          },
+          {
+            "path": "crt_ctag2f90d_gripper_visualization/meshes/Left_1_Link.STL",
+            "sha256": "3da3d82555c1f56b038481f5bc6c6d2b4379a27dc4717a63ba57a39b7a26b76e",
+            "bytes": 156284,
+            "url": "https://gitee.com/Ice_Panda/changingtek/blob/dd27be09df77be843c15a1133b0e11130b31a7b2/crt_ctag2f90d_gripper_visualization/meshes/Left_1_Link.STL"
+          },
+          {
+            "path": "crt_ctag2f90d_gripper_visualization/meshes/Left_2_Link.STL",
+            "sha256": "753902189a92f1f8c3b0027002439b4fd78df3da08ca697a65b5cf134415c692",
+            "bytes": 156284,
+            "url": "https://gitee.com/Ice_Panda/changingtek/blob/dd27be09df77be843c15a1133b0e11130b31a7b2/crt_ctag2f90d_gripper_visualization/meshes/Left_2_Link.STL"
+          },
+          {
+            "path": "crt_ctag2f90d_gripper_visualization/meshes/Left_Support_Link.STL",
+            "sha256": "a4c3248cf9f2c925d18aa9bb2e3659ef0d6a703252b006a3d9f1bc8ec2e917fb",
+            "bytes": 653284,
+            "url": "https://gitee.com/Ice_Panda/changingtek/blob/dd27be09df77be843c15a1133b0e11130b31a7b2/crt_ctag2f90d_gripper_visualization/meshes/Left_Support_Link.STL"
+          },
+          {
+            "path": "crt_ctag2f90d_gripper_visualization/meshes/Right_1_Link.STL",
+            "sha256": "32bdad2620e3c36b10c629874af985048c91300705b6f6c9000665406c9cfdae",
+            "bytes": 156284,
+            "url": "https://gitee.com/Ice_Panda/changingtek/blob/dd27be09df77be843c15a1133b0e11130b31a7b2/crt_ctag2f90d_gripper_visualization/meshes/Right_1_Link.STL"
+          },
+          {
+            "path": "crt_ctag2f90d_gripper_visualization/meshes/Right_2_Link.STL",
+            "sha256": "20770c538e80122778df0a01a2e700f505622df612e1eee1d02bfe1bc93c55f8",
+            "bytes": 156284,
+            "url": "https://gitee.com/Ice_Panda/changingtek/blob/dd27be09df77be843c15a1133b0e11130b31a7b2/crt_ctag2f90d_gripper_visualization/meshes/Right_2_Link.STL"
+          },
+          {
+            "path": "crt_ctag2f90d_gripper_visualization/meshes/Right_Support_Link.STL",
+            "sha256": "136475599e901768a0195df51634cb3f007d0d5a0c647855056aac31dc62a73b",
+            "bytes": 653284,
+            "url": "https://gitee.com/Ice_Panda/changingtek/blob/dd27be09df77be843c15a1133b0e11130b31a7b2/crt_ctag2f90d_gripper_visualization/meshes/Right_Support_Link.STL"
+          },
+          {
+            "path": "crt_ctag2f90d_gripper_visualization/meshes/base_link.STL",
+            "sha256": "dc86b6a32e9471c70a3d61c32647e94ef1757a49af21b81167c1723a8c95f9eb",
+            "bytes": 849934,
+            "url": "https://gitee.com/Ice_Panda/changingtek/blob/dd27be09df77be843c15a1133b0e11130b31a7b2/crt_ctag2f90d_gripper_visualization/meshes/base_link.STL"
+          },
+          {
+            "path": "crt_ctag2f90d_gripper_visualization/package.xml",
+            "sha256": "6d21bc90d4c7db9242de16aee41960a87645230aac7d3948a2a4e91382120ea6",
+            "bytes": 706,
+            "url": "https://gitee.com/Ice_Panda/changingtek/blob/dd27be09df77be843c15a1133b0e11130b31a7b2/crt_ctag2f90d_gripper_visualization/package.xml"
+          },
+          {
+            "path": "crt_ctag2f90d_gripper_visualization/urdf/crt_ctag2f90d_gripper_visualization.urdf",
+            "sha256": "a166ce79cfd26463e24329a53b14874bbc059771d41f70cb62b4417424fb9373",
+            "bytes": 10915,
+            "url": "https://gitee.com/Ice_Panda/changingtek/blob/dd27be09df77be843c15a1133b0e11130b31a7b2/crt_ctag2f90d_gripper_visualization/urdf/crt_ctag2f90d_gripper_visualization.urdf"
+          }
+        ],
+        "adaptations": [
+          "Expanded zero mimic limit from its declared driver equation: Left_Support_Joint",
+          "Expanded zero mimic limit from its declared driver equation: Left_2_Joint",
+          "Expanded zero mimic limit from its declared driver equation: Right_2_Joint",
+          "Expanded zero mimic limit from its declared driver equation: Right_1_Joint",
+          "Expanded zero mimic limit from its declared driver equation: Right_Support_Joint",
+          "Explicit adjacent-link exclusions follow URDF joints; bearing/slider housings overlap at the mechanical connection. External collisions remain enabled. CTAG support/second-link pairs share the closing four-bar pin, visible in the official ROS docs/asserts/003.png; mimic tree omits this physical closing edge.",
+          "Vendor CAD masses (1.243 kg) scaled x0.64370 to the 0.8 kg datasheet weight (https://www.robotshop.com/products/changingtek-90-d-2-finger-electric-gripper-collaborative; https://openelab.io/products/changingtek-ctag2f90-d-robotic-gripper); CAD COMs kept, inertia scaled (inferred).",
+          "Grip force calibrated in sim to 25 N, the datasheet maximum (https://www.robotshop.com/products/changingtek-90-d-2-finger-electric-gripper-collaborative). Stroke: 89.6 mm open gap vs 90 mm datasheet.",
+          "Finger contacts and coupling equalities use the Menagerie 2F-85 parameters (third_party/mujoco_menagerie/robotiq_2f85/2f85.xml (pad solref 0.004 1, solimp 0.95 0.99 0.001, friction 0.7, priority 1; equality solref 0.005 1)); fingertip collision meshes are the real contact surfaces (official convex meshes), no weld or attachment.",
+          "kv=2.606 so the force-saturated closing speed is 1.01 (m/s or rad/s): 100 mm/s gripping speed (https://openelab.io/products/changingtek-ctag2f90-d-robotic-gripper); 99 mm gap per rad of the driver. Without it the fingers closed at ~1 m/s and tunnelled through a 66 mm can at the 5 ms scene substep."
+        ],
+        "asset_storage": "Self-contained mesh copies: references requires an explicit clean Git source root, not an in-repo raw directory.",
+        "files": {
+          "changingtek-ctag2f90d/meshes/mesh_136475599e901768a0195df51634cb3f007d0d5a0c647855056aac31dc62a73b.stl": "136475599e901768a0195df51634cb3f007d0d5a0c647855056aac31dc62a73b",
+          "changingtek-ctag2f90d/meshes/mesh_20770c538e80122778df0a01a2e700f505622df612e1eee1d02bfe1bc93c55f8.stl": "20770c538e80122778df0a01a2e700f505622df612e1eee1d02bfe1bc93c55f8",
+          "changingtek-ctag2f90d/meshes/mesh_32bdad2620e3c36b10c629874af985048c91300705b6f6c9000665406c9cfdae.stl": "32bdad2620e3c36b10c629874af985048c91300705b6f6c9000665406c9cfdae",
+          "changingtek-ctag2f90d/meshes/mesh_3da3d82555c1f56b038481f5bc6c6d2b4379a27dc4717a63ba57a39b7a26b76e.stl": "3da3d82555c1f56b038481f5bc6c6d2b4379a27dc4717a63ba57a39b7a26b76e",
+          "changingtek-ctag2f90d/meshes/mesh_753902189a92f1f8c3b0027002439b4fd78df3da08ca697a65b5cf134415c692.stl": "753902189a92f1f8c3b0027002439b4fd78df3da08ca697a65b5cf134415c692",
+          "changingtek-ctag2f90d/meshes/mesh_a4c3248cf9f2c925d18aa9bb2e3659ef0d6a703252b006a3d9f1bc8ec2e917fb.stl": "a4c3248cf9f2c925d18aa9bb2e3659ef0d6a703252b006a3d9f1bc8ec2e917fb",
+          "changingtek-ctag2f90d/meshes/mesh_dc86b6a32e9471c70a3d61c32647e94ef1757a49af21b81167c1723a8c95f9eb.stl": "dc86b6a32e9471c70a3d61c32647e94ef1757a49af21b81167c1723a8c95f9eb",
+          "changingtek-ctag2f90d/model.xml": "ab8c4035b6a04577c691d24a2f31252bdfec3a1aad2aa39d4e4a5d632fbf4f03"
+        },
+        "qualification": "partial: source physical parameters and hardware controller gains/force limits are not fully certified; see README.md",
+        "physics": {
+          "stroke_mm": {
+            "model": 89.6,
+            "datasheet": 90
+          },
+          "mass_kg": {
+            "model": 0.8,
+            "datasheet": 0.8
+          },
+          "grip_force_N": {
+            "datasheet": 25,
+            "sim_per_jaw": [
+              3.3097883201391936,
+              46.69021122300383
+            ]
+          },
+          "grip_force_calibration": {
+            "first": {
+              "width_mm": 40.0,
+              "closure_fraction": 0.59,
+              "box_centre": [
+                -4.6014942897687483e-10,
+                1.7285820506646006e-05,
+                0.21315993285902513
+              ],
+              "per_jaw_N": [
+                3.309698171821656,
+                46.68787668664915
+              ],
+              "actuator_force": 2.6326880179305827,
+              "ctrl": 0.91,
+              "qpos": [
+                -0.5389,
+                0.5397,
+                -0.5389,
+                0.5389,
+                0.5386,
+                0.5391
+              ],
+              "finite": true
+            },
+            "forcerange": 2.6328157169452604,
+            "kp": 36.1651,
+            "check": {
+              "width_mm": 40.0,
+              "closure_fraction": 0.59,
+              "box_centre": [
+                -4.6014942897687483e-10,
+                1.7285820506646006e-05,
+                0.21315993285902513
+              ],
+              "per_jaw_N": [
+                3.3097883201391936,
+                46.69021122300383
+              ],
+              "actuator_force": 2.6328157169452604,
+              "ctrl": 0.91,
+              "qpos": [
+                -0.5389,
+                0.5397,
+                -0.5389,
+                0.5389,
+                0.5386,
+                0.5391
+              ],
+              "finite": true
+            }
+          },
+          "closing_speed": {
+            "rate": 1.0101010101010102,
+            "kv": 2.6064875597758075,
+            "source": "100 mm/s gripping speed (https://openelab.io/products/changingtek-ctag2f90-d-robotic-gripper); 99 mm gap per rad of the driver"
+          }
+        },
+        "grip_force": {
+          "rule": "forcerange = the force limit below; ctrlrange = joint range +- forcerange/kp, so a target past a joint stop saturates at forcerange (the real hand or gripper applies its force or current limit at any posture); kp unchanged; targets inside the joint range keep ctrl = joint position",
+          "root_cause": "gripper servo kp 36.17 N m/rad (gear -1) with the calibrated 2.63 N m limit but ctrlrange = actuator length range: squeeze <= kp x gap (needs 0.073 rad overtravel); the 40 mm calibration box saturated only because its gap was large.",
+          "force": [
+            {
+              "match": ".*",
+              "keep": true,
+              "level": "existing documented forcerange",
+              "source": "provenance physics.grip_force_N (datasheet 25 N) and physics.grip_force_calibration"
+            }
+          ],
+          "actuators": [
+            {
+              "actuator": "Left_1_Joint_position",
+              "kp": 36.1651,
+              "joint_range": [
+                -0.91,
+                0.0
+              ],
+              "forcerange_before": [
+                -2.6328157169452604,
+                2.6328157169452604
+              ],
+              "ctrlrange_before": [
+                -0.0,
+                0.91
+              ],
+              "gear": -1.0,
+              "forcerange": [
+                -2.6328157169452604,
+                2.6328157169452604
+              ],
+              "ctrlrange": [
+                -0.072799901,
+                0.9827999
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mount_documents": {},
+  "references": [
+    {
+      "path": "../../../..",
+      "files": {
+        "content/robots/arms/aubo-i5/aubo-i5/meshes/mesh_03d096e96a53d59e598f60c2b7aea88d7d50178188fedc46ba1bbd35b0bcd6cf.stl": "03d096e96a53d59e598f60c2b7aea88d7d50178188fedc46ba1bbd35b0bcd6cf",
+        "content/robots/arms/aubo-i5/aubo-i5/meshes/mesh_16929fa10edce879091b162b3831a628134c72ff89e1b9aa690a6e17fe7ed80e.stl": "16929fa10edce879091b162b3831a628134c72ff89e1b9aa690a6e17fe7ed80e",
+        "content/robots/arms/aubo-i5/aubo-i5/meshes/mesh_3c2458d70eee533ef364be8c240db7670c8a29b3f7ea9b3381a0fb4fe79c77d8.stl": "3c2458d70eee533ef364be8c240db7670c8a29b3f7ea9b3381a0fb4fe79c77d8",
+        "content/robots/arms/aubo-i5/aubo-i5/meshes/mesh_58f6a3df2f3d1513ee2cf29faa652a9a71a149ff2b9db280497d98b461509422.stl": "58f6a3df2f3d1513ee2cf29faa652a9a71a149ff2b9db280497d98b461509422",
+        "content/robots/arms/aubo-i5/aubo-i5/meshes/mesh_997de19b24743095d19df2c428e4e71a50f25fae2706d79be834534c8d6d8fc4.stl": "997de19b24743095d19df2c428e4e71a50f25fae2706d79be834534c8d6d8fc4",
+        "content/robots/arms/aubo-i5/aubo-i5/meshes/mesh_e2cf98106750c3b22007918a0014668f0e215fd143020592855a31df504daa0f.stl": "e2cf98106750c3b22007918a0014668f0e215fd143020592855a31df504daa0f",
+        "content/robots/arms/aubo-i5/aubo-i5/meshes/mesh_f63a2350226595b31cc732f595fdb5a97f4ef11504d2c314b7310f9f2d7840ef.stl": "f63a2350226595b31cc732f595fdb5a97f4ef11504d2c314b7310f9f2d7840ef",
+        "content/robots/arms/aubo-i5/aubo-i5/model.xml": "d5c1bbaf2080f849c8097d0529365af28c2fef97f292f8366e1a4f252b572ea7"
+      }
+    },
+    {
+      "path": "../../../..",
+      "files": {
+        "content/robots/grippers/changingtek-ctag2f90d/changingtek-ctag2f90d/meshes/mesh_136475599e901768a0195df51634cb3f007d0d5a0c647855056aac31dc62a73b.stl": "136475599e901768a0195df51634cb3f007d0d5a0c647855056aac31dc62a73b",
+        "content/robots/grippers/changingtek-ctag2f90d/changingtek-ctag2f90d/meshes/mesh_20770c538e80122778df0a01a2e700f505622df612e1eee1d02bfe1bc93c55f8.stl": "20770c538e80122778df0a01a2e700f505622df612e1eee1d02bfe1bc93c55f8",
+        "content/robots/grippers/changingtek-ctag2f90d/changingtek-ctag2f90d/meshes/mesh_32bdad2620e3c36b10c629874af985048c91300705b6f6c9000665406c9cfdae.stl": "32bdad2620e3c36b10c629874af985048c91300705b6f6c9000665406c9cfdae",
+        "content/robots/grippers/changingtek-ctag2f90d/changingtek-ctag2f90d/meshes/mesh_3da3d82555c1f56b038481f5bc6c6d2b4379a27dc4717a63ba57a39b7a26b76e.stl": "3da3d82555c1f56b038481f5bc6c6d2b4379a27dc4717a63ba57a39b7a26b76e",
+        "content/robots/grippers/changingtek-ctag2f90d/changingtek-ctag2f90d/meshes/mesh_753902189a92f1f8c3b0027002439b4fd78df3da08ca697a65b5cf134415c692.stl": "753902189a92f1f8c3b0027002439b4fd78df3da08ca697a65b5cf134415c692",
+        "content/robots/grippers/changingtek-ctag2f90d/changingtek-ctag2f90d/meshes/mesh_a4c3248cf9f2c925d18aa9bb2e3659ef0d6a703252b006a3d9f1bc8ec2e917fb.stl": "a4c3248cf9f2c925d18aa9bb2e3659ef0d6a703252b006a3d9f1bc8ec2e917fb",
+        "content/robots/grippers/changingtek-ctag2f90d/changingtek-ctag2f90d/meshes/mesh_dc86b6a32e9471c70a3d61c32647e94ef1757a49af21b81167c1723a8c95f9eb.stl": "dc86b6a32e9471c70a3d61c32647e94ef1757a49af21b81167c1723a8c95f9eb",
+        "content/robots/grippers/changingtek-ctag2f90d/changingtek-ctag2f90d/model.xml": "ab8c4035b6a04577c691d24a2f31252bdfec3a1aad2aa39d4e4a5d632fbf4f03"
+      }
+    }
+  ],
+  "files": {
+    "aubo-i5-ctag2f90d/model.xml": "ea34873de37c72275ada491caef57d43009b9502b92e90875e3d05a9b01a4eba"
+  },
+  "license": "BSD-2-Clause (Ice_Panda/changingtek (gitee)); BSD-3-Clause (AuboRobot/aubo_robot)"
+}

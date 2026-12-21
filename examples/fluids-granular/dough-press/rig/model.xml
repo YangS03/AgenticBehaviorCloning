@@ -1,0 +1,16 @@
+<mujoco model="dough_press">
+  <compiler angle="radian" fusestatic="false"/>
+  <default><geom type="box" density="7800"/></default>
+  <asset>
+    <material name="steel" rgba=".62 .64 .68 1"/>
+  </asset>
+  <worldbody>
+    <body name="plate" pos="0 0 .04">
+      <joint name="slide" type="slide" axis="0 0 1" range="-.03 .02" damping=".5"/>
+      <geom name="plate_face" pos="0 0 0" size=".01 .01 .005" material="steel"/>
+      <geom name="plate_stem" pos="0 0 .02" size=".004 .004 .015" material="steel"/>
+    </body>
+  </worldbody>
+  <actuator><position name="press" joint="slide" kp="400" kv="8" ctrlrange="-.03 .02"/></actuator>
+  <keyframe><key name="home"/></keyframe>
+</mujoco>

@@ -1,0 +1,15 @@
+<mujoco model="selector">
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="housing">
+      <geom type="box" size=".06 .06 .008" rgba=".19 .23 .25 1"/>
+      <body name="dial" pos="0 0 .025">
+        <joint name="turn" axis="0 0 1" damping=".006"/>
+        <geom type="cylinder" size=".035 .012" mass=".2" rgba=".1 .35 .55 1"/>
+        <geom type="box" pos=".016 0 .013" size=".014 .002 .001" mass=".001" rgba=".95 .88 .65 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator><motor name="hand" joint="turn" ctrlrange="-.2 .2"/></actuator>
+  <keyframe><key name="home" qpos="0" ctrl="0"/></keyframe>
+</mujoco>

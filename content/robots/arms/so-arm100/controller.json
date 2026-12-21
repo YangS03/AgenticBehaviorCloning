@@ -1,0 +1,246 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "SO-ARM100 follower arm",
+    "hardware": "6 x Feetech STS3215, 7.4 V version",
+    "firmware": "registers as LeRobot sets them"
+  },
+  "sources": {
+    "lerobot": {
+      "url": "https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/so_follower/so_follower.py",
+      "note": "registers LeRobot writes; set by LeRobot, not by the maker of the servo"
+    },
+    "lerobot_config": {
+      "url": "https://github.com/huggingface/lerobot/blob/e536ac5e4b6f692a05f69b40078ea16ce2faa8fd/src/lerobot/robots/so_follower/config_so_follower.py",
+      "note": "P, I and D values"
+    },
+    "bam_law": {
+      "url": "https://github.com/Rhoban/bam/blob/main/bam/feetech/actuator.py",
+      "note": "PWM law and error gain 0.166 per rad and P unit, measured with an oscilloscope"
+    },
+    "bam_7": {
+      "url": "https://github.com/Rhoban/bam/blob/main/bam/params/feetech_sts3215_7_4V/m1.json",
+      "note": "model m1 identified on a real STS3215 at 7.4 V"
+    },
+    "servo": {
+      "url": "https://docs.waveshare.com/ST3215_Servo",
+      "note": "data of the 7.4 V and 12 V versions"
+    },
+    "datasheet": {
+      "url": "https://core-electronics.com.au/attachments/uploads/sts3215-smart-servo-datasheet-translated.pdf",
+      "note": "STS3215 7.4 V, edition A/0 of 2020-04-10, translated"
+    }
+  },
+  "groups": {
+    "arm": [
+      "Rotation",
+      "Pitch",
+      "Elbow",
+      "Wrist_Pitch",
+      "Wrist_Roll"
+    ],
+    "gripper_servo": [
+      "Jaw"
+    ]
+  },
+  "default_mode": "position (mode 0)",
+  "recommended_mode": {
+    "name": "position (mode 0)",
+    "reason": "the position servo of the robot with the gains of LeRobot; it sags under load as the real one does"
+  },
+  "simulated_as": "MuJoCo position actuators: kp from the position register, force limit = stall torque, and the back-EMF of the motor as joint damping, so a joint reaches no more than its no-load speed. No gravity compensation: like the real arm it sags under its weight and a load.",
+  "modes": {
+    "position (mode 0)": {
+      "kind": "register_servo",
+      "law": "PWM = P x 0.166 x position error in rad, at most 0.97; motor voltage = PWM x supply. No current or torque loop, so the torque falls with the speed (back-EMF)",
+      "kp": {
+        "value": 9.38,
+        "unit": "N*m/rad",
+        "source": "bam_7: 0.166 x P 16 x supply voltage x kt / R of the identified motor",
+        "level": "derived",
+        "note": "full torque at an error of 12 degrees. At 12 V: 18.23 N*m/rad; with the factory P 32 twice as much"
+      },
+      "kd": {
+        "value": 0.27,
+        "unit": "N*m*s/rad",
+        "source": "bam_7: identified damping kt^2 / R + viscous friction = 0.62 N*m*s/rad, less the 0.35 that are motors.viscous_friction",
+        "level": "derived",
+        "note": "without the effect of the D register, which nobody has measured"
+      },
+      "registers": {
+        "value": [
+          [
+            "P",
+            16
+          ],
+          [
+            "I",
+            0
+          ],
+          [
+            "D",
+            32
+          ],
+          [
+            "operating mode",
+            0
+          ]
+        ],
+        "unit": "",
+        "source": "lerobot_config",
+        "level": "firmware",
+        "note": "kp and kd leave out D"
+      },
+      "integral": {
+        "value": false,
+        "unit": "",
+        "source": "lerobot_config",
+        "level": "firmware"
+      }
+    }
+  },
+  "timing": {
+    "latency_s": {
+      "value": 0.001,
+      "unit": "s",
+      "source": "bam_7",
+      "level": "measured"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": 5.45,
+      "unit": "rad/s",
+      "source": "servo",
+      "level": "datasheet",
+      "note": "no-load speed at 7.4 V"
+    },
+    "torque": {
+      "value": {
+        "arm": 1.91,
+        "gripper_servo": 0.955
+      },
+      "unit": "N*m",
+      "source": "servo: stall torque; lerobot: Max_Torque_Limit 500 cuts the gripper to 50 %",
+      "level": "datasheet"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "nobody: the servo holds the weight with its position error",
+      "unit": "",
+      "source": "lerobot",
+      "level": "firmware"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": "Feetech STS3215",
+      "unit": "",
+      "source": "servo",
+      "level": "datasheet"
+    },
+    "gear_ratio": {
+      "value": 345,
+      "unit": "1",
+      "source": "servo",
+      "level": "datasheet"
+    },
+    "rated_torque": {
+      "value": 0.49,
+      "unit": "N*m",
+      "source": "servo",
+      "level": "datasheet"
+    },
+    "peak_torque": {
+      "value": 1.91,
+      "unit": "N*m",
+      "source": "servo",
+      "level": "datasheet",
+      "note": "stall torque"
+    },
+    "peak_current": {
+      "value": 2.5,
+      "unit": "A",
+      "source": "servo",
+      "level": "datasheet",
+      "note": "stall current"
+    },
+    "torque_per_ampere": {
+      "value": 0.765,
+      "unit": "N*m/A",
+      "source": "servo",
+      "level": "datasheet"
+    },
+    "supply_voltage": {
+      "value": 7.4,
+      "unit": "V",
+      "source": "servo",
+      "level": "datasheet"
+    },
+    "rotor_inertia": {
+      "value": 0.0261,
+      "unit": "kg*m^2",
+      "source": "bam_7",
+      "level": "measured"
+    },
+    "joint_friction": {
+      "value": 0.0515,
+      "unit": "N*m",
+      "source": "bam_7",
+      "level": "measured"
+    },
+    "viscous_friction": {
+      "value": 0.35,
+      "unit": "N*m*s/rad",
+      "source": "servo: stall torque / no-load speed (back-EMF of the motor)",
+      "level": "derived"
+    }
+  },
+  "protection": {
+    "fault": {
+      "value": 70,
+      "unit": "degC",
+      "source": "datasheet",
+      "level": "datasheet",
+      "note": "torque off; 7.4 V data sheet, a register"
+    },
+    "overcurrent": {
+      "value": "above 2 A for 2 s, or above 80 % of the stall torque for 2 s; a new position command clears it",
+      "unit": "",
+      "source": "datasheet",
+      "level": "datasheet",
+      "note": "registers"
+    }
+  },
+  "signals": {
+    "current": {
+      "value": true,
+      "unit": "",
+      "source": "datasheet",
+      "level": "datasheet"
+    },
+    "temperature": {
+      "value": true,
+      "unit": "",
+      "source": "datasheet",
+      "level": "datasheet"
+    }
+  },
+  "not_modelled": [
+    "the overload and overcurrent protection: a real servo gives up when it is blocked for 2 s",
+    "the D register",
+    "command delay",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "effect of the D register",
+      "instead": "left out"
+    },
+    {
+      "what": "heat model and derating of the servo",
+      "instead": "motor heat is not simulated"
+    }
+  ]
+}

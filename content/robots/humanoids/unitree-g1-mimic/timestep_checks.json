@@ -1,0 +1,259 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/unitree-g1-mimic",
+  "control_hz": 50.0,
+  "checklist": "playtest",
+  "checklist_inputs_sha256": "592c02da2b798ffe9d843581575a4ec1345cad8798b2103a33ad5ba3e1df8271",
+  "engines": {
+    "mujoco": "3.15.0",
+    "newton": "1.7.0",
+    "warp-lang": "1.18.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.001,
+    0.002,
+    0.0025,
+    0.005,
+    0.01
+  ],
+  "verified_timestep_s": null,
+  "failing_at_finest": [
+    "actuation.health",
+    "actuation.rest",
+    "actuation.return",
+    "hold",
+    "sweep"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.001,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.00441052769622452,
+          "fault": null,
+          "failed": [
+            "penetration 4.4 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 4.892438590526581,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 6.260619406427949,
+          "threshold": 0.001,
+          "actuators": 29
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "ValueError: TCP is not supported for this instance"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "ValueError: TCP is not supported for this instance"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.002,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.022227511241249123,
+          "fault": null,
+          "failed": [
+            "penetration 22.2 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 4.887723505496979,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 6.219913395275796,
+          "threshold": 0.001,
+          "actuators": 29
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "ValueError: TCP is not supported for this instance"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "ValueError: TCP is not supported for this instance"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.011050810228592667,
+          "fault": null,
+          "failed": [
+            "penetration 11.1 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 4.8853848576545715,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 6.089676407188359,
+          "threshold": 0.001,
+          "actuators": 29
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "ValueError: TCP is not supported for this instance"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "ValueError: TCP is not supported for this instance"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 4,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.03751384797013202,
+          "fault": null,
+          "failed": [
+            "penetration 37.5 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 4.873606383800507,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 6.199677582620654,
+          "threshold": 0.001,
+          "actuators": 29
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "ValueError: TCP is not supported for this instance"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "ValueError: TCP is not supported for this instance"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.01,
+      "substeps": 2,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": false,
+          "finite": true,
+          "penetration_m": 0.12850756314393585,
+          "fault": null,
+          "failed": [
+            "penetration 128.5 mm > 3 mm"
+          ]
+        },
+        {
+          "check": "actuation.rest",
+          "passed": false,
+          "displacement_m": 4.850564085057226,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": false,
+          "displacement_m": 6.3013989439228215,
+          "threshold": 0.001,
+          "actuators": 29
+        },
+        {
+          "check": "sweep",
+          "passed": false,
+          "failed": [
+            "ValueError: TCP is not supported for this instance"
+          ]
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "ValueError: TCP is not supported for this instance"
+          ]
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

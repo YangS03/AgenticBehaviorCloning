@@ -1,0 +1,128 @@
+{
+  "schema": "ars.task.v1",
+  "name": "dough_press_indent",
+  "scene": "scene.json",
+  "scene_sha256": "e751d861bccecdae43a21ebda6b5c569175ff82a6d3c6f3cdb18336ca5f2587b",
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "sequence",
+        "of": [
+          {
+            "kind": "body_axis",
+            "subject": "rig/plate",
+            "index": 2,
+            "lower": 0.0,
+            "upper": 0.032
+          },
+          {
+            "kind": "hold_for",
+            "seconds": 0.4,
+            "of": [
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "body_axis",
+                    "subject": "rig/plate",
+                    "index": 2,
+                    "lower": 0.055,
+                    "upper": 0.1
+                  },
+                  {
+                    "kind": "particles_in_region",
+                    "subject": "dough",
+                    "region": {
+                      "box": [
+                        0.008,
+                        0.008,
+                        0.005
+                      ]
+                    },
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.024
+                    ],
+                    "stat": "fraction",
+                    "lower": 0.0,
+                    "upper": 0.005
+                  },
+                  {
+                    "kind": "particles_in_region",
+                    "subject": "dough",
+                    "region": {
+                      "box": [
+                        0.008,
+                        0.008,
+                        0.004
+                      ]
+                    },
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.016
+                    ],
+                    "stat": "fraction",
+                    "lower": 0.02,
+                    "upper": 1.0
+                  },
+                  {
+                    "kind": "particles_in_region",
+                    "subject": "dough",
+                    "region": {
+                      "box": [
+                        0.036,
+                        0.036,
+                        0.025
+                      ]
+                    },
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.018
+                    ],
+                    "stat": "fraction",
+                    "lower": 0.9,
+                    "upper": 1.0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "particles_in_region",
+            "subject": "dough",
+            "region": {
+              "box": [
+                0.036,
+                0.036,
+                0.025
+              ]
+            },
+            "position": [
+              0.0,
+              0.0,
+              0.018
+            ],
+            "stat": "fraction",
+            "lower": 0.9,
+            "upper": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 180,
+  "seed": 0,
+  "instructions": [
+    "Press the steel plate into the center of the dough block to form a controlled permanent dent (clearing the upper cavity while preserving the lower core), then retract the plate clear above the dough and hold for 0.4 s while keeping at least 90% of the dough inside its footprint."
+  ],
+  "terminate_on_success": true
+}

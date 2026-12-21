@@ -1,0 +1,42 @@
+<mujoco model="shears">
+  <!-- Kitchen scissors, 25 cm long, from the asset library (ds_R045_07, NVIDIA usdcraft, Apache-2.0; meshes/shears
+       holds its four visual meshes unchanged). Two 2.5 mm steel blades on a pivot rivet: the lower blade and its handle
+       are held fixed, the upper blade swings on the hinge about x (0 = open), a spring holds it about 26 degrees open,
+       and pressing its back near the tip closes it, its straight back edge shearing past the lower blade's curved edge
+       on whatever lies between them. The colliders are primitives in group 3 (hidden in renders) along those edges.
+       The scene's cuttable cable names [<instance>/lower, <instance>/upper] as one cutter. -->
+  <compiler angle="radian" meshdir="meshes"/>
+  <asset>
+    <mesh name="lower_blade" file="part0_0_polished_steel.obj"/>
+    <mesh name="lower_handle" file="part1_0_black_abs.obj"/>
+    <mesh name="upper_blade" file="part2_0_polished_steel.obj"/>
+    <mesh name="upper_handle" file="part3_0_black_abs.obj"/>
+  </asset>
+  <default>
+    <!-- The library meshes lie flat in their xy plane, blades along -y from the rivet; this maps them to the blades
+         along +y with the hinge axis on x (a half turn about (1, 0, 1)). -->
+    <default class="look">
+      <geom type="mesh" contype="0" conaffinity="0" density="0" group="1" quat="0 0.7071068 0 0.7071068"/>
+    </default>
+    <default class="collider">
+      <geom group="3" friction="0.3" rgba="0.5 0.5 0.5 1"/>
+    </default>
+  </default>
+  <worldbody>
+    <!-- Body frames sit on the rivet; geoms are given with the blades closed. -->
+    <body name="lower" pos="0 -0.07 -0.005">
+      <geom class="look" name="lower_blade_look" mesh="lower_blade" rgba="0.72 0.74 0.78 1"/>
+      <geom class="look" name="lower_handle_look" mesh="lower_handle" rgba="0.08 0.08 0.09 1"/>
+      <!-- The cutting edge: a slab under the blade's curved edge (z = 8.9 mm - 0.152 (y - 50 mm)). -->
+      <geom class="collider" name="edge_lo" type="box" pos="0.00115 0.07955 0.001383" euler="-0.15056 0 0" size="0.00115 0.06 0.003"/>
+    </body>
+    <body name="upper" pos="0 -0.07 -0.005" euler="0.45 0 0">
+      <joint name="hinge" type="hinge" axis="1 0 0" range="-0.5 0.12" stiffness="0.4" springref="0" damping="0.002"/>
+      <geom class="look" name="upper_blade_look" mesh="upper_blade" rgba="0.72 0.74 0.78 1"/>
+      <geom class="look" name="upper_handle_look" mesh="upper_handle" rgba="0.08 0.08 0.09 1"/>
+      <!-- The cutting edge is the blade's straight back (z = -12 mm); the slab on its curved edge takes the push. -->
+      <geom class="collider" name="edge_up" type="box" pos="0.0039 0.08 -0.009" size="0.00115 0.06 0.003" mass="0.010"/>
+      <geom class="collider" name="back_up" type="box" pos="0.0039 0.07955 0.001383" euler="-0.15056 0 0" size="0.00115 0.06 0.003" mass="0.005"/>
+    </body>
+  </worldbody>
+</mujoco>

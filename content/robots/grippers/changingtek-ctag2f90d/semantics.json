@@ -1,0 +1,53 @@
+{
+  "home": "home",
+  "channels": {
+    "gripper": {
+      "actuators": [
+        "Left_1_Joint_position"
+      ],
+      "meaning": "native coupled finger position Grip force: servo force = kp*(target - q), clipped at forcerange (existing 2.63 N m limit calibrated to the 25 N datasheet grip, this provenance physics.grip_force_calibration); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    }
+  },
+  "joint_groups": {
+    "gripper": [
+      "Left_1_Joint",
+      "Left_Support_Joint",
+      "Left_2_Joint",
+      "Right_2_Joint",
+      "Right_1_Joint",
+      "Right_Support_Joint"
+    ]
+  },
+  "gripper_tips": {
+    "gripper": {
+      "left_tip": {
+        "body": "Left_Support_Link",
+        "position": [
+          -0.025533,
+          0.043837,
+          0.000242
+        ],
+        "quaternion": [
+          -0.499686,
+          -0.500311,
+          0.499689,
+          0.500314
+        ]
+      },
+      "right_tip": {
+        "body": "Right_Support_Link",
+        "position": [
+          -0.025532,
+          0.043878,
+          -0.000267
+        ],
+        "quaternion": [
+          0.500315,
+          0.499686,
+          -0.500314,
+          -0.499685
+        ]
+      }
+    }
+  }
+}

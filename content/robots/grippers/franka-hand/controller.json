@@ -1,0 +1,103 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Franka Hand",
+    "hardware": "product manual 220010 rev 1.0",
+    "firmware": "libfranka e88d08f"
+  },
+  "sources": {
+    "manual": {
+      "url": "https://download.franka.de/documents/220010_Product%20Manual%20Franka%20Hand_1.0_EN.pdf",
+      "note": "product manual: 30-70 N continuous grasping force, 50 mm/s per finger, 80 mm"
+    },
+    "lib": {
+      "url": "https://github.com/frankarobotics/libfranka/tree/e88d08f",
+      "note": "gripper.h: move(width, speed), grasp(width, speed, force, epsilon), stop, homing; outside the 1 kHz loop"
+    },
+    "ros": {
+      "url": "https://github.com/frankarobotics/franka_ros2/tree/e3dc9ac",
+      "note": "franka_gripper: default speed 0.1 m/s of width, state at 30 Hz"
+    }
+  },
+  "default_mode": "grasp",
+  "recommended_mode": {
+    "name": "grasp",
+    "reason": "missing in the simulation: the one-shot grasp command with a set speed and force of 30-70 N; the present position servo follows a stream of widths, which the real hand cannot do"
+  },
+  "simulated_as": "A position servo on the tendon that joins both fingers, cut at +-140 N, which is 70 N at each finger; the finger damping gives 50 mm/s. Unlike the device it accepts a new width at any time.",
+  "modes": {
+    "grasp": {
+      "kind": "gripper_force_speed",
+      "law": "grasp(width, speed, force, epsilon): one command closes at the set speed and then holds the set force; move(width, speed) goes to a width without a set force",
+      "force_range": {
+        "value": [
+          30,
+          70
+        ],
+        "unit": "N",
+        "source": "manual",
+        "level": "datasheet",
+        "note": "continuous grasping force; the manual does not say whether per finger or in total, the pack takes it per finger"
+      },
+      "speed_range": {
+        "value": [
+          null,
+          0.1
+        ],
+        "unit": "m/s",
+        "source": "manual: 50 mm/s per finger",
+        "level": "datasheet",
+        "note": "opening width per second"
+      },
+      "stroke": {
+        "value": 0.08,
+        "unit": "m",
+        "source": "manual",
+        "level": "datasheet"
+      },
+      "width_tolerance": {
+        "value": [
+          0.005,
+          0.005
+        ],
+        "unit": "m",
+        "source": "lib",
+        "level": "firmware",
+        "note": "epsilon inner and outer: is_grasped is false outside of it"
+      },
+      "holds_force_after_stop": {
+        "value": true,
+        "unit": "",
+        "source": "manual: continuous grasping force",
+        "level": "datasheet"
+      }
+    }
+  },
+  "timing": {
+    "feedback_hz": {
+      "value": 30,
+      "unit": "Hz",
+      "source": "ros",
+      "level": "firmware"
+    }
+  },
+  "signals": {
+    "temperature": {
+      "value": true,
+      "unit": "",
+      "source": "lib",
+      "level": "firmware",
+      "note": "integer degrees Celsius"
+    }
+  },
+  "not_modelled": [
+    "a set grasping force below 70 N: use a lower force range in the scene",
+    "the one-shot command: the pack follows a continuous width target"
+  ],
+  "not_published": [
+    {
+      "what": "command delay, motor current, torque constant",
+      "instead": "nothing"
+    }
+  ]
+}

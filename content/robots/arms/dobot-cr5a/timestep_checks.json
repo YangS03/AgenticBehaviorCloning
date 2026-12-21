@@ -1,0 +1,277 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/arms/dobot-cr5a",
+  "control_hz": 100.0,
+  "checklist": "playtest",
+  "checklist_inputs_sha256": "88b0857b8375be7c8a71a5edf6048849f9b53915f274ac107394b6042972491b",
+  "engines": {
+    "mujoco": "4.1.0",
+    "newton": "1.9.0rc1",
+    "warp-lang": "1.19.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.0005,
+    0.001,
+    0.00125,
+    0.0016666666666666668,
+    0.0025,
+    0.005
+  ],
+  "verified_timestep_s": 0.005,
+  "failing_at_finest": [
+    "hold"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.0005,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 5.366354976793281e-05,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 0.0,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 1.1944548209823377e-05,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '320d57f85f6548d096a8d87dd0adad4f', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'joint1': 0.005, 'joint2': 0.005, 'joint3': 0.005, 'joint4': 0.005, 'joint5': 0.005, 'joint6': 0.005}, 'steps': 1235, 'targets': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: joint4 is 4.105 rad from its target', 'steps_advanced': 1346, 'targets_written': 1235, 'initial_q': {'joint1': -2.1678501501164697e-21, 'joint2': 0.30000001192092896, 'joint3': -1.0, 'joint4': -1.3315965908587828e-18, 'joint5': 0.699999988079071, 'joint6': -1.5016462356877204e-19}, 'final_target': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'final_q': {'joint1': -4.445223808288574, 'joint2': -2.2826712131500244, 'joint3': 0.0017207377823069692, 'joint4': 2.068610906600952, 'joint5': 3.469346761703491, 'joint6': -0.7240973114967346}, 'tracking_error': {'joint1': -0.027229042291208927, 'joint2': -3.442890334852369, 'joint3': 7.233444573684703e-05, 'joint4': 4.10476853997067, 'joint5': 1.5444332300198562, 'joint6': 0.009503413536978589}, 'units': {'joint1': 'rad', 'joint2': 'rad', 'joint3': 'rad', 'joint4': 'rad', 'joint5': 'rad', 'joint6': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'joint1': True, 'joint2': True, 'joint3': True, 'joint4': True, 'joint5': True, 'joint6': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 1846}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': '8e3394c5dc6b99b17f11e27eae76764dd967f65431ca583f605bb73439982e0e', 'identity': {'task_id': 'robot-playtest', 'run_id': '320d57f85f6548d096a8d87dd0adad4f', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 1846, 'time_s': 18.46, 'config_sha256': 'c2ce460e9cd65def8815fd47b8815deee8e0471ff2b420b5313c3732969f824c'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.001,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.0001331765923408578,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 0.0,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 5.9545899069714885e-06,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '68f58f814a7e45cb9816efcb62d5bc2b', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'joint1': 0.005, 'joint2': 0.005, 'joint3': 0.005, 'joint4': 0.005, 'joint5': 0.005, 'joint6': 0.005}, 'steps': 1235, 'targets': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: joint4 is 4.099 rad from its target', 'steps_advanced': 1346, 'targets_written': 1235, 'initial_q': {'joint1': -9.644963100872382e-21, 'joint2': 0.30000001192092896, 'joint3': -1.0, 'joint4': -1.329432686376344e-18, 'joint5': 0.699999988079071, 'joint6': -1.5016118559935112e-19}, 'final_target': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'final_q': {'joint1': -4.445275783538818, 'joint2': -2.282735824584961, 'joint3': 0.0017279479652643204, 'joint4': 2.0747599601745605, 'joint5': 3.458641290664673, 'joint6': -0.7273751497268677}, 'tracking_error': {'joint1': -0.027177067040964786, 'joint2': -3.4428257234174326, 'joint3': 6.512426277949582e-05, 'joint4': 4.0986194863970615, 'joint5': 1.5551387010586746, 'joint6': 0.012781251767111645}, 'units': {'joint1': 'rad', 'joint2': 'rad', 'joint3': 'rad', 'joint4': 'rad', 'joint5': 'rad', 'joint6': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'joint1': True, 'joint2': True, 'joint3': True, 'joint4': True, 'joint5': True, 'joint6': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 1846}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': '79eb4d3a4ac93be0a2a6888b126557f7b3404117e14dd952406985841dde0a01', 'identity': {'task_id': 'robot-playtest', 'run_id': '68f58f814a7e45cb9816efcb62d5bc2b', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 1846, 'time_s': 18.46, 'config_sha256': 'd3c90aca1e192e1de32ec2f153815fc25c542148f8e1b5af7d9b47652d24450e'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.00125,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00020541222112160446,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 0.0,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 4.417492103258312e-06,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '86a52e20095c4496bb4a8de66ff857df', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'joint1': 0.005, 'joint2': 0.005, 'joint3': 0.005, 'joint4': 0.005, 'joint5': 0.005, 'joint6': 0.005}, 'steps': 1235, 'targets': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: joint4 is 4.099 rad from its target', 'steps_advanced': 1346, 'targets_written': 1235, 'initial_q': {'joint1': -5.488205635486174e-21, 'joint2': 0.30000001192092896, 'joint3': -1.0, 'joint4': -1.3304472233976403e-18, 'joint5': 0.699999988079071, 'joint6': -1.501603842681327e-19}, 'final_target': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'final_q': {'joint1': -4.445295333862305, 'joint2': -2.2827723026275635, 'joint3': 0.0017262069741263986, 'joint4': 2.0747499465942383, 'joint5': 3.458869218826294, 'joint6': -0.7283638715744019}, 'tracking_error': {'joint1': -0.027157516717478458, 'joint2': -3.44278924537483, 'joint3': 6.686525391741763e-05, 'joint4': 4.098629499977384, 'joint5': 1.5549107728970535, 'joint6': 0.013769973614645825}, 'units': {'joint1': 'rad', 'joint2': 'rad', 'joint3': 'rad', 'joint4': 'rad', 'joint5': 'rad', 'joint6': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'joint1': True, 'joint2': True, 'joint3': True, 'joint4': True, 'joint5': True, 'joint6': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 1846}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': '7969f6bea61ad40ee9c289db46fb16906293513478d7f9b026744b428efd6287', 'identity': {'task_id': 'robot-playtest', 'run_id': '86a52e20095c4496bb4a8de66ff857df', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 1846, 'time_s': 18.46, 'config_sha256': '68ad8328448e68bba6a6474449c032c76799ca55d3df23dfc8c91b903661080e'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0016666666666666668,
+      "substeps": 6,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.0003300990066674679,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 0.0,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 2.9041820027337866e-06,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '075fe96d327449e29132567cd2c7aec3', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'joint1': 0.005, 'joint2': 0.005, 'joint3': 0.005, 'joint4': 0.005, 'joint5': 0.005, 'joint6': 0.005}, 'steps': 1235, 'targets': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: joint4 is 4.099 rad from its target', 'steps_advanced': 1346, 'targets_written': 1235, 'initial_q': {'joint1': -2.07608964767277e-21, 'joint2': 0.30000001192092896, 'joint3': -1.0, 'joint4': -1.3311457774249414e-18, 'joint5': 0.699999988079071, 'joint6': -1.501656316951436e-19}, 'final_target': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'final_q': {'joint1': -4.445304870605469, 'joint2': -2.2828328609466553, 'joint3': 0.0017098067328333855, 'joint4': 2.074096202850342, 'joint5': 3.4604666233062744, 'joint6': -0.7295606136322021}, 'tracking_error': {'joint1': -0.027147979974314396, 'joint2': -3.4427286870557383, 'joint3': 8.326549521043072e-05, 'joint4': 4.09928324372128, 'joint5': 1.553313368417073, 'joint6': 0.014966715672446118}, 'units': {'joint1': 'rad', 'joint2': 'rad', 'joint3': 'rad', 'joint4': 'rad', 'joint5': 'rad', 'joint6': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'joint1': True, 'joint2': True, 'joint3': True, 'joint4': True, 'joint5': True, 'joint6': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 1846}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': '8091731738be3fddaf9f1427f5a7e90f78020cea98e095182647944438c796fd', 'identity': {'task_id': 'robot-playtest', 'run_id': '075fe96d327449e29132567cd2c7aec3', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 1846, 'time_s': 18.46, 'config_sha256': '83c758a423df290f5775d369a0794874e34b6228902bc9ed7497faa31d6d033e'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 4,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.00027527133168380455,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 0.0,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 1.445734726392377e-06,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '4a9bbecc9fc9438381a115a15c9316bf', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'joint1': 0.005, 'joint2': 0.005, 'joint3': 0.005, 'joint4': 0.005, 'joint5': 0.005, 'joint6': 0.005}, 'steps': 1235, 'targets': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: joint4 is 4.101 rad from its target', 'steps_advanced': 1346, 'targets_written': 1235, 'initial_q': {'joint1': 6.3402364015391715e-21, 'joint2': 0.30000001192092896, 'joint3': -1.0, 'joint4': -1.335456525789685e-18, 'joint5': 0.699999988079071, 'joint6': -1.5016418412907162e-19}, 'final_target': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'final_q': {'joint1': -4.445333003997803, 'joint2': -2.2830092906951904, 'joint3': 0.001723986817523837, 'joint4': 2.0722737312316895, 'joint5': 3.4648189544677734, 'joint6': -0.7310938835144043}, 'tracking_error': {'joint1': -0.02711984658198041, 'joint2': -3.442552257307203, 'joint3': 6.90854105199791e-05, 'joint4': 4.101105715339933, 'joint5': 1.548961037255574, 'joint6': 0.016499985554648267}, 'units': {'joint1': 'rad', 'joint2': 'rad', 'joint3': 'rad', 'joint4': 'rad', 'joint5': 'rad', 'joint6': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'joint1': True, 'joint2': True, 'joint3': True, 'joint4': True, 'joint5': True, 'joint6': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 1846}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': '0815eca59439e67ef305ded79238acdcbe90fb2c041279cd509ca6468f810c2b', 'identity': {'task_id': 'robot-playtest', 'run_id': '4a9bbecc9fc9438381a115a15c9316bf', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 1846, 'time_s': 18.46, 'config_sha256': 'a4b31aa4d7b40dfd9949dff0ccbea804f095dddfec89bc46c0be13fc7fc50d37'}}"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 2,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.0007411655509427759,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 0.0,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 1.709642320379446e-07,
+          "threshold": 0.001,
+          "actuators": 6
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": false,
+          "failed": [
+            "RuntimeError: {'identity': {'task_id': 'robot-playtest', 'run_id': '94a1547533024f16b61a6989838d19c5', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'schema': 'ars.command-result.v1', 'request_id': 'playtest-2', 'sequence': 1, 'command': {'schema': 'ars.command.v1', 'request_id': 'playtest-2', 'generation': 0, 'name': 'robot_motion', 'payload': {'instance': 'arm', 'max_step_delta': {'joint1': 0.005, 'joint2': 0.005, 'joint3': 0.005, 'joint4': 0.005, 'joint5': 0.005, 'joint6': 0.005}, 'steps': 1235, 'targets': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'tcp': 'default'}}, 'before': {'generation': 0, 'step': 500}, 'status': 'STOPPED', 'recording': 'COMPLETE', 'data': {'completed': False, 'reason': 'target not reached within 111 steps at the speed limits: joint4 is 4.109 rad from its target', 'steps_advanced': 1346, 'targets_written': 1235, 'initial_q': {'joint1': 3.905735210560857e-21, 'joint2': 0.30000001192092896, 'joint3': -1.0, 'joint4': -1.334698931746163e-18, 'joint5': 0.699999988079071, 'joint6': -1.5016391271043313e-19}, 'final_target': {'joint1': -4.472452850579783, 'joint2': -5.725561548002394, 'joint3': 0.0017930722280438162, 'joint4': 6.173379446571622, 'joint5': 5.013779991723347, 'joint6': -0.714593897959756}, 'final_q': {'joint1': -4.445449352264404, 'joint2': -2.2839090824127197, 'joint3': 0.0017199076246470213, 'joint4': 2.064155101776123, 'joint5': 3.4837887287139893, 'joint6': -0.7315964698791504}, 'tracking_error': {'joint1': -0.02700349831537885, 'joint2': -3.441652465589674, 'joint3': 7.31646033967949e-05, 'joint4': 4.109224344795499, 'joint5': 1.5299912630093582, 'joint6': 0.01700257191939436}, 'units': {'joint1': 'rad', 'joint2': 'rad', 'joint3': 'rad', 'joint4': 'rad', 'joint5': 'rad', 'joint6': 'rad'}, 'contact': None, 'detection_delay_control_steps': None, 'reached': {'joint1': True, 'joint2': True, 'joint3': True, 'joint4': True, 'joint5': True, 'joint6': True}}, 'history_version': 1, 'after': {'generation': 0, 'step': 1846}, 'frame': {'schema': 'ars.frame-ref.v1', 'file': 'frame-00000001.json', 'sha256': '3284f4f7d5177d303b53b6a8ddd0bb5c1970faa158b0a5713dc16d60087a252c', 'identity': {'task_id': 'robot-playtest', 'run_id': '94a1547533024f16b61a6989838d19c5', 'candidate_commit': '0000000000000000000000000000000000000000'}, 'sequence': 1, 'request_id': 'playtest-2', 'generation': 0, 'world_id': 0, 'step': 1846, 'time_s': 18.46, 'config_sha256': '85a42d676b583bc0bcd93c06c41e818db6808777b3bf3fc20568493fe4701067'}}"
+          ]
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

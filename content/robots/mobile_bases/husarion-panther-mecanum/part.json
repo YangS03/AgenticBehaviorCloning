@@ -1,0 +1,169 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/husarion-panther-mecanum",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Vendor frame does not specify a bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.1715
+        ]
+      },
+      "provenance": {
+        "level": "model",
+        "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_description cover_link + mount_link above body_link"
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 52.6,
+      "source": "https://husarion.com/manuals/panther/overview/ https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_description/config/WH02.yaml Default single-battery mass is 55 kg with four 3.0 kg WH01 wheels. Replacing them with four 2.4 kg WH02 wheels gives 52.6 kg. The model already totals 52.6 kg, so the housing and WH02 tensors are retained.",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 120,
+      "source": "https://husarion.com/manuals/panther/overview/",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.81,
+        0.7585
+      ],
+      "source": "https://husarion.com/manuals/panther/overview/ Standard frame length; WH02 width from controller track plus wheel width.",
+      "level": "inferred"
+    },
+    "height_m": {
+      "value": 0.2891,
+      "source": "https://husarion.com/manuals/panther/overview/ Standard height corrected for the smaller WH02 wheel radius.",
+      "level": "inferred"
+    },
+    "drive": {
+      "value": "mecanum",
+      "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_controller/config/WH02_controller.yaml",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "mecanum",
+      "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_description/config/WH02.yaml",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.1016,
+      "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_description/config/WH02.yaml",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.22,
+          0.33925
+        ],
+        [
+          -0.22,
+          0.33925
+        ],
+        [
+          -0.22,
+          -0.33925
+        ],
+        [
+          0.22,
+          -0.33925
+        ]
+      ],
+      "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_controller/config/WH02_controller.yaml Wheel separation in x and y.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        3.782490282129287,
+        3.001235357414459,
+        6.22301345703424
+      ],
+      "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_description Neutral full body and WH02 wheel tensors about aggregate COM.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.1,
+      "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_controller/config/WH02_controller.yaml WH02 linear cap; standard WH01 datasheet gives 2 m/s.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 1.5,
+      "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_controller/config/WH02_controller.yaml",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.2,
+      "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_controller/config/WH02_controller.yaml",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 3.2,
+      "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_controller/config/WH02_controller.yaml",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 1.0,
+      "source": "OpenStax University Physics vol. 1 table 6.1, rubber on dry concrete. Exceeds the 0.96 lower bound of the standard tyre configuration; WH02 grade is unpublished.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 60.0,
+      "source": "https://husarion.com/manuals/panther/overview/",
+      "level": "datasheet"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://husarion.com/manuals/panther/overview/",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.1715
+        ],
+        "level": "model",
+        "source": "https://github.com/husarion/husarion_ugv_ros/tree/559e784b84c05c813b6ecfce02751d8b3966528a/husarion_ugv_description cover_link + mount_link above body_link"
+      }
+    ]
+  }
+}

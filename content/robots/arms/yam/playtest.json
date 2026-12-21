@@ -1,0 +1,73 @@
+{
+  "rated_payload_kg": {
+    "value": 2.0,
+    "source": "https://roboticscenter.ai (I2RT YAM product page, retailer): nominal payload 2 kg; i2rt.com spec page unreachable (HTTP 429) at authoring"
+  },
+  "grasp_objects": [
+    {
+      "shape": "cylinder",
+      "size_m": {
+        "value": [
+          0.033,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    },
+    {
+      "shape": "box",
+      "size_m": {
+        "value": [
+          0.066,
+          0.066,
+          0.12
+        ],
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      },
+      "mass_kg": {
+        "value": 0.35,
+        "source": "tests/integration/test_panda_2f85_acceptance.py: neutral 66 mm cylinder, 120 mm high, 350 g; box uses the same envelope"
+      }
+    }
+  ],
+  "grasp_position_m": {
+    "value": [
+      0.35,
+      0.0,
+      0.1
+    ],
+    "source": "Inferred test fixture inside YAM reach (780 mm); same grasp point as trossen-vx300s/playtest.json"
+  },
+  "grasp_quaternion_xyzw": {
+    "value": [
+      0.0,
+      0.965926,
+      0.0,
+      0.258819
+    ],
+    "source": "Inferred top-down tool pose tilted 30 deg forward (tool axis +x, closing along world y). A straight top-down pose is outside the YAM wrist limits at lift height: bounded IK on the compiled pack leaves 9-21 mm / 0.06-0.14 rad error at z 0.2 m for x 0.30-0.35 m; 20-60 deg tilts reach x 0.30-0.40 m, z 0.08-0.20 m exactly."
+  },
+  "gripper": {
+    "stroke_m": {
+      "value": 0.0746,
+      "source": "Measured on mujoco_menagerie/i2rt_yam/yam.xml: finger collision gap 74.6 mm at left_finger upper limit 0.037524 m, 0 mm at q=0"
+    },
+    "open": {
+      "value": 0.037524,
+      "source": "mujoco_menagerie/i2rt_yam/yam.xml: left_finger joint upper limit"
+    },
+    "closed": {
+      "value": 0.0,
+      "source": "mujoco_menagerie/i2rt_yam/yam.xml: gripper ctrlrange lower end (fingers touching)"
+    }
+  },
+  "physics_step": {
+    "substeps": 4,
+    "reason": "The 100 N gripper force on soft contacts at the default 5 ms step (contact time constant 2 steps = 10 ms) let the pads sink 3.7-5.1 mm into the 0.35 kg test object (peak pad force 173-191 N); at 2.5 ms the same grasp sinks 0.9-1.3 mm (peak 119-124 N), under the 3 mm bound.",
+    "source": "Measured with ars.app.evaluation.robots.playtest on this pack, CPU: substeps 2 / 4 / 6 give robot-object penetration 5.06/3.70, 0.88/1.26, 0.65/0.48 mm (cylinder/box)."
+  }
+}

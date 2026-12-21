@@ -1,0 +1,64 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/sensors/arducam-b0469",
+  "roles": [
+    "camera",
+    "sensor"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.sensor_mount",
+      "standard": {
+        "value": null,
+        "source": "https://www.asmec.co.jp/file.upload/images/Gid2056Pdf_B0469_OV2710_2MP_USB2.0_Camera_Datasheet.pdf#page=4",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root = back face centre (ars.world.robots.parts.sensors.procedural)",
+        "level": "designed"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.007726,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "arducam",
+    "ars:class": {
+      "value": "sensor.camera.rgb.pinhole",
+      "source": "https://cdn.arducam.com/downloads/datasheet/B0469_OV2710_2MP_USB2.0_Camera_Datasheet.pdf",
+      "level": "datasheet"
+    },
+    "ars:product": {
+      "value": "arducam.b0469",
+      "source": "https://cdn.arducam.com/downloads/datasheet/B0469_OV2710_2MP_USB2.0_Camera_Datasheet.pdf (38 x 38 mm board); thickness 1.6 mm as stated for the sibling Arducam B0621 board (https://www.arducam.com/arducam-12mp-4kat25fps-usb2-0-uvc-wide-angle-camera-module-for-windows-linux-and-android.html)",
+      "level": "inferred"
+    }
+  },
+  "labels": [
+    "sensor part: bind with ars_robot_bind_sensor",
+    "procedural geometry: parameters in procedural.json"
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "orbbec-gemini-335",
+  "pack": "content/robots/sensors/orbbec-gemini-335",
+  "kind": "sensor.camera.rgbd.active_ir_stereo",
+  "product": "orbbec.gemini.335",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        90,
+        25,
+        30
+      ],
+      "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (basis: width, height, depth)",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.097,
+      "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+      "level": "datasheet"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          0.002262286455286111,
+          0.0003396777351134749,
+          0.012531351126928197
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            6.461639390459263e-05,
+            -4.5179627073880297e-07,
+            -7.756650521509596e-08
+          ],
+          [
+            -4.5179627073880297e-07,
+            1.1679946728383607e-05,
+            1.4309365953769922e-07
+          ],
+          [
+            -7.756650521509596e-08,
+            1.4309365953769922e-07,
+            6.616957954752333e-05
+          ]
+        ]
+      },
+      "source": "datasheet mass over the collision-partition volume at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "name": "camera_bottom_screw_frame",
+        "axes": "+X forward, +Y left, +Z up"
+      },
+      "source": "https://github.com/orbbec/OrbbecSDK_ROS2/tree/main/orbbec_description (basis: Nominal ROS frame, not factory calibration. See expanded URDF and optical_frames.)",
+      "level": "inferred"
+    },
+    "interface": {
+      "value": "1x 1/4-20 UNC, 2x M3",
+      "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+      "level": "datasheet"
+    },
+    "hole_pattern_mm": {
+      "value": null,
+      "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (basis: Hole spacing/depth not resolved; no defensible numerical estimate assigned)",
+      "level": "inferred"
+    },
+    "standard": "unc-1/4-20"
+  },
+  "default_stream": "color",
+  "streams": {
+    "depth": {
+      "kind": "depth",
+      "projection": "pinhole",
+      "site": "optical_depth",
+      "frame": {
+        "value": {
+          "position": [
+            0.01587,
+            0.025,
+            0.0125
+          ],
+          "quaternion": [
+            -0.5,
+            0.5000000000000017,
+            -0.5,
+            0.4999999999999982
+          ]
+        },
+        "source": "https://github.com/orbbec/OrbbecSDK_ROS2/tree/main/orbbec_description (camera_depth_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 1280,
+          "height": 800,
+          "fps": [
+            5,
+            10,
+            15,
+            30
+          ],
+          "intrinsics": {
+            "fx": 640.0000000000001,
+            "fy": 640.0000000000001,
+            "cx": 639.5,
+            "cy": 399.5
+          },
+          "level": "inferred",
+          "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 90 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          90,
+          65,
+          null
+        ],
+        "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "global",
+        "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+        "level": "datasheet"
+      },
+      "model": {
+        "kind": "active_stereo",
+        "pair": [
+          "ir_left",
+          "ir_right"
+        ],
+        "subpixel_px": {
+          "value": 0.08,
+          "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (D4-class matching precision assumed for Gemini active stereo)",
+          "level": "inferred"
+        },
+        "disparity_step_px": {
+          "value": 0.03125,
+          "source": "Keselman et al. 2017, arXiv:1705.05548 (R200 five fractional bits assumed for this matcher)",
+          "level": "inferred"
+        },
+        "iid_fraction": {
+          "value": 0.1,
+          "source": "S1: matching-window correlations dominate disparity noise",
+          "level": "inferred"
+        },
+        "noise_window_px": {
+          "value": 9,
+          "source": "S1: 9x9 stereo matching support",
+          "level": "inferred"
+        },
+        "depth_unit_m": {
+          "value": 0.001,
+          "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (millimetre depth output)",
+          "level": "inferred"
+        },
+        "pixel_jitter_px": {
+          "value": 0.5,
+          "source": "Handa et al., ICRA 2014 (ICL-NUIM), Sec. V.A: 0.5 px lateral sampling jitter",
+          "level": "inferred"
+        },
+        "min_z_m": {
+          "value": {
+            "1280x800": 0.1
+          },
+          "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (basis: 20 m+ advertised working range; ideal range 0.3–3 m)",
+          "level": "datasheet"
+        },
+        "max_z_m": {
+          "value": 20,
+          "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (basis: 20 m+ advertised working range; ideal range 0.3–3 m)",
+          "level": "datasheet"
+        },
+        "min_signal": {
+          "value": 0.01,
+          "source": "S1: weak IR return cutoff at 1% of white at 1 m",
+          "level": "inferred"
+        },
+        "noise_signal": {
+          "value": 0.05,
+          "source": "S1: increase disparity noise below 5% relative IR return",
+          "level": "inferred"
+        },
+        "max_incidence_deg": {
+          "value": 80,
+          "source": "S1: grazing return cutoff at 80 degrees",
+          "level": "inferred"
+        },
+        "edge": {
+          "value": {
+            "jump_rel": 0.05,
+            "width_px": 2,
+            "hole_p": 0.3,
+            "flying_p": 0.5
+          },
+          "source": "S1 SGBM prototype: 5-10% edge flying pixels, 12-37% holes on thin parts",
+          "level": "inferred"
+        }
+      }
+    },
+    "ir_left": {
+      "kind": "ir",
+      "projection": "pinhole",
+      "site": "optical_ir_left",
+      "frame": {
+        "value": {
+          "position": [
+            0.01587,
+            0.025,
+            0.0125
+          ],
+          "quaternion": [
+            -0.5,
+            0.5000000000000017,
+            -0.5,
+            0.4999999999999982
+          ]
+        },
+        "source": "https://github.com/orbbec/OrbbecSDK_ROS2/tree/main/orbbec_description (camera_depth_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 1280,
+          "height": 800,
+          "fps": [
+            5,
+            10,
+            15,
+            30
+          ],
+          "intrinsics": {
+            "fx": 640.0000000000001,
+            "fy": 640.0000000000001,
+            "cx": 639.5,
+            "cy": 399.5
+          },
+          "level": "inferred",
+          "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 90 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          90,
+          65,
+          null
+        ],
+        "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "global",
+        "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+        "level": "datasheet"
+      }
+    },
+    "ir_right": {
+      "kind": "ir",
+      "projection": "pinhole",
+      "site": "optical_ir_right",
+      "frame": {
+        "value": {
+          "position": [
+            0.01587,
+            -0.025,
+            0.0125
+          ],
+          "quaternion": [
+            -0.5,
+            0.5000000000000017,
+            -0.5,
+            0.4999999999999982
+          ]
+        },
+        "source": "https://github.com/orbbec/OrbbecSDK_ROS2/tree/main/orbbec_description (camera_right_ir_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 1280,
+          "height": 800,
+          "fps": [
+            5,
+            10,
+            15,
+            30
+          ],
+          "intrinsics": {
+            "fx": 640.0000000000001,
+            "fy": 640.0000000000001,
+            "cx": 639.5,
+            "cy": 399.5
+          },
+          "level": "inferred",
+          "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 90 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          90,
+          65,
+          null
+        ],
+        "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "global",
+        "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+        "level": "datasheet"
+      }
+    },
+    "color": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.017533,
+            0.010995000000000001,
+            0.012505
+          ],
+          "quaternion": [
+            -0.5,
+            0.5000000000000017,
+            -0.5,
+            0.4999999999999982
+          ]
+        },
+        "source": "https://github.com/orbbec/OrbbecSDK_ROS2/tree/main/orbbec_description (camera_color_optical_frame; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "fps": [
+            5,
+            10,
+            15,
+            30
+          ],
+          "intrinsics": {
+            "fx": 1029.4739616236952,
+            "fy": 1029.4739616236952,
+            "cx": 959.5,
+            "cy": 539.5
+          },
+          "level": "inferred",
+          "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 86 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          86,
+          55,
+          null
+        ],
+        "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "rolling",
+        "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+        "level": "datasheet"
+      }
+    }
+  },
+  "collision": {
+    "hulls": 241,
+    "inward_violation_mm": 0,
+    "outward_gap_upper_mm": 1.9847029858687848,
+    "method": "Independent triangle clipping/halfspace containment; external nominal convex-union boundary certified with adaptive distance + covering radius. Support points rounded to a 0.01 mm grid then Minkowski-expanded by a cube of half-width 0.015 mm. Padding exceeds each coordinate rounding error (<=0.005 mm), so no source point is lost. sqrt(3)*0.020 mm bounds added outward displacement. Shared internal faces are excluded only from boundary analysis.",
+    "evidence_sha256": "3722bb61766c1252b1b5a8178aaa7d921e09dbbec6e7a51198a29e0739653875"
+  },
+  "properties": {
+    "interface": {
+      "value": "USB 3.0/2.0 Type-C; 8-pin sync",
+      "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+      "level": "datasheet"
+    },
+    "imu": {
+      "value": true,
+      "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+      "level": "datasheet"
+    },
+    "power": {
+      "value": {
+        "average_W_less_than": 3,
+        "peak_W_less_than": 6.5
+      },
+      "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+      "level": "datasheet"
+    },
+    "depth.technology": {
+      "value": "active_ir_stereo",
+      "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+      "level": "datasheet"
+    },
+    "depth.baseline_m": {
+      "value": 0.05,
+      "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf",
+      "level": "datasheet"
+    },
+    "depth.range_m": {
+      "value": [
+        0.1,
+        20
+      ],
+      "source": "https://www.orbbec.com/wp-content/uploads/2025/06/Gemini-330-series-Datasheet-V1.6.pdf (basis: 20 m+ advertised working range; ideal range 0.3–3 m)",
+      "level": "datasheet"
+    }
+  }
+}

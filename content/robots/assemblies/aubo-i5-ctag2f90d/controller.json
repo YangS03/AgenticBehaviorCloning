@@ -1,0 +1,367 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "parts": [
+    {
+      "prefix": "",
+      "controller": {
+        "schema": "ars.motor-controller.v2",
+        "device": {
+          "name": "AUBO i5",
+          "hardware": "i5",
+          "firmware": "aubo_ros2_driver 2026-10"
+        },
+        "sources": {
+          "driver": {
+            "url": "https://github.com/AuboRobot/aubo_ros2_driver/blob/HEAD/aubo_ros2_driver/docs/es_controller_compatibility_20261029.md",
+            "note": "servoJoint at 200 Hz, 100 Hz on the ES cabinet"
+          },
+          "planning": {
+            "url": "https://github.com/AuboRobot/aubo_ros2_driver/blob/HEAD/aubo_moveit_config/config/joint_limits.yaml",
+            "note": "planning speeds 3.15 and 3.2 rad/s"
+          },
+          "brochure": {
+            "url": "https://uploads.unchainedrobotics.de/media/file_upload/AUBO-Datasheet-2021_5d775963.pdf",
+            "note": "AUBO brochure 2021: 220 and 230 deg/s"
+          },
+          "description": {
+            "url": "https://github.com/AuboRobot/aubo_description",
+            "note": "commit 47fa5e02: rated and start-stop peak torque"
+          }
+        },
+        "groups": {
+          "large": [
+            "shoulder_joint",
+            "upperArm_joint",
+            "foreArm_joint"
+          ],
+          "small": [
+            "wrist1_joint",
+            "wrist2_joint",
+            "wrist3_joint"
+          ]
+        },
+        "default_mode": "model_pd",
+        "recommended_mode": {
+          "name": "servoJoint",
+          "reason": "the position mode of the real controller: its integral part holds the arm at the target under load"
+        },
+        "simulated_as": "One MuJoCo actuator per joint. Without `controller_mode` it is the servo of the pack model (model_pd); a scene that chooses another mode with kp and kd gets the gains of that mode. Gravity is compensated in every mode; the control stack keeps the target below the joint speed.",
+        "simulation": {
+          "kp": {
+            "value": {
+              "shoulder_joint": 2000.0,
+              "upperArm_joint": 2000.0,
+              "foreArm_joint": 2000.0,
+              "wrist1_joint": 500.0,
+              "wrist2_joint": 500.0,
+              "wrist3_joint": 500.0
+            },
+            "unit": "N*m/rad",
+            "source": "gain of the pack model; not published by the maker",
+            "level": "chosen"
+          },
+          "kd": {
+            "value": {
+              "shoulder_joint": 400.0,
+              "upperArm_joint": 400.0,
+              "foreArm_joint": 400.0,
+              "wrist1_joint": 100.0,
+              "wrist2_joint": 100.0,
+              "wrist3_joint": 100.0
+            },
+            "unit": "N*m*s/rad",
+            "source": "gain of the pack model; not published by the maker",
+            "level": "chosen"
+          },
+          "rotor_inertia": {
+            "value": 0.1,
+            "unit": "kg*m^2",
+            "source": "value of the pack model",
+            "level": "chosen"
+          },
+          "joint_friction": {
+            "value": 0.0,
+            "unit": "N*m",
+            "source": "value of the pack model",
+            "level": "chosen"
+          },
+          "viscous_friction": {
+            "value": 0.0,
+            "unit": "N*m*s/rad",
+            "source": "value of the pack model",
+            "level": "chosen"
+          }
+        },
+        "modes": {
+          "model_pd": {
+            "kind": "mit_pd",
+            "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+            "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it."
+          },
+          "servoJoint": {
+            "kind": "position_servo",
+            "law": "torque = kp (target - q) + ki integral(target - q) - kd speed, cut at the torque limit; the integral part at integral_limit",
+            "kp": {
+              "value": {
+                "shoulder_joint": 7780.0,
+                "upperArm_joint": 7670.0,
+                "foreArm_joint": 1650.0,
+                "wrist1_joint": 795.0,
+                "wrist2_joint": 662.0,
+                "wrist3_joint": 641.0
+              },
+              "unit": "N*m/rad",
+              "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+              "level": "estimated",
+              "range": [
+                160.0,
+                22000.0
+              ],
+              "note": "the maker publishes no gains; the range is a delay of 0.03 to 0.1 s"
+            },
+            "kd": {
+              "value": {
+                "shoulder_joint": 389.0,
+                "upperArm_joint": 384.0,
+                "foreArm_joint": 82.5,
+                "wrist1_joint": 39.8,
+                "wrist2_joint": 33.1,
+                "wrist3_joint": 32.1
+              },
+              "unit": "N*m*s/rad",
+              "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+              "level": "estimated",
+              "range": [
+                16.0,
+                650.0
+              ]
+            },
+            "ki": {
+              "value": {
+                "shoulder_joint": 15600.0,
+                "upperArm_joint": 15300.0,
+                "foreArm_joint": 3300.0,
+                "wrist1_joint": 1590.0,
+                "wrist2_joint": 1320.0,
+                "wrist3_joint": 1280.0
+              },
+              "unit": "N*m/(rad*s)",
+              "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2), kp / ki = 0.5 s",
+              "level": "estimated",
+              "range": [
+                320.0,
+                43000.0
+              ]
+            },
+            "integral_limit": {
+              "value": {
+                "shoulder_joint": 10.9,
+                "upperArm_joint": 10.9,
+                "foreArm_joint": 10.9,
+                "wrist1_joint": 2.45,
+                "wrist2_joint": 2.45,
+                "wrist3_joint": 2.45
+              },
+              "unit": "N*m",
+              "source": "torque of a quarter of the rated payload (5 kg) at full reach (0.89 m), last three joints at 0.2 m",
+              "level": "estimated",
+              "range": [
+                0,
+                43.7
+              ],
+              "note": "bounded because the protective stop of the arm is not simulated: it limits what the integral part adds when the arm is blocked"
+            },
+            "integral": {
+              "value": true,
+              "unit": "",
+              "source": "the arm keeps its repeatability with the rated payload in the hand, which a servo without an integral part or a load model would not",
+              "level": "derived"
+            },
+            "holds_weight": {
+              "value": true,
+              "unit": "",
+              "source": "teaching by hand or the collision stop of the maker needs a load model of the arm",
+              "level": "derived"
+            },
+            "tracking_delay_s": {
+              "value": 0.05,
+              "unit": "s",
+              "source": "usual for a streamed position servo of this class of arm; not published",
+              "level": "estimated",
+              "range": [
+                0.03,
+                0.1
+              ]
+            },
+            "note": "on the arm: streamed joint targets"
+          },
+          "trajectory": {
+            "kind": "position_servo",
+            "law": "the controller plans to the target; the drive follows with its own loops"
+          }
+        },
+        "timing": {
+          "command_hz": {
+            "value": 200,
+            "unit": "Hz",
+            "source": "driver",
+            "level": "firmware",
+            "note": "100 Hz on the ES cabinet"
+          }
+        },
+        "limits": {
+          "speed": {
+            "value": {
+              "large": 3.8397,
+              "small": 4.0143
+            },
+            "unit": "rad/s",
+            "source": "brochure",
+            "level": "datasheet",
+            "note": "other sheets of the maker give 150 and 180 deg/s, its ROS 2 driver plans with 3.15 and 3.2 rad/s (planning)"
+          },
+          "torque": {
+            "value": {
+              "large": 207,
+              "small": 34
+            },
+            "unit": "N*m",
+            "source": "description",
+            "level": "firmware",
+            "note": "start-stop peak"
+          }
+        },
+        "motors": {
+          "rated_torque": {
+            "value": {
+              "large": 133,
+              "small": 13.5
+            },
+            "unit": "N*m",
+            "source": "description",
+            "level": "firmware"
+          },
+          "peak_torque": {
+            "value": {
+              "large": 207,
+              "small": 34
+            },
+            "unit": "N*m",
+            "source": "description",
+            "level": "firmware"
+          }
+        },
+        "not_modelled": [
+          "the protective stop: the real arm stops and holds still when the joint torque leaves the expected value; the simulated arm keeps pushing up to its torque limit"
+        ],
+        "not_published": [
+          {
+            "what": "gains, integral part and tracking delay of the joint position loop",
+            "instead": "estimated gains that give a delay of 0.05 s; an integral part bounded at integral_limit"
+          },
+          {
+            "what": "temperature limits",
+            "instead": "nothing: it is not simulated"
+          },
+          {
+            "what": "rotor inertia and joint friction",
+            "instead": "chosen values, see simulation"
+          }
+        ]
+      }
+    },
+    {
+      "prefix": "gripper__",
+      "controller": {
+        "schema": "ars.motor-controller.v2",
+        "device": {
+          "name": "ChangingTek CTAG2F90-D",
+          "hardware": "CTAG2F90-D",
+          "firmware": "not published"
+        },
+        "sources": {
+          "listing": {
+            "url": "https://www.robotshop.com/products/changingtek-90-d-2-finger-electric-gripper-collaborative",
+            "note": "reseller page: 90 mm stroke, 25 N, 100 mm/s, 0.8 kg"
+          },
+          "pack": {
+            "url": "",
+            "note": "README.md of this pack: calibration on a 40 mm block"
+          }
+        },
+        "default_mode": "grasp",
+        "recommended_mode": {
+          "name": "grasp",
+          "reason": "the only command the device takes; missing in the simulation: a grip force set per grasp, because the inner loop is not published, so the servo always closes with up to the full force"
+        },
+        "simulated_as": "A position servo on Left_1_Joint, cut at the drive torque that presses each finger with 25 N. The control stack limits the speed of the target.",
+        "simulation": {
+          "kp": {
+            "value": 36.1651,
+            "unit": "N*m/rad",
+            "source": "not published; stiff enough to reach the force limit within 0.07 rad",
+            "level": "chosen"
+          },
+          "kd": {
+            "value": 2.60649,
+            "unit": "N*m*s/rad",
+            "source": "not published",
+            "level": "chosen"
+          }
+        },
+        "modes": {
+          "grasp": {
+            "kind": "gripper_force_speed",
+            "law": "the gripper closes at the set speed and holds the set force; the loop inside is not published",
+            "force_range": {
+              "value": [
+                null,
+                25
+              ],
+              "unit": "N",
+              "source": "listing",
+              "level": "datasheet",
+              "note": "largest force, per finger; the smallest setting is not on the page"
+            },
+            "speed_range": {
+              "value": [
+                null,
+                0.1
+              ],
+              "unit": "m/s",
+              "source": "listing",
+              "level": "datasheet",
+              "note": "opening width per second"
+            },
+            "stroke": {
+              "value": 0.09,
+              "unit": "m",
+              "source": "listing",
+              "level": "datasheet"
+            }
+          }
+        },
+        "limits": {
+          "speed": {
+            "value": 1.0145,
+            "unit": "rad/s",
+            "source": "listing: 100 mm/s; pack: 0.91 rad over 89.7 mm",
+            "level": "derived"
+          },
+          "torque": {
+            "value": 2.6328157,
+            "unit": "N*m",
+            "source": "listing: 25 N per finger; pack: measured on a 40 mm block",
+            "level": "derived"
+          }
+        },
+        "not_published": [
+          {
+            "what": "gains, motor and gear data, smallest force",
+            "instead": "the servo gains above; motors are not simulated"
+          }
+        ]
+      }
+    }
+  ]
+}

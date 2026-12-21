@@ -1,0 +1,36 @@
+<mujoco model="softbank-pepper-base">
+  <compiler angle="radian" fusestatic="false" />
+  <option timestep=".001" integrator="implicitfast" />
+  <asset>
+    <mesh name="Tibia" file="Tibia.obj" />
+    <mesh name="WheelFL_link" file="WheelFL_link.obj" />
+    <mesh name="WheelFR_link" file="WheelFR_link.obj" />
+    <mesh name="WheelB_link" file="WheelB_link.obj" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <body name="Tibia" pos="0 0 0.334">
+        <inertial mass="11.730437735606989" pos="0.00220451 0 -0.185729" fullinertia="0.130665236231 0.124204218507 0.109370166701 -0.000406410148236 0.00049095645795 -1.02795904222e-08" />
+        <geom type="mesh" mesh="Tibia" pos="0 0 0" rgba=".76 .78 .77 1" group="2" contype="0" conaffinity="0" />
+      </body>
+      <body name="WheelFL_link" pos="0.09 0.155 0.07">
+        <inertial mass="1.59784305002155" pos="0 0 0" fullinertia="0.00305751446405 0.00303935059478 0.00299881211552 -1.5040219926e-05 3.48210162665e-06 4.51861683394e-06" />
+        <geom type="mesh" mesh="WheelFL_link" pos="0 0 0" rgba=".17 .19 .19 1" group="2" contype="0" conaffinity="0" />
+        <geom name="contact1" type="sphere" size="0.07" priority="1" condim="1" rgba="0 0 0 0" group="3" />
+      </body>
+      <body name="WheelFR_link" pos="0.09 -0.155 0.07">
+        <inertial mass="1.59784305002155" pos="0 0 0" fullinertia="0.00305858158946 0.00303828346937 0.00299881211552 1.43417688045e-05 1.87383810019e-06 -5.38810361858e-06" />
+        <geom type="mesh" mesh="WheelFR_link" pos="0 0 0" rgba=".17 .19 .19 1" group="2" contype="0" conaffinity="0" />
+        <geom name="contact2" type="sphere" size="0.07" priority="1" condim="1" rgba="0 0 0 0" group="3" />
+      </body>
+      <body name="WheelB_link" pos="-0.17 0 0.07">
+        <inertial mass="1.59784305002155" pos="0 0 0" fullinertia="0.00303087453342 0.00306599052541 0.00299881211552 6.37596121497e-07 -5.6309259841e-06 9.14112898891e-07" />
+        <geom type="mesh" mesh="WheelB_link" pos="0 0 0" rgba=".17 .19 .19 1" group="2" contype="0" conaffinity="0" />
+        <geom name="contact3" type="sphere" size="0.07" priority="1" condim="1" rgba="0 0 0 0" group="3" />
+      </body>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

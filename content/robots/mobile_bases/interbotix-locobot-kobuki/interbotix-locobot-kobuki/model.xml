@@ -1,0 +1,50 @@
+<mujoco model="interbotix-locobot-kobuki">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="main_body" file="main_body.obj" />
+    <mesh name="wheel" file="wheel.obj" />
+    <mesh name="deck" file="deck.stl" scale=".001 .001 .001" />
+    <mesh name="deck_hull" file="deck_hull.stl" scale=".001 .001 .001" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <inertial mass="2.36" pos=".01 0 .0102" diaginertia="0.01966175 0.01966175 0.0361375" />
+      <geom type="mesh" mesh="main_body" pos=".001 0 .06219" rgba=".24 .25 .26 1" contype="0" conaffinity="0" group="2" />
+      <geom type="cylinder" size=".178 .05469" pos="0 0 .06969" contype="0" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <body name="drive0" pos="0 0.115 0.035">
+        <joint name="wheel0" axis="0 1 0" />
+        <inertial mass=".01" pos="0 0 0" diaginertia="3.41613333333e-06 6.125e-06 3.41613333333e-06" />
+        <geom type="mesh" mesh="wheel" euler="-1.57079632679 0 0" group="2" contype="0" conaffinity="0" rgba=".15 .15 .15 1" />
+        <geom name="contact0" type="sphere" size="0.035" group="3" contype="0" conaffinity="1" rgba="0 0 0 0" friction="1 .001 .0001" />
+      </body>
+      <body name="drive1" pos="0 -0.115 0.035">
+        <joint name="wheel1" axis="0 1 0" />
+        <inertial mass=".01" pos="0 0 0" diaginertia="3.41613333333e-06 6.125e-06 3.41613333333e-06" />
+        <geom type="mesh" mesh="wheel" euler="-1.57079632679 0 0" group="2" contype="0" conaffinity="0" rgba=".15 .15 .15 1" />
+        <geom name="contact1" type="sphere" size="0.035" group="3" contype="0" conaffinity="1" rgba="0 0 0 0" friction="1 .001 .0001" />
+      </body>
+      <body name="caster2" pos="0.115 0 0.017">
+        <inertial mass=".01" pos="0 0 0" diaginertia="1.156e-06 1.156e-06 1.156e-06" />
+        <geom name="contact2" type="sphere" size=".017" condim="1" priority="1" rgba=".19 .20 .21 1" />
+      </body>
+      <body name="caster3" pos="-0.135 0 0.017">
+        <inertial mass=".01" pos="0 0 0" diaginertia="1.156e-06 1.156e-06 1.156e-06" />
+        <geom name="contact3" type="sphere" size=".017" condim="1" priority="1" rgba=".19 .20 .21 1" />
+      </body>
+      <body name="deck" pos="0 0 .09845">
+        <inertial mass="0.571995" pos=".050816 0 .00475" diaginertia=".003115 .001813 .004919" />
+        <geom type="mesh" mesh="deck" rgba=".14 .15 .16 1" group="2" contype="0" conaffinity="0" />
+        <geom type="mesh" mesh="deck_hull" rgba="0 0 0 0" group="3" contype="0" conaffinity="1" mass="0" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="1.4700000000000002" ctrlrange="-20 20" forcerange="-0.0336 0.0336" />
+    <velocity name="motor1" joint="wheel1" kv="1.4700000000000002" ctrlrange="-20 20" forcerange="-0.0336 0.0336" />
+  </actuator>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

@@ -1,0 +1,79 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/assemblies/trossen-wxai-biarm",
+  "roles": [
+    "whole_robot",
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root; both arm bases are authored in the pack",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": false,
+      "source": "position-only hobby servos (Dynamixel/Feetech) without a gravity model; judged against recorded static sag",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 8.2229642,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 16,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "left",
+      "left_gripper",
+      "right",
+      "right_gripper"
+    ],
+    "tcp_frames": [],
+    "home": "left/"
+  },
+  "tags": {
+    "ars:vendor": "trossen",
+    "ars:morphology": "bimanual-2x6r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.bimanual",
+      "source": "content/robots/assemblies/trossen-wxai-biarm/part.json: morphology and roles",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "built-in gripper",
+    "bimanual"
+  ]
+}

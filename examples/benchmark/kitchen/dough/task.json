@@ -1,0 +1,279 @@
+{
+  "schema": "ars.task.v2",
+  "name": "dough",
+  "scene": "../../../fluids-granular/kitchen-pour/eval/dough_scene.json",
+  "scene_sha256": "8ff5a49fa75d1d7440d06be4f7bbd4f0ef22f3ae15278655260f1938505aca77",
+  "max_steps": 2400,
+  "seed": 0,
+  "instructions": [
+    "Grasp the round wooden press between the thumb and fingers and press the dough flat on the board with its foot: bring the held press over the dough while the dough is still a thick block, then press down as often as needed. At least 85% of the dough must end within 16 mm of the board, and at least 99% must stay on the board. Finish with the press held still in the hand, its foot at least 7 cm above the board, for half a second."
+  ],
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "particles_in_region",
+            "subject": "dough",
+            "region": {
+              "box": [
+                0.11,
+                0.11,
+                0.04
+              ]
+            },
+            "position": [
+              0.24,
+              0.3,
+              0.935
+            ],
+            "stat": "fraction",
+            "lower": 0.99
+          }
+        ]
+      },
+      {
+        "kind": "sequence",
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "contact_force",
+                "subject": "dough_stamp/stamp",
+                "targets": [
+                  "arm_hand/hand__th_proximal",
+                  "arm_hand/hand__th_medial",
+                  "arm_hand/hand__th_distal",
+                  "arm_hand/hand__th_tip"
+                ],
+                "lower": 0.3
+              },
+              {
+                "kind": "contact_force",
+                "subject": "dough_stamp/stamp",
+                "targets": [
+                  "arm_hand/hand__ff_proximal",
+                  "arm_hand/hand__ff_medial",
+                  "arm_hand/hand__ff_distal",
+                  "arm_hand/hand__ff_tip",
+                  "arm_hand/hand__mf_proximal",
+                  "arm_hand/hand__mf_medial",
+                  "arm_hand/hand__mf_distal",
+                  "arm_hand/hand__mf_tip",
+                  "arm_hand/hand__rf_proximal",
+                  "arm_hand/hand__rf_medial",
+                  "arm_hand/hand__rf_distal",
+                  "arm_hand/hand__rf_tip"
+                ],
+                "lower": 0.3
+              },
+              {
+                "kind": "body_axis",
+                "subject": "dough_stamp/stamp",
+                "index": 0,
+                "lower": 0.195,
+                "upper": 0.285
+              },
+              {
+                "kind": "body_axis",
+                "subject": "dough_stamp/stamp",
+                "index": 1,
+                "lower": 0.255,
+                "upper": 0.345
+              },
+              {
+                "kind": "body_axis",
+                "subject": "dough_stamp/stamp",
+                "index": 2,
+                "lower": 0.93
+              },
+              {
+                "kind": "particles_in_region",
+                "subject": "dough",
+                "region": {
+                  "box": [
+                    0.11,
+                    0.11,
+                    0.008
+                  ]
+                },
+                "position": [
+                  0.24,
+                  0.3,
+                  0.904
+                ],
+                "stat": "fraction",
+                "upper": 0.7
+              }
+            ]
+          },
+          {
+            "kind": "hold_for",
+            "seconds": 0.2,
+            "of": [
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "contact_force",
+                    "subject": "dough_stamp/stamp",
+                    "targets": [
+                      "arm_hand/hand__th_proximal",
+                      "arm_hand/hand__th_medial",
+                      "arm_hand/hand__th_distal",
+                      "arm_hand/hand__th_tip"
+                    ],
+                    "lower": 0.3
+                  },
+                  {
+                    "kind": "contact_force",
+                    "subject": "dough_stamp/stamp",
+                    "targets": [
+                      "arm_hand/hand__ff_proximal",
+                      "arm_hand/hand__ff_medial",
+                      "arm_hand/hand__ff_distal",
+                      "arm_hand/hand__ff_tip",
+                      "arm_hand/hand__mf_proximal",
+                      "arm_hand/hand__mf_medial",
+                      "arm_hand/hand__mf_distal",
+                      "arm_hand/hand__mf_tip",
+                      "arm_hand/hand__rf_proximal",
+                      "arm_hand/hand__rf_medial",
+                      "arm_hand/hand__rf_distal",
+                      "arm_hand/hand__rf_tip"
+                    ],
+                    "lower": 0.3
+                  },
+                  {
+                    "kind": "body_axis",
+                    "subject": "dough_stamp/stamp",
+                    "index": 0,
+                    "lower": 0.195,
+                    "upper": 0.285
+                  },
+                  {
+                    "kind": "body_axis",
+                    "subject": "dough_stamp/stamp",
+                    "index": 1,
+                    "lower": 0.255,
+                    "upper": 0.345
+                  },
+                  {
+                    "kind": "body_axis",
+                    "subject": "dough_stamp/stamp",
+                    "index": 2,
+                    "upper": 0.916
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "hold_for",
+            "seconds": 0.5,
+            "of": [
+              {
+                "kind": "all",
+                "of": [
+                  {
+                    "kind": "contact_force",
+                    "subject": "dough_stamp/stamp",
+                    "targets": [
+                      "arm_hand/hand__th_proximal",
+                      "arm_hand/hand__th_medial",
+                      "arm_hand/hand__th_distal",
+                      "arm_hand/hand__th_tip"
+                    ],
+                    "lower": 0.3
+                  },
+                  {
+                    "kind": "contact_force",
+                    "subject": "dough_stamp/stamp",
+                    "targets": [
+                      "arm_hand/hand__ff_proximal",
+                      "arm_hand/hand__ff_medial",
+                      "arm_hand/hand__ff_distal",
+                      "arm_hand/hand__ff_tip",
+                      "arm_hand/hand__mf_proximal",
+                      "arm_hand/hand__mf_medial",
+                      "arm_hand/hand__mf_distal",
+                      "arm_hand/hand__mf_tip",
+                      "arm_hand/hand__rf_proximal",
+                      "arm_hand/hand__rf_medial",
+                      "arm_hand/hand__rf_distal",
+                      "arm_hand/hand__rf_tip"
+                    ],
+                    "lower": 0.3
+                  },
+                  {
+                    "kind": "particles_in_region",
+                    "subject": "dough",
+                    "region": {
+                      "box": [
+                        0.11,
+                        0.11,
+                        0.008
+                      ]
+                    },
+                    "position": [
+                      0.24,
+                      0.3,
+                      0.904
+                    ],
+                    "stat": "fraction",
+                    "lower": 0.85
+                  },
+                  {
+                    "kind": "body_axis",
+                    "subject": "dough_stamp/stamp",
+                    "index": 2,
+                    "lower": 0.966
+                  },
+                  {
+                    "kind": "body_speed",
+                    "subject": "dough_stamp/stamp",
+                    "upper": 0.05
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "text": "Grasp the round wooden press between the thumb and fingers and press the dough flat on the board with its foot: bring the held press over the dough while the dough is still a thick block, then press down as often as needed. At least 85% of the dough must end within 16 mm of the board, and at least 99% must stay on the board. Finish with the press held still in the hand, its foot at least 7 cm above the board, for half a second.",
+  "roles": [
+    {
+      "role": "student",
+      "tier": 3
+    }
+  ],
+  "budgets": {
+    "sim_steps": 2400
+  },
+  "start_state": {
+    "objects": [
+      {
+        "bodies": [
+          "dough_stamp"
+        ],
+        "x_m": [
+          -0.004,
+          0.004
+        ],
+        "y_m": [
+          -0.004,
+          0.004
+        ],
+        "yaw_deg": [
+          -10,
+          10
+        ]
+      }
+    ]
+  }
+}

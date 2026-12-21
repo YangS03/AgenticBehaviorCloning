@@ -1,0 +1,85 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_mini/ranger_mini_v2",
+  "source_sha256": {
+    "urdf/ranger_mini.xacro": "f0acbb96375b551979f058428a6a6772fee652d507f32fb41074cee28b6ec51a",
+    "meshes/ranger_base.zip": "6416efda814a01f8273d11c46a9ee6f6ccce79d26970172e7f3886af16f860de",
+    "meshes/fr.dae": "f1e0a15bc2aeaf45d459cbdbdb8da54606dab24eeff8faaa4fdf321cdf680e85",
+    "meshes/fl.dae": "12017dccccc2012f08948e67bc352b704c02dfcab2b7d4ce14b0d58847b5225a"
+  },
+  "mass_before_kg": {
+    "value": 32,
+    "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/ranger_mini/ranger_mini_v2",
+    "level": "model"
+  },
+  "mass_after_kg": {
+    "value": 64.5,
+    "source": "https://www.majurobotics.com/agilex/catalog.pdf",
+    "level": "datasheet"
+  },
+  "cause": "The xacro omits a housing inertial and assigns all 32 kg to its four modules. Infer a 32.5 kg housing tensor from its CAD envelope and distribute each 8 kg module between the rotating hub and the steering fork using the corresponding V3 fork mass.",
+  "files": {
+    "agilex-ranger-mini-2/model.xml": "65ae3b03d63dd7c893bd43e4a644539d6a6382d04d8bc9e13b925578aac6b807",
+    "agilex-ranger-mini-2/assets/fork_left.obj": "4e33a01afd46db07124f8e5555165aa83409293a5d9250ab4a48412a64ebbd89",
+    "agilex-ranger-mini-2/assets/fork_right.obj": "5db22342137ad1bd047c4dfbda722ff57508aa868d9356123c355032a1c99d07",
+    "agilex-ranger-mini-2/assets/housing.obj": "65096354e16c25ece0d17a4723a5a3c7c12b886d1ca220ac4d01e3deac11fe13",
+    "agilex-ranger-mini-2/assets/tyre_left.obj": "0ce24ca4aaa18f44edbbf67a1da6ea9c3411323b5ed0cf0655237fffe79dce14",
+    "agilex-ranger-mini-2/assets/tyre_right.obj": "cd3d2b25ef0579ec8f5233495c2fa628aa13d4531641491f2760bb4fd16ee93f"
+  },
+  "module_joint_carriers": "Coincident coordinate carriers use ARS virtual-body mass and isotropic inertia, deducted at the same COM from the original module; neutral assembly mass, COM and tensor are retained.",
+  "mesh_processing": {
+    "agilex-ranger-mini-2/assets/housing.obj": {
+      "tool": "NumPy vertex clustering, trimesh 4.12.2",
+      "target_faces": 10000,
+      "cells_on_longest_axis": 79,
+      "representative": "vertex centroid",
+      "original_sha256": "b8746508834f38c758b403cfef19471bcccc0b2e630ed8b32399a0ca8c70b448",
+      "original_faces": 207722,
+      "faces": 9892,
+      "orientation": {
+        "tool": "tools/robots/orient_visual_meshes.py (ars.world.assets.winding.orient_outward)",
+        "flipped_faces": 3004,
+        "before_sha256": "c9f502cc78ed4f62226e1e8203a2c7a192408e77711c75d04d349a49d089885f",
+        "back_share_before": 0.0885,
+        "back_share_after": 0.0001
+      }
+    },
+    "agilex-ranger-mini-2/assets/tyre_left.obj": {
+      "tool": "VTK 9.6.2 vtkQuadricDecimation",
+      "target_faces": 10000,
+      "attribute_error_metric": true,
+      "volume_preservation": true,
+      "original_sha256": "dc893b8ea84ab173d7c2e2f7b13322501f4363441d479035bb359208795fd2f8",
+      "original_faces": 37429,
+      "faces": 9999
+    },
+    "agilex-ranger-mini-2/assets/fork_left.obj": {
+      "tool": "VTK 9.6.2 vtkQuadricDecimation",
+      "target_faces": 10000,
+      "attribute_error_metric": true,
+      "volume_preservation": true,
+      "original_sha256": "b7895ab9355d47d98d2a28e1f4be4a23b8e6effa0c0e8c2e1e7ddc9704c94360",
+      "original_faces": 22142,
+      "faces": 9999
+    },
+    "agilex-ranger-mini-2/assets/tyre_right.obj": {
+      "tool": "VTK 9.6.2 vtkQuadricDecimation",
+      "target_faces": 10000,
+      "attribute_error_metric": true,
+      "volume_preservation": true,
+      "original_sha256": "218c25271c3b7a28088e8e1e215e601e649fd39ed09f0d34a4d3a0eeaf1a91d5",
+      "original_faces": 40614,
+      "faces": 10000
+    },
+    "agilex-ranger-mini-2/assets/fork_right.obj": {
+      "tool": "VTK 9.6.2 vtkQuadricDecimation",
+      "target_faces": 10000,
+      "attribute_error_metric": true,
+      "volume_preservation": true,
+      "original_sha256": "8d72bdaba6f37be81f029b7ed0bd38ac6e0af34a4b285db637997d6597a657d2",
+      "original_faces": 22652,
+      "faces": 9999
+    }
+  },
+  "license": "none found (agilexrobotics/ugv_gazebo_sim)"
+}

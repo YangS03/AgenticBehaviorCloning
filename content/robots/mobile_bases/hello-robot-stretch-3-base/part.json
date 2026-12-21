@@ -1,0 +1,179 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/hello-robot-stretch-3-base",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/ Six M4 inserts; mating standard unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          -0.09947572289177885,
+          -0.006994169044262054,
+          0.1599548861453411
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971/hello_robot_stretch_3 Area centroid of upper horizontal deck face.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "drive": {
+      "value": "differential",
+      "source": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 16.104978593449832,
+      "source": "https://hello-stretch3.com/stretch-3-product Whole-robot curb mass less the compiled equipment removed from base_link. Allocate the mass residual to the housing and scale its principal inertias.",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 8.395021406550168,
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971/hello_robot_stretch_3 Demonstrated removed equipment mass; this is a chassis load estimate, not an insert rating.",
+      "level": "inferred"
+    },
+    "footprint_m": {
+      "value": [
+        0.33,
+        0.34
+      ],
+      "source": "https://hello-stretch3.com/stretch-3-product",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": 0.0508,
+      "source": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+      "level": "datasheet"
+    },
+    "track_gauge_m": {
+      "value": 0.3153,
+      "source": "https://github.com/hello-robot/stretch_body/blob/master/body/stretch_body/robot_params_SE3.py",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 0.3,
+      "source": "https://github.com/hello-robot/stretch_body/blob/master/body/stretch_body/robot_params_SE3.py base.motion.max.vel_m.",
+      "level": "model"
+    },
+    "max_accel_m_s2": {
+      "value": 0.3,
+      "source": "https://github.com/hello-robot/stretch_body/blob/master/body/stretch_body/robot_params_SE3.py base.motion.max.accel_m.",
+      "level": "model"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Dry rubber on concrete.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 0.12271993688208772,
+      "source": "Curb mass times controller acceleration times radius shared by two drive wheels.",
+      "level": "inferred"
+    },
+    "mount_threads": {
+      "value": "6 x M4, inserts recessed 1 mm, maximum depth 7 mm below shell",
+      "source": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+      "level": "datasheet"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.0,
+          0.15765
+        ],
+        [
+          -0.24,
+          0.0
+        ],
+        [
+          0.0,
+          -0.15765
+        ]
+      ],
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971/hello_robot_stretch_3 Convex hull of nominal support contacts.",
+      "level": "model"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.0,
+          0.15765
+        ],
+        [
+          0.0,
+          -0.15765
+        ]
+      ],
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971/hello_robot_stretch_3 Compiled nominal tyre centres.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.1538049907509884,
+        0.143500003349372,
+        0.2519530440783122
+      ],
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971/hello_robot_stretch_3 Corrected link inertias about the assembly COM.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.902949571836346,
+      "source": "Differential wheel speed limit divided by half the contact gauge.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 3.0231226828934936,
+      "source": "Opposing drive forces times half-gauge divided by corrected yaw inertia.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971/hello_robot_stretch_3",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          -0.09947572289177885,
+          -0.006994169044262054,
+          0.1599548861453411
+        ],
+        "source": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971/hello_robot_stretch_3 Area centroid of upper horizontal deck face.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

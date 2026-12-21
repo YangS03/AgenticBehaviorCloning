@@ -1,0 +1,199 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/rethink-baxter-right",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 2.3,
+      "source": "Baxter datasheet (2.3 kg per arm, 1040 mm): https://www.hizook.com/baxter-robot-rethink-robotics-finally-unveiled/Baxter_RethinkRobotics_datasheet.pdf",
+      "level": "datasheet"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    },
+    "mass_kg": {
+      "value": 20.07162,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 9,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.4708339919363753,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "rethink-robotics",
+    "ars:morphology": "serial-7r",
+    "ars:reach_m": {
+      "value": 1.04,
+      "source": "Baxter datasheet: https://www.hizook.com/baxter-robot-rethink-robotics-finally-unveiled/Baxter_RethinkRobotics_datasheet.pdf",
+      "level": "datasheet"
+    },
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/arms/rethink-baxter-right/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "rethink-robotics.baxter",
+      "source": "https://github.com/RethinkRobotics/baxter_common",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper",
+    "right arm"
+  ],
+  "actuator_limits": {
+    "right_s0_motor": {
+      "joint": "right_s0",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 50,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      }
+    },
+    "right_s1_motor": {
+      "joint": "right_s1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 50,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      }
+    },
+    "right_e0_motor": {
+      "joint": "right_e0",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 50,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      }
+    },
+    "right_e1_motor": {
+      "joint": "right_e1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 50,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      }
+    },
+    "right_w0_motor": {
+      "joint": "right_w0",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 15,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      }
+    },
+    "right_w1_motor": {
+      "joint": "right_w1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 15,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      }
+    },
+    "right_w2_motor": {
+      "joint": "right_w2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.0,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 15,
+        "source": "https://web.archive.org/web/2020/http://sdk.rethinkrobotics.com/wiki/Hardware_Specifications",
+        "level": "datasheet"
+      }
+    }
+  }
+}

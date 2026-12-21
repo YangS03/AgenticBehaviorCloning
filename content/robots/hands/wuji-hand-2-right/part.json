@@ -1,0 +1,479 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/hands/wuji-hand-2-right",
+  "roles": [
+    "hand"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "level": "model",
+        "source": "https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-adapter-flange_hand2_3.pdf"
+      },
+      "frame": {
+        "site": "mount"
+      },
+      "provenance": {
+        "source": "mount site: derived by tools/robots/import_menagerie_hand.py from https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72 (hand2/hand2_3/body/mjcf/right.xml); formula in provenance.json import.derived; interface: Vendor mount mesh includes the adapter flange. At its z=0 face the four 6.4 mm slots accept M6 bolts on a 50 mm circle at 45 degrees to +X.",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "rated_mass_kg": {
+      "value": 0.83,
+      "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (assembled hardware with pads, adapter mount and flange)",
+      "level": "datasheet"
+    },
+    "fingertip_peak_force_lower_bound_N": {
+      "value": 12,
+      "source": "https://wuji.tech/en/hand2 (vendor peak fingertip force >=12 N; test posture unspecified)",
+      "level": "datasheet"
+    },
+    "grasp.open_ctrl": {
+      "value": {
+        "r_THJ0": 0.0,
+        "r_THJ1": 0.0,
+        "r_THJ2": 0.0,
+        "r_THJ3": 0.0,
+        "r_FFJ0": 0.0,
+        "r_FFJ1": 0.0,
+        "r_FFJ2": 0.0,
+        "r_FFJ3": 0.0,
+        "r_MFJ0": 0.0,
+        "r_MFJ1": 0.0,
+        "r_MFJ2": 0.0,
+        "r_MFJ3": 0.0,
+        "r_RFJ0": 0.0,
+        "r_RFJ1": 0.0,
+        "r_RFJ2": 0.0,
+        "r_RFJ3": 0.0,
+        "r_LFJ0": 0.0,
+        "r_LFJ1": 0.0,
+        "r_LFJ2": 0.0,
+        "r_LFJ3": 0.0
+      },
+      "source": "Open and flexion commands for deriving palm orientation from fingertip travel.",
+      "level": "designed"
+    },
+    "grasp.closed_ctrl": {
+      "value": {
+        "r_THJ0": 0.6714999999999998,
+        "r_THJ1": 0.0,
+        "r_THJ2": 0.9157500000000001,
+        "r_THJ3": 0.9157500000000001,
+        "r_FFJ0": 0.9157500000000001,
+        "r_FFJ1": 0.0,
+        "r_FFJ2": 1.30875,
+        "r_FFJ3": 0.9157500000000001,
+        "r_MFJ0": 0.9157500000000001,
+        "r_MFJ1": 0.0,
+        "r_MFJ2": 1.30875,
+        "r_MFJ3": 0.9157500000000001,
+        "r_RFJ0": 0.9157500000000001,
+        "r_RFJ1": 0.0,
+        "r_RFJ2": 1.30875,
+        "r_RFJ3": 0.9157500000000001,
+        "r_LFJ0": 0.9157500000000001,
+        "r_LFJ1": 0.0,
+        "r_LFJ2": 1.30875,
+        "r_LFJ3": 0.9157500000000001
+      },
+      "source": "Open and flexion commands for deriving palm orientation from fingertip travel.",
+      "level": "designed"
+    },
+    "grasp.object": {
+      "value": {
+        "shape": "cylinder",
+        "radius_m": 0.02,
+        "half_height_m": 0.05,
+        "mass_kg": 0.1,
+        "friction": 1
+      },
+      "level": "designed",
+      "source": "Standard hand-library contact test cylinder."
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the actuation checklist passes with every finer one"
+    },
+    "controller": {
+      "value": {
+        "mode": "MIT_V2",
+        "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, cut to effort_limit",
+        "loop_hz": 1000,
+        "max_command_hz": 1000,
+        "power_on_gains": 0
+      },
+      "source": "https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/mit-control and https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/specs: factory default mode; https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2: command rate",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "hand"
+    ],
+    "tcp_frames": [
+      {
+        "id": "palm",
+        "site": "palm",
+        "source": "palm point and axes derived by tools/robots/import_menagerie_hand.py from https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72 (hand2/hand2_3/body/mjcf/right.xml); formula in provenance.json import.derived",
+        "level": "model"
+      },
+      {
+        "id": "thumb_tip",
+        "site": "r_thumb_tip",
+        "source": "https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72 (hand2/hand2_3/body/mjcf/right.xml): site r_thumb_tip",
+        "level": "model"
+      },
+      {
+        "id": "index_tip",
+        "site": "r_index_finger_tip",
+        "source": "https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72 (hand2/hand2_3/body/mjcf/right.xml): site r_index_finger_tip",
+        "level": "model"
+      },
+      {
+        "id": "middle_tip",
+        "site": "r_middle_finger_tip",
+        "source": "https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72 (hand2/hand2_3/body/mjcf/right.xml): site r_middle_finger_tip",
+        "level": "model"
+      },
+      {
+        "id": "ring_tip",
+        "site": "r_ring_finger_tip",
+        "source": "https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72 (hand2/hand2_3/body/mjcf/right.xml): site r_ring_finger_tip",
+        "level": "model"
+      },
+      {
+        "id": "little_tip",
+        "site": "r_pinky_tip",
+        "source": "https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72 (hand2/hand2_3/body/mjcf/right.xml): site r_pinky_tip",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "wuji",
+    "ars:gripper.type": "hand.dexterous",
+    "ars:finger_count": 5,
+    "ars:class": {
+      "value": "hand.dexterous",
+      "source": "content/robots/hands/wuji-hand-2-right/part.json: roles and fingers",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "wuji.hand2.3",
+      "source": "https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72",
+      "level": "model"
+    }
+  },
+  "labels": [],
+  "actuator_limits": {
+    "r_THJ0": {
+      "joint": "r_thumb_cmc_flex",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 15,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.8272,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_THJ1": {
+      "joint": "r_thumb_cmc_abd",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 17.5,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.709,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_THJ2": {
+      "joint": "r_thumb_mcp",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 28,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.4432,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_THJ3": {
+      "joint": "r_thumb_ip",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 45,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.2658,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_FFJ0": {
+      "joint": "r_index_finger_mcp_flex",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 15,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.8272,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_FFJ1": {
+      "joint": "r_index_finger_mcp_abd",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.5,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.3346,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_FFJ2": {
+      "joint": "r_index_finger_pip",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 38,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.3346,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_FFJ3": {
+      "joint": "r_index_finger_dip",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 35,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.3346,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_MFJ0": {
+      "joint": "r_middle_finger_mcp_flex",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 15,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.8272,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_MFJ1": {
+      "joint": "r_middle_finger_mcp_abd",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.5,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.3346,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_MFJ2": {
+      "joint": "r_middle_finger_pip",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 38,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.3346,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_MFJ3": {
+      "joint": "r_middle_finger_dip",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 35,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.3346,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_RFJ0": {
+      "joint": "r_ring_finger_mcp_flex",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 15,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.8272,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_RFJ1": {
+      "joint": "r_ring_finger_mcp_abd",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.5,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.3346,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_RFJ2": {
+      "joint": "r_ring_finger_pip",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 38,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.3346,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_RFJ3": {
+      "joint": "r_ring_finger_dip",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 35,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.3346,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_LFJ0": {
+      "joint": "r_pinky_mcp_flex",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 15,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.8922,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_LFJ1": {
+      "joint": "r_pinky_mcp_abd",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.5,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.223,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_LFJ2": {
+      "joint": "r_pinky_pip",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 38,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.223,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    },
+    "r_LFJ3": {
+      "joint": "r_pinky_dip",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 35,
+        "source": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs (12 V, no load)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 0.223,
+        "source": "effort_limit ceiling of the joint, read back from a Hand 2.2 with firmware 3.1.1 (https://github.com/wuji-technology/wuji-description/issues/29): the joint output torque at the current limit of its motor, to which the firmware cuts larger requests (https://docs.wuji.tech/docs/zh/wuji-sdk/latest/api/wuji-hand-2). Replaces the vendor MJCF forcerange",
+        "level": "datasheet"
+      }
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/arx-ac-one",
+  "roles": [
+    "whole_robot",
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "https://github.com/ARXroboticsX/ARX_Model @ a45e8dbb: AC one/URDF/urdf/acone.urdf: box base; no public bolt pattern",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "https://github.com/ARXroboticsX/ARX_Model @ a45e8dbb: AC one/URDF/urdf/acone.urdf: base_link mesh bottom (z -0.085) is the model origin",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "grip_force_N": {
+      "value": 85.739,
+      "source": "ARX5 SDK gripper_torque_max 1.5 N*m / r (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h); squeeze force per finger",
+      "level": "inferred"
+    },
+    "stroke_m": {
+      "value": 0.088,
+      "source": "https://github.com/ARXroboticsX/ARX_Model @ a45e8dbb: AC one/URDF/urdf/acone.urdf: finger slides 0..0.044 m each",
+      "level": "model"
+    },
+    "open_ctrl": {
+      "value": 0.044,
+      "source": "https://github.com/ARXroboticsX/ARX_Model @ a45e8dbb: AC one/URDF/urdf/acone.urdf: finger upper limit",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": -0.002624,
+      "source": "closed stop minus forcerange/kp",
+      "level": "designed"
+    },
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "ARX5 SDK gravity_compensation for joint controllers (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h)",
+      "level": "datasheet"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "left",
+      "left_gripper",
+      "right",
+      "right_gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "arx",
+    "ars:morphology": "bimanual-2x6r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.bimanual",
+      "source": "content/robots/arms/arx-ac-one/part.json: morphology and roles",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "bimanual",
+    "built-in gripper",
+    "box base"
+  ],
+  "actuator_limits": {
+    "left_joint1": {
+      "joint": "left_joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h (limit of the command speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_joint2": {
+      "joint": "left_joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h (limit of the command speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_joint3": {
+      "joint": "left_joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.5,
+        "source": "https://github.com/ARXroboticsX/ARX_Model @ a45e8dbb: AC one/URDF/urdf/acone.urdf joint left_joint3 <limit>",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://github.com/ARXroboticsX/ARX_Model @ a45e8dbb: AC one/URDF/urdf/acone.urdf joint left_joint3 <limit>",
+        "level": "model"
+      }
+    },
+    "left_joint4": {
+      "joint": "left_joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.5,
+        "source": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h (limit of the command speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_joint5": {
+      "joint": "left_joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h (limit of the command speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_joint6": {
+      "joint": "left_joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h (limit of the command speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "left_gripper": {
+      "joint": "left_joint7",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.15,
+        "source": "ARX5 SDK gripper_vel_max 0.3 m/s of gripper width, half per finger (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h); AC one gripper motor not published",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 85.739,
+        "source": "ARX5 SDK gripper_torque_max 1.5 N*m / r, r = 0.044 m / 5.03 rad (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h) = 171.5 N on the driven slide, which reacts both fingers: 85.7 N squeeze per finger; AC one gripper motor not published",
+        "level": "inferred"
+      },
+      "coordinate": "left_joint7 slide (one finger's travel; left_joint8 mirrored by the equality); effort is the squeeze force per finger"
+    },
+    "right_joint11": {
+      "joint": "right_joint11",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h (limit of the command speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "right_joint12": {
+      "joint": "right_joint12",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h (limit of the command speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "right_joint13": {
+      "joint": "right_joint13",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.5,
+        "source": "https://github.com/ARXroboticsX/ARX_Model @ a45e8dbb: AC one/URDF/urdf/acone.urdf joint right_joint13 <limit>",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://github.com/ARXroboticsX/ARX_Model @ a45e8dbb: AC one/URDF/urdf/acone.urdf joint right_joint13 <limit>",
+        "level": "model"
+      }
+    },
+    "right_joint14": {
+      "joint": "right_joint14",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.5,
+        "source": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h (limit of the command speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "right_joint15": {
+      "joint": "right_joint15",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h (limit of the command speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "right_joint16": {
+      "joint": "right_joint16",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "https://github.com/real-stanford/arx5-sdk/blob/36eabcb618c2668dfdff228b18b30507fde71784/include/app/config.h (limit of the command speed, arm only)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://docs.openarm.dev/1.0/hardware/specifications/motor/ (peak torque, arm only)",
+        "level": "datasheet"
+      }
+    },
+    "right_gripper": {
+      "joint": "right_joint17",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.15,
+        "source": "ARX5 SDK gripper_vel_max 0.3 m/s of gripper width, half per finger (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h); AC one gripper motor not published",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 85.739,
+        "source": "ARX5 SDK gripper_torque_max 1.5 N*m / r, r = 0.044 m / 5.03 rad (https://github.com/real-stanford/arx5-sdk/blob/c160db7834530a3d80fec524547c74e1d4fa8035/include/app/config.h) = 171.5 N on the driven slide, which reacts both fingers: 85.7 N squeeze per finger; AC one gripper motor not published",
+        "level": "inferred"
+      },
+      "coordinate": "right_joint17 slide (one finger's travel; right_joint18 mirrored by the equality); effort is the squeeze force per finger"
+    }
+  }
+}

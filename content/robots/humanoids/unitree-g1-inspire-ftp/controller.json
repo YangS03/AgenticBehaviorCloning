@@ -1,0 +1,433 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Unitree G1, 29 joints",
+    "hardware": "EDU version with 7-joint arms",
+    "firmware": "not stated; gains of xr_teleoperate 817fb00"
+  },
+  "sources": {
+    "teleop": {
+      "url": "https://github.com/unitreerobotics/xr_teleoperate/blob/817fb00c63cde15e5f24a0f8fa08e1e33ed89d3b/teleop/robot_control/robot_arm.py",
+      "note": "gains per motor class, 250 Hz command loop, limit of the target step"
+    },
+    "teleop_ik": {
+      "url": "https://github.com/unitreerobotics/xr_teleoperate/blob/817fb00c63cde15e5f24a0f8fa08e1e33ed89d3b/teleop/robot_control/robot_arm_ik.py",
+      "note": "gravity torque by inverse dynamics of the arm at the target pose"
+    },
+    "rl_lab": {
+      "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree.py",
+      "note": "speed and torque limits per motor type"
+    },
+    "motors": {
+      "url": "https://github.com/unitreerobotics/unitree_rl_lab/blob/main/source/unitree_rl_lab/unitree_rl_lab/assets/robots/unitree_actuators.py",
+      "note": "torque-speed curve, friction and reflected inertia per motor type"
+    },
+    "urdf": {
+      "url": "https://github.com/unitreerobotics/unitree_ros/blob/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/g1_description/g1_29dof_with_hand.urdf",
+      "note": "effort and velocity of the joint limits"
+    },
+    "rh56dftp": {
+      "url": "https://robosavvy.co.uk/rh56dftphands.html",
+      "note": "specification table of the RH56DFTP hand at a reseller"
+    }
+  },
+  "groups": {
+    "hip_pitch_yaw": [
+      "left_hip_pitch_joint",
+      "left_hip_yaw_joint",
+      "right_hip_pitch_joint",
+      "right_hip_yaw_joint"
+    ],
+    "hip_roll": [
+      "left_hip_roll_joint",
+      "right_hip_roll_joint"
+    ],
+    "knee": [
+      "left_knee_joint",
+      "right_knee_joint"
+    ],
+    "ankle_pitch": [
+      "left_ankle_pitch_joint",
+      "right_ankle_pitch_joint"
+    ],
+    "ankle_roll": [
+      "left_ankle_roll_joint",
+      "right_ankle_roll_joint"
+    ],
+    "waist_yaw": [
+      "waist_yaw_joint"
+    ],
+    "waist_roll_pitch": [
+      "waist_roll_joint",
+      "waist_pitch_joint"
+    ],
+    "shoulder_elbow": [
+      "left_shoulder_pitch_joint",
+      "left_shoulder_roll_joint",
+      "left_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_joint"
+    ],
+    "wrist_roll": [
+      "left_wrist_roll_joint",
+      "right_wrist_roll_joint"
+    ],
+    "wrist_pitch_yaw": [
+      "left_wrist_pitch_joint",
+      "left_wrist_yaw_joint",
+      "right_wrist_pitch_joint",
+      "right_wrist_yaw_joint"
+    ],
+    "hand_thumb_turn": [
+      "left_thumb_1_joint",
+      "right_thumb_1_joint"
+    ],
+    "hand_thumb_bend": [
+      "left_thumb_2_joint",
+      "right_thumb_2_joint"
+    ],
+    "hand_fingers": [
+      "left_index_1_joint",
+      "left_middle_1_joint",
+      "left_ring_1_joint",
+      "left_little_1_joint",
+      "right_index_1_joint",
+      "right_middle_1_joint",
+      "right_ring_1_joint",
+      "right_little_1_joint"
+    ]
+  },
+  "default_mode": {
+    "hip_pitch_yaw": "low-level command, teleoperation gains",
+    "hip_roll": "low-level command, teleoperation gains",
+    "knee": "low-level command, teleoperation gains",
+    "ankle_pitch": "low-level command, teleoperation gains",
+    "ankle_roll": "low-level command, teleoperation gains",
+    "waist_yaw": "low-level command, teleoperation gains",
+    "waist_roll_pitch": "low-level command, teleoperation gains",
+    "shoulder_elbow": "low-level command, teleoperation gains",
+    "wrist_roll": "low-level command, teleoperation gains",
+    "wrist_pitch_yaw": "low-level command, teleoperation gains",
+    "hand_thumb_turn": "Inspire hand position command",
+    "hand_thumb_bend": "Inspire hand position command",
+    "hand_fingers": "Inspire hand position command"
+  },
+  "recommended_mode": {
+    "name": {
+      "hip_pitch_yaw": "low-level command, teleoperation gains",
+      "hip_roll": "low-level command, teleoperation gains",
+      "knee": "low-level command, teleoperation gains",
+      "ankle_pitch": "low-level command, teleoperation gains",
+      "ankle_roll": "low-level command, teleoperation gains",
+      "waist_yaw": "low-level command, teleoperation gains",
+      "waist_roll_pitch": "low-level command, teleoperation gains",
+      "shoulder_elbow": "low-level command, teleoperation gains",
+      "wrist_roll": "low-level command, teleoperation gains",
+      "wrist_pitch_yaw": "low-level command, teleoperation gains",
+      "hand_thumb_turn": "Inspire hand position command",
+      "hand_thumb_bend": "Inspire hand position command",
+      "hand_fingers": "Inspire hand position command"
+    },
+    "reason": "the joint command of the robot with the gains of the teleoperation code of the maker, for arm work on held legs; the Inspire hand has no simulated mode of its own: its position command that stops at a set grip force runs on unpublished gains, so the servo of the pack stands in",
+    "other": [
+      {
+        "mode": "arm command over the walking controller",
+        "when": "policies and recordings made while the walking controller of the robot ran"
+      }
+    ]
+  },
+  "simulated_as": "MuJoCo position actuators with these kp and kd, cut to the torque limit. The gravity torque that the host sends for the arms is gravity compensation of the arm and hand bodies; legs and waist get none, as on the robot.",
+  "modes": {
+    "low-level command, teleoperation gains": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (0 - dq) + torque_ff, computed in the motor driver; no integral part",
+      "kp": {
+        "value": {
+          "hip_pitch_yaw": 300.0,
+          "hip_roll": 300.0,
+          "knee": 300.0,
+          "ankle_pitch": 80.0,
+          "ankle_roll": 300.0,
+          "waist_yaw": 300.0,
+          "waist_roll_pitch": 300.0,
+          "shoulder_elbow": 80.0,
+          "wrist_roll": 40.0,
+          "wrist_pitch_yaw": 40.0
+        },
+        "unit": "N*m/rad",
+        "source": "teleop",
+        "level": "firmware",
+        "note": "the hand has its own controller"
+      },
+      "kd": {
+        "value": {
+          "hip_pitch_yaw": 3.0,
+          "hip_roll": 3.0,
+          "knee": 3.0,
+          "ankle_pitch": 3.0,
+          "ankle_roll": 3.0,
+          "waist_yaw": 3.0,
+          "waist_roll_pitch": 3.0,
+          "shoulder_elbow": 3.0,
+          "wrist_roll": 1.5,
+          "wrist_pitch_yaw": 1.5
+        },
+        "unit": "N*m*s/rad",
+        "source": "teleop",
+        "level": "firmware",
+        "note": "the hand has its own controller"
+      },
+      "target_speed": {
+        "value": "zero",
+        "unit": "",
+        "source": "teleop",
+        "level": "firmware"
+      },
+      "torque_feedforward": {
+        "value": "arms: gravity of the arm model at the target pose, computed on the host; legs and waist: zero",
+        "unit": "",
+        "source": "teleop_ik",
+        "level": "firmware"
+      },
+      "integral": {
+        "value": false,
+        "unit": "",
+        "source": "teleop",
+        "level": "firmware"
+      },
+      "note": "Gains for a robot whose legs and waist are held still while the arms work. Walking policies bring their own, softer gains."
+    },
+    "arm command over the walking controller": {
+      "kind": "mit_pd",
+      "law": "torque = kp (q_target - q) + kd (0 - dq) + torque_ff, computed in the motor driver; no integral part; the arm command is blended with a weight from 0 to 1 over the built-in walking controller",
+      "kp": {
+        "value": {
+          "shoulder_elbow": 60,
+          "wrist_roll": 60,
+          "wrist_pitch_yaw": 60
+        },
+        "unit": "N*m/rad",
+        "source": "https://github.com/unitreerobotics/unitree_sdk2/blob/main/example/g1/high_level/g1_arm7_sdk_dds_example.cpp",
+        "level": "firmware",
+        "note": "arms only; gains of the vendor example"
+      },
+      "kd": {
+        "value": {
+          "shoulder_elbow": 1.5,
+          "wrist_roll": 1.5,
+          "wrist_pitch_yaw": 1.5
+        },
+        "unit": "N*m*s/rad",
+        "source": "https://github.com/unitreerobotics/unitree_sdk2/blob/main/example/g1/high_level/g1_arm7_sdk_dds_example.cpp",
+        "level": "firmware",
+        "note": "arms only; gains of the vendor example"
+      }
+    },
+    "Inspire hand position command": {
+      "kind": "gripper_force_speed",
+      "law": "the hand board moves each finger to the commanded position at the commanded speed and stops at the commanded grip force; its gains are not published",
+      "note": "The simulation drives each finger with the kp, kd and torque limit of the pack instead, and the control stack keeps to the speed limit."
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 500,
+      "unit": "Hz",
+      "source": "https://github.com/unitreerobotics/unitree_sdk2/blob/main/example/g1/low_level/g1_ankle_swing_example.cpp",
+      "level": "firmware",
+      "note": "rate of the vendor low-level example; teleoperation sends at 250 Hz"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "hip_pitch_yaw": 32,
+        "waist_yaw": 32,
+        "hip_roll": 20,
+        "knee": 20,
+        "ankle_pitch": 30,
+        "ankle_roll": 30,
+        "waist_roll_pitch": 30,
+        "shoulder_elbow": 37,
+        "wrist_roll": 37,
+        "wrist_pitch_yaw": 22,
+        "hand_thumb_turn": 2.2689,
+        "hand_thumb_bend": 1.3963,
+        "hand_fingers": 3.4907
+      },
+      "unit": "rad/s",
+      "source": "urdf",
+      "level": "datasheet",
+      "note": "hip roll and knee: rl_lab, the limit of the shared motor type; hand: rh56dftp, thumb turn 130, thumb bend 80, fingers 200 deg/s"
+    },
+    "torque": {
+      "value": {
+        "hip_pitch_yaw": 88.0,
+        "hip_roll": 139.0,
+        "knee": 139.0,
+        "ankle_pitch": 35.0,
+        "ankle_roll": 35.0,
+        "waist_yaw": 88.0,
+        "waist_roll_pitch": 35.0,
+        "shoulder_elbow": 25.0,
+        "wrist_roll": 25.0,
+        "wrist_pitch_yaw": 5.0
+      },
+      "unit": "N*m",
+      "source": "urdf",
+      "level": "datasheet",
+      "note": "newer vendor files give the hip roll 139 N*m; the hand has its own controller"
+    },
+    "command_speed": {
+      "value": {
+        "shoulder_elbow": 30,
+        "wrist_roll": 30,
+        "wrist_pitch_yaw": 30
+      },
+      "unit": "rad/s",
+      "source": "teleop",
+      "level": "firmware",
+      "note": "arms only: every 4 ms the target is cut to 0.12 rad from the measured position; the simulation does not do this"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "host, arms only",
+      "unit": "",
+      "source": "teleop_ik",
+      "level": "firmware"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": {
+        "hip_pitch_yaw": "N7520-14.3",
+        "hip_roll": "N7520-22.5",
+        "knee": "N7520-22.5",
+        "ankle_pitch": "N5020-16",
+        "ankle_roll": "N5020-16",
+        "waist_yaw": "N7520-14.3",
+        "waist_roll_pitch": "N5020-16",
+        "shoulder_elbow": "N5020-16",
+        "wrist_roll": "N5020-16",
+        "wrist_pitch_yaw": "W4010-25"
+      },
+      "unit": "",
+      "source": "motors",
+      "level": "firmware",
+      "note": "the hand has its own controller"
+    },
+    "no_load_speed": {
+      "value": {
+        "hip_pitch_yaw": 35.52,
+        "hip_roll": 22.7,
+        "knee": 22.7,
+        "ankle_pitch": 40.13,
+        "ankle_roll": 40.13,
+        "waist_yaw": 35.52,
+        "waist_roll_pitch": 40.13,
+        "shoulder_elbow": 40.13,
+        "wrist_roll": 40.13,
+        "wrist_pitch_yaw": 24.76
+      },
+      "unit": "rad/s",
+      "source": "motors",
+      "level": "firmware",
+      "note": "the hand has its own controller"
+    },
+    "rotor_inertia": {
+      "value": {
+        "hip_pitch_yaw": 0.01017752,
+        "hip_roll": 0.025101925,
+        "knee": 0.025101925,
+        "ankle_pitch": 0.003609725,
+        "ankle_roll": 0.003609725,
+        "waist_yaw": 0.01017752,
+        "waist_roll_pitch": 0.003609725,
+        "shoulder_elbow": 0.003609725,
+        "wrist_roll": 0.003609725,
+        "wrist_pitch_yaw": 0.00425
+      },
+      "unit": "kg*m^2",
+      "source": "motors",
+      "level": "firmware",
+      "note": "the hand has its own controller"
+    },
+    "joint_friction": {
+      "value": {
+        "hip_pitch_yaw": 1.6,
+        "hip_roll": 2.4,
+        "knee": 2.4,
+        "ankle_pitch": 0.6,
+        "ankle_roll": 0.6,
+        "waist_yaw": 1.6,
+        "waist_roll_pitch": 0.6,
+        "shoulder_elbow": 0.6,
+        "wrist_roll": 0.6,
+        "wrist_pitch_yaw": 0.6
+      },
+      "unit": "N*m",
+      "source": "motors",
+      "level": "firmware",
+      "note": "the hand has its own controller"
+    },
+    "viscous_friction": {
+      "value": {
+        "hip_pitch_yaw": 0.16,
+        "hip_roll": 0.24,
+        "knee": 0.24,
+        "ankle_pitch": 0.06,
+        "ankle_roll": 0.06,
+        "waist_yaw": 0.16,
+        "waist_roll_pitch": 0.06,
+        "shoulder_elbow": 0.06,
+        "wrist_roll": 0.06,
+        "wrist_pitch_yaw": 0.06
+      },
+      "unit": "N*m*s/rad",
+      "source": "motors",
+      "level": "firmware",
+      "note": "the hand has its own controller"
+    }
+  },
+  "signals": {
+    "temperature": {
+      "value": true,
+      "unit": "",
+      "source": "https://github.com/unitreerobotics/unitree_ros2/blob/master/cyclonedds_ws/src/unitree/unitree_hg/msg/MotorState.msg",
+      "level": "firmware"
+    },
+    "torque": {
+      "value": true,
+      "unit": "",
+      "source": "https://github.com/unitreerobotics/unitree_ros2/blob/master/cyclonedds_ws/src/unitree/unitree_hg/msg/MotorState.msg",
+      "level": "firmware"
+    },
+    "error_code": {
+      "value": true,
+      "unit": "",
+      "source": "https://github.com/unitreerobotics/unitree_ros2/blob/master/cyclonedds_ws/src/unitree/unitree_hg/msg/MotorState.msg",
+      "level": "firmware"
+    }
+  },
+  "not_modelled": [
+    "the drop of the torque limit at high speed (full torque up to 22.6, 14.5, 30.9 and 15.3 rad/s for the four motor types)"
+  ],
+  "not_published": [
+    {
+      "what": "gain limits, torque rate, delay",
+      "instead": "nothing: no limit and no delay"
+    },
+    {
+      "what": "current limit, torque per ampere, winding resistance, continuous torque, temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    },
+    {
+      "what": "gains and joint torque of the hand",
+      "instead": "gains and force limits of the pack, see provenance.json"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "bodies": [],
+  "solver": "vbd",
+  "control_hz": 50.0,
+  "substeps": 8,
+  "solver_iterations": 8,
+  "soft_contact": {
+    "ke": 1000.0,
+    "kd": 10.0,
+    "friction": 0.3
+  },
+  "cloths": [
+    {
+      "name": "towel",
+      "position": [
+        -0.2,
+        -0.2,
+        0.01
+      ],
+      "size": [
+        0.4,
+        0.4
+      ],
+      "cells": [
+        8,
+        8
+      ],
+      "areal_density": 0.5,
+      "particle_radius": 0.00125,
+      "tri_ke": 100.0,
+      "tri_ka": 100.0,
+      "tri_kd": 0.01,
+      "edge_ke": 0.0001,
+      "edge_kd": 0.001,
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "slab": {
+        "thickness": 0.005,
+        "core_shear_modulus": 3000.0,
+        "core_lame_lambda": 10000.0,
+        "core_damping": 0.01
+      },
+      "zero_rest_angle": false,
+      "sets": [
+        {
+          "name": "base",
+          "axis": 1,
+          "lower": -1e-05,
+          "upper": 1e-05
+        },
+        {
+          "name": "flap",
+          "axis": 1,
+          "lower": 0.39999,
+          "upper": 0.40001
+        }
+      ],
+      "fixed_sets": [
+        "base"
+      ]
+    }
+  ],
+  "self_contact": {
+    "distance": 0.002,
+    "gap": 0.002,
+    "topological_filter": 2,
+    "rest_exclusion": 0.0075,
+    "vertex_capacity": 32,
+    "edge_capacity": 64
+  }
+}

@@ -1,0 +1,534 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "stereolabs-zed-2i",
+  "pack": "content/robots/sensors/stereolabs-zed-2i",
+  "kind": "sensor.camera.stereo.passive",
+  "product": "stereolabs.zed.2.2i",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        175.3,
+        30.3,
+        43.1
+      ],
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications (basis: width, height, depth)",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.229,
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "level": "datasheet"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          -0.004195533109658736,
+          -1.7314033987468195e-05,
+          0.01500700715494096
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            0.0005290506842740325,
+            5.027949429059547e-09,
+            -9.424905992331018e-08
+          ],
+          [
+            5.027949429059547e-09,
+            4.4497444295644015e-05,
+            2.9270150027870214e-09
+          ],
+          [
+            -9.424905992331018e-08,
+            2.9270150027870214e-09,
+            0.0005399767674367133
+          ]
+        ]
+      },
+      "source": "datasheet mass over the collision-partition volume at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "name": "camera_camera_link",
+        "axes": "+X forward, +Y left, +Z up"
+      },
+      "source": "https://github.com/stereolabs/zed-ros2-description/blob/main/urdf/zed_macro.urdf.xacro (basis: Nominal ROS frame, not factory calibration. See expanded URDF and optical_frames.)",
+      "level": "inferred"
+    },
+    "interface": {
+      "value": "1/4-20 bottom and M3 mounting holes",
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "level": "datasheet"
+    },
+    "hole_pattern_mm": {
+      "value": null,
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications (basis: Hole spacing/depth not resolved; no defensible numerical estimate assigned)",
+      "level": "inferred"
+    },
+    "standard": "unc-1/4-20"
+  },
+  "default_stream": "color_left",
+  "streams": {
+    "color_left": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color_left",
+      "frame": {
+        "value": {
+          "position": [
+            -0.005,
+            0.06,
+            0.015
+          ],
+          "quaternion": [
+            -0.5,
+            0.5,
+            -0.5,
+            0.5000000000000001
+          ]
+        },
+        "source": "https://github.com/stereolabs/zed-ros2-description/blob/main/urdf/zed_macro.urdf.xacro (camera_left_camera_frame_optical; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 2208,
+          "height": 1242,
+          "fps": [
+            15
+          ],
+          "intrinsics": {
+            "fx": 1051.004,
+            "fy": 1051.004,
+            "cx": 1103.5,
+            "cy": 620.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 2.0 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "fps": [
+            15,
+            30
+          ],
+          "intrinsics": {
+            "fx": 1051.004,
+            "fy": 1051.004,
+            "cx": 959.5,
+            "cy": 539.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 2.0 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "fps": [
+            15,
+            30,
+            60
+          ],
+          "intrinsics": {
+            "fx": 525.502,
+            "fy": 525.502,
+            "cx": 639.5,
+            "cy": 359.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 1.0 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        },
+        {
+          "width": 672,
+          "height": 376,
+          "fps": [
+            15,
+            30,
+            60,
+            100
+          ],
+          "intrinsics": {
+            "fx": 262.751,
+            "fy": 262.751,
+            "cx": 335.5,
+            "cy": 187.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 0.5 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          110,
+          70,
+          120
+        ],
+        "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "rolling",
+        "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+        "level": "datasheet"
+      }
+    },
+    "color_right": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color_right",
+      "frame": {
+        "value": {
+          "position": [
+            -0.005,
+            -0.06,
+            0.015
+          ],
+          "quaternion": [
+            -0.5,
+            0.5,
+            -0.5,
+            0.5000000000000001
+          ]
+        },
+        "source": "https://github.com/stereolabs/zed-ros2-description/blob/main/urdf/zed_macro.urdf.xacro (camera_right_camera_frame_optical; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 2208,
+          "height": 1242,
+          "fps": [
+            15
+          ],
+          "intrinsics": {
+            "fx": 1051.004,
+            "fy": 1051.004,
+            "cx": 1103.5,
+            "cy": 620.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 2.0 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "fps": [
+            15,
+            30
+          ],
+          "intrinsics": {
+            "fx": 1051.004,
+            "fy": 1051.004,
+            "cx": 959.5,
+            "cy": 539.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 2.0 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "fps": [
+            15,
+            30,
+            60
+          ],
+          "intrinsics": {
+            "fx": 525.502,
+            "fy": 525.502,
+            "cx": 639.5,
+            "cy": 359.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 1.0 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        },
+        {
+          "width": 672,
+          "height": 376,
+          "fps": [
+            15,
+            30,
+            60,
+            100
+          ],
+          "intrinsics": {
+            "fx": 262.751,
+            "fy": 262.751,
+            "cx": 335.5,
+            "cy": 187.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 0.5 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          110,
+          70,
+          120
+        ],
+        "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "rolling",
+        "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+        "level": "datasheet"
+      }
+    },
+    "depth": {
+      "kind": "depth",
+      "projection": "pinhole",
+      "site": "optical_depth",
+      "frame": {
+        "value": {
+          "position": [
+            -0.005,
+            0.06,
+            0.015
+          ],
+          "quaternion": [
+            -0.5,
+            0.5,
+            -0.5,
+            0.5000000000000001
+          ]
+        },
+        "source": "https://github.com/stereolabs/zed-ros2-description/blob/main/urdf/zed_macro.urdf.xacro (camera_left_camera_frame_optical; nominal, not per-unit calibration)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 2208,
+          "height": 1242,
+          "fps": [
+            15
+          ],
+          "intrinsics": {
+            "fx": 1051.004,
+            "fy": 1051.004,
+            "cx": 1103.5,
+            "cy": 620.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 2.0 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "fps": [
+            15,
+            30
+          ],
+          "intrinsics": {
+            "fx": 1051.004,
+            "fy": 1051.004,
+            "cx": 959.5,
+            "cy": 539.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 2.0 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "fps": [
+            15,
+            30,
+            60
+          ],
+          "intrinsics": {
+            "fx": 525.502,
+            "fy": 525.502,
+            "cx": 639.5,
+            "cy": 359.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 1.0 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        },
+        {
+          "width": 672,
+          "height": 376,
+          "fps": [
+            15,
+            30,
+            60,
+            100
+          ],
+          "intrinsics": {
+            "fx": 262.751,
+            "fy": 262.751,
+            "cx": 335.5,
+            "cy": 187.5
+          },
+          "level": "inferred",
+          "source": "dataset:real2sim-droid-panda10 (DROID external ZED 2 serial 24013089 factory calibration; median over episodes)",
+          "formula": "fx = fy = 0.5 x measured HD720 fx 525.502 of stereolabs-zed-2 (same optics); cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ZED modes: HD2K and HD1080 are native-pitch crops of the sensor, HD720 is 2x2 binned, VGA 4x4 binned (https://www.stereolabs.com/docs/video/camera-controls); focal length in pixels scales with the binning"
+        }
+      ],
+      "fov_deg": {
+        "value": [
+          110,
+          70,
+          120
+        ],
+        "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications (basis: horizontal, vertical, diagonal)",
+        "level": "datasheet"
+      },
+      "shutter": {
+        "value": "rolling",
+        "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+        "level": "datasheet"
+      },
+      "model": {
+        "kind": "passive_stereo",
+        "pair": [
+          "color_left",
+          "color_right"
+        ],
+        "subpixel_px": {
+          "value": 0.2,
+          "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications (disparity RMS estimated from <1% error to 3 m)",
+          "level": "inferred"
+        },
+        "disparity_step_px": {
+          "value": 0.0625,
+          "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications (assumed four fractional disparity bits)",
+          "level": "inferred"
+        },
+        "iid_fraction": {
+          "value": 0.1,
+          "source": "S1: matching-window correlations dominate disparity noise",
+          "level": "inferred"
+        },
+        "noise_window_px": {
+          "value": 9,
+          "source": "S1: 9x9 stereo matching support",
+          "level": "inferred"
+        },
+        "depth_unit_m": {
+          "value": 0,
+          "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications (floating-point depth output)",
+          "level": "inferred"
+        },
+        "pixel_jitter_px": {
+          "value": 0.5,
+          "source": "Handa et al., ICRA 2014 (ICL-NUIM), Sec. V.A: 0.5 px lateral sampling jitter",
+          "level": "inferred"
+        },
+        "min_z_m": {
+          "value": {
+            "2208x1242": 0.3,
+            "1920x1080": 0.3,
+            "1280x720": 0.3,
+            "672x376": 0.3
+          },
+          "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+          "level": "datasheet"
+        },
+        "max_z_m": {
+          "value": 20,
+          "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+          "level": "datasheet"
+        },
+        "min_signal": {
+          "value": 0.01,
+          "source": "S1: weak texture cutoff at 1% linear luminance std",
+          "level": "inferred"
+        },
+        "noise_signal": {
+          "value": 0.05,
+          "source": "S1: increase disparity noise below 5% texture contrast",
+          "level": "inferred"
+        },
+        "max_incidence_deg": {
+          "value": 80,
+          "source": "S1: grazing return cutoff at 80 degrees",
+          "level": "inferred"
+        },
+        "edge": {
+          "value": {
+            "jump_rel": 0.05,
+            "width_px": 2,
+            "hole_p": 0.3,
+            "flying_p": 0.5
+          },
+          "source": "S1 SGBM prototype: 5-10% edge flying pixels, 12-37% holes on thin parts",
+          "level": "inferred"
+        }
+      }
+    }
+  },
+  "collision": {
+    "hulls": 72,
+    "inward_violation_mm": 0,
+    "outward_gap_upper_mm": 1.9846950187996881,
+    "method": "Independent triangle clipping/halfspace containment; external nominal convex-union boundary certified with adaptive distance + covering radius. Support points rounded to a 0.01 mm grid then Minkowski-expanded by a cube of half-width 0.015 mm. Padding exceeds each coordinate rounding error (<=0.005 mm), so no source point is lost. sqrt(3)*0.020 mm bounds added outward displacement. Shared internal faces are excluded only from boundary analysis.",
+    "evidence_sha256": "1a549955f7e34fd6907afcd6b4adeb7059bc99311e1b8efad3058a3f63c849ea"
+  },
+  "properties": {
+    "interface": {
+      "value": "USB 3.0 Type-C",
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "level": "datasheet"
+    },
+    "imu": {
+      "value": true,
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "level": "datasheet"
+    },
+    "power": {
+      "value": {
+        "typical_W": 1.9,
+        "supply_V": 5
+      },
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "level": "datasheet"
+    },
+    "depth.technology": {
+      "value": "passive_stereo",
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "level": "datasheet"
+    },
+    "depth.baseline_m": {
+      "value": 0.12,
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "level": "datasheet"
+    },
+    "depth.range_m": {
+      "value": [
+        0.3,
+        20
+      ],
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "level": "datasheet"
+    }
+  }
+}

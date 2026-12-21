@@ -1,0 +1,64 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/sensors/gopro-hero9-max-lens-mod",
+  "roles": [
+    "camera",
+    "sensor"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.sensor_mount",
+      "standard": {
+        "value": null,
+        "source": "https://gopro.com/en/us/shop/mounts-accessories/max-lens-mod/ADWAL-001.html (the mod replaces the lens cover; the camera keeps its own mount)",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root = bottom face centre (ars.world.robots.parts.sensors.procedural)",
+        "level": "designed"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.185,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "gopro",
+    "ars:class": {
+      "value": "sensor.camera.rgb.fisheye",
+      "source": "https://raw.githubusercontent.com/real-stanford/universal_manipulation_interface/main/example/calibration/gopro_intrinsics_2_7k.json (radial_distortion_1..4, intrinsic_type FISHEYE = OpenCV fisheye); fov_deg: 155 degree lens attachment, https://arxiv.org/abs/2402.10329, taken as the full angle of the image circle",
+      "level": "measured"
+    },
+    "ars:product": {
+      "value": "gopro.hero9-black.max-lens-mod",
+      "source": "https://www.cined.com/gopro-hero9-black-released-5k-recording-larger-battery-and-front-display/ (71.0 x 55.0 x 33.6 mm)",
+      "level": "listing"
+    }
+  },
+  "labels": [
+    "sensor part: bind with ars_robot_bind_sensor",
+    "procedural geometry: parameters in procedural.json"
+  ]
+}

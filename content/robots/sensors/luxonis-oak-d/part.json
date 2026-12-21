@@ -1,0 +1,63 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/sensors/luxonis-oak-d",
+  "roles": [
+    "camera",
+    "sensor"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.sensor_mount",
+      "standard": {
+        "value": null,
+        "source": "https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D_Spec_Sheet.pdf (back face of the camera bar at the midpoint of the 2x M4 VESA holes (75 mm apart) and the bar mid-height (24 mm bar, top at +12 mm in the vendor frame))",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root = back face mount point (https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D_Spec_Sheet.pdf (back face of the camera bar at the midpoint of the 2x M4 VESA holes (75 mm apart) and the bar mid-height (24 mm bar, top at +12 mm in the vendor frame)))",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.115,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "luxonis",
+    "ars:class": {
+      "value": "sensor.camera.stereo.passive",
+      "source": "https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D_Spec_Sheet.pdf (dimension drawing: 110 wide, 54.5 high with the T stand, 33 deep)",
+      "level": "datasheet"
+    },
+    "ars:product": {
+      "value": "luxonis.oak.d",
+      "source": "https://cdn.shopify.com/s/files/1/0630/8950/8583/files/OAK-D_Spec_Sheet.pdf (dimension drawing: 110 wide, 54.5 high with the T stand, 33 deep)",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "sensor part: bind with ars_robot_bind_sensor"
+  ]
+}

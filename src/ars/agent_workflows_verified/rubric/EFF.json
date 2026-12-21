@@ -1,0 +1,227 @@
+{
+ "area": "EFF",
+ "title": "Effect integrity",
+ "items": [
+  {
+   "id": "EFF-01",
+   "level": "warning",
+   "unit": "per run",
+   "when": "trial",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.final:run",
+   "text": "Every state an active effect holds is finite in every sample of the bound trial.",
+   "domain": "active effects (EFFECTS except control_stack, roller_axes): their Newton state and arrays declared under `finite`",
+   "measure": "count of non-finite elements across the bound trial samples (run_health nonfinite; effect_health.<entity>.finite when declared)",
+   "threshold_source": "0 (dimensionless); source: health.py NONFINITE",
+   "impact": "evaluation",
+   "rework_cost": "retrial",
+   "evidence": "trial:samples:run_health,effect_health;S:active effects",
+   "fix": "A fail names the first sample with a non-finite effect state. Find the effect and the step in the samples, move more gently or fix the effect parameters, then hand over a new trial. An unknown naming an undeclared `finite` signal is the framework's: it is recorded; leave it."
+  },
+  {
+   "id": "EFF-02",
+   "level": "warning",
+   "unit": "per run",
+   "when": "trial",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [
+    "EFF-02"
+   ],
+   "checker": "checks.final:run",
+   "text": "Every declared ledger balances in every sample: initial + sources - sinks - sum(parts) is within EFF-02.residual_rel_max relative or one particle volume, whichever is wider.",
+   "domain": "effect entities that declare a `ledger`",
+   "measure": "per sample |initial + sources - sinks - sum(parts)| relative and absolute residual, maximum over samples",
+   "threshold_source": "EFF-02.residual_rel_max 0.01 (kitchen-pour 119.91/120 mL), report above residual_report_rel 0.002; at least one particle volume absolute",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "trial:samples:run_health,effect_health;S:active effects"
+  },
+  {
+   "id": "EFF-03",
+   "level": "warning",
+   "unit": "per run",
+   "when": "trial",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [
+    "EFF-03"
+   ],
+   "checker": "checks.final:run",
+   "text": "Particles stay in their declared containers, cloth and shell triangles do not intersect, and particle depth into rigid bodies stays within EFF-03.particle_depth_max_m.",
+   "domain": "particle, cloth and shell entities that declare `bounds`; rest window (before robot contact) and manipulation window counted apart",
+   "measure": "pass-through count, intersecting triangle count, particle depth into rigid bodies",
+   "threshold_source": "pass-through: rest 0, manipulation at most 1 % of particles (expert 0, bad run 7188/7680); particle depth 0.02 m (penetration_hard_m)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "trial:samples:run_health,effect_health;S:active effects"
+  },
+  {
+   "id": "EFF-04",
+   "level": "warning",
+   "unit": "per run",
+   "when": "trial",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [
+    "EFF-04"
+   ],
+   "checker": "checks.final:run",
+   "text": "Every particle, cloth and rod entity keeps peak speed, maximum edge stretch and passive energy gain within the EFF-04 limits, and thermal energy rises by at most the declared heat input plus tolerance.",
+   "domain": "active deformable, particle and thermal effects",
+   "measure": "peak particle speed, max edge stretch, passive energy gain per block, thermal energy increase",
+   "threshold_source": "speed 10 m/s (speed_fail_mps; or 2x a declared max_expected_speed_mps); stretch 5.0, reported above 0.5; energy gain 10 % per 0.25 s; thermal: unmeasured",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "trial:samples:run_health,effect_health;S:active effects"
+  },
+  {
+   "id": "EFF-05",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "EFF-05"
+   ],
+   "checker": "checks.final:run",
+   "text": "After EFF-05.settle_s every deformable entity has p95 particle speed at most EFF-05.p95_speed_max_mps, drifts at most EFF-05.drift_max_m over the next EFF-05.drift_window_s, and its speed decays.",
+   "domain": "cloth, soft, granular, liquid and strap entities before robot motion",
+   "measure": "p95 particle speed after EFF-05.settle_s, centroid drift over EFF-05.drift_window_s, speed decay",
+   "threshold_source": "p95 speed: unmeasured (candidates 1e-5..0.0076 m/s from idle tablecloth/towel runs); drift 0.003 m (PHY-02 prop_displacement_max_m)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "ARS rest rollout:particle_q"
+  },
+  {
+   "id": "EFF-06a",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.final:run",
+   "text": "Every active effect has draw support on the seal renderer and on the agent renderer.",
+   "domain": "active effects x {seal renderer (OVRTX), agent renderer (Nyx)}",
+   "measure": "render support each renderer declares for the effect",
+   "threshold_source": "supported (dimensionless)",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "S:active effects;render registry"
+  },
+  {
+   "id": "EFF-06b",
+   "level": "hint",
+   "unit": "per run",
+   "when": "trial",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [
+    "EFF-06b"
+   ],
+   "checker": "checks.final:run",
+   "text": "On sampled frames of the bound trial, the drawn geometry of every effect that declares `drawn` matches the simulated geometry within the EFF-06b limits.",
+   "domain": "effects that declare `drawn`, N sampled frames of the bound trial",
+   "measure": "cloth shell offset to the particle surface; drawn piece count vs physical pieces; liquid mesh volume ratio",
+   "threshold_source": "shell offset at most half a grid spacing; piece counts equal; others unmeasured",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "trial:samples:run_health,effect_health;S:active effects"
+  },
+  {
+   "id": "EFF-07",
+   "level": "warning",
+   "unit": "per run",
+   "when": "trial",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [
+    "EFF-07"
+   ],
+   "checker": "checks.final:run",
+   "text": "Restoring a mid-trial checkpoint and running EFF-07.resume_steps control steps matches the uninterrupted run: bitwise for effects declaring bitwise restore, within the declared spread otherwise.",
+   "domain": "active effects in profiles whose evaluation restores checkpoints",
+   "measure": "compare_samples after restoring mid-trial and running EFF-07.resume_steps control steps",
+   "threshold_source": "restore=bitwise: 0 differences; spread: unmeasured (tree 3.2.1.2)",
+   "impact": "evaluation",
+   "rework_cost": "retrial",
+   "evidence": "trial:samples:run_health,effect_health;S:active effects"
+  },
+  {
+   "id": "EFF-08",
+   "level": "warning",
+   "unit": "per run",
+   "when": "trial",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [
+    "EFF-08"
+   ],
+   "checker": "checks.final:run",
+   "text": "Rerunning the bound trial's action stream EFF-08.reruns times on the recording device gives the same Goal verdict and first success step.",
+   "domain": "the bound trial on its recording device",
+   "measure": "rerun the action stream EFF-08.reruns times; compare Goal verdict and first success step",
+   "threshold_source": "equal verdict and step (dimensionless)",
+   "impact": "evaluation",
+   "rework_cost": "retrial",
+   "evidence": "trial:samples:run_health,effect_health;S:active effects"
+  },
+  {
+   "id": "EFF-09",
+   "level": "warning",
+   "unit": "per run",
+   "when": "trial",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.final:run",
+   "text": "At the step of every discrete state change (cut, engage, snap, ratchet step, layer switch, rule release, adhesive peel) the preconditions its effect declares hold.",
+   "domain": "discrete transitions of effects that declare `transitions` (bound trial and RBS probes)",
+   "measure": "measured vs required per event",
+   "threshold_source": "0 violations; force limits from the effect parameters",
+   "impact": "evaluation",
+   "rework_cost": "retrial",
+   "evidence": "trial:samples:run_health,effect_health;S:active effects"
+  },
+  {
+   "id": "EFF-10",
+   "level": "hint",
+   "unit": "per parameter",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "EFF-10"
+   ],
+   "checker": "checks.ars:run",
+   "text": "Every effect material parameter lies inside the prior range of its material and carries an evidence level.",
+   "domain": "scene.json material parameters effects declare under `params` (this batch: soft-body Young's modulus)",
+   "measure": "static: value inside the material prior range, with an evidence level",
+   "threshold_source": "EFF-10.material_young_pa (moved from PHY-08); other effects: their prior tables (batch 2)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "S:softs;O:params"
+  },
+  {
+   "id": "EFF-11",
+   "level": "report",
+   "unit": "per run",
+   "when": "trial",
+   "applies": "trial",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.final:run",
+   "text": "The bound trial's measured real-time factor is reported against the scene's particle_options.min_rtf.",
+   "domain": "scenes with particle or deformable effects",
+   "measure": "measured trial real-time factor against particle_options.min_rtf",
+   "threshold_source": "the scene's particle_options.min_rtf",
+   "impact": "physics",
+   "rework_cost": "record",
+   "evidence": "trial:samples:run_health,effect_health;S:active effects"
+  }
+ ]
+}

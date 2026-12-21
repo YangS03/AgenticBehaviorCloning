@@ -1,0 +1,252 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "parts": [
+    {
+      "prefix": "hand__",
+      "controller": {
+        "schema": "ars.motor-controller.v2",
+        "device": {
+          "name": "Sharpa Wave",
+          "hardware": "Wave 01, right hand",
+          "firmware": "not published; the numbers are those of the maker's models"
+        },
+        "sources": {
+          "mjcf": {
+            "url": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/blob/main/wave_01/right_sharpa_wave/right_sharpa_wave.xml",
+            "note": "gains, armature and damping of the maker's MuJoCo model, which the maker calls tuned to the real hand in position mode"
+          },
+          "urdf": {
+            "url": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/blob/main/wave_01/right_sharpa_wave/right_sharpa_wave.urdf",
+            "note": "joint limit effort"
+          },
+          "readme": {
+            "url": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml",
+            "note": "how the model was tuned; command rate"
+          }
+        },
+        "default_mode": "Position",
+        "simulated_as": "MuJoCo position actuators with these kp and kd, cut to the torque limit; armature, damping and dry friction of the joints are the maker's calibrated values of the same MJCF.",
+        "modes": {
+          "Position": {
+            "kind": "mit_pd",
+            "law": "torque = kp (q_target - q) - kd dq, cut to the torque limit",
+            "kp": {
+              "value": {
+                "right_thumb_CMC_FE": 6.95,
+                "right_thumb_CMC_AA": 13.2,
+                "right_thumb_MCP_FE": 4.76,
+                "right_thumb_MCP_AA": 6.62,
+                "right_thumb_IP": 0.9,
+                "right_index_MCP_FE": 4.76,
+                "right_index_MCP_AA": 6.62,
+                "right_index_PIP": 0.9,
+                "right_index_DIP": 0.9,
+                "right_middle_MCP_FE": 4.76,
+                "right_middle_MCP_AA": 6.62,
+                "right_middle_PIP": 0.9,
+                "right_middle_DIP": 0.9,
+                "right_ring_MCP_FE": 4.76,
+                "right_ring_MCP_AA": 6.62,
+                "right_ring_PIP": 0.9,
+                "right_ring_DIP": 0.9,
+                "right_pinky_CMC": 1.38,
+                "right_pinky_MCP_FE": 4.76,
+                "right_pinky_MCP_AA": 6.62,
+                "right_pinky_PIP": 0.9,
+                "right_pinky_DIP": 0.9
+              },
+              "unit": "N*m/rad",
+              "source": "mjcf",
+              "level": "firmware"
+            },
+            "kd": {
+              "value": {
+                "right_thumb_CMC_FE": 0.284282,
+                "right_thumb_CMC_AA": 0.40313,
+                "right_thumb_MCP_FE": 0.203682,
+                "right_thumb_MCP_AA": 0.240235,
+                "right_thumb_IP": 0.0418888,
+                "right_index_MCP_FE": 0.207769,
+                "right_index_MCP_AA": 0.245069,
+                "right_index_PIP": 0.0423,
+                "right_index_DIP": 0.0350396,
+                "right_middle_MCP_FE": 0.207769,
+                "right_middle_MCP_AA": 0.245069,
+                "right_middle_PIP": 0.0423,
+                "right_middle_DIP": 0.0350396,
+                "right_ring_MCP_FE": 0.207769,
+                "right_ring_MCP_AA": 0.245069,
+                "right_ring_PIP": 0.0423,
+                "right_ring_DIP": 0.0350396,
+                "right_pinky_CMC": 0.02769,
+                "right_pinky_MCP_FE": 0.207731,
+                "right_pinky_MCP_AA": 0.244912,
+                "right_pinky_PIP": 0.0422993,
+                "right_pinky_DIP": 0.0350395
+              },
+              "unit": "N*m*s/rad",
+              "source": "mjcf: dampratio 0.9, kd = 2 x 0.9 x sqrt(kp x joint inertia of the compiled model, armature included)",
+              "level": "derived"
+            },
+            "target_speed": {
+              "value": "zero: position targets only",
+              "unit": "",
+              "source": "readme",
+              "level": "firmware"
+            }
+          }
+        },
+        "timing": {
+          "command_min_hz": {
+            "value": 80,
+            "unit": "Hz",
+            "source": "readme",
+            "level": "firmware",
+            "note": "recommended by the maker, not a limit of the device"
+          }
+        },
+        "limits": {
+          "torque": {
+            "value": {
+              "right_thumb_CMC_FE": 3.3,
+              "right_thumb_CMC_AA": 3.3,
+              "right_thumb_MCP_FE": 1.864,
+              "right_thumb_MCP_AA": 1.864,
+              "right_thumb_IP": 0.638,
+              "right_index_MCP_FE": 1.864,
+              "right_index_MCP_AA": 1.864,
+              "right_index_PIP": 0.638,
+              "right_index_DIP": 0.189369,
+              "right_middle_MCP_FE": 1.864,
+              "right_middle_MCP_AA": 1.864,
+              "right_middle_PIP": 0.638,
+              "right_middle_DIP": 0.189369,
+              "right_ring_MCP_FE": 1.864,
+              "right_ring_MCP_AA": 1.864,
+              "right_ring_PIP": 0.638,
+              "right_ring_DIP": 0.189369,
+              "right_pinky_CMC": 0.5285,
+              "right_pinky_MCP_FE": 1.864,
+              "right_pinky_MCP_AA": 1.864,
+              "right_pinky_PIP": 0.638,
+              "right_pinky_DIP": 0.189369
+            },
+            "unit": "N*m",
+            "source": "urdf",
+            "level": "firmware"
+          }
+        },
+        "motors": {
+          "rotor_inertia": {
+            "value": {
+              "right_thumb_CMC_FE": 0.0032,
+              "right_thumb_CMC_AA": 0.0032,
+              "right_thumb_MCP_FE": 0.00265,
+              "right_thumb_MCP_AA": 0.00265,
+              "right_thumb_IP": 0.0006,
+              "right_index_MCP_FE": 0.00265,
+              "right_index_MCP_AA": 0.00265,
+              "right_index_PIP": 0.0006,
+              "right_index_DIP": 0.00042,
+              "right_middle_MCP_FE": 0.00265,
+              "right_middle_MCP_AA": 0.00265,
+              "right_middle_PIP": 0.0006,
+              "right_middle_DIP": 0.00042,
+              "right_ring_MCP_FE": 0.00265,
+              "right_ring_MCP_AA": 0.00265,
+              "right_ring_PIP": 0.0006,
+              "right_ring_DIP": 0.00042,
+              "right_pinky_CMC": 0.00012,
+              "right_pinky_MCP_FE": 0.00265,
+              "right_pinky_MCP_AA": 0.00265,
+              "right_pinky_PIP": 0.0006,
+              "right_pinky_DIP": 0.00042
+            },
+            "unit": "kg*m^2",
+            "source": "mjcf",
+            "level": "firmware",
+            "note": "joint armature"
+          },
+          "viscous_friction": {
+            "value": {
+              "right_thumb_CMC_FE": 4.2e-05,
+              "right_thumb_CMC_AA": 4.2e-05,
+              "right_thumb_MCP_FE": 2.38e-05,
+              "right_thumb_MCP_AA": 2.38e-05,
+              "right_thumb_IP": 4.06e-06,
+              "right_index_MCP_FE": 2.38e-05,
+              "right_index_MCP_AA": 2.38e-05,
+              "right_index_PIP": 4.06e-06,
+              "right_index_DIP": 1.21e-06,
+              "right_middle_MCP_FE": 2.38e-05,
+              "right_middle_MCP_AA": 2.38e-05,
+              "right_middle_PIP": 4.06e-06,
+              "right_middle_DIP": 1.21e-06,
+              "right_ring_MCP_FE": 2.38e-05,
+              "right_ring_MCP_AA": 2.38e-05,
+              "right_ring_PIP": 4.06e-06,
+              "right_ring_DIP": 1.21e-06,
+              "right_pinky_CMC": 4.2e-05,
+              "right_pinky_MCP_FE": 2.38e-05,
+              "right_pinky_MCP_AA": 2.38e-05,
+              "right_pinky_PIP": 4.06e-06,
+              "right_pinky_DIP": 1.21e-06
+            },
+            "unit": "N*m*s/rad",
+            "source": "mjcf",
+            "level": "firmware",
+            "note": "joint damping"
+          }
+        },
+        "not_modelled": [
+          "the command filter and the loop rate of the firmware"
+        ],
+        "not_published": [
+          {
+            "what": "gains and integral part of the firmware",
+            "instead": "the gains of the maker's model, no integral part"
+          },
+          {
+            "what": "motor current limit, torque per ampere, heat and thermal limits",
+            "instead": "only the torque limit"
+          },
+          {
+            "what": "loop rate and command filter of the firmware",
+            "instead": "the servo acts in every physics step, without a filter"
+          }
+        ],
+        "simulation": {
+          "kd": {
+            "value": {
+              "right_thumb_CMC_FE": 0.284153,
+              "right_thumb_CMC_AA": 0.402747,
+              "right_thumb_MCP_FE": 0.203676,
+              "right_thumb_MCP_AA": 0.24023,
+              "right_thumb_IP": 0.0418888,
+              "right_index_MCP_FE": 0.207756,
+              "right_index_MCP_AA": 0.244918,
+              "right_index_PIP": 0.0422998,
+              "right_index_DIP": 0.0350396,
+              "right_middle_MCP_FE": 0.20775,
+              "right_middle_MCP_AA": 0.244915,
+              "right_middle_PIP": 0.0422997,
+              "right_middle_DIP": 0.0350395,
+              "right_ring_MCP_FE": 0.20774,
+              "right_ring_MCP_AA": 0.244921,
+              "right_ring_PIP": 0.0422995,
+              "right_ring_DIP": 0.0350395,
+              "right_pinky_CMC": 0.0275788,
+              "right_pinky_MCP_FE": 0.20769,
+              "right_pinky_MCP_AA": 0.244793,
+              "right_pinky_PIP": 0.0422985,
+              "right_pinky_DIP": 0.0350395
+            },
+            "unit": "N*m*s/rad",
+            "source": "dampratio 0.9 of this model, with the joint inertia of the hand on the arm",
+            "level": "derived"
+          }
+        }
+      }
+    }
+  ]
+}

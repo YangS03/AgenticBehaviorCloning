@@ -1,0 +1,66 @@
+{
+  "schema": "ars.showcase-baseline.v1",
+  "showcase": "examples/fluids-granular/kitchen-pour",
+  "round": 2,
+  "gpu": "NVIDIA RTX PRO 5000 Blackwell (48 GiB)",
+  "renderer": "nyx_reference",
+  "renderer_note": "Particles (PBF/MPM) require Nyx; OVRTX particle support is not enabled in this build.",
+  "embodiment": "kuka-iiwa-14 + wonik-allegro-right (ars.robot-composition.v1, ISO 9409-1-50 adapter)",
+  "reference": {
+    "url": "https://polyhaven.com/a/blinds",
+    "license": "CC0-1.0",
+    "file": "ref.jpg"
+  },
+  "pbr_textures": {
+    "sources": [
+      {"material": "butcher_block_counter", "id": "WoodFloor051", "source": "https://ambientcg.com/view?id=WoodFloor051", "license": "CC0-1.0"},
+      {"material": "glazed_wall_tiles", "id": "Tiles107", "source": "https://ambientcg.com/view?id=Tiles107", "license": "CC0-1.0"},
+      {"material": "ceramic_floor_tiles", "id": "Tiles142", "source": "https://ambientcg.com/view?id=Tiles142", "license": "CC0-1.0"},
+      {"material": "upper_cabinet_wood", "id": "Wood092", "source": "https://ambientcg.com/view?id=Wood092", "license": "CC0-1.0"},
+      {"material": "wood_trim_handles", "id": "Wood066", "source": "https://ambientcg.com/view?id=Wood066", "license": "CC0-1.0"},
+      {"material": "oak_prep_board", "id": "oak_veneer_01", "source": "https://polyhaven.com/a/oak_veneer_01", "license": "CC0-1.0"},
+      {"material": "woven_placemat", "id": "Fabric036", "source": "https://ambientcg.com/view?id=Fabric036", "license": "CC0-1.0"},
+      {"material": "brushed_stainless", "id": "Metal009", "source": "https://ambientcg.com/view?id=Metal009", "license": "CC0-1.0"}
+    ]
+  },
+  "runs": {
+    "water_pbf": {
+      "duration_s": 4.0,
+      "control_hz": 60,
+      "substeps": 2,
+      "particles": 7680,
+      "load_s": 10.79,
+      "step_ms_mean": 36.25,
+      "step_ms_p95": 39.76,
+      "render_fps_hero_1280x720_32spp": 35.16,
+      "render_ms_per_frame_hero": 28.44,
+      "render_fps_closeup_1280x720_32spp": 35.20,
+      "peak_vram_mb": 3133.0,
+      "transferred_ml": 119.97,
+      "transferred_fraction": 1.0,
+      "receiver_level_m": 0.00904,
+      "pass_through": 0,
+      "nonfinite": 0
+    },
+    "rice_dough_mpm": {
+      "duration_s": 3.5,
+      "control_hz": 60,
+      "substeps": 4,
+      "rice_particles": 6400,
+      "dough_particles": 3072,
+      "load_s": 5.23,
+      "step_ms_mean": 176.62,
+      "step_ms_p95": 189.41,
+      "render_fps_closeup_1280x720_32spp": 34.97,
+      "render_ms_per_frame_closeup": 28.60,
+      "peak_vram_mb": 2197.0,
+      "rice_transferred_ml": 34.48,
+      "dough_dent_mm": 11.38,
+      "pass_through": 0,
+      "nonfinite": 0
+    }
+  },
+  "media": {
+    "dataset": "examples-showcase-media"
+  }
+}

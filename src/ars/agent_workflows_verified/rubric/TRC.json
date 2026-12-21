@@ -1,0 +1,63 @@
+{
+ "area": "TRC",
+ "title": "Plan",
+ "items": [
+  {
+   "id": "TRC-01",
+   "level": "warning",
+   "unit": "per revision",
+   "when": "trial",
+   "applies": "plan",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.task:run",
+   "text": "Every plan step cites video timestamps or frame hashes that resolve in the input index, matching sim shots, a completion condition and trial key poses.",
+   "domain": "plan steps",
+   "measure": "keyframe resolution, sim shots, completion condition, key poses",
+   "threshold_source": "every field present and resolving (no number)",
+   "impact": "record",
+   "rework_cost": "record",
+   "evidence": "T:plan;plan:steps;V:frames,indexes",
+   "fix": "Give each plan step keyframes [{frame, sha256, t_s, camera}] that resolve in the input video index, sim_shots from the same cameras and a done_when; after the success write key_poses whose frame is a scene object, then append the final plan version.",
+   "doc": "refs/motion.md#privileged-plan-and-goals"
+  },
+  {
+   "id": "TRC-02",
+   "level": "warning",
+   "unit": "per revision",
+   "when": "trial",
+   "applies": "plan",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.task:run",
+   "text": "Every privileged value has an evidence level and a resolving source or cue.",
+   "domain": "every privileged value",
+   "measure": "evidence level plus resolving source or cue",
+   "threshold_source": "presence (no number)",
+   "impact": "record",
+   "rework_cost": "record",
+   "evidence": "plan:steps[].evidence;O:params;V:camera_evidence,scale,comparisons;E:seq",
+   "fix": "Give a level and a source (evt-<seq> or an input frame sha256) or a cue to plan steps[].evidence.{done_when,key_poses,sim_shots}, every params row, and video camera_evidence, scale[] and comparisons[].mask (these three inferred; `ars_scene_write_evidence` scope scene).",
+   "doc": "refs/scene.md#cameras-and-video-evidence"
+  },
+  {
+   "id": "TRC-03",
+   "level": "report",
+   "unit": "per revision",
+   "when": "trial",
+   "applies": "plan",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.task:run",
+   "text": "Every plan step with a student_hint has a `hint_review` record in the last commit's inputs/task.json; its flags are reported.",
+   "domain": "plan steps with a student_hint",
+   "measure": "hint_review record in the last commit's inputs/task.json",
+   "threshold_source": "none (reported)",
+   "impact": "record",
+   "rework_cost": "record",
+   "evidence": "T:plan,hint_review;plan:steps[].student_hint",
+   "fix": "When a step has a student_hint, write hint_review {plan_id: <the selected plan>, actor: \"recon\", flags: [...]} into the last commit's <run_dir>/inputs/task.json. Flags are reported numbers.",
+   "doc": "refs/trial.md#finalizing-and-delivering"
+  }
+ ]
+}

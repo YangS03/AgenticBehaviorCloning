@@ -1,0 +1,179 @@
+<mujoco model="dlr_edan_surrogate">
+<compiler angle="radian" meshdir="assets"/>
+<option integrator="implicitfast" cone="elliptic" impratio="10"/>
+<default>
+<default class="visual"><geom group="2" contype="0" conaffinity="0" type="mesh" rgba=".85 .55 .2 1" mass="0"/></default>
+<default class="arm_col"><geom group="3" rgba=".5 .5 .5 .3" mass="0"/></default>
+<default class="hand"><geom group="3" rgba=".2 .2 .25 1" friction="1 .005 .0001" condim="4" mass="0" solref=".004 1"/></default>
+<default class="pad"><geom group="3" rgba=".25 .25 .3 1" friction="1 .005 .0001" condim="4" mass="0" solref=".004 1"/></default>
+<default class="finger"><joint axis="0 -1 0" range="0 1.5708" armature=".001" damping=".02"/></default>
+</default>
+<asset><material name="kuka_orange" rgba="1 0.42 0.04 1" metallic="0" roughness="0.35"/><material name="kuka_flange" rgba="0.8 0.81 0.82 1" metallic="1" roughness="0.35"/><mesh name="base" file="base.STL" inertia="exact"/><mesh name="link_1" file="link_1.STL" inertia="exact"/><mesh name="link_2" file="link_2.STL" inertia="exact"/><mesh name="link_3" file="link_3.STL" inertia="exact"/><mesh name="link_4" file="link_4.STL" inertia="exact"/><mesh name="link_5" file="link_5.STL" inertia="exact"/><mesh name="link_6" file="link_6.STL" inertia="exact"/><mesh name="link_7" file="link_7.STL" inertia="exact"/></asset>
+<worldbody>
+<body name="lwr_base" gravcomp="1">
+<inertial pos="-0.000627753 3.88988e-06 0.048239" quat="-0.677135 0.00120888 0.735857 0.000842889" mass="1.45731" diaginertia="0.00369764 0.00337841 0.00315533"/>
+<geom class="visual" mesh="base" euler="0 0 3.14159265" material="kuka_orange"/>
+<geom class="arm_col" type="cylinder" size=".07 .055" pos="0 0 .055" material="kuka_orange"/>
+<body name="lwr_1" pos="0 0 0.11" gravcomp="1">
+<joint name="lwr_1_joint" axis="0 0 1" range="-2.967060 2.967060" actuatorfrcrange="-176 176" armature=".1" damping="1"/>
+<inertial pos="2.61647e-06 0.0239692 0.113067" quat="-0.700759 0.0934894 0.0935847 0.701026" mass="2.69350" diaginertia="0.018377 0.0176633 0.00402561"/>
+<geom class="visual" mesh="link_1" pos="0 0 -0.008" euler="0 0 3.14159265" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".07" pos="0 0 0" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".07" pos="0 0.06 0.2" material="kuka_orange"/>
+<geom class="arm_col" type="cylinder" size=".07 0.1040" pos="0 0.03 0.1" euler="-0.291 0 0" material="kuka_orange"/>
+<body name="lwr_2" pos="0 0 0.2005" gravcomp="1">
+<joint name="lwr_2_joint" axis="0 -1 0" range="-2.094395 2.094395" actuatorfrcrange="-176 176" armature=".1" damping="1"/>
+<inertial pos="2.9995e-06 -0.0239118 0.075606" quat="-0.702569 0.0821149 0.0819914 0.70209" mass="2.69376" diaginertia="0.0169865 0.0164962 0.00424982"/>
+<geom class="visual" mesh="link_2" pos="0 0 0" euler="0 0 3.14159265" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".07" pos="0 0 0.2" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".07" pos="0 -0.06 0" material="kuka_orange"/>
+<geom class="arm_col" type="cylinder" size=".07 0.1040" pos="0 -0.03 0.1" euler="-0.291 0 0" material="kuka_orange"/>
+<body name="lwr_3" pos="0 0 0.2" gravcomp="1">
+<joint name="lwr_3_joint" axis="0 0 1" range="-2.967060 2.967060" actuatorfrcrange="-100 100" armature=".1" damping="1"/>
+<inertial pos="-2.61662e-06 -0.0239673 0.113067" quat="-0.700758 -0.0935029 -0.0935981 0.701024" mass="2.69350" diaginertia="0.0183773 0.0176636 0.00402555"/>
+<geom class="visual" mesh="link_3" pos="0 0 -0.008" euler="0 0 3.14159265" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".07" pos="0 0 0" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".07" pos="0 -0.06 0.2" material="kuka_orange"/>
+<geom class="arm_col" type="cylinder" size=".07 0.1040" pos="0 -0.03 0.1" euler="0.291 0 0" material="kuka_orange"/>
+<body name="lwr_4" pos="0 0 0.2" gravcomp="1">
+<joint name="lwr_4_joint" axis="0 1 0" range="-2.094395 2.094395" actuatorfrcrange="-100 100" armature=".1" damping="1"/>
+<inertial pos="-2.99954e-06 0.0239117 0.075606" quat="-0.702569 -0.0821149 -0.0819914 0.70209" mass="2.69376" diaginertia="0.0169866 0.0164962 0.00424983"/>
+<geom class="visual" mesh="link_4" pos="0 0 0" euler="0 0 3.14159265" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".07" pos="0 0 0.2" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".07" pos="0 0.06 0" material="kuka_orange"/>
+<geom class="arm_col" type="cylinder" size=".07 0.1040" pos="0 0.03 0.1" euler="0.291 0 0" material="kuka_orange"/>
+<body name="lwr_5" pos="0 0 0.2" gravcomp="1">
+<joint name="lwr_5_joint" axis="0 0 1" range="-2.967060 2.967060" actuatorfrcrange="-100 100" armature=".1" damping="1"/>
+<inertial pos="-4.10703e-07 0.0216205 0.081235" quat="-0.690565 0.151571 0.151731 0.690742" mass="1.84880" diaginertia="0.0105716 0.00995352 0.00265978"/>
+<geom class="visual" mesh="link_5" pos="0 0 -0.008" euler="0 0 3.14159265" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".07" pos="0 0 0" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".07" pos="0 0.04 0.19" material="kuka_orange"/>
+<geom class="arm_col" type="cylinder" size=".07 0.0990" pos="0 0.02 0.095" euler="-0.207 0 0" material="kuka_orange"/>
+<body name="lwr_6" pos="0 0 0.19" gravcomp="1">
+<joint name="lwr_6_joint" axis="0 -1 0" range="-2.094395 2.094395" actuatorfrcrange="-38 38" armature=".1" damping="1"/>
+<inertial pos="-1.216e-08 -0.00447585 -0.00290105" quat="-0.70618 0.0362558 0.70617 -0.036315" mass="1.78898" diaginertia="0.00386525 0.00357367 0.00356703"/>
+<geom class="visual" mesh="link_6" pos="0 0 0" euler="0 0 3.14159265" material="kuka_orange"/>
+<geom class="arm_col" type="sphere" size=".08" pos="0 -0.01 0" material="kuka_orange"/>
+<body name="lwr_7" pos="0 0 0.078" gravcomp="1">
+<joint name="lwr_7_joint" axis="0 0 1" range="-2.967060 2.967060" actuatorfrcrange="-38 38" armature=".1" damping="1"/>
+<inertial pos="1.07038e-06 -6.19425e-11 -0.0158015" quat="-0.707122 1.26916e-09 0.707092 1.26921e-09" mass="0.13040" diaginertia="8.36477e-05 4.99342e-05 4.993e-05"/>
+<geom class="visual" mesh="link_7" pos="0 0 0" euler="0 0 3.14159265" material="kuka_flange"/>
+<geom class="arm_col" type="cylinder" size=".04 .025" pos="0 0 0" material="kuka_orange"/>
+<body name="hand_mount" pos="0 0 .02" gravcomp="1">
+<inertial pos="0 0 .0125" mass=".2" diaginertia="1e-4 1e-4 1.6e-4"/>
+<geom class="hand" type="cylinder" size=".04 .0125" pos="0 0 .0125"/>
+<body name="hand_palm" pos="0 0 .025" gravcomp="1">
+<inertial pos="0 0 0.0400" mass="0.400" diaginertia="0.000616667 0.000254167 0.000444167"/>
+<geom class="hand" type="box" size="0.0175 0.055 0.04" pos="0 0 0.0400"/>
+<site name="tcp" pos="-.0525 0 .135" size=".005"/>
+<body name="index_base" pos="0 0.036 0.0259" quat="1 0 0 0" gravcomp="1">
+<inertial pos="0 0 0.03205" mass="0.1" diaginertia="3.93077e-05 3.90401e-05 9.86763e-06"/>
+<geom class="hand" type="box" size=".012 0.01233 0.03205" pos="0 0 0.03205"/>
+<body name="index_prox" pos="0 0 0.06410" gravcomp="1">
+<joint name="index_mcp" class="finger"/>
+<inertial pos="0 0 0.02750" mass="0.06" diaginertia="1.7125e-05 1.6745e-05 3.62e-06"/>
+<geom class="pad" type="capsule" size=".009 0.02750" pos="0 0 0.02750"/>
+<body name="index_mid" pos="0 0 0.05500" gravcomp="1">
+<joint name="index_pip" class="finger"/>
+<inertial pos="0 0 0.01250" mass="0.03" diaginertia="2.5625e-06 2.3725e-06 1.81e-06"/>
+<geom class="pad" type="capsule" size=".009 0.01250" pos="0 0 0.01250"/>
+<body name="index_dist" pos="0 0 0.02500" gravcomp="1">
+<joint name="index_dip" class="finger"/>
+<inertial pos="0 0 0.01250" mass="0.03" diaginertia="2.5625e-06 2.3725e-06 1.81e-06"/>
+<geom class="pad" type="capsule" size=".009 0.01250" pos="0 0 0.01250"/>
+</body>
+</body>
+</body>
+</body>
+<body name="middle_base" pos="0 0.012 0.0259" quat="1 0 0 0" gravcomp="1">
+<inertial pos="0 0 0.03205" mass="0.1" diaginertia="3.93077e-05 3.90401e-05 9.86763e-06"/>
+<geom class="hand" type="box" size=".012 0.01233 0.03205" pos="0 0 0.03205"/>
+<body name="middle_prox" pos="0 0 0.06410" gravcomp="1">
+<joint name="middle_mcp" class="finger"/>
+<inertial pos="0 0 0.02750" mass="0.06" diaginertia="1.7125e-05 1.6745e-05 3.62e-06"/>
+<geom class="pad" type="capsule" size=".009 0.02750" pos="0 0 0.02750"/>
+<body name="middle_mid" pos="0 0 0.05500" gravcomp="1">
+<joint name="middle_pip" class="finger"/>
+<inertial pos="0 0 0.01250" mass="0.03" diaginertia="2.5625e-06 2.3725e-06 1.81e-06"/>
+<geom class="pad" type="capsule" size=".009 0.01250" pos="0 0 0.01250"/>
+<body name="middle_dist" pos="0 0 0.02500" gravcomp="1">
+<joint name="middle_dip" class="finger"/>
+<inertial pos="0 0 0.01250" mass="0.03" diaginertia="2.5625e-06 2.3725e-06 1.81e-06"/>
+<geom class="pad" type="capsule" size=".009 0.01250" pos="0 0 0.01250"/>
+</body>
+</body>
+</body>
+</body>
+<body name="ring_base" pos="0 -0.012 0.0259" quat="1 0 0 0" gravcomp="1">
+<inertial pos="0 0 0.03205" mass="0.1" diaginertia="3.93077e-05 3.90401e-05 9.86763e-06"/>
+<geom class="hand" type="box" size=".012 0.01233 0.03205" pos="0 0 0.03205"/>
+<body name="ring_prox" pos="0 0 0.06410" gravcomp="1">
+<joint name="ring_mcp" class="finger"/>
+<inertial pos="0 0 0.02750" mass="0.06" diaginertia="1.7125e-05 1.6745e-05 3.62e-06"/>
+<geom class="pad" type="capsule" size=".009 0.02750" pos="0 0 0.02750"/>
+<body name="ring_mid" pos="0 0 0.05500" gravcomp="1">
+<joint name="ring_pip" class="finger"/>
+<inertial pos="0 0 0.01250" mass="0.03" diaginertia="2.5625e-06 2.3725e-06 1.81e-06"/>
+<geom class="pad" type="capsule" size=".009 0.01250" pos="0 0 0.01250"/>
+<body name="ring_dist" pos="0 0 0.02500" gravcomp="1">
+<joint name="ring_dip" class="finger"/>
+<inertial pos="0 0 0.01250" mass="0.03" diaginertia="2.5625e-06 2.3725e-06 1.81e-06"/>
+<geom class="pad" type="capsule" size=".009 0.01250" pos="0 0 0.01250"/>
+</body>
+</body>
+</body>
+</body>
+<body name="little_base" pos="0 -0.036 0.0259" quat="1 0 0 0" gravcomp="1">
+<inertial pos="0 0 0.03205" mass="0.1" diaginertia="3.93077e-05 3.90401e-05 9.86763e-06"/>
+<geom class="hand" type="box" size=".012 0.01233 0.03205" pos="0 0 0.03205"/>
+<body name="little_prox" pos="0 0 0.06410" gravcomp="1">
+<joint name="little_mcp" class="finger"/>
+<inertial pos="0 0 0.02750" mass="0.06" diaginertia="1.7125e-05 1.6745e-05 3.62e-06"/>
+<geom class="pad" type="capsule" size=".009 0.02750" pos="0 0 0.02750"/>
+<body name="little_mid" pos="0 0 0.05500" gravcomp="1">
+<joint name="little_pip" class="finger"/>
+<inertial pos="0 0 0.01250" mass="0.03" diaginertia="2.5625e-06 2.3725e-06 1.81e-06"/>
+<geom class="pad" type="capsule" size=".009 0.01250" pos="0 0 0.01250"/>
+<body name="little_dist" pos="0 0 0.02500" gravcomp="1">
+<joint name="little_dip" class="finger"/>
+<inertial pos="0 0 0.01250" mass="0.03" diaginertia="2.5625e-06 2.3725e-06 1.81e-06"/>
+<geom class="pad" type="capsule" size=".009 0.01250" pos="0 0 0.01250"/>
+</body>
+</body>
+</body>
+</body>
+<body name="thumb_base" pos="-0.025 0.04 0.005" quat="0.0912588 -0.284355 -0.133626 0.944965" gravcomp="1">
+<inertial pos="0 0 0.03205" mass="0.1" diaginertia="3.93077e-05 3.90401e-05 9.86763e-06"/>
+<geom class="hand" type="box" size=".012 0.01233 0.03205" pos="0 0 0.03205"/>
+<body name="thumb_prox" pos="0 0 0.06410" gravcomp="1">
+<joint name="thumb_mcp" class="finger"/>
+<inertial pos="0 0 0.02750" mass="0.06" diaginertia="1.7125e-05 1.6745e-05 3.62e-06"/>
+<geom class="pad" type="capsule" size=".009 0.02750" pos="0 0 0.02750"/>
+<body name="thumb_mid" pos="0 0 0.05500" gravcomp="1">
+<joint name="thumb_pip" class="finger"/>
+<inertial pos="0 0 0.01250" mass="0.03" diaginertia="2.5625e-06 2.3725e-06 1.81e-06"/>
+<geom class="pad" type="capsule" size=".009 0.01250" pos="0 0 0.01250"/>
+<body name="thumb_dist" pos="0 0 0.02500" gravcomp="1">
+<joint name="thumb_dip" class="finger"/>
+<inertial pos="0 0 0.01250" mass="0.03" diaginertia="2.5625e-06 2.3725e-06 1.81e-06"/>
+<geom class="pad" type="capsule" size=".009 0.01250" pos="0 0 0.01250"/>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</worldbody>
+<contact><exclude body1="lwr_base" body2="lwr_1"/><exclude body1="lwr_5" body2="lwr_7"/><exclude body1="lwr_6" body2="hand_mount"/><exclude body1="lwr_6" body2="hand_palm"/><exclude body1="lwr_7" body2="hand_palm"/></contact>
+<equality><joint joint1="index_pip" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="index_dip" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="middle_mcp" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="middle_pip" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="middle_dip" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="ring_mcp" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="ring_pip" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="ring_dip" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="little_mcp" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="little_pip" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="little_dip" joint2="index_mcp" polycoef="0 1 0 0 0" solref=".005 1"/><joint joint1="thumb_mcp" joint2="index_mcp" polycoef="0 0.6 0 0 0" solref=".005 1"/><joint joint1="thumb_pip" joint2="index_mcp" polycoef="0 0.6 0 0 0" solref=".005 1"/><joint joint1="thumb_dip" joint2="index_mcp" polycoef="0 0.6 0 0 0" solref=".005 1"/></equality>
+<actuator><position name="lwr_1" joint="lwr_1_joint" kp="1000" kv="40" ctrlrange="-2.967060 2.967060" forcerange="-176 176"/><position name="lwr_2" joint="lwr_2_joint" kp="1000" kv="40" ctrlrange="-2.094395 2.094395" forcerange="-176 176"/><position name="lwr_3" joint="lwr_3_joint" kp="1000" kv="20" ctrlrange="-2.967060 2.967060" forcerange="-100 100"/><position name="lwr_4" joint="lwr_4_joint" kp="1000" kv="20" ctrlrange="-2.094395 2.094395" forcerange="-100 100"/><position name="lwr_5" joint="lwr_5_joint" kp="1000" kv="10" ctrlrange="-2.967060 2.967060" forcerange="-100 100"/><position name="lwr_6" joint="lwr_6_joint" kp="1000" kv="4" ctrlrange="-2.094395 2.094395" forcerange="-38 38"/><position name="lwr_7" joint="lwr_7_joint" kp="1000" kv="2" ctrlrange="-2.967060 2.967060" forcerange="-38 38"/><position name="hand_synergy" joint="index_mcp" kp="20" kv=".5" ctrlrange="-0.45 2.0208" forcerange="-9 9"/></actuator>
+<keyframe><key name="home" qpos="0 0.6 0 -1.2 0 0.9 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0.6 0 -1.2 0 0.9 0 0"/></keyframe>
+</mujoco>

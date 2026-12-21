@@ -1,0 +1,82 @@
+# Upstream Source: `astribot-s1`
+
+- Repo: `https://github.com/Astribot-Dev/astribot_descriptions` @ `43ae343941ded1dfca12b4fa60ec1bbc43904a3c` (Apache-2.0)
+- Upstream MJCF: `astribot_s1/model/mjcf/robot/{s1_kinematic,kinematic_visual,assets,actuator_base}.xml`
+- Visual decimation: the 4 large textured `.obj` shells (>3 MB, totaling 140.8 MB raw) were decimated with UV-preserving 5.5 mm vertex clustering and the 6 large `.STL` shells (>2 MB) with 4 mm vertex clustering, keeping all 4 official PNG textures intact.
+
+## Original Upstream LFS SHA-256 (Pre-Decimation)
+
+- `mesh/obj/s1_chassis/astribot_torso_base_link.obj`
+- `mesh/obj/s1_head/astribot_head_link_2.obj`
+- `mesh/obj/s1_torso/astribot_torso_link_2.obj`
+- `mesh/obj/s1_torso/astribot_torso_link_4.obj`
+- `mesh/stl/s1_arm/astribot_arm_left_base_link.STL`
+- `mesh/stl/s1_arm/astribot_arm_left_link_2.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_1.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_3.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_4.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_5.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_6.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_7.STL`
+- `mesh/stl/s1_arm/astribot_arm_right_base_link.STL`
+- `mesh/stl/s1_arm/astribot_arm_right_link_2.STL`
+- `mesh/stl/s1_chassis/wheel_LF_Link_wr.STL`
+- `mesh/stl/s1_chassis/wheel_LR_Link_wr.STL`
+- `mesh/stl/s1_chassis/wheel_RF_Link_wr.STL`
+- `mesh/stl/s1_chassis/wheel_RR_Link_wr.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_L11_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_L1_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_L2_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_R11_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_R1_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_R2_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_base_link.STL`
+- `mesh/stl/s1_head/astribot_head_base_link.STL`
+- `mesh/stl/s1_head/astribot_head_link_1.STL`
+- `mesh/stl/s1_torso/astribot_torso_link_1.STL`
+- `mesh/stl/s1_torso/astribot_torso_link_3.STL`
+- `mesh/textures/astribot_head_link_2.png`
+- `mesh/textures/astribot_torso_base.png`
+- `mesh/textures/astribot_torso_link_2.png`
+- `mesh/textures/astribot_torso_link_4.png`
+
+## Committed File SHA-256
+
+- `LICENSE`
+- `mesh/obj/s1_chassis/astribot_torso_base_link.obj`
+- `mesh/obj/s1_head/astribot_head_link_2.obj`
+- `mesh/obj/s1_torso/astribot_torso_link_2.obj`
+- `mesh/obj/s1_torso/astribot_torso_link_4.obj`
+- `mesh/stl/s1_arm/astribot_arm_left_base_link.STL`
+- `mesh/stl/s1_arm/astribot_arm_left_link_2.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_1.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_3.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_4.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_5.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_6.STL`
+- `mesh/stl/s1_arm/astribot_arm_link_7.STL`
+- `mesh/stl/s1_arm/astribot_arm_right_base_link.STL`
+- `mesh/stl/s1_arm/astribot_arm_right_link_2.STL`
+- `mesh/stl/s1_chassis/wheel_LF_Link_wr.STL`
+- `mesh/stl/s1_chassis/wheel_LR_Link_wr.STL`
+- `mesh/stl/s1_chassis/wheel_RF_Link_wr.STL`
+- `mesh/stl/s1_chassis/wheel_RR_Link_wr.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_L11_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_L1_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_L2_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_R11_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_R1_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_R2_Link.STL`
+- `mesh/stl/s1_gripper/astribot_gripper_base_link.STL`
+- `mesh/stl/s1_head/astribot_head_base_link.STL`
+- `mesh/stl/s1_head/astribot_head_link_1.STL`
+- `mesh/stl/s1_torso/astribot_torso_link_1.STL`
+- `mesh/stl/s1_torso/astribot_torso_link_3.STL`
+- `mesh/textures/astribot_head_link_2.png`
+- `mesh/textures/astribot_torso_base.png`
+- `mesh/textures/astribot_torso_link_2.png`
+- `mesh/textures/astribot_torso_link_4.png`
+- `mjcf/actuator_base.xml`
+- `mjcf/assets.xml`
+- `mjcf/kinematic_visual.xml`
+- `mjcf/s1_kinematic.xml`

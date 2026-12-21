@@ -1,0 +1,78 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {loadChromium,readTarget} from './browser/harness.mjs';
+const chromium=await loadChromium();
+const pageUrl=readTarget(process.argv[2]).url;
+const browser=await chromium.launch({channel:'msedge',headless:true});
+const page=await browser.newPage({viewport:{width:1366,height:900}}),messages=[],errors=[];
+page.setDefaultTimeout(30000);
+page.on('pageerror',e=>errors.push(e.message));
+const hellos=[];page.on('websocket',ws=>ws.on('framereceived',e=>{const m=JSON.parse(e.payload);if(m.type==='hello')hellos.push(m);messages.push(m);if(messages.length>200)messages.shift();}));
+const lastState=()=>messages.filter(m=>m.type==='state').at(-1)?.state;
+const report={checks:[],errors};
+try{
+ await page.goto(pageUrl);await page.getByText('Connected · actual state',{exact:true}).waitFor();
+ const label=(await page.locator('.tree-target').filter({hasText:' / scene position'}).first().textContent()).trim(),name=label.split(' / ')[0];const hello=hellos[0],session=hello.session_id,generation=lastState().generation,entity={name,position:lastState().static_poses[name]};
+ assert(entity);
+ await page.locator('#acquire').click();await page.getByText('You have control',{exact:true}).waitFor();
+ await page.locator('.tree-target').filter({hasText:entity.name+' / scene position'}).click();
+ await page.locator('#targetX:enabled').waitFor();
+ const old=entity.position[0];await page.locator('#targetX').fill(String(old+.12));
+ await page.locator('#applyTarget').click();
+ await page.locator('#undo:enabled').waitFor();
+ assert.equal(hellos.length,1);
+ assert.equal(lastState().generation,generation);
+ assert(Math.abs(lastState().static_poses[entity.name][0]-old-.12)<1e-6);
+ const step=lastState().step;
+ await page.locator('#undo').click();await page.locator('#redo:enabled').waitFor();await page.waitForTimeout(250);
+ assert(Math.abs(lastState().static_poses[entity.name][0]-old)<1e-6);assert.equal(lastState().step,step);
+ report.checks.push('live static update and undo preserve session, generation, time and initial collision pose');
+ await page.locator('#viewport').focus();await page.keyboard.press('Control+Shift+z');
+ await page.locator('#undo:enabled').waitFor();await page.waitForTimeout(250);
+ assert(Math.abs(lastState().static_poses[entity.name][0]-old-.12)<1e-6);
+ report.checks.push('scene redo shortcut restores accepted target');
+ await page.reload();await page.getByText('Connected · actual state',{exact:true}).waitFor();
+ await page.waitForFunction(()=>document.getElementById('operationHistory').textContent.includes('Static position'));
+ assert.equal(hellos.at(-1).session_id,session);
+ assert(await page.locator('#undo').isDisabled());
+ report.checks.push('refresh retains authoritative history; observer cannot undo');
+ await page.locator('#acquire').click();await page.locator('#undo:enabled').waitFor();
+ await page.locator('#play').click();await page.waitForTimeout(250);
+ const playingStep=lastState().step;
+ await page.locator('#undo:enabled').click();await page.waitForTimeout(250);
+ assert(lastState().playback.running);assert(lastState().step>playingStep);
+ report.checks.push('undo while playing preserves playback and increasing time');
+ await page.locator('.tree-target').filter({hasText:entity.name+' / scene position'}).click();
+ const beforeGestures=messages.filter(m=>m.type==='result'&&m.result?.data?.schema==='ars.control-history.v1').at(-1).result.data.records.length;
+ const box=await page.locator('#viewport').boundingBox();
+ for(let gesture=0;gesture<2;gesture++){
+   await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.locator('#viewport').focus();await page.keyboard.press('g');await page.keyboard.press('x');
+   for(let i=1;i<=100;i++)await page.mouse.move(box.x+box.width/2+i*.1,box.y+box.height/2);
+   assert(await page.locator('#undo').isDisabled());
+   await page.keyboard.press('Enter');await page.locator('#undo:enabled').waitFor();await page.waitForTimeout(250);
+ }
+ const afterGestures=messages.filter(m=>m.type==='result'&&m.result?.data?.schema==='ars.control-history.v1').at(-1).result.data.records;
+ assert.equal(afterGestures.length,beforeGestures+2);
+ assert.notEqual(afterGestures.at(-1).id,afterGestures.at(-2).id);
+ report.checks.push('two real 100-event modal drags produce exactly two worker transactions');
+ await page.locator('#play.running:not(.pending)').click();await page.locator('#play:not(.running):not(.pending):enabled').waitFor();
+ await page.locator('.tree-target').filter({hasText:entity.name+' / scene position'}).click();
+ const undoCount=messages.filter(m=>m.result?.command?.name==='undo').length;
+ await page.locator('#targetX').fill('1.1');assert(await page.locator('#undo').isDisabled());
+ await page.keyboard.press('Control+z');await page.keyboard.press('Escape');
+ assert.equal(messages.filter(m=>m.result?.command?.name==='undo').length,undoCount);
+ report.checks.push('unconfirmed numeric input blocks scene undo; text Ctrl+Z sends no scene command');
+ const observer=await browser.newPage();await observer.goto(pageUrl);
+ await observer.getByText('Connected · actual state',{exact:true}).waitFor();
+ const expectedText=await page.locator('#operationHistory').textContent();
+ await observer.waitForFunction(text=>document.getElementById('operationHistory').textContent===text,expectedText);
+ assert(await observer.locator('#undo').isDisabled());await observer.close();
+ report.checks.push('second page reads identical history while remaining read-only');
+ assert.deepEqual(errors,[]);report.status='PASS';
+}catch(error){report.status='FAIL';report.failure=error.stack;report.recent=messages.filter(m=>m.type==='result').slice(-10);}
+finally{
+ fs.mkdirSync(process.argv[3],{recursive:true});
+ await page.screenshot({path:process.argv[3]+'/history.png'});
+ fs.writeFileSync(process.argv[3]+'/browser.json',JSON.stringify(report,null,2));
+ console.log(JSON.stringify(report));await browser.close();
+}

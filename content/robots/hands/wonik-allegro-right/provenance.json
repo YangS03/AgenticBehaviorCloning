@@ -1,0 +1,179 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "references": [
+    {
+      "path": "../../../../third_party/mujoco_menagerie",
+      "files": {
+        "wonik_allegro/CHANGELOG.md": "78268d42097269a81d5a84d7b4c45ce775c74454165288816cc8409a858935ac",
+        "wonik_allegro/LICENSE": "09c187439ecece8b00330e71eb988d3d30f29373c580dc31ab54200d0aa4deb4",
+        "wonik_allegro/README.md": "10d8795ad8682bdab403aab8fb7b5d4c051b68e025accfe58ebf0d440188665b",
+        "wonik_allegro/assets/base_link.stl": "4060e1ae52bca21367e15a1dfab16bc7c2e81849566631b7f55e2cf376b7bc85",
+        "wonik_allegro/assets/link_0.0.stl": "32b90a6744d472a6ffaee02cbf32eb8a5600b1da0944e86aeb9f53503a9f8ac9",
+        "wonik_allegro/assets/link_1.0.stl": "e3dfb35b6682f62f18ca6ed0b39cb94ff627b68e0e3373cf7212390574604680",
+        "wonik_allegro/assets/link_12.0_right.stl": "c5418fc127311eefee1d8ee69dfcfde2157d038286900bee91608d2701b00f13",
+        "wonik_allegro/assets/link_13.0.stl": "e906896afc078a12c9c377e3a2b07f375583d3b869581f9962030cabc888be29",
+        "wonik_allegro/assets/link_14.0.stl": "a9e4983e4bff7fc7d868b4965c9865edb2669b946434095703766202b5de01ff",
+        "wonik_allegro/assets/link_15.0.stl": "bf963adb775b79b27649f4f5dff4ced58ef676ce86cc677de49d3810382d11e0",
+        "wonik_allegro/assets/link_15.0_tip.stl": "a7147c765d4b6d2eb16fa14bba2e8eceec4a750bc346260893ca02aca1fd7a63",
+        "wonik_allegro/assets/link_2.0.stl": "9c98477c65b45f5a3de1df0e1b54281da2385f4eafd057d103ab40893771c2d0",
+        "wonik_allegro/assets/link_3.0.stl": "fe333088176395aa7d8a913aa953d3cd649c4c77753224239b78b2c99e3e314c",
+        "wonik_allegro/assets/link_3.0_tip.stl": "9c3fa04fea0dfa1257c8a1b02d2b7d982b0d985c1ddda1edf148827944835f39",
+        "wonik_allegro/right_hand.xml": "cec3efe34be49c8220c23afdae0cfacbce10164a5bc7c34075b6668ee0a862a6"
+      }
+    }
+  ],
+  "license": "BSD-2-Clause (Menagerie model, third_party/mujoco_menagerie/wonik_allegro/LICENSE, SimLab 2016)",
+  "import": {
+    "tool": "tools/robots/import_menagerie_hand.py",
+    "spec": "hand.json",
+    "derived": {
+      "mount_face": "face of palm weld-group geometry farthest against the wrist axis [0, 0, 1] (body frame), centred on the bounding box of the geometry within 2 mm of it; contact radius 60.1 mm",
+      "palm": "halfway from the proximal face centre of the palm weld group to the mean non-thumb finger base, on the palm surface (geometry farthest along the palm normal within 15 mm of that point); +Z palm normal, +X wrist axis",
+      "palm_normal": "mean non-thumb fingertip displacement from the open synergy (home) to the held closed synergy (gravity off, 1.5 s), perpendicular to the wrist axis; fingertip travel (m) {'index': 0.18263140044499174, 'middle': 0.1759045267131477, 'ring': 0.18326017730194538, 'thumb': 0.20012829844959182}",
+      "fingertips_in_mount_frame_m": {
+        "index": [
+          0.006760389313840338,
+          0.056716197943983825,
+          0.24039671780850413
+        ],
+        "middle": [
+          0.009290621777240849,
+          0.00041754878990342046,
+          0.243200000414595
+        ],
+        "ring": [
+          0.011820854240641368,
+          -0.0558811003641772,
+          0.24039671780850888
+        ],
+        "thumb": [
+          0.03058690503168208,
+          0.17431865709182878,
+          0.008485706998092285
+        ]
+      },
+      "mount_contact_radius_m": 0.06007004245045944
+    }
+  },
+  "conversion": "Menagerie 6da8b971 wonik_allegro/right_hand.xml unchanged except: meshes referenced in the submodule, home key (qpos0 clamped into range: thumb thj0 lower limit 0.263 rad), mount/palm/fingertip sites; servo gains, damping and torque limits from controller.json (Allegro Hand V4 driver of Wonik; mesh, masses and joint ranges stay those of the V3 model, because Menagerie has no V4 model and only the V4 controller data are published completely)",
+  "files": {
+    "wonik-allegro-right/model.xml": "e10cd9e115f6af008e246dd97b50a27c44f1be036a7753e29efd4d951c2d8061"
+  },
+  "controller": {
+    "source": "controller.json, which cites the source of every value; applied by tools/robots/apply_controller.py",
+    "model_values_before": {
+      "ffj0": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "ffj1": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "ffj2": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "ffj3": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "mfj0": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "mfj1": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "mfj2": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "mfj3": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "rfj0": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "rfj1": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "rfj2": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "rfj3": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "thj0": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "thj1": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "thj2": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      },
+      "thj3": {
+        "kp": 1.0,
+        "kd": 0.0,
+        "torque_limit": 0.7,
+        "damping": 0.1,
+        "armature": 0.001
+      }
+    }
+  }
+}

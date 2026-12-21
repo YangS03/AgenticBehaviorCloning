@@ -1,0 +1,109 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/grippers/astribot-s1-gripper",
+  "roles": [
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "astribot:s1-wrist",
+        "source": "content/robots/mobile_manipulators/astribot-s1: stock wrist interface",
+        "level": "model"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/astribot-s1: root origin sits on astribot_arm_left_link_7 flange face, +Z into end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "stroke_m": {
+      "value": 0.085,
+      "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: parallel linkage finger opening",
+      "level": "model"
+    },
+    "grip_force_N": {
+      "value": 50.0,
+      "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1: 10 N*m gripper drive torque",
+      "level": "inferred"
+    },
+    "open_ctrl": {
+      "value": 0.0,
+      "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+      "level": "model"
+    },
+    "closed_ctrl": {
+      "value": 0.93,
+      "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 0.6551,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "gripper"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tcp",
+        "site": "tcp",
+        "source": "content/robots/mobile_manipulators/astribot-s1: tcp_left",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "actuator_limits": {
+    "astribot_gripper_left_joint_L1": {
+      "joint": "astribot_gripper_left_joint_L1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+        "level": "inferred"
+      },
+      "max_effort": {
+        "value": 10.0,
+        "source": "https://github.com/Astribot-Dev/astribot_descriptions/tree/43ae343941ded1dfca12b4fa60ec1bbc43904a3c/astribot_s1",
+        "level": "model"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "gripper.parallel.two_finger",
+      "source": "content/robots/grippers/astribot-s1-gripper/part.json",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "parallel-jaw"
+  ]
+}

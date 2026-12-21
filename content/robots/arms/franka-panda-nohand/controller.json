@@ -1,0 +1,449 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Franka Emika Panda (FER) without hand",
+    "hardware": "FER",
+    "firmware": "libfranka interface, robot system version not specified"
+  },
+  "sources": {
+    "libfranka": {
+      "url": "https://raw.githubusercontent.com/frankarobotics/libfranka/main/include/franka/robot.h",
+      "note": "control interface: 1 kHz, joint impedance 0 to 14250 N*m/rad, gravity compensated by the arm"
+    },
+    "libfranka_common": {
+      "url": "https://raw.githubusercontent.com/frankarobotics/libfranka/main/examples/examples_common.cpp",
+      "note": "setDefaultBehavior: joint impedance of the maker's examples"
+    },
+    "polymetis": {
+      "url": "https://raw.githubusercontent.com/facebookresearch/fairo/main/polymetis/polymetis/conf/robot_client/franka_hardware.yaml",
+      "note": "default joint gains of Polymetis, which the DROID robots run"
+    },
+    "deoxys": {
+      "url": "https://raw.githubusercontent.com/UT-Austin-RPL/deoxys_control/main/deoxys/config/joint-impedance-controller.yml",
+      "note": "joint impedance controller of Deoxys"
+    },
+    "specifications": {
+      "url": "https://frankarobotics.github.io/docs/robot_specifications.html",
+      "note": "joint limits of FER (Panda) and FR3"
+    },
+    "friction": {
+      "note": "Cognetti et al., identified friction amplitude of a Panda (N*m)"
+    }
+  },
+  "default_mode": "model_pd",
+  "recommended_mode": {
+    "name": "joint_impedance",
+    "reason": "the joint impedance inside the arm, with the stiffness of the examples of the maker",
+    "other": [
+      {
+        "mode": "policy_impedance",
+        "when": "policies trained on Polymetis or DROID recordings, and contact tasks: the arm gives way"
+      },
+      {
+        "mode": "deoxys_impedance",
+        "when": "policies trained with Deoxys"
+      }
+    ]
+  },
+  "simulated_as": "One MuJoCo actuator per arm joint. Without `controller_mode` it is the stiff servo of the pack model (model_pd); a scene that chooses an impedance mode gets its gains and the joint damping of the upstream model. Gravity is compensated in the impedance modes.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "joint1": 4500.0,
+        "joint2": 4500.0,
+        "joint3": 3500.0,
+        "joint4": 3500.0,
+        "joint5": 2000.0,
+        "joint6": 2000.0,
+        "joint7": 2000.0
+      },
+      "unit": "N*m/rad",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": {
+        "joint1": 450.0,
+        "joint2": 450.0,
+        "joint3": 350.0,
+        "joint4": 350.0,
+        "joint5": 200.0,
+        "joint6": 200.0,
+        "joint7": 200.0
+      },
+      "unit": "N*m*s/rad",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": 0.1,
+      "unit": "kg*m^2",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+    },
+    "viscous_friction": {
+      "value": {
+        "joint1": 40.0,
+        "joint2": 40.0,
+        "joint3": 40.0,
+        "joint4": 40.0,
+        "joint5": 4.5977,
+        "joint6": 4.5977,
+        "joint7": 4.5977
+      },
+      "unit": "N*m*s/rad",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+    },
+    "joint_friction": {
+      "value": 0.0,
+      "unit": "N*m",
+      "source": "the pack model has no dry friction",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it. Its joint damping of 40 and 4.6 N*m*s/rad limits the speed."
+    },
+    "joint_impedance": {
+      "kind": "joint_impedance",
+      "law": "torque = kp (target - q) - kd speed + gravity and Coriolis, cut at limits.torque; the controller inside the arm (setJointImpedance)",
+      "kp": {
+        "value": {
+          "joint1": 3000.0,
+          "joint2": 3000.0,
+          "joint3": 3000.0,
+          "joint4": 2500.0,
+          "joint5": 2500.0,
+          "joint6": 2000.0,
+          "joint7": 2000.0
+        },
+        "unit": "N*m/rad",
+        "source": "libfranka_common",
+        "level": "firmware",
+        "note": "value of the maker's examples; the factory setting is not published"
+      },
+      "kp_range": {
+        "value": [
+          0,
+          14250
+        ],
+        "unit": "N*m/rad",
+        "source": "libfranka",
+        "level": "firmware"
+      },
+      "kd": {
+        "value": {
+          "joint1": 123.0,
+          "joint2": 151.0,
+          "joint3": 97.1,
+          "joint4": 91.2,
+          "joint5": 36.3,
+          "joint6": 32.5,
+          "joint7": 29.0
+        },
+        "unit": "N*m*s/rad",
+        "source": "damping ratio 1 at the median joint inertia of the pack model, tools/robots/servo_gains.py --kp",
+        "level": "estimated",
+        "range": [
+          14.0,
+          300.0
+        ],
+        "note": "the arm chooses its damping itself and the maker does not publish it"
+      },
+      "integral": {
+        "value": false,
+        "source": "libfranka",
+        "level": "firmware",
+        "note": "no integral part is documented"
+      },
+      "holds_weight": {
+        "value": true,
+        "source": "libfranka",
+        "level": "firmware"
+      },
+      "command_low_pass_hz": {
+        "value": 100,
+        "unit": "Hz",
+        "source": "libfranka",
+        "level": "firmware",
+        "note": "default cutoff of the low-pass on the commanded signals"
+      },
+      "viscous_friction": {
+        "value": 1.0,
+        "unit": "N*m*s/rad",
+        "source": "joint damping of the upstream Menagerie model; the 40 N*m*s/rad of the pack is a speed limit",
+        "level": "estimated",
+        "range": [
+          0,
+          5.0
+        ]
+      }
+    },
+    "policy_impedance": {
+      "kind": "joint_impedance",
+      "law": "on the arm: torque = (Kq + J^T Kx J) (target - q) - (Kqd + J^T Kxd J) speed + gravity and Coriolis, on the control computer at 1 kHz; here one stiffness and one damping per joint, cut at limits.torque",
+      "kp": {
+        "value": {
+          "joint1": 286.0,
+          "joint2": 339.0,
+          "joint3": 296.0,
+          "joint4": 208.0,
+          "joint5": 58.6,
+          "joint6": 54.4,
+          "joint7": 25.0
+        },
+        "unit": "N*m/rad",
+        "source": "joint gains Kq 40 30 50 25 35 25 10 plus the diagonal of J^T Kx J at the home pose of the pack",
+        "level": "estimated",
+        "range": [
+          25.0,
+          613.0
+        ],
+        "note": "the arm adapts it to the pose and couples the joints; range = smallest and largest value over random poses"
+      },
+      "kd": {
+        "value": {
+          "joint1": 17.4,
+          "joint2": 22.5,
+          "joint3": 18.4,
+          "joint4": 15.3,
+          "joint5": 5.42,
+          "joint6": 4.71,
+          "joint7": 3.0
+        },
+        "unit": "N*m*s/rad",
+        "source": "joint gains Kqd 4 6 5 5 3 2 1 plus the diagonal of J^T Kxd J at the home pose of the pack",
+        "level": "estimated",
+        "range": [
+          3.0,
+          35.6
+        ]
+      },
+      "stiffness": {
+        "value": [
+          750.0,
+          750.0,
+          750.0,
+          15.0,
+          15.0,
+          15.0
+        ],
+        "source": "polymetis",
+        "level": "firmware"
+      },
+      "damping": {
+        "value": [
+          37.0,
+          37.0,
+          37.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "source": "polymetis",
+        "level": "firmware"
+      },
+      "integral": {
+        "value": false,
+        "source": "polymetis",
+        "level": "firmware"
+      },
+      "holds_weight": {
+        "value": true,
+        "source": "libfranka",
+        "level": "firmware"
+      },
+      "viscous_friction": {
+        "value": 1.0,
+        "unit": "N*m*s/rad",
+        "source": "joint damping of the upstream Menagerie model; the 40 N*m*s/rad of the pack is a speed limit",
+        "level": "estimated",
+        "range": [
+          0,
+          5.0
+        ]
+      }
+    },
+    "deoxys_impedance": {
+      "kind": "joint_impedance",
+      "law": "torque = kp (target - q) - kd speed + gravity and Coriolis, cut at limits.torque; the PD runs on the control computer at 1 kHz",
+      "kp": {
+        "value": {
+          "joint1": 100.0,
+          "joint2": 100.0,
+          "joint3": 100.0,
+          "joint4": 100.0,
+          "joint5": 75.0,
+          "joint6": 150.0,
+          "joint7": 50.0
+        },
+        "unit": "N*m/rad",
+        "source": "deoxys",
+        "level": "firmware"
+      },
+      "kd": {
+        "value": {
+          "joint1": 20.0,
+          "joint2": 20.0,
+          "joint3": 20.0,
+          "joint4": 20.0,
+          "joint5": 7.5,
+          "joint6": 15.0,
+          "joint7": 5.0
+        },
+        "unit": "N*m*s/rad",
+        "source": "deoxys",
+        "level": "firmware"
+      },
+      "integral": {
+        "value": false,
+        "source": "deoxys",
+        "level": "firmware"
+      },
+      "holds_weight": {
+        "value": true,
+        "source": "libfranka",
+        "level": "firmware"
+      },
+      "viscous_friction": {
+        "value": 1.0,
+        "unit": "N*m*s/rad",
+        "source": "joint damping of the upstream Menagerie model; the 40 N*m*s/rad of the pack is a speed limit",
+        "level": "estimated",
+        "range": [
+          0,
+          5.0
+        ]
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 1000,
+      "unit": "Hz",
+      "source": "libfranka",
+      "level": "firmware"
+    },
+    "inner_loop_hz": {
+      "value": 1000,
+      "unit": "Hz",
+      "source": "libfranka",
+      "level": "firmware"
+    }
+  },
+  "limits": {
+    "torque": {
+      "value": {
+        "joint1": 87.0,
+        "joint2": 87.0,
+        "joint3": 87.0,
+        "joint4": 87.0,
+        "joint5": 12.0,
+        "joint6": 12.0,
+        "joint7": 12.0
+      },
+      "unit": "N*m",
+      "source": "specifications",
+      "level": "datasheet"
+    },
+    "torque_rate": {
+      "value": 1000,
+      "unit": "N*m/s",
+      "source": "libfranka",
+      "level": "firmware"
+    },
+    "speed": {
+      "value": {
+        "joint1": 2.175,
+        "joint2": 2.175,
+        "joint3": 2.175,
+        "joint4": 2.175,
+        "joint5": 2.61,
+        "joint6": 2.61,
+        "joint7": 2.61
+      },
+      "unit": "rad/s",
+      "source": "specifications",
+      "level": "datasheet"
+    },
+    "acceleration": {
+      "value": {
+        "joint1": 15.0,
+        "joint2": 7.5,
+        "joint3": 10.0,
+        "joint4": 12.5,
+        "joint5": 15.0,
+        "joint6": 20.0,
+        "joint7": 20.0
+      },
+      "unit": "rad/s^2",
+      "source": "specifications",
+      "level": "datasheet"
+    },
+    "jerk": {
+      "value": {
+        "joint1": 7500.0,
+        "joint2": 3750.0,
+        "joint3": 5000.0,
+        "joint4": 6250.0,
+        "joint5": 7500.0,
+        "joint6": 10000.0,
+        "joint7": 10000.0
+      },
+      "unit": "rad/s^3",
+      "source": "specifications",
+      "level": "datasheet"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "device",
+      "source": "libfranka",
+      "level": "firmware",
+      "note": "arm, Franka Hand and the load set with setLoad"
+    }
+  },
+  "motors": {
+    "joint_friction": {
+      "value": {
+        "joint1": 0.546,
+        "joint2": 0.872,
+        "joint3": 0.641,
+        "joint4": 1.279,
+        "joint5": 0.839,
+        "joint6": 0.303,
+        "joint7": 0.565
+      },
+      "unit": "N*m",
+      "source": "friction",
+      "level": "measured"
+    }
+  },
+  "not_modelled": [
+    "the reflex stop of the arm (collision and joint limits): a blocked arm pushes on, up to the torque limit",
+    "the torque rate limit",
+    "the internal joint position interface with its own trajectory filter"
+  ],
+  "not_published": [
+    {
+      "what": "factory joint stiffness and the damping of the internal joint impedance",
+      "instead": "stiffness of the maker's examples, damping ratio 1"
+    },
+    {
+      "what": "rotor inertia",
+      "instead": "armature of the pack model"
+    },
+    {
+      "what": "delay between target and joint in the internal modes",
+      "instead": "what follows from kp and kd"
+    },
+    {
+      "what": "temperatures and thermal protection",
+      "instead": "nothing"
+    }
+  ]
+}

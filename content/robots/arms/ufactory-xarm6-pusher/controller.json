@@ -1,0 +1,327 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "UFACTORY xArm 6",
+    "hardware": "before hardware 1305",
+    "firmware": "1.4.0 or newer"
+  },
+  "sources": {
+    "servo_guide": {
+      "url": "https://docs.supportarticle.ufactory.cc/support_articles/developer/ufactory-servo-mode-guide.html",
+      "note": "rates of the servo mode: 30 to 250 Hz proposed, at most 250 Hz; 100 Hz before firmware 1.4.0"
+    },
+    "ros_readme": {
+      "url": "https://github.com/xArm-Developer/xarm_ros/blob/master/ReadMe.md",
+      "note": "control modes; the velocity modes stop after a set time without a command"
+    },
+    "description": {
+      "url": "https://github.com/xArm-Developer/xarm_ros2/blob/HEAD/xarm_description/config/xarm6/joint_limits.yaml",
+      "note": "torque limit = rated motor torque x gear 100 x overload 2.55"
+    },
+    "specifications": {
+      "url": "https://docs.xarm.ufactory.cc/8.technical_specifications.html",
+      "note": "maximum joint speed 180 deg/s"
+    },
+    "sdk": {
+      "url": "https://github.com/xArm-Developer/xArm-Python-SDK/blob/master/doc/api/xarm_api.md",
+      "note": "reported states and error codes"
+    },
+    "gravity": {
+      "url": "https://docs.api.ufactory.cc/private_modbus_tcp/p12-other-robotic-arm-function-51-100.html",
+      "note": "register 51: gravity direction of the torque compensation"
+    }
+  },
+  "default_mode": "model_pd",
+  "recommended_mode": {
+    "name": "servo",
+    "reason": "the position mode of the real controller: its integral part holds the arm at the target under load"
+  },
+  "simulated_as": "One MuJoCo actuator per joint. Without `controller_mode` it is the servo of the pack model (model_pd); a scene that chooses another mode with kp and kd gets the gains of that mode. Gravity is compensated in every mode; the control stack keeps the target below the joint speed.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "joint1": 800.0,
+        "joint2": 800.0,
+        "joint3": 800.0,
+        "joint4": 300.0,
+        "joint5": 300.0,
+        "joint6": 300.0
+      },
+      "unit": "N*m/rad",
+      "source": "gain of the pack model; not published by the maker",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": {
+        "joint1": 80.0,
+        "joint2": 80.0,
+        "joint3": 80.0,
+        "joint4": 30.0,
+        "joint5": 30.0,
+        "joint6": 30.0
+      },
+      "unit": "N*m*s/rad",
+      "source": "gain of the pack model; not published by the maker",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": 0.1,
+      "unit": "kg*m^2",
+      "source": "value of the pack model",
+      "level": "chosen"
+    },
+    "joint_friction": {
+      "value": 1.0,
+      "unit": "N*m",
+      "source": "value of the pack model",
+      "level": "chosen"
+    },
+    "viscous_friction": {
+      "value": 2.0,
+      "unit": "N*m*s/rad",
+      "source": "value of the pack model",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it."
+    },
+    "servo": {
+      "kind": "position_servo",
+      "law": "torque = kp (target - q) + ki integral(target - q) - kd speed, cut at the torque limit; the integral part at integral_limit",
+      "kp": {
+        "value": {
+          "joint1": 3080.0,
+          "joint2": 3090.0,
+          "joint3": 946.0,
+          "joint4": 739.0,
+          "joint5": 737.0,
+          "joint6": 641.0
+        },
+        "unit": "N*m/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+        "level": "estimated",
+        "range": [
+          160.0,
+          8600.0
+        ],
+        "note": "the maker publishes no gains; the range is a delay of 0.03 to 0.1 s"
+      },
+      "kd": {
+        "value": {
+          "joint1": 152.0,
+          "joint2": 152.0,
+          "joint3": 45.3,
+          "joint4": 35.0,
+          "joint5": 34.8,
+          "joint6": 30.1
+        },
+        "unit": "N*m*s/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+        "level": "estimated",
+        "range": [
+          15.0,
+          250.0
+        ]
+      },
+      "ki": {
+        "value": {
+          "joint1": 6160.0,
+          "joint2": 6170.0,
+          "joint3": 1890.0,
+          "joint4": 1480.0,
+          "joint5": 1470.0,
+          "joint6": 1280.0
+        },
+        "unit": "N*m/(rad*s)",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2), kp / ki = 0.5 s",
+        "level": "estimated",
+        "range": [
+          320.0,
+          17000.0
+        ]
+      },
+      "integral_limit": {
+        "value": {
+          "joint1": 8.58,
+          "joint2": 8.58,
+          "joint3": 8.58,
+          "joint4": 2.45,
+          "joint5": 2.45,
+          "joint6": 2.45
+        },
+        "unit": "N*m",
+        "source": "torque of a quarter of the rated payload (5 kg) at full reach (0.7 m), last three joints at 0.2 m",
+        "level": "estimated",
+        "range": [
+          0,
+          34.3
+        ],
+        "note": "bounded because the protective stop of the arm is not simulated: it limits what the integral part adds when the arm is blocked"
+      },
+      "integral": {
+        "value": true,
+        "unit": "",
+        "source": "the arm keeps its repeatability with the rated payload in the hand, which a servo without an integral part or a load model would not",
+        "level": "derived"
+      },
+      "holds_weight": {
+        "value": true,
+        "unit": "",
+        "source": "gravity",
+        "level": "datasheet"
+      },
+      "tracking_delay_s": {
+        "value": 0.05,
+        "unit": "s",
+        "source": "usual for a streamed position servo of this class of arm; not published",
+        "level": "estimated",
+        "range": [
+          0.03,
+          0.1
+        ]
+      },
+      "note": "on the arm: streamed joint targets, each reached at the largest speed without planning"
+    },
+    "position": {
+      "kind": "position_servo",
+      "law": "the controller plans to the target with set speed and acceleration; the drive follows with its own loops"
+    },
+    "joint velocity": {
+      "kind": "velocity_servo",
+      "law": "the drive follows a joint speed"
+    },
+    "cartesian velocity": {
+      "kind": "velocity_servo",
+      "law": "the controller turns a tool speed into joint speeds"
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 250,
+      "unit": "Hz",
+      "source": "servo_guide",
+      "level": "datasheet",
+      "note": "servo mode"
+    },
+    "command_min_hz": {
+      "value": 30,
+      "unit": "Hz",
+      "source": "servo_guide",
+      "level": "datasheet",
+      "note": "servo mode, proposed"
+    },
+    "watchdog_s": {
+      "value": 0.2,
+      "unit": "s",
+      "source": "ros_readme",
+      "level": "firmware",
+      "note": "velocity modes only"
+    },
+    "watchdog_action": {
+      "value": "stops",
+      "unit": "",
+      "source": "ros_readme",
+      "level": "firmware",
+      "note": "velocity modes only"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": 3.1416,
+      "unit": "rad/s",
+      "source": "specifications",
+      "level": "datasheet"
+    },
+    "torque": {
+      "value": {
+        "joint1": 163.2,
+        "joint2": 163.2,
+        "joint3": 81.6,
+        "joint4": 81.6,
+        "joint5": 30.6,
+        "joint6": 30.6
+      },
+      "unit": "N*m",
+      "source": "description",
+      "level": "firmware"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "device",
+      "unit": "",
+      "source": "gravity",
+      "level": "datasheet"
+    }
+  },
+  "motors": {
+    "gear_ratio": {
+      "value": 100,
+      "unit": "1",
+      "source": "description",
+      "level": "firmware"
+    },
+    "rated_torque": {
+      "value": {
+        "joint1": 64,
+        "joint2": 64,
+        "joint3": 32,
+        "joint4": 32,
+        "joint5": 12,
+        "joint6": 12
+      },
+      "unit": "N*m",
+      "source": "description: rated motor torque x gear ratio, losses left out",
+      "level": "derived"
+    }
+  },
+  "signals": {
+    "current": {
+      "value": true,
+      "unit": "",
+      "source": "sdk",
+      "level": "firmware"
+    },
+    "temperature": {
+      "value": true,
+      "unit": "",
+      "source": "sdk",
+      "level": "firmware"
+    },
+    "error_code": {
+      "value": true,
+      "unit": "",
+      "source": "sdk",
+      "level": "firmware"
+    },
+    "torque": {
+      "value": true,
+      "unit": "",
+      "source": "sdk",
+      "level": "firmware",
+      "note": "an estimate; a torque sensor is an option at the tool"
+    }
+  },
+  "not_modelled": [
+    "the protective stop: the real arm stops and holds still when the joint torque leaves the expected value; the simulated arm keeps pushing up to its torque limit",
+    "the command rate and the planner of the position mode"
+  ],
+  "not_published": [
+    {
+      "what": "gains, integral part and tracking delay of the joint position loop",
+      "instead": "estimated gains that give a delay of 0.05 s; an integral part bounded at integral_limit"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: it is not simulated"
+    },
+    {
+      "what": "rotor inertia and joint friction",
+      "instead": "chosen values, see simulation"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "ars.procedural-lidar.v1",
+  "id": "hokuyo-ust-10lx",
+  "vendor": "hokuyo",
+  "product": "hokuyo.ust_10lx",
+  "label": "UST-10LX",
+  "kind": "sensor.lidar.rotating",
+  "shape": "box",
+  "body_mm": {
+    "value": [
+      50,
+      50,
+      70
+    ],
+    "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (50 x 50 x 70 mm, sensor only)",
+    "level": "datasheet"
+  },
+  "optical_height_mm": {
+    "value": 55.0,
+    "source": "not on the product page; scan plane taken in the upper optical window of the 70 mm body",
+    "level": "inferred"
+  },
+  "mount": {
+    "standard": null
+  },
+  "mass_g": {
+    "value": 130,
+    "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (130 g excluding cable)",
+    "level": "datasheet"
+  },
+  "stream": {
+    "name": "lidar",
+    "scan": {
+      "kind": "spinning",
+      "elevations_deg": {
+        "value": [
+          0.0
+        ],
+        "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (single scan plane)",
+        "level": "datasheet"
+      },
+      "azimuth_fov_deg": {
+        "value": [
+          -135.0,
+          135.0
+        ],
+        "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (scan angle 270 deg, centred on the front)",
+        "level": "datasheet"
+      },
+      "columns": {
+        "value": 1081,
+        "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (angular resolution 0.25 deg over 270 deg: 270 / 0.25 + 1 steps)",
+        "level": "derived"
+      },
+      "frame_rate_hz": {
+        "value": 40.0,
+        "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (25 ms per scan)",
+        "level": "datasheet"
+      },
+      "direction": {
+        "value": "ccw",
+        "source": "Hokuyo SCIP protocol: step 0 is the rightmost direction and steps increase counter-clockwise (recalled)",
+        "level": "inferred"
+      }
+    },
+    "model": {
+      "min_range_m": {
+        "value": 0.06,
+        "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (detection range from 0.06 m)",
+        "level": "datasheet"
+      },
+      "max_range_m": {
+        "value": {
+          "0.1": 4.0,
+          "0.9": 10.0
+        },
+        "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (10 m on white Kent sheet, taken as 90 % reflectance; 4 m at 10 % diffuse reflectance)",
+        "level": "datasheet"
+      },
+      "detection_at_max": {
+        "value": 0.9,
+        "source": "Ouster OS1 max ranges are specified at >90 % detection probability (https://cdn.shopify.com/s/files/1/0400/1752/6943/files/datasheet-rev7-v3p0-os1.pdf); Hokuyo gives no probability",
+        "level": "inferred"
+      },
+      "sigma_floor_m": {
+        "value": 0.03,
+        "source": "https://www.hokuyo-aut.jp/search/single.php?serial=167 (repeatability sigma < 30 mm; accuracy +-40 mm on white Kent sheet; the bound is used)",
+        "level": "datasheet"
+      },
+      "sigma_ref": {
+        "value": {
+          "sigma_m": 0.04,
+          "range_m": 4.0,
+          "reflectivity": 0.1
+        },
+        "source": "no published weak-target precision; 1.33 x the white-sheet bound at the 10 % max range",
+        "level": "inferred"
+      },
+      "range_resolution_m": {
+        "value": 0.001,
+        "source": "Hokuyo SCIP protocol reports millimetres (recalled)",
+        "level": "inferred"
+      },
+      "divergence_deg": {
+        "value": [
+          0.25,
+          0.25
+        ],
+        "source": "not published; taken equal to the 0.25 deg angular resolution (https://www.hokuyo-aut.jp/search/single.php?serial=167)",
+        "level": "inferred"
+      },
+      "return_merge_m": {
+        "value": 0.3,
+        "source": "ars.world.render.lidar design: returns closer than about half the pulse length merge into one mixed point; pulse width not published",
+        "level": "designed"
+      },
+      "return_mode": {
+        "value": "strongest",
+        "source": "not published (single return assumed)",
+        "level": "inferred"
+      },
+      "detection_width": {
+        "value": 0.05,
+        "source": "ars.world.render.lidar design: log-range width of the detection fall-off; no published curve",
+        "level": "designed"
+      },
+      "beam_samples": {
+        "value": 5,
+        "source": "ars.world.render.lidar design: centre + 4 rays on the FWHM ellipse",
+        "level": "designed"
+      }
+    }
+  }
+}

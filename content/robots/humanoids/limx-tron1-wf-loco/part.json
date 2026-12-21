@@ -1,0 +1,64 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/humanoids/limx-tron1-wf-loco",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [],
+  "controllers": {
+    "locomotion": "locomotion/locomotion.json"
+  },
+  "properties": {
+    "max_speed_m_s": {
+      "value": 0.5,
+      "level": "inferred",
+      "source": "Trained on vx in [-0.7, 0.7] m/s (https://github.com/limxdynamics/tron1-rl-isaaclab/blob/5a71c21c15b18e48d235d4cfe06d5cd7b01f9778/exts/bipedal_locomotion/bipedal_locomotion/tasks/locomotion/cfg/WF/limx_base_env_cfg.py); measured in plain MuJoCo (5 ms Euler, 20 iterations): vx 0.5 m/s tracks at 0.43 m/s. Sideways twist is not tracked (holonomic false)."
+    },
+    "max_yaw_rad_s": {
+      "value": 1.0,
+      "level": "inferred",
+      "source": "Trained on wz in [-pi, pi] rad/s from a heading command; measured in ARS: wz 1.0 rad/s tracks at about 1.1 rad/s (63 deg/s, README)."
+    },
+    "max_accel_m_s2": {
+      "value": 0.5,
+      "level": "designed",
+      "source": "Chosen for the base planner: 0 to the speed cap in 1 s; faster ramps make the wheel-legged policy pitch and overshoot the stop (9-target base_move matrix, README)."
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 1.0,
+      "level": "designed",
+      "source": "Chosen for the base planner: 0 to the yaw cap in 1 s (9-target base_move matrix, README)."
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ]
+  },
+  "tags": {
+    "ars:vendor": "limx",
+    "ars:morphology": "wheel-biped-8dof",
+    "ars:base.type": "legged",
+    "ars:class": {
+      "value": "support.legged",
+      "source": "https://github.com/limxdynamics/robot-description/blob/8e44031d1e7aebb54e493f100c9d10a6963d9855/pointfoot/WF_TRON1A/xml/robot.xml",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "locomotion policy",
+    "mesh collision"
+  ]
+}

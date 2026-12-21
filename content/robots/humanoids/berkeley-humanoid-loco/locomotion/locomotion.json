@@ -1,0 +1,89 @@
+{
+  "schema": "ars.locomotion-policy.v1",
+  "policy": "policy.pt",
+  "source": {
+    "onnx": "policy.onnx",
+    "onnx_sha256": "311d30e935f55adfd00e044b27c66fee83f8bea3197aba83acaed5f271983013",
+    "licence": "Apache-2.0 (trained for ARS from MuJoCo Playground, Apache-2.0)",
+    "trained_by": "ARS: MuJoCo Playground BerkeleyHumanoidJoystickFlatTerrain (https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/mujoco_playground/_src/locomotion/berkeley_humanoid/joystick.py) with https://github.com/google-deepmind/mujoco_playground/blob/380e5bdc05fd9b5cbb8df3067e888b00f0f79c02/rss2025/learning/train_jax_ppo.py defaults, 160.6 M environment steps, seed 1, zero-command stand terms (the feet_phase reward only above a 0.1 command norm and stand_still -1.0, so the policy stands rather than marches in place at a zero command); observation normalisation folded into the exported network, deterministic action tanh(mean)",
+    "conversion": "Brax checkpoint -> ONNX (torch.onnx, max |ONNX - Brax| < 2e-6); python tools/robots/policy_to_torchscript.py policy.onnx policy.pt"
+  },
+  "joint_names": [
+    "LL_HR",
+    "LL_HAA",
+    "LL_HFE",
+    "LL_KFE",
+    "LL_FFE",
+    "LL_FAA",
+    "LR_HR",
+    "LR_HAA",
+    "LR_HFE",
+    "LR_KFE",
+    "LR_FFE",
+    "LR_FAA"
+  ],
+  "actuators": [
+    "LL_HR",
+    "LL_HAA",
+    "LL_HFE",
+    "LL_KFE",
+    "LL_FFE",
+    "LL_FAA",
+    "LR_HR",
+    "LR_HAA",
+    "LR_HFE",
+    "LR_KFE",
+    "LR_FFE",
+    "LR_FAA"
+  ],
+  "default_joint_pos": [
+    -0.071,
+    0.103,
+    -0.463,
+    0.983,
+    -0.35,
+    0.126,
+    0.071,
+    -0.103,
+    -0.463,
+    0.983,
+    -0.35,
+    -0.126
+  ],
+  "action_scale": 0.5,
+  "policy_dt_s": 0.02,
+  "integrator": "euler",
+  "max_timestep_s": 0.002,
+  "min_solver_iterations": 20,
+  "imu_site": "imu",
+  "gait": {
+    "frequency_hz": 1.375,
+    "offsets_rad": [
+      0.0,
+      3.141592653589793
+    ]
+  },
+  "observation": [
+    "base_linvel",
+    "base_gyro",
+    "projected_gravity",
+    "command",
+    "joint_pos",
+    "joint_vel",
+    "last_action",
+    "gait_phase"
+  ],
+  "command_names": [
+    "vx_m_s",
+    "vy_m_s",
+    "wz_rad_s"
+  ],
+  "settled": {
+    "lin_m_s": 0.03,
+    "ang_deg_s": 3.0
+  },
+  "base_move_tolerance": {
+    "pos_m": 0.05,
+    "yaw_deg": 5.0
+  }
+}

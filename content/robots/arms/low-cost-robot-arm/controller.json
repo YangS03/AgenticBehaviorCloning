@@ -1,0 +1,248 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "low_cost_robot (Alexander Koch)",
+    "hardware": "2 x XL430-W250 at 12 V, 4 x XL330-M288 at 5 V",
+    "firmware": "factory registers"
+  },
+  "sources": {
+    "project": {
+      "url": "https://github.com/AlexanderKoch-Koch/low_cost_robot/blob/0602b0c1e6a67d8f6ab96f81d1378639018d98af/dynamixel.py",
+      "note": "the project code writes no gains, so the factory values hold; servo list in the README"
+    },
+    "law": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+      "note": "control table of the X series: position gain / 128, PWM limit 885"
+    },
+    "XL330-M288": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+      "note": "stall torque 0.52 N*m, no-load speed 103 rpm at 5 V"
+    },
+    "XL430-W250": {
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/",
+      "note": "stall torque 1.5 N*m, no-load speed 61 rpm at 12 V"
+    },
+    "bam": {
+      "url": "https://github.com/Rhoban/bam/tree/main/bam/params",
+      "note": "model m1 identified on real XL330 and MX-64 servos"
+    }
+  },
+  "default_mode": "position (operating mode 3)",
+  "simulated_as": "MuJoCo position actuators: kp from the position register, force limit = stall torque, and the back-EMF of the motor as joint damping, so a joint reaches no more than its no-load speed. No gravity compensation: like the real arm it sags under its weight and a load.",
+  "recommended_mode": {
+    "name": "position (operating mode 3)",
+    "reason": "the position servo of the robot with the gains of its drives; it sags under load as the real one does"
+  },
+  "modes": {
+    "position (operating mode 3)": {
+      "kind": "register_servo",
+      "law": "PWM = P/128 x position error in encoder ticks (4096 per turn), at most 100 % (885); motor voltage = PWM x supply. No current or torque loop, so the torque falls with the speed (back-EMF)",
+      "kp": {
+        "value": {
+          "base_rotation": 5.5246,
+          "pitch": 5.5246,
+          "elbow": 1.197,
+          "wrist_pitch": 1.197,
+          "wrist_roll": 1.197,
+          "gripper": 1.197
+        },
+        "unit": "N*m/rad",
+        "source": "law: P/128 x 651.9 ticks/rad / 885 x stall torque (XL330-M288, XL430-W250)",
+        "level": "derived"
+      },
+      "kd": {
+        "value": {
+          "base_rotation": 0,
+          "pitch": 0,
+          "elbow": 0,
+          "wrist_pitch": 0,
+          "wrist_roll": 0,
+          "gripper": 0
+        },
+        "unit": "N*m*s/rad",
+        "source": "law: the back-EMF is motors.viscous_friction, the D register is left out",
+        "level": "derived"
+      },
+      "registers": {
+        "value": [
+          [
+            "Position P Gain XL430",
+            640
+          ],
+          [
+            "Position P Gain XL330",
+            400
+          ],
+          [
+            "Position I Gain",
+            0
+          ],
+          [
+            "Position D Gain",
+            0
+          ]
+        ],
+        "unit": "",
+        "source": "project",
+        "level": "firmware",
+        "note": "kp and kd leave out I and D"
+      }
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "base_rotation": 6.388,
+        "pitch": 6.388,
+        "elbow": 10.786,
+        "wrist_pitch": 10.786,
+        "wrist_roll": 10.786,
+        "gripper": 10.786
+      },
+      "unit": "rad/s",
+      "source": "XL330-M288, XL430-W250",
+      "level": "datasheet",
+      "note": "no-load speed"
+    },
+    "torque": {
+      "value": {
+        "base_rotation": 1.5,
+        "pitch": 1.5,
+        "elbow": 0.52,
+        "wrist_pitch": 0.52,
+        "wrist_roll": 0.52,
+        "gripper": 0.52
+      },
+      "unit": "N*m",
+      "source": "XL330-M288, XL430-W250",
+      "level": "datasheet",
+      "note": "stall torque"
+    }
+  },
+  "compensation": {
+    "gravity": {
+      "value": "nobody: the servo holds the weight with its position error",
+      "unit": "",
+      "source": "law",
+      "level": "datasheet"
+    }
+  },
+  "motors": {
+    "type": {
+      "value": {
+        "base_rotation": "XL430-W250",
+        "pitch": "XL430-W250",
+        "elbow": "XL330-M288",
+        "wrist_pitch": "XL330-M288",
+        "wrist_roll": "XL330-M288",
+        "gripper": "XL330-M288"
+      },
+      "unit": "",
+      "source": "project",
+      "level": "firmware"
+    },
+    "peak_torque": {
+      "value": {
+        "base_rotation": 1.5,
+        "pitch": 1.5,
+        "elbow": 0.52,
+        "wrist_pitch": 0.52,
+        "wrist_roll": 0.52,
+        "gripper": 0.52
+      },
+      "unit": "N*m",
+      "source": "XL330-M288, XL430-W250",
+      "level": "datasheet",
+      "note": "stall torque"
+    },
+    "peak_current": {
+      "value": {
+        "base_rotation": 1.4,
+        "pitch": 1.4,
+        "elbow": 1.47,
+        "wrist_pitch": 1.47,
+        "wrist_roll": 1.47,
+        "gripper": 1.47
+      },
+      "unit": "A",
+      "source": "XL330-M288, XL430-W250",
+      "level": "datasheet",
+      "note": "stall current"
+    },
+    "no_load_speed": {
+      "value": {
+        "base_rotation": 6.388,
+        "pitch": 6.388,
+        "elbow": 10.786,
+        "wrist_pitch": 10.786,
+        "wrist_roll": 10.786,
+        "gripper": 10.786
+      },
+      "unit": "rad/s",
+      "source": "XL330-M288, XL430-W250",
+      "level": "datasheet"
+    },
+    "rotor_inertia": {
+      "value": {
+        "base_rotation": 0.005,
+        "pitch": 0.005,
+        "elbow": 0.0016,
+        "wrist_pitch": 0.0016,
+        "wrist_roll": 0.0016,
+        "gripper": 0.0016
+      },
+      "unit": "kg*m^2",
+      "source": "bam: XL330 measured; XL430 between XL330 and MX-64",
+      "level": "estimated",
+      "range": [
+        0.0016,
+        0.06
+      ]
+    },
+    "joint_friction": {
+      "value": {
+        "base_rotation": 0.05,
+        "pitch": 0.05,
+        "elbow": 0.0191,
+        "wrist_pitch": 0.0191,
+        "wrist_roll": 0.0191,
+        "gripper": 0.0191
+      },
+      "unit": "N*m",
+      "source": "bam: XL330 measured; XL430 between XL330 and MX-64",
+      "level": "estimated",
+      "range": [
+        0.019,
+        0.4
+      ]
+    },
+    "viscous_friction": {
+      "value": {
+        "base_rotation": 0.2348,
+        "pitch": 0.2348,
+        "elbow": 0.0482,
+        "wrist_pitch": 0.0482,
+        "wrist_roll": 0.0482,
+        "gripper": 0.0482
+      },
+      "unit": "N*m*s/rad",
+      "source": "XL330-M288, XL430-W250: stall torque / no-load speed (back-EMF of the motor)",
+      "level": "derived"
+    }
+  },
+  "not_modelled": [
+    "the I and D registers",
+    "the overload protection: a real servo switches its torque off when it is blocked too long",
+    "motor heat"
+  ],
+  "not_published": [
+    {
+      "what": "rotor inertia and friction of the joints",
+      "instead": "values of measured servos of the same family"
+    },
+    {
+      "what": "heat model and derating of the servos",
+      "instead": "motor heat is not simulated"
+    }
+  ]
+}

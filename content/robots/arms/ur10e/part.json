@@ -1,0 +1,204 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/ur10e",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": "ur:ur10e-base-4xM8",
+        "source": "UR10e mounting figure: 4 x diameter 8.4, diameter 170, 45 degrees: https://www.universal-robots.com/manuals/EN/HTML/SW5_24/Content/prod-usr-man/complianceUR10e/H_g5_sections/mechanical_interface_g5/securing_arm.htm ; footprint diameter 190 mm: https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "UR e-series tool flange EN ISO 9409-1-50-4-M6: https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/ , https://www.universal-robots.com/articles/ur/application-installation/end-effector-mounting-on-tool-output-flange/",
+        "level": "datasheet"
+      },
+      "frame": {
+        "body": "wrist_3_link"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 12.5,
+          "source": "UR10e datasheet: https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "Menagerie attachment_site sits at wrist_3_link y 0.100 m, 16.8 mm short of the wrist3 visual mesh face (y 0.1168 m); UR10e DH d6 is 0.11655 m (https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/), so the site is not the flange face; the composer derives the face from the wrist_3_link geometry along the wrist 3 axis",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "UR e-series joint position controller holds the commanded joint positions under load (industrial servo with the arm gravity model; Freedrive is gravity compensated): https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 32.7,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.9111225994979006,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "universal-robots",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 1.3,
+      "source": "UR10e datasheet: https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/",
+      "level": "datasheet"
+    },
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/ur10e/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "universal-robots.e-series.ur10e",
+      "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot",
+    "e-series"
+  ],
+  "actuator_limits": {
+    "shoulder_pan": {
+      "joint": "shoulder_pan_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0944,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/ (UR10e datasheet, Axis movement: base/shoulder +-120 deg/s, elbow/wrists +-180 deg/s) (max speed 120 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 330,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "shoulder_lift": {
+      "joint": "shoulder_lift_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.0944,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/ (UR10e datasheet, Axis movement: base/shoulder +-120 deg/s, elbow/wrists +-180 deg/s) (max speed 120 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 330,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "elbow": {
+      "joint": "elbow_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/ (UR10e datasheet, Axis movement: base/shoulder +-120 deg/s, elbow/wrists +-180 deg/s) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_1": {
+      "joint": "wrist_1_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/ (UR10e datasheet, Axis movement: base/shoulder +-120 deg/s, elbow/wrists +-180 deg/s) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 54,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_2": {
+      "joint": "wrist_2_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/ (UR10e datasheet, Axis movement: base/shoulder +-120 deg/s, elbow/wrists +-180 deg/s) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 54,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    },
+    "wrist_3": {
+      "joint": "wrist_3_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur10e/ (UR10e datasheet, Axis movement: base/shoulder +-120 deg/s, elbow/wrists +-180 deg/s) (max speed 180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 54,
+        "source": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/ (joint size torque table)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "gravity": 0.0,
+  "substeps": 4,
+  "control_hz": 30,
+  "bodies": [
+    {
+      "name": "pan",
+      "position": [
+        0,
+        0,
+        0.12
+      ],
+      "half_extents": [
+        0.08,
+        0.06,
+        0.005
+      ]
+    },
+    {
+      "name": "block",
+      "position": [
+        -0.035,
+        0,
+        0.14
+      ],
+      "half_extents": [
+        0.015,
+        0.015,
+        0.015
+      ]
+    }
+  ],
+  "particles": [
+    {
+      "name": "sample",
+      "material": "water",
+      "spacing_m": 0.006,
+      "fill": {
+        "volume_ml": 2,
+        "region": [
+          [
+            0.018,
+            -0.018,
+            0.131
+          ],
+          [
+            0.052,
+            0.018,
+            0.15
+          ]
+        ]
+      }
+    }
+  ],
+  "particle_options": {
+    "min_rtf": 0.001
+  },
+  "thermal": {
+    "ambient_k": 290,
+    "nodes": [
+      {
+        "name": "pan",
+        "capacity_j_k": 10,
+        "setpoint_k": 350
+      },
+      {
+        "name": "block",
+        "capacity_j_k": 2,
+        "initial_k": 290
+      },
+      {
+        "name": "sample",
+        "capacity_j_k": 0.01,
+        "initial_k": 290
+      }
+    ],
+    "links": [
+      {
+        "a": "pan",
+        "b": "block",
+        "conductance_w_k": 2,
+        "gap_m": 0.001
+      },
+      {
+        "a": "pan",
+        "b": "sample",
+        "conductance_w_k": 0.01,
+        "gap_m": 0.03
+      }
+    ]
+  }
+}

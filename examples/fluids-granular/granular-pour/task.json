@@ -1,0 +1,54 @@
+{
+  "schema": "ars.task.v1",
+  "name": "granular_pour",
+  "scene": "scene.json",
+  "scene_sha256": "8c1e51d4891411002da996b04c8573425dcf162f29ad4d4f200c5856682bcfde",
+  "goal": {
+    "kind": "all",
+    "of": [
+      {
+        "kind": "hold_for",
+        "seconds": 0.5,
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "liquid_volume",
+                "subject": "rice",
+                "container": "rig/receiver",
+                "lower": 96,
+                "upper": 1000
+              },
+              {
+                "kind": "liquid_volume",
+                "subject": "rice",
+                "container": "rig/cup",
+                "lower": 0,
+                "upper": 15
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "always",
+        "of": [
+          {
+            "kind": "liquid_volume",
+            "subject": "rice",
+            "container": "spilled",
+            "lower": 0,
+            "upper": 6
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 300,
+  "seed": 0,
+  "instructions": [
+    "Tilt the cup about its rim hinge so that at least 96 mL of its 120 mL of rice settles in the receiver and at most 15 mL stays in the cup, held for 0.5 s, while spilling at most 6 mL at any time."
+  ],
+  "terminate_on_success": true
+}

@@ -1,0 +1,78 @@
+{
+ "area": "ARS",
+ "title": "Contract",
+ "items": [
+  {
+   "id": "ARS-01",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.ars:run",
+   "text": "Every scene object pack passes the ARS v2 manifest and semantics checks.",
+   "domain": "every scene object pack",
+   "measure": "ARS v2 pack manifest and semantics checks",
+   "threshold_source": "pass/fail of the pack checks (no number)",
+   "impact": "physics",
+   "rework_cost": "recheck",
+   "evidence": "S:objects[].pack;pack:semantics,entry"
+  },
+  {
+   "id": "ARS-02",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.ars:run",
+   "text": "Every object MJCF imports into ARS with zero warnings, and every joint is a hinge, slide or free joint.",
+   "domain": "every scene object MJCF",
+   "measure": "ARS import log and joint types",
+   "threshold_source": "zero import warnings; joint types in {hinge, slide, free}",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "S:objects;MJCF:joint.type;ARS run:status,error"
+  },
+  {
+   "id": "ARS-03",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "ARS-03"
+   ],
+   "checker": "checks.ars:run",
+   "text": "The scene loads and steps ARS-03.steps steps without error on every device in ARS-03.devices.",
+   "domain": "the scene on each device in ARS-03.devices",
+   "measure": "load and step ARS-03.steps steps (FBA: ARS-03.fba_steps) per device",
+   "threshold_source": "ARS-03.devices (cpu, cuda:0); steps 500 (existing value)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "S;ARS run:status,artifact_path",
+   "fix": "Fix the load error the reason names (pack, MJCF or joint type; see the ARS-01/02 rows), commit and run `<C>` again. A reason that is only an infra error (CUDA, `ARS kernel cache: ...`, `checker error: ...`) is not the scene's fault: report it.",
+   "doc": "refs/trial.md#running-a-trial"
+  },
+  {
+   "id": "ARS-04",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.static:run",
+   "text": "Every mesh path is model-relative, and the scene source is a clean Git repo outside the ARS checkout.",
+   "domain": "every MJCF asset path and the scene source repo",
+   "measure": "static path and git-status scan",
+   "threshold_source": "zero absolute or out-of-model paths; zero uncommitted files",
+   "impact": "record",
+   "rework_cost": "record",
+   "evidence": "MJCF:asset.*.file;W:ars.src;Git tree"
+  }
+ ]
+}

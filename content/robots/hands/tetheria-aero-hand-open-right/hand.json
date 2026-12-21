@@ -1,0 +1,249 @@
+{
+ "schema": "ars.hand-import.v2",
+ "id": "tetheria-aero-hand-open-right",
+ "source": {
+  "xml": "tetheria_aero_hand_open/right_hand.xml",
+  "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/6da8b971844845de6ab27315aacc3a3fea4ddb8e/tetheria_aero_hand_open"
+ },
+ "vendor": "tetheria",
+ "product": {
+  "value": "tetheria.aero_hand_open",
+  "source": "https://tetheria.github.io/aero-hand-open",
+  "level": "datasheet"
+ },
+ "license": "Apache-2.0 (Menagerie model, third_party/mujoco_menagerie/tetheria_aero_hand_open/LICENSE)",
+ "mount": {
+  "body": "tetheria_mount",
+  "axis": [
+   1,
+   0,
+   0
+  ],
+  "standard": {
+   "value": null,
+   "source": "Aero Hand Open: mount plate pattern not published; adapters are generated",
+   "level": "inferred"
+  },
+  "source": "tetheria_mount plate at the wrist end, fingers along +X",
+  "level": "model"
+ },
+ "option": {
+  "value": {
+   "integrator": "implicitfast"
+  },
+  "source": "designed: the Menagerie demo settings (timestep 0.01 s, Euler, 5 iterations, eulerdamp off) are speed settings of the demo; library arms use implicitfast at the default 2 ms"
+ },
+ "contact_pads": {
+  "radius_m": 0.005,
+  "rolling_length_m": 0.0005,
+  "regions": [
+   {
+    "geoms": [
+     ".//geom[@name='if_tip']",
+     ".//geom[@name='mf_tip']",
+     ".//geom[@name='rf_tip']",
+     ".//geom[@name='pf_tip']"
+    ],
+    "thickness_m": 0.0062,
+    "surface": "geom[@material='aero_tip']",
+    "modulus_pa": 68948.0,
+    "level": "datasheet",
+    "source": "Ecoflex 00-30: tensile stress at 100 % extension, 10 psi (https://www.smooth-on.com/products/ecoflex-00-30/)."
+   },
+   {
+    "geoms": [
+     ".//geom[@name='th_tip']"
+    ],
+    "thickness_m": 0.0075,
+    "surface": "geom[@material='aero_tip']",
+    "modulus_pa": 68948.0,
+    "level": "datasheet",
+    "source": "Ecoflex 00-30: tensile stress at 100 % extension, 10 psi (https://www.smooth-on.com/products/ecoflex-00-30/)."
+   },
+   {
+    "geoms": [
+     ".//body[@name='right_index_proximal_link']/geom[@type='box']",
+     ".//body[@name='right_middle_proximal_link']/geom[@type='box']",
+     ".//body[@name='right_ring_proximal_link']/geom[@type='box']",
+     ".//body[@name='right_pinky_proximal_link']/geom[@type='box']"
+    ],
+    "thickness_m": 0.0024,
+    "surface": {
+     "type": "ellipsoid",
+     "pos": "0.0001 -0.0123 0.0212",
+     "size": "0.0028 0.0087 0.0111",
+     "quat": "0.7121 -0.0435 -0.05029 -0.6989"
+    },
+    "modulus_pa": 68948.0,
+    "level": "datasheet",
+    "source": "Ecoflex 00-30: tensile stress at 100 % extension, 10 psi (https://www.smooth-on.com/products/ecoflex-00-30/)."
+   },
+   {
+    "geoms": [
+     ".//geom[@name='palm_collision_7']"
+    ],
+    "thickness_m": 0.0035,
+    "surface": {
+     "type": "ellipsoid",
+     "pos": "0.0006 -0.0231 0.0579",
+     "size": "0.0024 0.0272 0.0462",
+     "quat": "-0.2856 -0.6562 0.6829 0.1466"
+    },
+    "modulus_pa": 68948.0,
+    "level": "datasheet",
+    "source": "Ecoflex 00-30: tensile stress at 100 % extension, 10 psi (https://www.smooth-on.com/products/ecoflex-00-30/)."
+   }
+  ],
+  "source": "Ecoflex inserts, assembly guide pp. 46-48. Median pad depths across tip mesh local Y and closed proximal/palm mold cavities. Ellipsoids approximate cast volume and palmar footprint; registration provisional. https://github.com/Chestnut-Robotics/aero-hand-open/tree/7bb2f234/hardware"
+ },
+ "fingers": {
+  "index": {
+   "joints": "right_index",
+   "tip_site": "if_tip"
+  },
+  "middle": {
+   "joints": "right_middle",
+   "tip_site": "mf_tip"
+  },
+  "ring": {
+   "joints": "right_ring",
+   "tip_site": "rf_tip"
+  },
+  "little": {
+   "joints": "right_pinky",
+   "tip_site": "pf_tip"
+  },
+  "thumb": {
+   "joints": "right_thumb",
+   "tip_site": "th_tip",
+   "thumb": true
+  }
+ },
+ "grasp": {
+  "open": {
+   "patterns": []
+  },
+  "closed": {
+   "patterns": [
+    [
+     "thumb_A_cmc_abd",
+     0.9
+    ],
+    [
+     "_A_tendon",
+     0.0
+    ]
+   ]
+  },
+  "source": "designed synergy (patterns in hand.json, applied by tools/robots/import_menagerie_hand.py): flexion joints commanded towards the closing end of their range so the servos press on contact, abduction at home; checked by the contact grasp in tests/integration/test_hand_library.py",
+  "object": {
+   "value": {
+    "shape": "cylinder",
+    "radius_m": 0.025,
+    "half_height_m": 0.05,
+    "mass_kg": 0.1,
+    "friction": 1.0,
+    "contact": {
+     "priority": 1,
+     "solref": "0.004 1",
+     "solimp": "0.95 0.99 0.0005"
+    },
+    "in_palm_m": [
+     0.0504,
+     -0.0048,
+     -0.0093
+    ]
+   },
+   "source": "designed rigid test cylinder standing on a pedestal of its own footprint; its contact takes precedence over the hand's (priority 1) with solref 0.004 s (two 2 ms steps) and solimp 0.95 0.99 0.5 mm, so the measured depth is the geometry, not solver softness; in_palm_m (palm frame) is a point of a sweep of in_palm_m (+-15 mm, then +-6 mm in 3 mm steps), radius and approach axis around the closed-grasp centre (midpoint of the closed thumb tip and the mean closed finger tip) that met the shared playtest lift/slip/depth bounds",
+   "level": "designed"
+  }
+ },
+ "properties": {
+  "rated_mass_kg": {
+   "value": 0.4,
+   "source": "https://tetheria.github.io/aero-hand-open: under 400 g (upper bound)",
+   "level": "datasheet"
+  }
+ },
+ "channel_meaning": "Aero Hand targets: tendon lengths in m for index, middle, ring, pinky and thumb tendons 1-2 (shorter = flexed), thumb CMC abduction angle in rad; Menagerie actuator order",
+ "conversion": "Menagerie 6da8b971 tetheria_aero_hand_open/right_hand.xml; meshes referenced in the submodule; option replaced by integrator implicitfast (see hand.json option); home key, mount/palm sites; torque limit of the thumb abduction from controller.json",
+ "frames": {
+  "grasp_site": "grasp_site"
+ },
+ "look": {
+  "materials": {
+   "white": {
+    "rgba": [
+     0.9,
+     0.9,
+     0.88,
+     1
+    ],
+    "metallic": 0.0,
+    "roughness": 0.6
+   },
+   "gray": {
+    "rgba": [
+     0.62,
+     0.62,
+     0.62,
+     1
+    ],
+    "metallic": 0.0,
+    "roughness": 0.55
+   },
+   "aero_spring": {
+    "rgba": [
+     0.62,
+     0.63,
+     0.64,
+     1
+    ],
+    "metallic": 1.0,
+    "roughness": 0.3
+   },
+   "aero_tip": {
+    "rgba": [
+     0.85,
+     0.72,
+     0.45,
+     1
+    ],
+    "metallic": 0.0,
+    "roughness": 0.45
+   }
+  },
+  "geoms": [
+   {
+    "name": "(spring|tendon)",
+    "material": "aero_spring"
+   },
+   {
+    "mesh": "_tip_link$",
+    "material": "aero_tip"
+   },
+   {
+    "mesh": "^right_frame_link$",
+    "material": "gray"
+   }
+  ],
+  "source": "https://chestnut-robotics.github.io/aero-hand-open/ (renders https://raw.githubusercontent.com/chestnut-robotics/aero-hand-open/main/assets/overview1.png, overview5.png): off-white printed links, grey palm cover, amber fingertip pads, steel return springs where the model shows green debug cylinders"
+ },
+ "actuator_limits": {
+  "right_thumb_A_cmc_abd": {
+   "joint": "right_thumb_cmc_abd",
+   "speed_unit": "rad/s",
+   "effort_unit": "N*m",
+   "max_speed": {
+    "value": 11.6,
+    "source": "Feetech HL-3606 listing, 111 rpm without load: https://openelab.io/products/feetech-hl3606-ttl-servo-motor",
+    "level": "listing"
+   },
+   "max_effort": {
+    "value": 0.41,
+    "source": "torque setting 700 of 1000, driven 1:1 (https://github.com/TetherIA/aero-hand-open/tree/7bb2f23) x 0.59 N*m stall (https://openelab.io/products/feetech-hl3606-ttl-servo-motor)",
+    "level": "derived"
+   }
+  }
+ }
+}

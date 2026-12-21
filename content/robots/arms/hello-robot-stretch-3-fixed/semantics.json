@@ -1,0 +1,361 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "arm": [
+      "joint_lift",
+      "joint_arm_l0",
+      "joint_arm_l1",
+      "joint_arm_l2",
+      "joint_arm_l3",
+      "joint_wrist_yaw",
+      "joint_wrist_pitch",
+      "joint_wrist_roll"
+    ],
+    "gripper": [
+      "joint_gripper_slide",
+      "joint_gripper_finger_left_open",
+      "joint_gripper_finger_right_open"
+    ]
+  },
+  "channels": {
+    "arm": {
+      "actuators": [
+        "lift",
+        "arm",
+        "wrist_yaw",
+        "wrist_pitch",
+        "wrist_roll"
+      ],
+      "meaning": "lift/total telescopic extension in metres, wrist radians"
+    },
+    "gripper": {
+      "actuators": [
+        "gripper"
+      ],
+      "meaning": "coupled slider metres Grip force: servo force = kp*(target - q), clipped at forcerange (existing 100 N limit, this provenance force_limits); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    },
+    "head": {
+      "actuators": [
+        "head_pan",
+        "head_tilt"
+      ],
+      "meaning": "head radians"
+    }
+  },
+  "tcp": {
+    "site": "tcp"
+  },
+  "embedded_sensors": {
+    "d405": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "d405_cam",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "site": "d405__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                6.341362302272584e-07,
+                -0.0007963264582434141,
+                0.9999993658637698,
+                0.0007963264582434141
+              ]
+            },
+            "level": "inferred",
+            "source": "hello-robot-stretch-3-fixed/model.xml camera d405_rgb"
+          },
+          "modes": [
+            {
+              "width": 1280,
+              "height": 720,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 710.7920094906834,
+                "fy": 710.7920094906834,
+                "cx": 639.5,
+                "cy": 359.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 84 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            }
+          ],
+          "fov_deg": {
+            "value": [
+              84,
+              58,
+              92
+            ],
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+            "level": "datasheet"
+          },
+          "shutter": {
+            "value": "global",
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+            "level": "datasheet"
+          }
+        },
+        "depth": {
+          "kind": "depth",
+          "projection": "pinhole",
+          "site": "d405__optical_depth",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                6.341362302272584e-07,
+                -0.0007963264582434141,
+                0.9999993658637698,
+                0.0007963264582434141
+              ]
+            },
+            "level": "inferred",
+            "source": "hello-robot-stretch-3-fixed/model.xml camera d405_depth"
+          },
+          "modes": [
+            {
+              "width": 1280,
+              "height": 720,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 710.7920094906834,
+                "fy": 710.7920094906834,
+                "cx": 639.5,
+                "cy": 359.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 84 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            },
+            {
+              "width": 848,
+              "height": 480,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 470.89970628757777,
+                "fy": 470.89970628757777,
+                "cx": 423.5,
+                "cy": 239.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 84 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            }
+          ],
+          "fov_deg": {
+            "value": [
+              84,
+              58,
+              92
+            ],
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+            "level": "datasheet"
+          },
+          "shutter": {
+            "value": "global",
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+            "level": "datasheet"
+          }
+        }
+      }
+    },
+    "d435i_camera": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "realsense",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "site": "d435i_camera__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.015,
+                0.0
+              ],
+              "quaternion": [
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "level": "inferred",
+            "source": "hello-robot-stretch-3-fixed/model.xml camera d435i_camera_rgb"
+          },
+          "modes": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 1396.8086675255472,
+                "fy": 1396.8086675255472,
+                "cx": 959.5,
+                "cy": 539.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 69 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            }
+          ],
+          "fov_deg": {
+            "value": [
+              69,
+              42,
+              77
+            ],
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+            "level": "datasheet"
+          },
+          "shutter": {
+            "value": "rolling",
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+            "level": "datasheet"
+          }
+        },
+        "depth": {
+          "kind": "depth",
+          "projection": "pinhole",
+          "site": "d435i_camera__optical_depth",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ]
+            },
+            "level": "inferred",
+            "source": "hello-robot-stretch-3-fixed/model.xml camera d435i_camera_depth"
+          },
+          "modes": [
+            {
+              "width": 1280,
+              "height": 720,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 674.4192801798159,
+                "fy": 674.4192801798159,
+                "cx": 639.5,
+                "cy": 359.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 87 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            },
+            {
+              "width": 848,
+              "height": 480,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 446.80277311912806,
+                "fy": 446.80277311912806,
+                "cx": 423.5,
+                "cy": 239.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 87 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            }
+          ],
+          "fov_deg": {
+            "value": [
+              87,
+              58,
+              95
+            ],
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+            "level": "datasheet"
+          },
+          "shutter": {
+            "value": "global",
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+            "level": "datasheet"
+          }
+        }
+      }
+    },
+    "nav_camera": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "head_nav_cam",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "fov_deg": {
+            "value": [
+              90.2708671388278,
+              74.0
+            ],
+            "level": "inferred",
+            "source": "hello-robot-stretch-3-fixed/model.xml camera nav_camera_rgb; 640x480 inferred VGA raster because no resolution is authored"
+          },
+          "modes": [
+            {
+              "width": 640,
+              "height": 480,
+              "level": "inferred",
+              "source": "hello-robot-stretch-3-fixed/model.xml camera nav_camera_rgb; 640x480 inferred VGA raster because no resolution is authored",
+              "formula": "Rectilinear projection, square pixels, centred principal point."
+            }
+          ],
+          "site": "nav_camera__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                7.179664830023791e-16,
+                2.6794896585028623e-08,
+                -0.9999999999999993,
+                2.6794896585028623e-08
+              ]
+            },
+            "level": "inferred",
+            "source": "hello-robot-stretch-3-fixed/model.xml camera nav_camera_rgb; 640x480 inferred VGA raster because no resolution is authored"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+<mujoco model="robotis-rh-p12-rn">
+  <compiler angle="radian" meshdir="../../../mobile_manipulators/robotis-ffw-sg2-whole/meshes/ffw_description" autolimits="true" />
+  <option integrator="implicitfast" cone="elliptic" impratio="10" timestep="0.002" />
+  <default>
+    <default class="YM070-210-R051-RH">
+      <position kp="700" forcerange="-16 16" dampratio="2" />
+    </default>
+    <default class="YM080-230-B001-RH">
+      <position kp="60000" kv="200" forcerange="-780 780" />
+    </default>
+    <default class="XH540-V150-R">
+      <position kp="400" forcerange="-6.4 6.4" dampratio="1" />
+    </default>
+    <default class="XH430-V210-R">
+      <position kp="300" forcerange="-2.6 2.6" dampratio="1" />
+    </default>
+    <default class="YM080-230-R099-RH">
+      <position kp="3000" kv="80" forcerange="-61.4 61.4" />
+    </default>
+    <default class="YM070-210-R099-RH">
+      <position kp="1800" kv="25" forcerange="-31.7 31.7" />
+    </default>
+    <default class="PH42-020-S300-R">
+      <position kp="400" kv="12" forcerange="-5.1 5.1" />
+    </default>
+    <default class="RH-P12-RN">
+      <position kp="250" kv="12.5" forcerange="-18.4 18.4" />
+    </default>
+  </default>
+  <asset>
+    <mesh name="base" file="../../../../mobile_manipulators/robotis-ffw-sg2-whole/meshes/ffw_description/meshes/common/rh_p12_rn_a/base.stl" scale="0.001 0.001 0.001" />
+    <mesh name="r1" file="../../../../mobile_manipulators/robotis-ffw-sg2-whole/meshes/ffw_description/meshes/common/rh_p12_rn_a/r1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="r2" file="../../../../mobile_manipulators/robotis-ffw-sg2-whole/meshes/ffw_description/meshes/common/rh_p12_rn_a/r2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="l1" file="../../../../mobile_manipulators/robotis-ffw-sg2-whole/meshes/ffw_description/meshes/common/rh_p12_rn_a/l1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="l2" file="../../../../mobile_manipulators/robotis-ffw-sg2-whole/meshes/ffw_description/meshes/common/rh_p12_rn_a/l2.stl" scale="0.001 0.001 0.001" />
+    <material name="ffw_dark" rgba="0.18 0.19 0.21 1" metallic="0.30" roughness="0.45" />
+  </asset>
+  <worldbody>
+    <body name="ee_base" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+      <inertial pos="0 0 0" mass="0.0001" diaginertia="1e-7 1e-7 1e-7" />
+      <site name="mount" pos="0 0 0" quat="1 0 0 0" size="0.004" rgba="0 0 1 0.4" />
+      <body name="gripper_l_rh_p12_rn_base" pos="0 0 0" quat="1 -0 -0 -0" gravcomp="1">
+        <inertial pos="0 0 0.032" mass="0.236" diaginertia="1e-06 1e-06 1e-06" />
+        <geom type="mesh" mesh="base" group="3" density="0" rgba="0 0 0 0" />
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" mesh="base" material="ffw_dark" />
+        <body name="gripper_l_rh_p12_rn_r1" pos="0 0.008 0.048" gravcomp="1">
+          <inertial pos="0 0.034 0.004" mass="0.068" diaginertia="1e-06 1e-06 1e-06" />
+          <joint name="gripper_l_joint1" pos="0 0 0" axis="1 0 0" range="0 1.1" actuatorfrcrange="-1000 1000" damping="0.3" armature="0.1" frictionloss="0" />
+          <geom type="mesh" mesh="r1" group="3" density="0" rgba="0 0 0 0" />
+          <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" mesh="r1" material="ffw_dark" />
+          <body name="gripper_l_rh_p12_rn_r2" pos="0 0.0493634 0.0285" gravcomp="1">
+            <site name="left_gripper_right_tip" pos="0 -0.00390000001 0.0200000002" zaxis="-0 -0.999999978 -0.000210760689" size="0.001" rgba="0 0 0 0" />
+            <inertial pos="0 0.006 0.011" mass="0.022" diaginertia="1e-06 1e-06 1e-06" />
+            <joint name="gripper_l_joint2" pos="0 0 0" axis="-1 0 0" range="0 1" actuatorfrcrange="-1000 1000" damping="0.3" armature="0.1" frictionloss="0" />
+            <geom type="mesh" mesh="r2" group="3" density="0" rgba="0 0 0 0" condim="4" friction="1.2 0.01 0.001" priority="1" />
+            <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" mesh="r2" material="ffw_dark" />
+          </body>
+        </body>
+        <body name="gripper_l_rh_p12_rn_l1" pos="0 -0.008 0.048" gravcomp="1">
+          <inertial pos="0 -0.034 0.004" mass="0.068" diaginertia="1e-06 1e-06 1e-06" />
+          <joint name="gripper_l_joint3" pos="0 0 0" axis="-1 0 0" range="0 1.1" actuatorfrcrange="-1000 1000" damping="0.3" armature="0.1" frictionloss="0" />
+          <geom type="mesh" mesh="l1" group="3" density="0" rgba="0 0 0 0" />
+          <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" mesh="l1" material="ffw_dark" />
+          <body name="gripper_l_rh_p12_rn_l2" pos="0 -0.0493634 0.0285" gravcomp="1">
+            <site name="left_gripper_left_tip" pos="0 0.00390000001 0.0200000002" zaxis="0 0.999999988 -0.00015588363" size="0.001" rgba="0 0 0 0" />
+            <inertial pos="0 -0.006 0.011" mass="0.022" diaginertia="1e-06 1e-06 1e-06" />
+            <joint name="gripper_l_joint4" pos="0 0 0" axis="1 0 0" range="0 1" actuatorfrcrange="-1000 1000" damping="0.3" armature="0.1" frictionloss="0" />
+            <geom type="mesh" mesh="l2" group="3" density="0" rgba="0 0 0 0" condim="4" friction="1.2 0.01 0.001" priority="1" />
+            <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" mesh="l2" material="ffw_dark" />
+          </body>
+        </body>
+      </body>
+      <body name="end_effector_l_link" pos="0 0 0.137" quat="0 -1 0 0" gravcomp="1">
+        <inertial pos="0 0 0" mass="0.0001" diaginertia="1e-7 1e-7 1e-7" />
+      </body>
+      <site name="tcp" pos="1.6046192e-17 0 0.137" quat="1 0 0 0" size="0.005" rgba="0 0.8 0 0.6" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="gripper_l_rh_p12_rn_r1" body2="gripper_l_rh_p12_rn_r2" />
+    <exclude body1="gripper_l_rh_p12_rn_l1" body2="gripper_l_rh_p12_rn_l2" />
+    <exclude body1="gripper_l_rh_p12_rn_r1" body2="gripper_l_rh_p12_rn_l1" />
+    <exclude body1="gripper_l_rh_p12_rn_r2" body2="gripper_l_rh_p12_rn_l2" />
+    <exclude body1="gripper_l_rh_p12_rn_base" body2="gripper_l_rh_p12_rn_r2" />
+    <exclude body1="gripper_l_rh_p12_rn_base" body2="gripper_l_rh_p12_rn_l2" />
+    <exclude body1="gripper_l_rh_p12_rn_base" body2="gripper_l_rh_p12_rn_r1" />
+    <exclude body1="gripper_l_rh_p12_rn_base" body2="gripper_l_rh_p12_rn_l1" />
+  </contact>
+  <equality>
+    <joint joint1="gripper_l_joint2" joint2="gripper_l_joint1" polycoef="0 1 0 0 0" />
+    <joint joint1="gripper_l_joint3" joint2="gripper_l_joint1" polycoef="0 1 0 0 0" />
+    <joint joint1="gripper_l_joint4" joint2="gripper_l_joint1" polycoef="0 1 0 0 0" />
+  </equality>
+  <actuator>
+    <position name="gripper_l_joint1" joint="gripper_l_joint1" class="RH-P12-RN" ctrlrange="-0.08 1.18" forcelimited="true" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0.2 0.2 0.2 0.2" ctrl="0.2" />
+  </keyframe>
+</mujoco>

@@ -1,0 +1,171 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver",
+  "download": null,
+  "original_files": {
+    "arm.urdf": "71439eb6e4e6312c93be28e93845da7b97ea52f8cfac672b3efd20c08ff6d048",
+    "eli_cs_robot_description/meshes/cs66/collision/base.stl": "3df9a06bcc0ddab3261080083967353ad11ca9da529dffa4badfb45f37320fd2",
+    "eli_cs_robot_description/meshes/cs66/collision/forearm.stl": "b8283da1ce885349f93fdcc5ab0727b46ef74f586672dd791944ab1784352dc4",
+    "eli_cs_robot_description/meshes/cs66/collision/shoulder.stl": "f1e5ffd56bd687192cec8992c9c52048e9c91ecfb0516eec32f8d2c411915318",
+    "eli_cs_robot_description/meshes/cs66/collision/upperarm.stl": "d97e73a597603b38aa33c15dbcbdb4510e3cd7efd4dd57f9af6f692903624298",
+    "eli_cs_robot_description/meshes/cs66/collision/wrist1.stl": "43128da46d9ba869d496ee484bfbac94f731849622576365673ed4043b740564",
+    "eli_cs_robot_description/meshes/cs66/collision/wrist2.stl": "d9579adb0c9da22c789294f98d9e4c5dabdf1e9d78cc74bc981d7f84a8049bcc",
+    "eli_cs_robot_description/meshes/cs66/collision/wrist3.stl": "b63da57a47516c29980c2d837a5da2187a76fc23aa50e324d1f73178223a8226"
+  },
+  "conversion": "Official kinematics retained; inferred native position servo and controller gravity model. Real gripper, pedestal and inter-arm calibration remain unavailable. See physical_controller and mass audit.",
+  "files": {
+    "elite-cs66/meshes/mesh_3df9a06bcc0ddab3261080083967353ad11ca9da529dffa4badfb45f37320fd2.stl": "3df9a06bcc0ddab3261080083967353ad11ca9da529dffa4badfb45f37320fd2",
+    "elite-cs66/meshes/mesh_43128da46d9ba869d496ee484bfbac94f731849622576365673ed4043b740564.stl": "43128da46d9ba869d496ee484bfbac94f731849622576365673ed4043b740564",
+    "elite-cs66/meshes/mesh_b63da57a47516c29980c2d837a5da2187a76fc23aa50e324d1f73178223a8226.stl": "b63da57a47516c29980c2d837a5da2187a76fc23aa50e324d1f73178223a8226",
+    "elite-cs66/meshes/mesh_b8283da1ce885349f93fdcc5ab0727b46ef74f586672dd791944ab1784352dc4.stl": "b8283da1ce885349f93fdcc5ab0727b46ef74f586672dd791944ab1784352dc4",
+    "elite-cs66/meshes/mesh_d9579adb0c9da22c789294f98d9e4c5dabdf1e9d78cc74bc981d7f84a8049bcc.stl": "d9579adb0c9da22c789294f98d9e4c5dabdf1e9d78cc74bc981d7f84a8049bcc",
+    "elite-cs66/meshes/mesh_d97e73a597603b38aa33c15dbcbdb4510e3cd7efd4dd57f9af6f692903624298.stl": "d97e73a597603b38aa33c15dbcbdb4510e3cd7efd4dd57f9af6f692903624298",
+    "elite-cs66/meshes/mesh_f1e5ffd56bd687192cec8992c9c52048e9c91ecfb0516eec32f8d2c411915318.stl": "f1e5ffd56bd687192cec8992c9c52048e9c91ecfb0516eec32f8d2c411915318",
+    "elite-cs66/model.xml": "b1c0f224664a4dc96c02b77e953e73f1c847354660194aec35217f2c77f5ad68",
+    "elite-cs66/source.urdf": "71439eb6e4e6312c93be28e93845da7b97ea52f8cfac672b3efd20c08ff6d048"
+  },
+  "upstream_commit": "3e9e8ca8c9a56b5a5965d15ba4ddd751addd7c33",
+  "license": "Apache-2.0",
+  "xacro": {
+    "version": "2.1.1",
+    "package_resolution": "Only staging copies replace $(find package) with absolute paths; raw upstream unchanged.",
+    "jobs": [
+      {
+        "argv": [
+          "xacro-venv/Scripts/xacro.exe",
+          "xacro-input/rethink-baxter/baxter_description/urdf/left_end_effector.urdf.xacro",
+          "-o",
+          "expanded/left-electric.urdf"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "xacro-venv/Scripts/xacro.exe",
+          "xacro-input/rethink-baxter/baxter_description/urdf/right_end_effector.urdf.xacro",
+          "-o",
+          "expanded/right-electric.urdf"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "xacro-venv/Scripts/xacro.exe",
+          "xacro-input/elite-cs66-wrapper.xacro",
+          "-o",
+          "expanded/elite-cs66.urdf"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "base_offset": {
+    "frame": "official world",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ],
+    "source": "cs.urdf.xacro cs_robot origin; standalone root only, not Xense bimanual calibration"
+  },
+  "mass_audit": {
+    "source": "https://www.eliterobots.com/cobots/cs66",
+    "model_kg": 19.14027,
+    "datasheet_kg": 20,
+    "error_percent": -4.29865,
+    "decision": "Retain official per-link mass, COM and inertia: total within 10 percent."
+  },
+  "physical_controller": {
+    "status": "inferred",
+    "kp_Nm_rad": [
+      2000,
+      2000,
+      2000,
+      500,
+      500,
+      500
+    ],
+    "kv_Nms_rad": [
+      200,
+      200,
+      200,
+      50,
+      50,
+      50
+    ],
+    "method": "Estimated: stiffness and rotor inertia of the Universal Robots UR5e model (MuJoCo Menagerie), an arm of the same class; the speed gain is the stiffness times 0.1 s, the default lookahead of the servoj command. The maker publishes no gains.",
+    "position_limit_rad": [
+      6.283185307179586,
+      6.283185307179586,
+      6.283185307179586,
+      6.283185307179586,
+      6.283185307179586,
+      6.283185307179586
+    ],
+    "velocity_limit_rad_s": [
+      2.6179938779914944,
+      2.6179938779914944,
+      3.141592653589793,
+      4.014257279586958,
+      4.014257279586958,
+      4.014257279586958
+    ],
+    "force_limit_Nm": [
+      150,
+      150,
+      150,
+      28,
+      28,
+      28
+    ],
+    "torque_source": "https://github.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver/blob/3e9e8ca8c9a56b5a5965d15ba4ddd751addd7c33/eli_cs_robot_description/config/cs66/joint_limits.yaml",
+    "torque_status": "Official model limits retained, NOT confirmed motor peak torque: public Nova/CS66 datasheets do not publish joint torque. No bolt torque substituted.",
+    "gravcomp": 1,
+    "gravity_source": "https://drive.google.com/uc?export=download&id=1h25kBhQmUDlOtpwUzff8ui3K5z75oJOb",
+    "gravity_interpretation": "CS66 User Manual V2.13.2 section 3.5.1.1 p105: mounting configuration informs controller gravity direction; incorrect configuration causes unexpected free-drag movement. Ideal model gravity cancellation represents this behavior; proprietary gains are not published.",
+    "datasheet_source": "https://www.eliterobots.com/cobots/cs66",
+    "velocity_status": "Published speed limits documented here; MJCF position servo has no native velocity-limit attribute. Acceptance commands are below these limits; no unimplemented hard speed limiter is claimed.",
+    "rotor_inertia_kg_m2": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ]
+  },
+  "gripper_search": {
+    "budget_minutes": 15,
+    "status": "blocked",
+    "sources": [
+      "https://huggingface.co/datasets/Xense/bi_elite_cs66_rt_egg_carton_to_tray_1016",
+      "https://huggingface.co/datasets/Xense/bi_elite_cs66_rt_open_egg_carton_1103",
+      "https://github.com/XenseRobotics-AI/lerobot-xense/tree/a7e163f1aa8d225d6265baddd719d3c6d2e80e84",
+      "https://github.com/XenseRobotics-AI/XGripper/tree/130d5002d35b6900540794f4d2524d711081a792",
+      "https://github.com/XenseRobotics-AI/TacCap-Gripper/tree/5899f7c4b03f56db2e9cb9237f614960516e01a8"
+    ],
+    "queries": [
+      "site:github.com/XenseRobotics-AI gripper urdf",
+      "site:xense.ai gripper model urdf"
+    ],
+    "result": "Cards name bi_elite_cs66_rt and gripper.pos, but leave paper/homepage unspecified and do not name gripper. Author supports both 85 mm XGripper and TacCap; their public SDK trees contain no URDF/XACRO/XML/USD/STL/OBJ model. No dataset-specific identity or mount established."
+  },
+  "adjacent_collision_exclusion": {
+    "source": "https://raw.githubusercontent.com/Elite-Robots/Elite_Robots_CS_ROS2_Driver/3e9e8ca8c9a56b5a5965d15ba4ddd751addd7c33/eli_cs_robot_moveit_config/srdf/cs_macro.srdf.xacro",
+    "line": 45,
+    "body1": "base_link_inertia",
+    "body2": "shoulder_link",
+    "reason": "Official SRDF Adjacent pair at the shoulder-pan bearing. Explicit exclusion preserves the vendor collision semantics in local IK; no nonadjacent pair, mesh or clearance threshold changed."
+  }
+}

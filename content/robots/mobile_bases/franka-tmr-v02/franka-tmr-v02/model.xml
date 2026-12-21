@@ -1,0 +1,65 @@
+<mujoco model="franka-tmr-v02">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="housing" file="tmrv0_2.stl" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <inertial mass="97.55545539277666" pos="0.006619 -0.00221 0.184355" fullinertia="3.55934468333 4.5648439368 6.40630461415 0.00774299941244 -0.147619545027 -0.0118119872887" />
+      <geom group="2" contype="0" conaffinity="0" type="mesh" mesh="housing" rgba=".74 .75 .76 1" />
+      <body name="rocker" pos="-.3 0 .0845">
+        <inertial mass="5.685228391776231" pos="-0.000344 -0.021232 0.038239" fullinertia="0.0735744767444 0.025348061973 0.0889948284007 -8.59104019637e-05 4.58765204682e-05 0.00783968249" />
+        <body name="module1" pos="0 0.2 -0.0345">
+          <inertial mass="7.676853012628272" pos="-0.00019 -0.04522 0.02947" fullinertia="0.0774320013144 0.0376586382894 0.0978944175705 -0.000279467159081 6.89063578819e-05 -0.00273731041927" />
+          <geom group="2" contype="0" conaffinity="0" type="box" size=".085 .125 .0385" pos="0 -0.04 0.0345" rgba=".32 .34 .35 1" />
+          <body name="fork1">
+            <inertial mass="2.1933865750366492" pos="0 0 0" fullinertia="0.00109669328752 0.00109669328752 0.00109669328752 0 0 0" />
+            <body name="hub1">
+              <inertial mass="2.7417332187958117" pos="0 0 0" fullinertia="0.00207914769092 0.00342716652349 0.00207914769092 0 0 0" />
+              <geom group="2" contype="0" conaffinity="0" type="cylinder" size="0.05 0.02" quat=".70710678 .70710678 0 0" rgba=".20 .20 .19 1" />
+              <geom name="contact1" type="sphere" size="0.05" rgba="0 0 0 0" group="3" friction=".7 .005 .0001" solref=".004 1" condim="1" priority="1" />
+            </body>
+          </body>
+        </body>
+        <body name="caster_mount1" pos="0 -0.2 -0.0045">
+          <inertial mass="0.3290079862554974" pos="-0.02365 5e-05 -0.03651" fullinertia="0.000543280787159 0.000772336476198 0.000531341251841 -4.67882257254e-07 0.000229494157982 -5.50770335925e-07" />
+          <body name="swivel1">
+            <inertial mass="0.21933865750366494" pos="0 0 0" fullinertia="0.000109669328752 0.000109669328752 0.000109669328752 0 0 0" />
+            <body name="caster1" pos="-.035 0 -.05">
+              <inertial mass="0.21933865750366494" pos="0 0 0" fullinertia="0.000109669328752 0.000109669328752 0.000109669328752 0 0 0" />
+              <geom group="2" contype="0" conaffinity="0" type="cylinder" size="0.03 0.0075" quat=".70710678 .70710678 0 0" rgba=".20 .20 .19 1" />
+              <geom name="contact3" type="sphere" size="0.03" rgba="0 0 0 0" group="3" friction=".7 .005 .0001" solref=".004 1" condim="1" priority="1" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="module0" pos="0.3 -0.2 0.05">
+        <inertial mass="7.676853012628272" pos="-0.00019 0.04522 0.02947" fullinertia="0.0774320013144 0.0376586382894 0.0978944175705 -0.000279467159081 -6.89063578819e-05 0.00273731041927" />
+        <geom group="2" contype="0" conaffinity="0" type="box" size=".085 .125 .0385" pos="0 0.04 0.0345" rgba=".32 .34 .35 1" />
+        <body name="fork0">
+          <inertial mass="2.1933865750366492" pos="0 0 0" fullinertia="0.00109669328752 0.00109669328752 0.00109669328752 0 0 0" />
+          <body name="hub0">
+            <inertial mass="2.7417332187958117" pos="0 0 0" fullinertia="0.00207914769092 0.00342716652349 0.00207914769092 0 0 0" />
+            <geom group="2" contype="0" conaffinity="0" type="cylinder" size="0.05 0.02" quat=".70710678 .70710678 0 0" rgba=".20 .20 .19 1" />
+            <geom name="contact0" type="sphere" size="0.05" rgba="0 0 0 0" group="3" friction=".7 .005 .0001" solref=".004 1" condim="1" priority="1" />
+          </body>
+        </body>
+      </body>
+      <body name="caster_mount0" pos="0.3 0.2 0.08">
+        <inertial mass="0.3290079862554974" pos="-0.02365 5e-05 -0.03651" fullinertia="0.000543280787159 0.000772336476198 0.000531341251841 -4.67882257254e-07 0.000229494157982 -5.50770335925e-07" />
+        <body name="swivel0">
+          <inertial mass="0.21933865750366494" pos="0 0 0" fullinertia="0.000109669328752 0.000109669328752 0.000109669328752 0 0 0" />
+          <body name="caster0" pos="-.035 0 -.05">
+            <inertial mass="0.21933865750366494" pos="0 0 0" fullinertia="0.000109669328752 0.000109669328752 0.000109669328752 0 0 0" />
+            <geom group="2" contype="0" conaffinity="0" type="cylinder" size="0.03 0.0075" quat=".70710678 .70710678 0 0" rgba=".20 .20 .19 1" />
+            <geom name="contact2" type="sphere" size="0.03" rgba="0 0 0 0" group="3" friction=".7 .005 .0001" solref=".004 1" condim="1" priority="1" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

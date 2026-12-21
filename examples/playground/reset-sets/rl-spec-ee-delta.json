@@ -1,0 +1,34 @@
+{
+ "schema": "ars.rl-task.v3",
+ "task": {
+  "horizon_steps": 1600,
+  "decimation": 10,
+  "action": {
+   "schema": "ars.agent-policy.v1",
+   "robot": "robot_1",
+   "action_space": "joint",
+   "joint": {},
+   "arm": {"mode": "ee_delta"}
+  },
+  "observation": {
+   "actor": {
+    "tags": ["proprio"],
+    "privileged": ["world"],
+    "fields": ["joints.q", "joints.qd", "tcp.pose", "goal.subjects", "goal.error", "prev_action", "action.reference"]
+   },
+   "critic": {
+    "tags": ["proprio", "world"],
+    "fields": ["joints.q", "joints.qd", "tcp.pose", "goal.subjects", "goal.error", "prev_action", "action.reference"]
+   }
+  },
+  "reward": {"kind": "terms", "terms": {"success": 100.0}}
+ },
+ "init_state": {
+  "sampler": {"kind": "sgs"}
+ },
+ "method": {
+  "kind": "ppo",
+  "budget": {"iterations": 3000, "gpu_hours": 2.0, "worlds": 4096},
+  "config": {}
+ }
+}

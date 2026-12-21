@@ -1,0 +1,46 @@
+{
+  "cameras": {
+    "wrist": {"position_m": 0.005, "rotation_deg": 2.0, "focal_scale": 0.03, "principal_px": 3.0},
+    "third": {
+      "look_at": {
+        "target": {"body": "board/board/worldbody/board", "offset_m": [0.0, -0.055, 0.025]},
+        "away_from": "robot/*/worldbody/arm",
+        "distance_m": [0.15, 1.2],
+        "elevation_deg": [25.0, 60.0],
+        "azimuth_deg": [-60.0, 60.0],
+        "aim_jitter_m": 0.03,
+        "roll_deg": [-10.0, 10.0],
+        "fov_deg": [58.0, 80.0],
+        "candidates": 128,
+        "keep_in_view": {
+          "points_m": [[-0.105, -0.16, 0.025], [0.105, -0.16, 0.025], [0.105, 0.05, 0.025], [-0.105, 0.05, 0.025]],
+          "margin_px": 2.0,
+          "edge_band": 0.1,
+          "edge_points": 3
+        },
+        "keep_out": {"body": "robot/*/worldbody/arm/link_1/link_2", "radius_m": 0.55, "side_m": 0.0},
+        "occlusion": {"bodies": ["robot/*"], "radius_m": 0.045, "max_fraction": 0.3, "grid": 6}
+      }
+    }
+  },
+  "colors": [
+    {"shapes": ["board/*/skin_*", "board/*/wall_*", "board/*/rib_*", "board/*/hole*", "board/*/boss_*"],
+     "palette": [[0.7, 0.21, 0.19], [0.88, 0.87, 0.83], [0.17, 0.17, 0.18]], "hsv_jitter": [0.015, 0.1, 0.12]},
+    {"shapes": ["board/*/stud_*"],
+     "palette": [[0.7, 0.21, 0.19], [0.88, 0.87, 0.83], [0.17, 0.17, 0.18]], "hsv_jitter": [0.015, 0.1, 0.12]},
+    {"shapes": ["board/*/shaft_*"],
+     "palette": [[0.7, 0.21, 0.19], [0.88, 0.87, 0.83], [0.17, 0.17, 0.18]], "hsv_jitter": [0.015, 0.1, 0.12]},
+    {"shapes": ["gear_*", "rod/*", "nut/*"],
+     "palette": [[0.7, 0.21, 0.19], [0.88, 0.87, 0.83], [0.17, 0.17, 0.18]], "hsv_jitter": [0.015, 0.1, 0.12]}
+  ],
+  "textures": {"shapes": ["table"], "count": 16, "scale": [1.5, 5.0], "random_fraction": 0.25},
+  "background": {"environments": "all", "probability": 0.8, "shapes": ["ground"]},
+  "lighting": {"groups": 8, "elevation_deg": [15.0, 80.0], "azimuth_deg": [0.0, 360.0], "intensity": [0.3, 2.0],
+               "color_temperature_k": [2700.0, 7500.0], "ambient": [0.05, 0.5], "shadow_probability": 0.9,
+               "redraw_steps": 100},
+  "image": {"exposure": [0.7, 1.4], "white_balance": 0.06, "saturation": [0.85, 1.1], "gamma": [0.85, 1.18], "defocus_sigma_px": [0.0, 0.8],
+            "noise_std": [0.0, 0.02], "shot_noise": [0.0, 0.02],
+            "motion_blur": {"exposure_s": [0.0, 0.01], "max_px": 3.0, "depth_m": 0.3},
+            "jpeg": {"quality": [60.0, 95.0], "probability": 0.5}, "grayscale_probability": 0.05},
+  "latency": {"image_age_steps": [0, 1]}
+}

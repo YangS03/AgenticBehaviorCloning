@@ -1,0 +1,123 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "examples/playground/cable-tie/station",
+  "roles": [
+    "table_clamp"
+  ],
+  "ports": [
+    {
+      "id": "foot",
+      "direction": "accepts",
+      "kind": "mech.fixture_foot",
+      "standard": {
+        "value": "ars:world",
+        "source": "root frame on the work surface midway between the arm bases; the scene places it on the table top",
+        "level": "designed"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "station root frame (yam-abc-station/model.xml)",
+        "level": "designed"
+      }
+    },
+    {
+      "id": "mount_left",
+      "direction": "provides",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": "*",
+        "source": "station mount drilled for the YAM base (i2rt station: left_base bolted on the work surface); plate drilled for the mounted child (standard *)",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "mount_left"
+      },
+      "provenance": {
+        "source": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/station/yam_station_linear_4310_d405/yam_station_linear_4310_d405.urdf: left_base at y = +0.305 m from the midpoint (left_base -> right_base = (0, -0.61, 0)); base frame = bottom face of the base casting",
+        "level": "model"
+      },
+      "pin": {
+        "angle_deg": {
+          "value": 0,
+          "source": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/station/yam_station_linear_4310_d405/yam_station_linear_4310_d405.urdf: both bases share the station orientation (identity), arms reach along +X",
+          "level": "model"
+        }
+      }
+    },
+    {
+      "id": "mount_right",
+      "direction": "provides",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": "*",
+        "source": "station mount drilled for the YAM base (i2rt station: right_base bolted on the work surface); plate drilled for the mounted child (standard *)",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "mount_right"
+      },
+      "provenance": {
+        "source": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/station/yam_station_linear_4310_d405/yam_station_linear_4310_d405.urdf: right_base at y = -0.305 m from the midpoint (left_base -> right_base = (0, -0.61, 0)); base frame = bottom face of the base casting",
+        "level": "model"
+      },
+      "pin": {
+        "angle_deg": {
+          "value": 0,
+          "source": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/station/yam_station_linear_4310_d405/yam_station_linear_4310_d405.urdf: both bases share the station orientation (identity), arms reach along +X",
+          "level": "model"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "arm_spacing_m": {
+      "value": 0.61,
+      "source": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/station/yam_station_linear_4310_d405/README.md (left_base -> right_base = (0, -0.61, 0)); nominal, randomised: examples/playground/cable-tie/randomization.json",
+      "level": "model"
+    },
+    "top_camera_optical_pose": {
+      "value": {
+        "position": [
+          -0.16649488,
+          0.0,
+          0.95432053
+        ],
+        "quaternion_wxyz": [
+          0.18301154,
+          -0.68301167,
+          0.68301418,
+          -0.18301221
+        ]
+      },
+      "source": "https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/station/yam_station_linear_4310_d405/yam_station_linear_4310_d405.urdf top_camera (left_base -> top_camera (-0.16649, -0.305, 0.95432), shifted by the 0.305 m half spacing); optical axis 60 deg below horizontal, meets the base plane 0.384 m ahead of the bases (https://github.com/i2rt-robotics/i2rt/blob/efd1e43186abfc5a9659d8d50823dbc900198447/i2rt/robot_models/station/yam_station_linear_4310_d405/README.md)",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 0.0,
+      "source": "ir:sum(bodies.mass): a static frame provider without geometry",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "i2rt",
+    "ars:class": {
+      "value": "support.fixture.table_clamp",
+      "source": "examples/playground/cable-tie/station/part.json: two table-mounted arm bases",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "station",
+    "bimanual"
+  ]
+}

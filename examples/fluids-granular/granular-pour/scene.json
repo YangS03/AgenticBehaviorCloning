@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "bodies": [],
+  "control_hz": 60,
+  "substeps": 2,
+  "solver_iterations": 4,
+  "contact_gap": 0.0,
+  "robots": [
+    {
+      "name": "rig",
+      "pack": "../liquid-pour/manifest.json",
+      "source_root": "../liquid-pour"
+    }
+  ],
+  "particles": [
+    {
+      "name": "rice",
+      "material": "rice",
+      "fill": {
+        "container": "rig/cup",
+        "volume_ml": 120
+      }
+    }
+  ],
+  "particle_options": {
+    "containers": [
+      "rig/receiver"
+    ],
+    "max_speed_mps": 1.2
+  },
+  "camera_rig": {
+    "schema": "ars.camera-rig.v1",
+    "cameras": [
+      {
+        "id": "pour",
+        "model": "pinhole",
+        "width": 1280,
+        "height": 720,
+        "intrinsics": {
+          "fx": 920,
+          "fy": 920,
+          "cx": 639.5,
+          "cy": 359.5
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.22,
+            -0.34,
+            0.33
+          ],
+          "quaternion": [
+            0.8160767420695898,
+            0.24099908964062441,
+            -0.14877620850228265,
+            -0.503789469549692
+          ]
+        }
+      }
+    ]
+  }
+}

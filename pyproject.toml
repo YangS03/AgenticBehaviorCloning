@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agenticreal2sim"
+version = "0.1.0"
+description = "Newton-native AgenticReal2Sim framework"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+superdex = ["superdex-physics==1.0.0; python_version == '3.12'"]
+editor = ["aiohttp==3.14.5"]
+real2sim-images = ["numpy==2.2.6", "scipy==1.15.3", "pillow==11.2.1"]
+# Optional IK backend; install with --no-deps into the worker env (tools/env/requirements-ik-mink.txt).
+ik-mink = ["mink==1.4.0", "qpsolvers==4.13.0", "daqp==0.10.3"]
+
+[project.scripts]
+ars = "ars.front.cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ars"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"tests/fixtures/physics_tabletop/acceptance.json" = "ars/app/evaluation/assets/tabletop_acceptance.json"
+"LICENSE" = "ars/LICENSE"

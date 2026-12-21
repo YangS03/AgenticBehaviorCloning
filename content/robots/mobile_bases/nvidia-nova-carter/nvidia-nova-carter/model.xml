@@ -1,0 +1,72 @@
+<mujoco model="nvidia-nova-carter">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" integrator="implicitfast" cone="elliptic" />
+  <asset>
+    <mesh name="chassis_link" file="chassis_link.obj" />
+    <mesh name="nova_carter_wheel_left" file="nova_carter_wheel_left.obj" />
+    <mesh name="caster_frame_base" file="caster_frame_base.obj" />
+    <mesh name="caster_swivel" file="caster_swivel.obj" />
+    <mesh name="caster_wheel" file="caster_wheel.obj" />
+    <mesh name="chassis_link_hull" file="chassis_link_hull.stl" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <inertial mass="45.02085109949112" pos="-0.209765 0.0 0.282844" fullinertia="0.824677556891 2.04051238979 2.13801920367 0 0 0" />
+      <geom type="mesh" mesh="chassis_link" group="2" contype="0" conaffinity="0" rgba=".35 .39 .43 1" pos="0.0 0.0 0.0" quat="1 0 0 0" />
+      <geom name="enclosure" type="mesh" mesh="chassis_link_hull" group="3" rgba="0 0 0 0" />
+      <body name="wheel_left" pos="0.0 0.1726 0.14" quat="0.707106781187 -0.707106781187 0 0">
+        <joint name="wheel0" axis="0.0 0.0 1.0" damping="0.01" frictionloss="0.1" pos="-0.0 0.0 0.034" />
+        <inertial mass="1.0" pos="0.0 0.0 0.0" fullinertia="0.00389878 0.00389878 0.00712177 0 0 0" />
+        <geom type="mesh" mesh="nova_carter_wheel_left" group="2" contype="0" conaffinity="0" rgba=".14 .15 .16 1" pos="-0.0 0.0 0.034" quat="1 0 0 0" />
+        <geom name="contact0" type="sphere" size="0.14" pos="-0.0 0.0 0.034" friction="1 .005 .0001" group="3" rgba="0 0 0 0" />
+      </body>
+      <body name="wheel_right" pos="0.0 -0.1726 0.14" quat="0.707106781187 -0.707106781187 0 0">
+        <joint name="wheel1" axis="0.0 0.0 1.0" damping="0.01" frictionloss="0.1" pos="-0.0 0.0 -0.034" />
+        <inertial mass="1.0" pos="0.0 0.0 0.0" fullinertia="0.00389878 0.00389878 0.00712177 0 0 0" />
+        <geom type="mesh" mesh="nova_carter_wheel_left" group="2" contype="0" conaffinity="0" rgba=".14 .15 .16 1" pos="-0.0 0.0 -0.034" quat="1 0 0 0" />
+        <geom name="contact1" type="sphere" size="0.14" pos="-0.0 0.0 -0.034" friction="1 .005 .0001" group="3" rgba="0 0 0 0" />
+      </body>
+      <body name="nova_carter_caster_frame_base" pos="-0.47195 0.0 0.22289" quat="0.5 -0.5 -0.5 0.5">
+        <joint name="joint_caster_base" axis="0.0 0.0 1.0" damping="10.0" frictionloss="10.0" range="-0.0349066 0.0349066" />
+        <inertial mass="1.687524437904358" pos="0.0 0.0 0.0" fullinertia="0.00163336 0.0136019 0.01298 0 0 0" />
+        <geom type="mesh" mesh="caster_frame_base" group="2" contype="0" conaffinity="0" rgba=".35 .39 .43 1" pos="0.0 0.0 0.0" quat="1 0 0 0" />
+        <body name="caster_swivel_left" pos="0.132296 0.031188 0.000002" quat="0.707106781187 0 0 -0.707106781187">
+          <joint name="joint_swing_left" axis="1.0 0.0 0.0" damping="0.01" frictionloss="0.1" />
+          <inertial mass="0.34581223130226135" pos="0.0 0.0 0.0" fullinertia="0.000165319 0.000474739 0.000460723 0 0 0" />
+          <geom type="mesh" mesh="caster_swivel" group="2" contype="0" conaffinity="0" rgba=".35 .39 .43 1" pos="-0.000002 0.000004 -0.000002" quat="1 0 0 0" />
+          <body name="caster_wheel_left" pos="-0.1153999 -0.0230851 0.0399971" quat="0.5 0.5 -0.5 0.5">
+            <joint name="wheel2" axis="0.0 0.0 1.0" damping="0.1" frictionloss="0.1" />
+            <inertial mass="0.1" pos="0.0 0.0 0.0" fullinertia="0.000147704 0.000147704 0.000285012 0 0 0" />
+            <geom type="mesh" mesh="caster_wheel" group="2" contype="0" conaffinity="0" rgba=".14 .15 .16 1" pos="0.0 -0.000005 -0.023039" quat="6.12303176911e-17 1 0 0" />
+            <geom name="contact2" type="sphere" size="0.0755" pos="0.0000001 -0.0000045 -0.0230392" friction="1 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+        <body name="caster_swivel_right" pos="-0.1322037 0.0311879 0.0000001" quat="0.707106781187 0 0 -0.707106781187">
+          <joint name="joint_swing_right" axis="1.0 0.0 0.0" damping="0.01" frictionloss="0.1" />
+          <inertial mass="0.34581223130226135" pos="0.0 0.0 0.0" fullinertia="0.000165319 0.000474739 0.000460723 0 0 0" />
+          <geom type="mesh" mesh="caster_swivel" group="2" contype="0" conaffinity="0" rgba=".35 .39 .43 1" pos="-0.0000021 0.0 -0.0000001" quat="1 0 0 0" />
+          <body name="caster_wheel_right" pos="-0.1154 -0.022989 0.039999" quat="0.5 0.5 -0.5 0.5">
+            <joint name="wheel3" axis="0.0 0.0 1.0" damping="0.1" frictionloss="0.1" />
+            <inertial mass="0.1" pos="0.0 0.0 0.0" fullinertia="0.000147704 0.000147704 0.000285012 0 0 0" />
+            <geom type="mesh" mesh="caster_wheel" group="2" contype="0" conaffinity="0" rgba=".14 .15 .16 1" pos="0.0 -0.000005 -0.0230391" quat="6.12303176911e-17 1 0 0" />
+            <geom name="contact3" type="sphere" size="0.0755" pos="0.0 -0.0000046 -0.0230391" friction="1 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="972.1600000000001" ctrlrange="-5 5" forcerange="-8.68 8.68" />
+    <velocity name="motor1" joint="wheel1" kv="972.1600000000001" ctrlrange="-5 5" forcerange="-8.68 8.68" />
+  </actuator>
+  <contact>
+    <exclude body1="chassis" body2="wheel_left" />
+    <exclude body1="chassis" body2="wheel_right" />
+    <exclude body1="chassis" body2="caster_wheel_left" />
+    <exclude body1="chassis" body2="caster_wheel_right" />
+  </contact>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

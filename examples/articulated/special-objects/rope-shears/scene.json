@@ -1,0 +1,15 @@
+{
+  "schema_version": 1, "bodies": [], "solver": "mujoco", "mujoco_integrator": "discrete", "control_hz": 50, "substeps": 10,
+  "solver_iterations": 50,
+  "objects": [
+    {"name": "shears_a", "pack": "packs/shears/manifest.json", "source_root": "source", "position": [-0.1, 0, 0.2], "quaternion": [0, 0, 0, 1]},
+    {"name": "shears_b", "pack": "packs/shears/manifest.json", "source_root": "source", "position": [0.1, 0, 0.2], "quaternion": [0, 0, 0, 1]},
+    {"name": "pusher", "pack": "packs/pusher/manifest.json", "source_root": "source", "position": [-0.1, 0.035, 0.3], "quaternion": [0, 0, 0, 1]}
+  ],
+  "cables": [
+    {"name": "rope", "start": [-0.3, 0, 0.205], "direction": [1, 0, 0], "length": 0.6, "segments": 30, "radius": 0.004,
+     "mass": 0.03, "young": 2e7, "anchors": ["start", "end"], "cut_force_n": 1.5,
+     "cutters": [["shears_a/lower", "shears_a/upper"], ["shears_b/lower", "shears_b/upper"]]}
+  ],
+  "behavior": "behavior.json"
+}

@@ -1,0 +1,54 @@
+{
+  "home": "home",
+  "joint_groups": {
+    "arm": [
+      "lwr_1_joint",
+      "lwr_2_joint",
+      "lwr_3_joint",
+      "lwr_4_joint",
+      "lwr_5_joint",
+      "lwr_6_joint",
+      "lwr_7_joint"
+    ],
+    "gripper": [
+      "index_mcp",
+      "index_pip",
+      "index_dip",
+      "middle_mcp",
+      "middle_pip",
+      "middle_dip",
+      "ring_mcp",
+      "ring_pip",
+      "ring_dip",
+      "little_mcp",
+      "little_pip",
+      "little_dip",
+      "thumb_mcp",
+      "thumb_pip",
+      "thumb_dip"
+    ]
+  },
+  "channels": {
+    "arm": {
+      "actuators": [
+        "lwr_1",
+        "lwr_2",
+        "lwr_3",
+        "lwr_4",
+        "lwr_5",
+        "lwr_6",
+        "lwr_7"
+      ],
+      "meaning": "joint position, radians"
+    },
+    "gripper": {
+      "actuators": [
+        "hand_synergy"
+      ],
+      "meaning": "one power-grasp synergy, radians of finger flexion: 0 open, 1.5708 closed; thumb follows at 0.6 Grip force: servo force = kp*(target - q), clipped at forcerange (existing 9 N m limit = 5 fingers x 10 N fingertip force, this provenance hand.synergy); ctrlrange extends forcerange/kp past each joint stop, so a target past the stop squeezes with up to the full force limit; targets inside the joint range keep ctrl = joint position."
+    }
+  },
+  "tcp": {
+    "site": "tcp"
+  }
+}

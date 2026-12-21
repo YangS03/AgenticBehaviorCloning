@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "solver": "mujoco",
+  "bodies": [],
+  "control_hz": 60,
+  "substeps": 4,
+  "contact_gap": 0.0,
+  "robots": [
+    {
+      "name": "rig",
+      "pack": "manifest.json",
+      "source_root": "."
+    }
+  ],
+  "particles": [
+    {
+      "name": "emit_water",
+      "material": "water",
+      "fill": {
+        "volume_ml": 95,
+        "emitter": {
+          "body": "rig/spout",
+          "pos": [
+            0,
+            0,
+            0.205
+          ],
+          "radius_m": 0.005,
+          "flow_ml_s": 80,
+          "joints": [
+            "rig/valve"
+          ],
+          "full": 0.8,
+          "target_body": "rig/glass",
+          "target": [
+            [
+              -0.028,
+              -0.028,
+              0.08
+            ],
+            [
+              0.028,
+              0.028,
+              0.115
+            ]
+          ]
+        }
+      },
+      "color": [
+        0.12,
+        0.52,
+        0.91
+      ]
+    }
+  ],
+  "particle_options": {
+    "containers": [
+      "rig/glass"
+    ],
+    "max_particles": 40000,
+    "min_rtf": 0.01,
+    "max_speed_mps": 3.0,
+    "coupling": "two_way"
+  },
+  "camera_rig": {
+    "schema": "ars.camera-rig.v1",
+    "cameras": [
+      {
+        "id": "tap",
+        "model": "pinhole",
+        "width": 1280,
+        "height": 720,
+        "intrinsics": {
+          "fx": 900,
+          "fy": 900,
+          "cx": 639.5,
+          "cy": 359.5
+        },
+        "mount": {
+          "kind": "world",
+          "position": [
+            0.33,
+            -0.42,
+            0.36
+          ],
+          "quaternion": [
+            0.801449204629986,
+            0.267149734876662,
+            -0.1692070304547928,
+            -0.5076210913643784
+          ]
+        }
+      }
+    ]
+  }
+}

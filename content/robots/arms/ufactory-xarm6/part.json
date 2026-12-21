@@ -1,0 +1,203 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/ufactory-xarm6",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "ufactory:xarm-6xM6",
+        "source": "UFACTORY xArm user manual p.33 (6 x M6 + 6 mm pin, referenced ISO 9409-1-50-4-M6): https://www.manualslib.com/manual/3211390/Ufactory-Xarm.html?page=33",
+        "level": "datasheet"
+      },
+      "frame": {
+        "site": "attachment_site"
+      },
+      "provenance": {
+        "source": "content/robots/arms/ufactory-xarm6 model attachment_site (flange face, +Z out)",
+        "level": "model"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "UFACTORY xArm 6 specifications: https://www.ufactory.cc/xarm-collaborative-robot/",
+          "level": "datasheet"
+        }
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 5.0,
+      "source": "UFACTORY xArm 6 specifications: https://www.ufactory.cc/xarm-collaborative-robot/",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 12.05164,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.030872842543011,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "ufactory",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.7,
+      "source": "UFACTORY xArm 6 specifications: https://www.ufactory.cc/xarm-collaborative-robot/",
+      "level": "datasheet"
+    },
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/ufactory-xarm6/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "ufactory.xarm.xarm6",
+      "source": "https://www.ufactory.cc/xarm-collaborative-robot/",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "joint1_motor": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (xArm 6/7 common specs: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 163.2,
+        "source": "https://github.com/xArm-Developer/xarm_ros2/blob/HEAD/xarm_description/config/xarm6/joint_limits.yaml (maker's description: rated motor torque x gear 100 x overload 2.55)",
+        "level": "model"
+      }
+    },
+    "joint2_motor": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (xArm 6/7 common specs: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 163.2,
+        "source": "https://github.com/xArm-Developer/xarm_ros2/blob/HEAD/xarm_description/config/xarm6/joint_limits.yaml (maker's description: rated motor torque x gear 100 x overload 2.55)",
+        "level": "model"
+      }
+    },
+    "joint3_motor": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (xArm 6/7 common specs: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 81.6,
+        "source": "https://github.com/xArm-Developer/xarm_ros2/blob/HEAD/xarm_description/config/xarm6/joint_limits.yaml (maker's description: rated motor torque x gear 100 x overload 2.55)",
+        "level": "model"
+      }
+    },
+    "joint4_motor": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (xArm 6/7 common specs: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 81.6,
+        "source": "https://github.com/xArm-Developer/xarm_ros2/blob/HEAD/xarm_description/config/xarm6/joint_limits.yaml (maker's description: rated motor torque x gear 100 x overload 2.55)",
+        "level": "model"
+      }
+    },
+    "joint5_motor": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (xArm 6/7 common specs: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 30.6,
+        "source": "https://github.com/xArm-Developer/xarm_ros2/blob/HEAD/xarm_description/config/xarm6/joint_limits.yaml (maker's description: rated motor torque x gear 100 x overload 2.55)",
+        "level": "model"
+      }
+    },
+    "joint6_motor": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://docs.xarm.ufactory.cc/8.technical_specifications.html (xArm 6/7 common specs: maximum joint speed 180 deg/s) (180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 30.6,
+        "source": "https://github.com/xArm-Developer/xarm_ros2/blob/HEAD/xarm_description/config/xarm6/joint_limits.yaml (maker's description: rated motor torque x gear 100 x overload 2.55)",
+        "level": "model"
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/agilex-piper",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": "agilex:piper-base-4xM5",
+        "source": "https://static.generation-robots.com/media/agilex-piper-user-manual.pdf: Base Installation Size 70mm x 70mm x M5 x 4; rectangular pattern diagonal = 70 sqrt(2) mm",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 1.5,
+      "source": "AgileX PiPER specifications: https://global.agilex.ai/products/piper",
+      "level": "datasheet"
+    },
+    "rated_mass_kg": {
+      "value": 4.2,
+      "source": "AgileX PiPER specifications (arm weight 4.2 kg, payload 1.5 kg): https://global.agilex.ai/products/piper , PiPER user manual: https://static.generation-robots.com/media/agilex-piper-user-manual.pdf",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 2.3669165,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 8,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "agilex",
+    "ars:morphology": "serial-6r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/agilex-piper/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "agilex.piper",
+      "source": "https://global.agilex.ai/products/piper",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper"
+  ],
+  "actuator_limits": {
+    "joint1": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.142,
+        "source": "https://indrorobotics.notion.site/Technical-Specifications-2961bb7999b280a384d4d3a3d5fe4afe (arm only. The speed parameter of the SDK ends at 3.0 rad/s (changelog))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 32.0,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command, arm only; from firmware S-V1.8-8 joints 4 to 6 reach 13. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    },
+    "joint2": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.403,
+        "source": "https://indrorobotics.notion.site/Technical-Specifications-2961bb7999b280a384d4d3a3d5fe4afe (arm only. The speed parameter of the SDK ends at 3.0 rad/s (changelog))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 32.0,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command, arm only; from firmware S-V1.8-8 joints 4 to 6 reach 13. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    },
+    "joint3": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.142,
+        "source": "https://indrorobotics.notion.site/Technical-Specifications-2961bb7999b280a384d4d3a3d5fe4afe (arm only. The speed parameter of the SDK ends at 3.0 rad/s (changelog))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 32.0,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command, arm only; from firmware S-V1.8-8 joints 4 to 6 reach 13. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    },
+    "joint4": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://indrorobotics.notion.site/Technical-Specifications-2961bb7999b280a384d4d3a3d5fe4afe (arm only. The speed parameter of the SDK ends at 3.0 rad/s (changelog))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 6.5,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command, arm only; from firmware S-V1.8-8 joints 4 to 6 reach 13. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    },
+    "joint5": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://indrorobotics.notion.site/Technical-Specifications-2961bb7999b280a384d4d3a3d5fe4afe (arm only. The speed parameter of the SDK ends at 3.0 rad/s (changelog))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 6.5,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command, arm only; from firmware S-V1.8-8 joints 4 to 6 reach 13. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    },
+    "joint6": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.927,
+        "source": "https://indrorobotics.notion.site/Technical-Specifications-2961bb7999b280a384d4d3a3d5fe4afe (arm only. The speed parameter of the SDK ends at 3.0 rad/s (changelog))",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 6.5,
+        "source": "https://github.com/agilexrobotics/pyAgxArm/blob/d90e234ba8e408cfa964b38aa9120b3131fc9f85/docs/piper/firmware_reference.md (torque range of the MIT command, arm only; from firmware S-V1.8-8 joints 4 to 6 reach 13. The peak torque of the drives is not published)",
+        "level": "datasheet"
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/agilex-nero",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "payload_kg": {
+      "value": 3.0,
+      "source": "AgileX NERO listing (3 kg, 580 mm): https://openelab.io/products/agilex-nero-embodied-ai-arm",
+      "level": "listing"
+    },
+    "mass_kg": {
+      "value": 5.12892366,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 9,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.9244105141354199,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "agilex",
+    "ars:morphology": "serial-7r",
+    "ars:reach_m": {
+      "value": 0.58,
+      "source": "AgileX NERO listing: https://openelab.io/products/agilex-nero-embodied-ai-arm",
+      "level": "listing"
+    },
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:finger_count": 2,
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/arms/agilex-nero/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "agilex.nero",
+      "source": "https://github.com/agilexrobotics/agx_arm_urdf",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "built-in gripper"
+  ]
+}

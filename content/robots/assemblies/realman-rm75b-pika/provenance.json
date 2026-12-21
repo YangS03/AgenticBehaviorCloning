@@ -1,0 +1,598 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "mount": {
+    "flange": {
+      "value": {
+        "site": "flange"
+      },
+      "source": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf"
+    },
+    "position": {
+      "value": [
+        0,
+        0,
+        0
+      ],
+      "source": "https://huggingface.co/datasets/Tachin-TachinTech/TacRich-Manip; inferred direct base-to-flange attachment; adapter thickness unavailable"
+    },
+    "quaternion": {
+      "value": [
+        0.24184476264797522,
+        -0.6644630243886747,
+        0.24184476264797528,
+        0.6644630243886748
+      ],
+      "source": "https://github.com/agilexrobotics/pika_ros/blob/1ec77880011af608f7f6af8d3c0e7c163b300984/src/piper_pika_gripper_description/urdf/piper_pika_gripper_description.urdf; native +X maps to flange +Z, inferred mesh yaw from dataset TCP +40 degrees: https://huggingface.co/datasets/Tachin-TachinTech/TacRich-Manip"
+    },
+    "tcp_body": {
+      "value": "dataset_tcp_frame",
+      "source": "https://huggingface.co/datasets/Tachin-TachinTech/TacRich-Manip; fixed native-axis correction Ry(+90 degrees)"
+    },
+    "tcp_position": {
+      "value": [
+        0,
+        0,
+        0.2
+      ],
+      "source": "https://huggingface.co/datasets/Tachin-TachinTech/TacRich-Manip; flange-to-TCP 200 mm"
+    }
+  },
+  "mount_sha256": "856e608bb3f99b105ed4a91f83814d17cb1f3a82868bf175483ba9baa72a9715",
+  "components": [
+    {
+      "ir_sha256": "b695b99ac89e35fd925f284b3c33e2a8d4965458eedc6d8abcd9cff2e403a8b6",
+      "source": {
+        "source": "local_robot",
+        "revision": "3aedca39101932d55f9cd5c5da0d8d376d25b81255180155fd3a65996daacb28",
+        "files": {
+          "realman-rm75b/meshes/mesh_2990d77ac7335c8a7c5ce23d7bab254bc041dac945fdf5f950fabdbf52b7ecc2.stl": "2990d77ac7335c8a7c5ce23d7bab254bc041dac945fdf5f950fabdbf52b7ecc2",
+          "realman-rm75b/meshes/mesh_2fc93b2bc970eadca950afa3120129766e2bead60234c6d8752d3b223e407046.stl": "2fc93b2bc970eadca950afa3120129766e2bead60234c6d8752d3b223e407046",
+          "realman-rm75b/meshes/mesh_4a0b2f1193c05a2846fdd9b6c2333070b6b90957134bb3f22b3e3a67e305e227.stl": "4a0b2f1193c05a2846fdd9b6c2333070b6b90957134bb3f22b3e3a67e305e227",
+          "realman-rm75b/meshes/mesh_5d903745e9369009ac064bc24c080d03f503b3386b8e14325a318cf8fde0959d.stl": "5d903745e9369009ac064bc24c080d03f503b3386b8e14325a318cf8fde0959d",
+          "realman-rm75b/meshes/mesh_a491f4471cf587b0a64c9c25424fd2b096b14f0028b67d0909233bf6f6a947df.stl": "a491f4471cf587b0a64c9c25424fd2b096b14f0028b67d0909233bf6f6a947df",
+          "realman-rm75b/meshes/mesh_ad12b9f2fc80edbfbba9e12049c58a36aedddb78d58694f558b6b5ef7331faba.stl": "ad12b9f2fc80edbfbba9e12049c58a36aedddb78d58694f558b6b5ef7331faba",
+          "realman-rm75b/meshes/mesh_cde9bb9c6755ed79ab6b85476f3c9e1cda3176268ba7c96c14d65e07e7bac171.stl": "cde9bb9c6755ed79ab6b85476f3c9e1cda3176268ba7c96c14d65e07e7bac171",
+          "realman-rm75b/meshes/mesh_f9d0216056f7e1512858033163b0415973e1db573a1fee5af1609171967c043f.stl": "f9d0216056f7e1512858033163b0415973e1db573a1fee5af1609171967c043f",
+          "realman-rm75b/model.xml": "159bada14a0b682d29ba1768fcbc246a87b83836ae3e5dd3be8004d1ea4ead5c"
+        },
+        "references": {},
+        "entry": "realman-rm75b/model.xml",
+        "pack_id": "realman-rm75b",
+        "manifest_sha256": "22184f9eebb81284cfa8ebad7066110ce8aba9a17f3ea2e06ed529e322277b15",
+        "actuator_limits": {
+          "joint1_position": {
+            "joint": "joint1",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 3.1416,
+              "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (180 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 60,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "joint2_position": {
+            "joint": "joint2",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 3.1416,
+              "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (180 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 60,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "joint3_position": {
+            "joint": "joint3",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 3.927,
+              "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (225 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 30,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "joint4_position": {
+            "joint": "joint4",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 3.927,
+              "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (225 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 30,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "joint5_position": {
+            "joint": "joint5",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 3.927,
+              "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (225 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 10,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "joint6_position": {
+            "joint": "joint6",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 3.927,
+              "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (225 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 10,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          },
+          "joint7_position": {
+            "joint": "joint7",
+            "speed_unit": "rad/s",
+            "effort_unit": "N*m",
+            "max_speed": {
+              "value": 3.927,
+              "source": "https://develop.realman-robotics.com/en/robot/robotParameter/RM75OntologyParameters/ (RM75 maximum angular velocity: J1-J2 180, J3-J7 225 deg/s) (225 deg/s)",
+              "level": "datasheet"
+            },
+            "max_effort": {
+              "value": 10,
+              "source": "pack MJCF actuator forcerange (the datasheet lists no joint torque)",
+              "level": "model"
+            }
+          }
+        },
+        "asset_digests": {
+          "realman-rm75b/meshes/mesh_2990d77ac7335c8a7c5ce23d7bab254bc041dac945fdf5f950fabdbf52b7ecc2.stl": "2990d77ac7335c8a7c5ce23d7bab254bc041dac945fdf5f950fabdbf52b7ecc2",
+          "realman-rm75b/meshes/mesh_cde9bb9c6755ed79ab6b85476f3c9e1cda3176268ba7c96c14d65e07e7bac171.stl": "cde9bb9c6755ed79ab6b85476f3c9e1cda3176268ba7c96c14d65e07e7bac171",
+          "realman-rm75b/meshes/mesh_ad12b9f2fc80edbfbba9e12049c58a36aedddb78d58694f558b6b5ef7331faba.stl": "ad12b9f2fc80edbfbba9e12049c58a36aedddb78d58694f558b6b5ef7331faba",
+          "realman-rm75b/meshes/mesh_4a0b2f1193c05a2846fdd9b6c2333070b6b90957134bb3f22b3e3a67e305e227.stl": "4a0b2f1193c05a2846fdd9b6c2333070b6b90957134bb3f22b3e3a67e305e227",
+          "realman-rm75b/meshes/mesh_5d903745e9369009ac064bc24c080d03f503b3386b8e14325a318cf8fde0959d.stl": "5d903745e9369009ac064bc24c080d03f503b3386b8e14325a318cf8fde0959d",
+          "realman-rm75b/meshes/mesh_2fc93b2bc970eadca950afa3120129766e2bead60234c6d8752d3b223e407046.stl": "2fc93b2bc970eadca950afa3120129766e2bead60234c6d8752d3b223e407046",
+          "realman-rm75b/meshes/mesh_f9d0216056f7e1512858033163b0415973e1db573a1fee5af1609171967c043f.stl": "f9d0216056f7e1512858033163b0415973e1db573a1fee5af1609171967c043f",
+          "realman-rm75b/meshes/mesh_a491f4471cf587b0a64c9c25424fd2b096b14f0028b67d0909233bf6f6a947df.stl": "a491f4471cf587b0a64c9c25424fd2b096b14f0028b67d0909233bf6f6a947df"
+        }
+      },
+      "provenance": {
+        "schema": "ars.robot-provenance.v1",
+        "source_url": "https://github.com/RealManRobot/rm_robot",
+        "upstream_commit": "62869d45c2c66b8a0ee6265612ebb812a0f2ad5f",
+        "license": "Apache-2.0",
+        "upstream_files": [
+          {
+            "path": "LICENSE",
+            "sha256": "3b90eff737214780f85c57b20a69ae29abe05fc0b7053125c938367732776116",
+            "bytes": 556,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/LICENSE"
+          },
+          {
+            "path": "rm_arm_examples/control_arm_move/LICENSE",
+            "sha256": "3b90eff737214780f85c57b20a69ae29abe05fc0b7053125c938367732776116",
+            "bytes": 556,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_arm_examples/control_arm_move/LICENSE"
+          },
+          {
+            "path": "rm_arm_examples/force_position_control/LICENSE",
+            "sha256": "3b90eff737214780f85c57b20a69ae29abe05fc0b7053125c938367732776116",
+            "bytes": 556,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_arm_examples/force_position_control/LICENSE"
+          },
+          {
+            "path": "rm_arm_examples/get_arm_state/LICENSE",
+            "sha256": "3b90eff737214780f85c57b20a69ae29abe05fc0b7053125c938367732776116",
+            "bytes": 556,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_arm_examples/get_arm_state/LICENSE"
+          },
+          {
+            "path": "rm_description/meshes/RM75/base_link.STL",
+            "sha256": "2990d77ac7335c8a7c5ce23d7bab254bc041dac945fdf5f950fabdbf52b7ecc2",
+            "bytes": 1514534,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RM75/base_link.STL"
+          },
+          {
+            "path": "rm_description/meshes/RM75/link1.STL",
+            "sha256": "cde9bb9c6755ed79ab6b85476f3c9e1cda3176268ba7c96c14d65e07e7bac171",
+            "bytes": 189684,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RM75/link1.STL"
+          },
+          {
+            "path": "rm_description/meshes/RM75/link2.STL",
+            "sha256": "ad12b9f2fc80edbfbba9e12049c58a36aedddb78d58694f558b6b5ef7331faba",
+            "bytes": 190384,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RM75/link2.STL"
+          },
+          {
+            "path": "rm_description/meshes/RM75/link3.STL",
+            "sha256": "4a0b2f1193c05a2846fdd9b6c2333070b6b90957134bb3f22b3e3a67e305e227",
+            "bytes": 178184,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RM75/link3.STL"
+          },
+          {
+            "path": "rm_description/meshes/RM75/link4.STL",
+            "sha256": "5d903745e9369009ac064bc24c080d03f503b3386b8e14325a318cf8fde0959d",
+            "bytes": 185784,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RM75/link4.STL"
+          },
+          {
+            "path": "rm_description/meshes/RM75/link5.STL",
+            "sha256": "2fc93b2bc970eadca950afa3120129766e2bead60234c6d8752d3b223e407046",
+            "bytes": 184184,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RM75/link5.STL"
+          },
+          {
+            "path": "rm_description/meshes/RM75/link6.STL",
+            "sha256": "f9d0216056f7e1512858033163b0415973e1db573a1fee5af1609171967c043f",
+            "bytes": 195784,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RM75/link6.STL"
+          },
+          {
+            "path": "rm_description/meshes/RM75/link7.STL",
+            "sha256": "a491f4471cf587b0a64c9c25424fd2b096b14f0028b67d0909233bf6f6a947df",
+            "bytes": 171684,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/RM75/link7.STL"
+          },
+          {
+            "path": "rm_description/meshes/dae/rm75/base_link.dae",
+            "sha256": "a515beeda2cab57e4386c3069efcc061a349867b92b0307f2e9be403fbe229c6",
+            "bytes": 6131819,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75/base_link.dae"
+          },
+          {
+            "path": "rm_description/meshes/dae/rm75/link_1.dae",
+            "sha256": "8d7aa1b81415516930b46cc63c2eb8711455df2ad57b5b8842de0fc7e8d9627a",
+            "bytes": 796851,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75/link_1.dae"
+          },
+          {
+            "path": "rm_description/meshes/dae/rm75/link_2.dae",
+            "sha256": "bb1c630e7086bf793468ff74286a4a12950fdf26834f65534a112263c32e340d",
+            "bytes": 879581,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75/link_2.dae"
+          },
+          {
+            "path": "rm_description/meshes/dae/rm75/link_3.dae",
+            "sha256": "d31c68e377215c7a04f84709b50139320e37c7a064061c84395371dcc16c7545",
+            "bytes": 739223,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75/link_3.dae"
+          },
+          {
+            "path": "rm_description/meshes/dae/rm75/link_4.dae",
+            "sha256": "ee48fcb36446539da4809e4c4436164332255312214f1592196f0b32eccc816d",
+            "bytes": 827353,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75/link_4.dae"
+          },
+          {
+            "path": "rm_description/meshes/dae/rm75/link_5.dae",
+            "sha256": "fed50ddf769dd2a7f82386906456d716ea2653ee17df95f95101e54eb0d6e649",
+            "bytes": 767329,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75/link_5.dae"
+          },
+          {
+            "path": "rm_description/meshes/dae/rm75/link_6.dae",
+            "sha256": "f3657ee2e1ba240cba240fa8ac4b5a8fe399fe5596a2e38129d0e3578d43de2f",
+            "bytes": 882352,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75/link_6.dae"
+          },
+          {
+            "path": "rm_description/meshes/dae/rm75/link_7.dae",
+            "sha256": "4de138436b511fec0c8f2dcf98310017a204d339f379bf10192da45e270b60e1",
+            "bytes": 750962,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/meshes/dae/rm75/link_7.dae"
+          },
+          {
+            "path": "rm_description/package.xml",
+            "sha256": "1c478acc2fa64e1fb31cd89d0d4bead1bc5b3dd596e471cec7709e5b2ae5e054",
+            "bytes": 653,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/package.xml"
+          },
+          {
+            "path": "rm_description/urdf/RM75/rm_75.urdf",
+            "sha256": "55988138c841491bcb3a8f4cbd055880319251930e3b48553732d60799d38a3b",
+            "bytes": 7976,
+            "url": "https://github.com/RealManRobot/rm_robot/blob/62869d45c2c66b8a0ee6265612ebb812a0f2ad5f/rm_description/urdf/RM75/rm_75.urdf"
+          }
+        ],
+        "adaptations": [
+          "Visual DAE replaced by the same vendor link collision STL and its origin; raw DAE retained.",
+          "Explicit adjacent-link exclusions follow URDF joints; bearing/slider housings overlap at the mechanical connection. External collisions remain enabled.",
+          "Vendor URDF masses (7.776 kg vs 7.8 kg datasheet) and effort 60/60/30/30/10/10/10 Nm kept.",
+          "Servo: xArm7-class Menagerie gains matched by force tier (third_party/mujoco_menagerie/ufactory_xarm7/xarm7_nohand.xml (size1 1500/150 damping 10, size2 1000/100 damping 5, size3 800/80 damping 2, armature 0.1)); not identified on Realman hardware.",
+          "gravcomp=1 on arm bodies: Drag teaching and collision stop of the RM75-B (https://www.robotshop.com/products/realman-robotic-arm-rm75-b-7-dof-5kg-payload-basic-version); hand guiding requires the controller to cancel link gravity."
+        ],
+        "asset_storage": "Self-contained mesh copies: references requires an explicit clean Git source root, not an in-repo raw directory.",
+        "files": {
+          "realman-rm75b/meshes/mesh_2990d77ac7335c8a7c5ce23d7bab254bc041dac945fdf5f950fabdbf52b7ecc2.stl": "2990d77ac7335c8a7c5ce23d7bab254bc041dac945fdf5f950fabdbf52b7ecc2",
+          "realman-rm75b/meshes/mesh_2fc93b2bc970eadca950afa3120129766e2bead60234c6d8752d3b223e407046.stl": "2fc93b2bc970eadca950afa3120129766e2bead60234c6d8752d3b223e407046",
+          "realman-rm75b/meshes/mesh_4a0b2f1193c05a2846fdd9b6c2333070b6b90957134bb3f22b3e3a67e305e227.stl": "4a0b2f1193c05a2846fdd9b6c2333070b6b90957134bb3f22b3e3a67e305e227",
+          "realman-rm75b/meshes/mesh_5d903745e9369009ac064bc24c080d03f503b3386b8e14325a318cf8fde0959d.stl": "5d903745e9369009ac064bc24c080d03f503b3386b8e14325a318cf8fde0959d",
+          "realman-rm75b/meshes/mesh_a491f4471cf587b0a64c9c25424fd2b096b14f0028b67d0909233bf6f6a947df.stl": "a491f4471cf587b0a64c9c25424fd2b096b14f0028b67d0909233bf6f6a947df",
+          "realman-rm75b/meshes/mesh_ad12b9f2fc80edbfbba9e12049c58a36aedddb78d58694f558b6b5ef7331faba.stl": "ad12b9f2fc80edbfbba9e12049c58a36aedddb78d58694f558b6b5ef7331faba",
+          "realman-rm75b/meshes/mesh_cde9bb9c6755ed79ab6b85476f3c9e1cda3176268ba7c96c14d65e07e7bac171.stl": "cde9bb9c6755ed79ab6b85476f3c9e1cda3176268ba7c96c14d65e07e7bac171",
+          "realman-rm75b/meshes/mesh_f9d0216056f7e1512858033163b0415973e1db573a1fee5af1609171967c043f.stl": "f9d0216056f7e1512858033163b0415973e1db573a1fee5af1609171967c043f",
+          "realman-rm75b/model.xml": "159bada14a0b682d29ba1768fcbc246a87b83836ae3e5dd3be8004d1ea4ead5c"
+        },
+        "qualification": "partial: source physical parameters and hardware controller gains/force limits are not fully certified; see README.md",
+        "physics": {
+          "total_kg": 7.776,
+          "datasheet_kg": 7.8,
+          "effort_Nm": [
+            60,
+            60,
+            30,
+            30,
+            10,
+            10,
+            10
+          ],
+          "effort_source": "vendor URDF rm_75.urdf",
+          "gains": {
+            "tier60": {
+              "kp": 1500,
+              "kv": 150,
+              "damping": 10
+            },
+            "tier30": {
+              "kp": 1000,
+              "kv": 100,
+              "damping": 5
+            },
+            "tier10": {
+              "kp": 800,
+              "kv": 80,
+              "damping": 2
+            },
+            "armature": 0.1,
+            "source": "third_party/mujoco_menagerie/ufactory_xarm7/xarm7_nohand.xml (size1 1500/150 damping 10, size2 1000/100 damping 5, size3 800/80 damping 2, armature 0.1)"
+          },
+          "gravcomp": "Drag teaching and collision stop of the RM75-B (https://www.robotshop.com/products/realman-robotic-arm-rm75-b-7-dof-5kg-payload-basic-version); hand guiding requires the controller to cancel link gravity."
+        },
+        "look": {
+          "materials": {
+            "realman_white": {
+              "rgba": [
+                0.93,
+                0.93,
+                0.92,
+                1
+              ],
+              "metallic": 0.0,
+              "roughness": 0.22
+            },
+            "realman_base": {
+              "rgba": [
+                0.12,
+                0.14,
+                0.2,
+                1
+              ],
+              "metallic": 0.0,
+              "roughness": 0.4
+            }
+          },
+          "geoms": [
+            {
+              "mesh": "^base_link_",
+              "material": "realman_base"
+            },
+            {
+              "mesh": "_visual_",
+              "material": "realman_white"
+            }
+          ],
+          "source": "https://www.realman-robotics.com/en/products/rm75.html (RM75 photos): gloss white joints and links, dark navy base with display"
+        }
+      }
+    },
+    {
+      "ir_sha256": "b556857e23e031c5331a5dd34431c1e3375cab9f0e343216be51ee06e2c43628",
+      "source": {
+        "source": "local_robot",
+        "revision": "eb0229b737005aa31acb383a3ce5224afeb5936415d12261c7a318cedff844e4",
+        "files": {
+          "agilex-pika/meshes/mesh_0a10906fa2ed940db0de90b0f171db3cc550c8cfd56b83bebd33b9a8955e0b66.stl": "0a10906fa2ed940db0de90b0f171db3cc550c8cfd56b83bebd33b9a8955e0b66",
+          "agilex-pika/meshes/mesh_16de0af984683c4286bf826557c1ea3c40380c64f890969cde5c880726c7474b.stl": "16de0af984683c4286bf826557c1ea3c40380c64f890969cde5c880726c7474b",
+          "agilex-pika/meshes/mesh_ac4593d07d4d95436bb125e76df22332414c24f287ff3de0b35c3336cdfca5e6.stl": "ac4593d07d4d95436bb125e76df22332414c24f287ff3de0b35c3336cdfca5e6",
+          "agilex-pika/model.xml": "c4ab1d042a588d3554378fa09705346aeef04b66034fd3dd4e95ca031ac1a30d"
+        },
+        "references": {},
+        "entry": "agilex-pika/model.xml",
+        "pack_id": "agilex-pika",
+        "manifest_sha256": "a369c33443e7385b8af7a01618b6dbb70f2c87b7b3c415abb37a332704930a69",
+        "asset_digests": {
+          "agilex-pika/meshes/mesh_ac4593d07d4d95436bb125e76df22332414c24f287ff3de0b35c3336cdfca5e6.stl": "ac4593d07d4d95436bb125e76df22332414c24f287ff3de0b35c3336cdfca5e6",
+          "agilex-pika/meshes/mesh_16de0af984683c4286bf826557c1ea3c40380c64f890969cde5c880726c7474b.stl": "16de0af984683c4286bf826557c1ea3c40380c64f890969cde5c880726c7474b",
+          "agilex-pika/meshes/mesh_0a10906fa2ed940db0de90b0f171db3cc550c8cfd56b83bebd33b9a8955e0b66.stl": "0a10906fa2ed940db0de90b0f171db3cc550c8cfd56b83bebd33b9a8955e0b66"
+        }
+      },
+      "provenance": {
+        "schema": "ars.robot-provenance.v1",
+        "source_url": "https://github.com/agilexrobotics/pika_ros",
+        "upstream_commit": "1ec77880011af608f7f6af8d3c0e7c163b300984",
+        "license": "BSD-3-Clause",
+        "upstream_files": [
+          {
+            "path": "LICENSE",
+            "sha256": "1524421d52e9dd5cdc92ea5f0086332423bd48b613d5f7692edd94ef3be67c5a",
+            "bytes": 1512,
+            "url": "https://github.com/agilexrobotics/pika_ros/blob/1ec77880011af608f7f6af8d3c0e7c163b300984/LICENSE"
+          },
+          {
+            "path": "src/pika_gripper_description/meshes/gripper_base_link.STL",
+            "sha256": "ac4593d07d4d95436bb125e76df22332414c24f287ff3de0b35c3336cdfca5e6",
+            "bytes": 5917484,
+            "url": "https://github.com/agilexrobotics/pika_ros/blob/1ec77880011af608f7f6af8d3c0e7c163b300984/src/pika_gripper_description/meshes/gripper_base_link.STL"
+          },
+          {
+            "path": "src/pika_gripper_description/meshes/gripper_left_link.STL",
+            "sha256": "16de0af984683c4286bf826557c1ea3c40380c64f890969cde5c880726c7474b",
+            "bytes": 1379084,
+            "url": "https://github.com/agilexrobotics/pika_ros/blob/1ec77880011af608f7f6af8d3c0e7c163b300984/src/pika_gripper_description/meshes/gripper_left_link.STL"
+          },
+          {
+            "path": "src/pika_gripper_description/meshes/gripper_right_link.STL",
+            "sha256": "0a10906fa2ed940db0de90b0f171db3cc550c8cfd56b83bebd33b9a8955e0b66",
+            "bytes": 1379084,
+            "url": "https://github.com/agilexrobotics/pika_ros/blob/1ec77880011af608f7f6af8d3c0e7c163b300984/src/pika_gripper_description/meshes/gripper_right_link.STL"
+          },
+          {
+            "path": "src/pika_gripper_description/package.xml",
+            "sha256": "337488cee2251358dee0e3581be29da2d9990cd8353a41d1ac52d628b95cee56",
+            "bytes": 687,
+            "url": "https://github.com/agilexrobotics/pika_ros/blob/1ec77880011af608f7f6af8d3c0e7c163b300984/src/pika_gripper_description/package.xml"
+          },
+          {
+            "path": "src/pika_gripper_description/urdf/pika_gripper_description.urdf",
+            "sha256": "0b3979e094b82c8a9137dcb76e26e272fb25e9fe88c5c62ce3cab58f89b48328",
+            "bytes": 3972,
+            "url": "https://github.com/agilexrobotics/pika_ros/blob/1ec77880011af608f7f6af8d3c0e7c163b300984/src/pika_gripper_description/urdf/pika_gripper_description.urdf"
+          },
+          {
+            "path": "src/realsense-ros/LICENSE",
+            "sha256": "62b93d42d023c810dec6ce15857bcdc9e0d523ac838444f598c749f2db6ea7ab",
+            "bytes": 11348,
+            "url": "https://github.com/agilexrobotics/pika_ros/blob/1ec77880011af608f7f6af8d3c0e7c163b300984/src/realsense-ros/LICENSE"
+          }
+        ],
+        "adaptations": [
+          "Symmetric Pika fingers coupled with q_right=-q_left; one position channel.",
+          "Explicit adjacent-link exclusions follow URDF joints; bearing/slider housings overlap at the mechanical connection. External collisions remain enabled.",
+          "Finger travel 47.0 mm per side: the official meshes give a 94.0 mm inner-face gap at q=0 and contact at 47.0 mm per finger; official stroke 0-95 mm (https://new.agilex.ai/raw/upload/20250218/7fca39d59c52abbdc384d16fe137e08d_65185.pdf; https://www.mybotshop.de/Agilexpikagripper_EN). The URDF 50 mm limit drove the fingers 0.5 mm into each other.",
+          "Total mass 0.690 kg (https://www.mybotshop.de/Agilexpikagripper_EN): the URDF omits the integrated depth/fisheye cameras and electronics, so the base link carries 0.6227 kg (CAD inertia scaled by mass, CAD COM kept; inferred).",
+          "Grip force: forcerange +-19.6 N = 2 kgf maximum gripping force (https://www.mybotshop.de/Agilexpikagripper_EN); kp=2000 N/m saturates the force at 10 mm squeeze error; armature 0.1 kg per finger (inferred reflected screw/motor inertia; see next entry).",
+          "Finger contacts and coupling equalities use the Menagerie 2F-85 parameters (third_party/mujoco_menagerie/robotiq_2f85/2f85.xml (pad solref 0.004 1, solimp 0.95 0.99 0.001, friction 0.7, priority 1; equality solref 0.005 1)); fingertip collision meshes are the real contact surfaces (official convex meshes), no weld or attachment.",
+          "kv=392 so the force-saturated closing speed is 0.1 (m/s or rad/s): inferred 100 mm/s per finger (no Pika speed found; same class as AG-95 136 mm/s and CTAG 100 mm/s). Without it the fingers closed at ~1 m/s and tunnelled through a 66 mm can at the 5 ms scene substep.",
+          "Finger armature 0.1 kg: with 0.01 kg the 39.2 N closing impact on a 0.35 kg, 66 mm can penetrated 8.4 mm at the 5 ms scene substep (1.55 mm at 2 ms); 0.1 kg gives 0.60 / 0.94 mm, steady 0.10 / 0.02 mm."
+        ],
+        "asset_storage": "Self-contained mesh copies: references requires an explicit clean Git source root, not an in-repo raw directory.",
+        "files": {
+          "agilex-pika/meshes/mesh_0a10906fa2ed940db0de90b0f171db3cc550c8cfd56b83bebd33b9a8955e0b66.stl": "0a10906fa2ed940db0de90b0f171db3cc550c8cfd56b83bebd33b9a8955e0b66",
+          "agilex-pika/meshes/mesh_16de0af984683c4286bf826557c1ea3c40380c64f890969cde5c880726c7474b.stl": "16de0af984683c4286bf826557c1ea3c40380c64f890969cde5c880726c7474b",
+          "agilex-pika/meshes/mesh_ac4593d07d4d95436bb125e76df22332414c24f287ff3de0b35c3336cdfca5e6.stl": "ac4593d07d4d95436bb125e76df22332414c24f287ff3de0b35c3336cdfca5e6",
+          "agilex-pika/model.xml": "c4ab1d042a588d3554378fa09705346aeef04b66034fd3dd4e95ca031ac1a30d"
+        },
+        "qualification": "partial: source physical parameters and hardware controller gains/force limits are not fully certified; see README.md",
+        "physics": {
+          "stroke_mm": {
+            "model": 94.0,
+            "datasheet": 95.0
+          },
+          "mass_kg": {
+            "model": 0.69,
+            "datasheet": 0.69
+          },
+          "grip_force_N": {
+            "datasheet": 19.6,
+            "sim_per_jaw": [
+              0.3743167197436501,
+              38.82568328025855
+            ]
+          },
+          "grip_force_calibration": {
+            "first": {
+              "width_mm": 40.0,
+              "closure_fraction": 0.5750000000000001,
+              "box_centre": [
+                0.18813356957540786,
+                -9.500014095954398e-06,
+                0.0006325841151455059
+              ],
+              "per_jaw_N": [
+                0.37431671973731834,
+                38.82568328029066
+              ],
+              "actuator_force": 39.20000000002948,
+              "ctrl": 0.047,
+              "qpos": [
+                -0.027,
+                0.027
+              ],
+              "finite": true
+            },
+            "forcerange": 39.20000000000151,
+            "kp": 2000.0,
+            "check": {
+              "width_mm": 40.0,
+              "closure_fraction": 0.5750000000000001,
+              "box_centre": [
+                0.18813356957540786,
+                -9.500014095954398e-06,
+                0.0006325841151455059
+              ],
+              "per_jaw_N": [
+                0.3743167197436501,
+                38.82568328025855
+              ],
+              "actuator_force": 39.20000000000151,
+              "ctrl": 0.047,
+              "qpos": [
+                -0.027,
+                0.027
+              ],
+              "finite": true
+            }
+          },
+          "closing_speed": {
+            "rate": 0.1,
+            "kv": 392.00000000001506,
+            "source": "inferred 100 mm/s per finger (no Pika speed found; same class as AG-95 136 mm/s and CTAG 100 mm/s)"
+          },
+          "finger_armature_kg": 0.1
+        }
+      }
+    }
+  ],
+  "mount_documents": {},
+  "references": [
+    {
+      "path": "../../../..",
+      "files": {
+        "content/robots/arms/realman-rm75b/realman-rm75b/meshes/mesh_2990d77ac7335c8a7c5ce23d7bab254bc041dac945fdf5f950fabdbf52b7ecc2.stl": "2990d77ac7335c8a7c5ce23d7bab254bc041dac945fdf5f950fabdbf52b7ecc2",
+        "content/robots/arms/realman-rm75b/realman-rm75b/meshes/mesh_2fc93b2bc970eadca950afa3120129766e2bead60234c6d8752d3b223e407046.stl": "2fc93b2bc970eadca950afa3120129766e2bead60234c6d8752d3b223e407046",
+        "content/robots/arms/realman-rm75b/realman-rm75b/meshes/mesh_4a0b2f1193c05a2846fdd9b6c2333070b6b90957134bb3f22b3e3a67e305e227.stl": "4a0b2f1193c05a2846fdd9b6c2333070b6b90957134bb3f22b3e3a67e305e227",
+        "content/robots/arms/realman-rm75b/realman-rm75b/meshes/mesh_5d903745e9369009ac064bc24c080d03f503b3386b8e14325a318cf8fde0959d.stl": "5d903745e9369009ac064bc24c080d03f503b3386b8e14325a318cf8fde0959d",
+        "content/robots/arms/realman-rm75b/realman-rm75b/meshes/mesh_a491f4471cf587b0a64c9c25424fd2b096b14f0028b67d0909233bf6f6a947df.stl": "a491f4471cf587b0a64c9c25424fd2b096b14f0028b67d0909233bf6f6a947df",
+        "content/robots/arms/realman-rm75b/realman-rm75b/meshes/mesh_ad12b9f2fc80edbfbba9e12049c58a36aedddb78d58694f558b6b5ef7331faba.stl": "ad12b9f2fc80edbfbba9e12049c58a36aedddb78d58694f558b6b5ef7331faba",
+        "content/robots/arms/realman-rm75b/realman-rm75b/meshes/mesh_cde9bb9c6755ed79ab6b85476f3c9e1cda3176268ba7c96c14d65e07e7bac171.stl": "cde9bb9c6755ed79ab6b85476f3c9e1cda3176268ba7c96c14d65e07e7bac171",
+        "content/robots/arms/realman-rm75b/realman-rm75b/meshes/mesh_f9d0216056f7e1512858033163b0415973e1db573a1fee5af1609171967c043f.stl": "f9d0216056f7e1512858033163b0415973e1db573a1fee5af1609171967c043f",
+        "content/robots/arms/realman-rm75b/realman-rm75b/model.xml": "159bada14a0b682d29ba1768fcbc246a87b83836ae3e5dd3be8004d1ea4ead5c"
+      }
+    },
+    {
+      "path": "../../../..",
+      "files": {
+        "content/robots/grippers/agilex-pika/agilex-pika/meshes/mesh_0a10906fa2ed940db0de90b0f171db3cc550c8cfd56b83bebd33b9a8955e0b66.stl": "0a10906fa2ed940db0de90b0f171db3cc550c8cfd56b83bebd33b9a8955e0b66",
+        "content/robots/grippers/agilex-pika/agilex-pika/meshes/mesh_16de0af984683c4286bf826557c1ea3c40380c64f890969cde5c880726c7474b.stl": "16de0af984683c4286bf826557c1ea3c40380c64f890969cde5c880726c7474b",
+        "content/robots/grippers/agilex-pika/agilex-pika/meshes/mesh_ac4593d07d4d95436bb125e76df22332414c24f287ff3de0b35c3336cdfca5e6.stl": "ac4593d07d4d95436bb125e76df22332414c24f287ff3de0b35c3336cdfca5e6",
+        "content/robots/grippers/agilex-pika/agilex-pika/model.xml": "c4ab1d042a588d3554378fa09705346aeef04b66034fd3dd4e95ca031ac1a30d"
+      }
+    }
+  ],
+  "files": {
+    "realman-rm75b-pika/model.xml": "99153847a9000dbe2b3ffd981ca19d1899c4a5033a5e7797b50950042e771bb1"
+  },
+  "license": "Apache-2.0 (RealManRobot/rm_robot); BSD-3-Clause (agilexrobotics/pika_ros)"
+}

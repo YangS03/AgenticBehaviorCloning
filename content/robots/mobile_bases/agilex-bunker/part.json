@@ -1,0 +1,272 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/agilex-bunker",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Vendor mounting bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.049231301610471186,
+          0.0029502517190694074,
+          -0.0010479829377630413
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/bunker/bunker_description Area centroid of high horizontal deck triangles; rail frames use the outer side bands.",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "rail_left",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Vendor mounting bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.26418024704248744,
+          0.36736588957120714,
+          -0.0013487794680436592
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/bunker/bunker_description Area centroid of high horizontal deck triangles; rail frames use the outer side bands.",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "rail_right",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Vendor mounting bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.03715852374010834,
+          -0.3803218375294637,
+          -0.0011049888965260857
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/bunker/bunker_description Area centroid of high horizontal deck triangles; rail frames use the outer side bands.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 866.6666666666666,
+        "source": "https://docs.trossenrobotics.com/agilex_bunker_docs/specifications.html Two 650 W motors divided by 1.5 m/s belt speed, ideal rated tractive effort.",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 240.4996187256762,
+        "source": "Opposed belt tractive forces times half the distance between belt centres.",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 0.6130412622798932,
+        "source": "Pole from time to rated speed at rated acceleration.",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 150.0,
+      "source": "https://docs.trossenrobotics.com/agilex_bunker_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 70.0,
+      "source": "https://docs.trossenrobotics.com/agilex_bunker_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        1.023,
+        0.778
+      ],
+      "source": "https://docs.trossenrobotics.com/agilex_bunker_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.4,
+      "source": "https://docs.trossenrobotics.com/agilex_bunker_docs/specifications.html",
+      "level": "datasheet"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        4.514064620255593,
+        11.95452902471806,
+        13.314077024924611
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/bunker/bunker_description Neutral wheel tensors plus corrected housing about combined COM.",
+      "level": "inferred"
+    },
+    "drive": {
+      "value": "tracked",
+      "source": "https://device.report/m/cfb7a783c897f886da96a7c29670b61a79a73845bd151443b82e270d829477cc_optim.pdf",
+      "level": "datasheet"
+    },
+    "wheel_type": {
+      "value": "differential_belt",
+      "source": "https://device.report/m/cfb7a783c897f886da96a7c29670b61a79a73845bd151443b82e270d829477cc_optim.pdf",
+      "level": "datasheet"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          -0.24724703872442622,
+          -0.34101066874060326
+        ],
+        [
+          0.31864141492753195,
+          -0.34101066874060326
+        ],
+        [
+          0.31864141492753195,
+          0.34101066874060326
+        ],
+        [
+          -0.24724703872442622,
+          0.34101066874060326
+        ]
+      ],
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/bunker/bunker_description Enclosing vendor tread contact band within 6 mm of the lowest lug; includes front and rear tread contact patches.",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.27749956006808796,
+      "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/bunker/bunker_description Mean lateral position of belt edges at road wheel contact.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1.5,
+      "source": "https://device.report/m/cfb7a783c897f886da96a7c29670b61a79a73845bd151443b82e270d829477cc_optim.pdf",
+      "level": "datasheet"
+    },
+    "max_yaw_rad_s": {
+      "value": 3.1415,
+      "source": "https://device.report/m/cfb7a783c897f886da96a7c29670b61a79a73845bd151443b82e270d829477cc_optim.pdf CAN motion percentage command max angular speed, frame 0x131.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 5.777777777777778,
+      "source": "min(2 x rated power / top speed / curb mass, traction_mu times gravity).",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 18.063559214465187,
+      "source": "Opposed belt moment divided by corrected yaw inertia.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 1.0,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Static rubber on dry concrete, exceeds no-load 36 degree climb lower bound 0.727.",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          1,
+          0,
+          -0.27749956006808796
+        ],
+        [
+          1,
+          0,
+          0.27749956006808796
+        ]
+      ],
+      "source": "Belt speeds vx +/- yaw rate times half gauge; 1 rad of equivalent encoder is 1 m of belt travel.",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 1.5,
+      "source": "https://device.report/m/cfb7a783c897f886da96a7c29670b61a79a73845bd151443b82e270d829477cc_optim.pdf Belt surface speed at rated chassis speed using 1 m equivalent encoder radius.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://device.report/m/cfb7a783c897f886da96a7c29670b61a79a73845bd151443b82e270d829477cc_optim.pdf",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0.049231301610471186,
+          0.0029502517190694074,
+          -0.0010479829377630413
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/bunker/bunker_description Area centroid of high horizontal deck triangles; rail frames use the outer side bands.",
+        "level": "inferred"
+      },
+      {
+        "id": "rail_left",
+        "body": "chassis",
+        "position": [
+          0.26418024704248744,
+          0.36736588957120714,
+          -0.0013487794680436592
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/bunker/bunker_description Area centroid of high horizontal deck triangles; rail frames use the outer side bands.",
+        "level": "inferred"
+      },
+      {
+        "id": "rail_right",
+        "body": "chassis",
+        "position": [
+          0.03715852374010834,
+          -0.3803218375294637,
+          -0.0011049888965260857
+        ],
+        "source": "https://github.com/agilexrobotics/ugv_gazebo_sim/tree/27633a956c845903ee630538afeb17fe70afdd84/bunker/bunker_description Area centroid of high horizontal deck triangles; rail frames use the outer side bands.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

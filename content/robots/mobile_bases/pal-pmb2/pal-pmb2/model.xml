@@ -1,0 +1,118 @@
+<mujoco model="pal-pmb2">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep=".0005" cone="elliptic" integrator="implicitfast" />
+  <asset>
+    <mesh name="housing" file="base.stl" />
+    <mesh name="ring" file="base_ring.stl" />
+    <mesh name="hub" file="wheel.stl" />
+    <mesh name="fork" file="caster_1.stl" />
+    <mesh name="caster" file="caster_2.stl" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <freejoint name="root" />
+      <inertial mass="35.534528200000004" pos="-1.06e-06 1.09e-06 0.0985387" fullinertia="0.585077489153 0.607434655845 0.692600404675 0.00271542146693 -0.00221286162296 -0.000824614051545" />
+      <geom type="mesh" mesh="housing" pos="0 0 0.0985" euler="0 0 0" rgba=".86 .87 .86 1" group="2" contype="0" conaffinity="0" />
+      <body name="orange_ring" pos="0 0 .13">
+        <inertial mass="0.25821" pos="0.22414 2e-05 0.04681" fullinertia="0.00023719188 0.00028335052 0.00038497063 6.119e-08 -1.1799e-07 7.74e-09" />
+        <geom type="mesh" mesh="ring" pos="0 0 0" euler="0 0 0" rgba=".94 .42 .13 1" group="2" contype="0" conaffinity="0" />
+      </body>
+      <geom type="cylinder" size=".26 .11" pos="0 0 .18" group="3" rgba="0 0 0 0" />
+      <body name="carrier0" pos="0 0.2022 0.0985">
+        <joint name="susp0" type="slide" axis="0 0 1" stiffness="13279.187817258882" damping="595.0728317835586" />
+        <inertial mass="0.0182362" pos="0 0 0" diaginertia="7.077286858e-05 7.077286858e-05 7.077286858e-05" />
+        <body name="wheel_link0" pos="0 0 0">
+          <joint name="wheel0" axis="0 1 0" />
+          <inertial mass="1.8053838" pos="0 0.00207 0" diaginertia="0.0049474573929 0.0083084729508 0.0049474431567" />
+          <geom type="mesh" mesh="hub" pos="0 0 0" euler="1.57079632679 0 0" rgba=".14 .15 .16 1" group="2" contype="0" conaffinity="0" />
+          <geom name="contact0" type="sphere" size="0.0985" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="carrier1" pos="0 -0.2022 0.0985">
+        <joint name="susp1" type="slide" axis="0 0 1" stiffness="13279.187817258882" damping="595.0728317835586" />
+        <inertial mass="0.0182362" pos="0 0 0" diaginertia="7.077286858e-05 7.077286858e-05 7.077286858e-05" />
+        <body name="wheel_link1" pos="0 0 0">
+          <joint name="wheel1" axis="0 1 0" />
+          <inertial mass="1.8053838" pos="0 -0.00207 0" diaginertia="0.0049474573929 0.0083084729508 0.0049474431567" />
+          <geom type="mesh" mesh="hub" pos="0 0 0" euler="-1.57079632679 0 0" rgba=".14 .15 .16 1" group="2" contype="0" conaffinity="0" />
+          <geom name="contact1" type="sphere" size="0.0985" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+        </body>
+      </body>
+      <body name="carrier2" pos="0.1695 0.102 0.065">
+        <joint name="susp2" type="slide" axis="0 0 1" stiffness="52319.99999999999" damping="1181.185844818672" />
+        <inertial mass="0.0008855784" pos="0 0 0" diaginertia="2.213946e-07 2.213946e-07 2.213946e-07" />
+        <body name="fork2">
+          <joint name="swivel2" axis="0 0 1" />
+          <inertial mass="0.05144761" pos="-0.00634599 5.347e-05 -0.02037519" fullinertia="1.513e-05 1.309e-05 1.198e-05 -3e-08 2.67e-06 -5e-08" />
+          <geom type="mesh" mesh="fork" pos="0 0 0" euler="0 0 0" rgba=".45 .45 .46 1" group="2" contype="0" conaffinity="0" />
+          <body name="wheel_link2" pos="-.016 0 -.04">
+            <joint name="wheel2" axis="0 1 0" />
+            <inertial mass="0.0876722616" pos="0 0 0" fullinertia="1.06425e-05 1.06425e-05 1.52559e-05 0 -0 -0" />
+            <geom type="mesh" mesh="caster" pos="0 0 0" euler="-1.57079632679 0 0" rgba=".18 .18 .18 1" group="2" contype="0" conaffinity="0" />
+            <geom name="contact2" type="sphere" size="0.025" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="carrier3" pos="0.1695 -0.102 0.065">
+        <joint name="susp3" type="slide" axis="0 0 1" stiffness="52319.99999999999" damping="1181.185844818672" />
+        <inertial mass="0.0008855784" pos="0 0 0" diaginertia="2.213946e-07 2.213946e-07 2.213946e-07" />
+        <body name="fork3">
+          <joint name="swivel3" axis="0 0 1" />
+          <inertial mass="0.05144761" pos="-0.00634599 5.347e-05 -0.02037519" fullinertia="1.513e-05 1.309e-05 1.198e-05 -3e-08 2.67e-06 -5e-08" />
+          <geom type="mesh" mesh="fork" pos="0 0 0" euler="0 0 0" rgba=".45 .45 .46 1" group="2" contype="0" conaffinity="0" />
+          <body name="wheel_link3" pos="-.016 0 -.04">
+            <joint name="wheel3" axis="0 1 0" />
+            <inertial mass="0.0876722616" pos="0 0 0" fullinertia="1.06425e-05 1.06425e-05 1.52559e-05 0 -0 -0" />
+            <geom type="mesh" mesh="caster" pos="0 0 0" euler="-1.57079632679 0 0" rgba=".18 .18 .18 1" group="2" contype="0" conaffinity="0" />
+            <geom name="contact3" type="sphere" size="0.025" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="carrier4" pos="-0.1735 0.102 0.065">
+        <joint name="susp4" type="slide" axis="0 0 1" stiffness="52319.99999999999" damping="1181.185844818672" />
+        <inertial mass="0.0008855784" pos="0 0 0" diaginertia="2.213946e-07 2.213946e-07 2.213946e-07" />
+        <body name="fork4">
+          <joint name="swivel4" axis="0 0 1" />
+          <inertial mass="0.05144761" pos="-0.00634599 5.347e-05 -0.02037519" fullinertia="1.513e-05 1.309e-05 1.198e-05 -3e-08 2.67e-06 -5e-08" />
+          <geom type="mesh" mesh="fork" pos="0 0 0" euler="0 0 0" rgba=".45 .45 .46 1" group="2" contype="0" conaffinity="0" />
+          <body name="wheel_link4" pos="-.016 0 -.04">
+            <joint name="wheel4" axis="0 1 0" />
+            <inertial mass="0.0876722616" pos="0 0 0" fullinertia="1.06425e-05 1.06425e-05 1.52559e-05 0 -0 -0" />
+            <geom type="mesh" mesh="caster" pos="0 0 0" euler="-1.57079632679 0 0" rgba=".18 .18 .18 1" group="2" contype="0" conaffinity="0" />
+            <geom name="contact4" type="sphere" size="0.025" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+      <body name="carrier5" pos="-0.1735 -0.102 0.065">
+        <joint name="susp5" type="slide" axis="0 0 1" stiffness="52319.99999999999" damping="1181.185844818672" />
+        <inertial mass="0.0008855784" pos="0 0 0" diaginertia="2.213946e-07 2.213946e-07 2.213946e-07" />
+        <body name="fork5">
+          <joint name="swivel5" axis="0 0 1" />
+          <inertial mass="0.05144761" pos="-0.00634599 5.347e-05 -0.02037519" fullinertia="1.513e-05 1.309e-05 1.198e-05 -3e-08 2.67e-06 -5e-08" />
+          <geom type="mesh" mesh="fork" pos="0 0 0" euler="0 0 0" rgba=".45 .45 .46 1" group="2" contype="0" conaffinity="0" />
+          <body name="wheel_link5" pos="-.016 0 -.04">
+            <joint name="wheel5" axis="0 1 0" />
+            <inertial mass="0.0876722616" pos="0 0 0" fullinertia="1.06425e-05 1.06425e-05 1.52559e-05 0 -0 -0" />
+            <geom type="mesh" mesh="caster" pos="0 0 0" euler="-1.57079632679 0 0" rgba=".18 .18 .18 1" group="2" contype="0" conaffinity="0" />
+            <geom name="contact5" type="sphere" size="0.025" friction=".7 .005 .0001" group="3" rgba="0 0 0 0" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="motor0" joint="wheel0" kv="3.234083333333334" ctrlrange="-10.152284264 10.152284264" forcerange="-6 6" />
+    <velocity name="motor1" joint="wheel1" kv="3.234083333333334" ctrlrange="-10.152284264 10.152284264" forcerange="-6 6" />
+  </actuator>
+  <contact>
+    <exclude body1="chassis" body2="wheel_link0" />
+    <exclude body1="chassis" body2="wheel_link1" />
+    <exclude body1="chassis" body2="wheel_link2" />
+    <exclude body1="chassis" body2="wheel_link3" />
+    <exclude body1="chassis" body2="wheel_link4" />
+    <exclude body1="chassis" body2="wheel_link5" />
+  </contact>
+  <keyframe>
+    <key name="home" />
+  </keyframe>
+</mujoco>

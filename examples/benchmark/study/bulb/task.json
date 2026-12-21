@@ -1,0 +1,82 @@
+{
+  "schema": "ars.task.v1",
+  "name": "study-bulb",
+  "instructions": [
+    "Pick up the bulb lying on the desk. Align the screw base with the socket under the shade and screw it in until the bulb lights. Release the seated bulb for half a second."
+  ],
+  "scene": "scene.json",
+  "scene_sha256": "32272ce067b672837334c26153a1887e5195aaa437533c767a019c2f9022be51",
+  "goal": {
+    "kind": "sequence",
+    "of": [
+      {
+        "kind": "contact_force",
+        "subject": "bulb/body",
+        "other": "desk",
+        "lower": 0.01
+      },
+      {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "body_axis",
+            "subject": "bulb/body",
+            "index": 2,
+            "lower": 0.82
+          },
+          {
+            "kind": "contact_force",
+            "subject": "bulb/body",
+            "other": "left_arm",
+            "lower": 0.01
+          }
+        ]
+      },
+      {
+        "kind": "hold_for",
+        "seconds": 0.5,
+        "of": [
+          {
+            "kind": "all",
+            "of": [
+              {
+                "kind": "object_state",
+                "subject": "bulb_socket.seated",
+                "lower": 1
+              },
+              {
+                "kind": "contact_force",
+                "subject": "bulb/body",
+                "other": "left_arm",
+                "upper": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "max_steps": 18000,
+  "seed": 1169,
+  "start_state": {
+    "objects": [
+      {
+        "bodies": [
+          "bulb"
+        ],
+        "x_m": [
+          -0.003,
+          0.003
+        ],
+        "y_m": [
+          -0.003,
+          0.003
+        ],
+        "yaw_deg": [
+          -2.0,
+          2.0
+        ]
+      }
+    ]
+  }
+}

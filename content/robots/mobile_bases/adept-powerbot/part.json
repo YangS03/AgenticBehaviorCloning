@@ -1,0 +1,183 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/adept-powerbot",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "https://www.cassinis.it/Siti%20ex%20Uni/ARL/docs/documentation/Aria%20documentation/Old%20and%20useless/Misc.%20Mob.%20Robots%20doc/PowerBotMan3.pdf Accessory mounting pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.48
+        ]
+      },
+      "provenance": {
+        "source": "https://www.cassinis.it/Siti%20ex%20Uni/ARL/docs/documentation/Aria%20documentation/Old%20and%20useless/Misc.%20Mob.%20Robots%20doc/PowerBotMan3.pdf Deck above drive axle per mounting instructions.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 120,
+      "source": "https://www.generationrobots.com/media/PowerBot-PWRB-RevA.pdf",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 75,
+      "source": "https://www.generationrobots.com/media/PowerBot-PWRB-RevA.pdf Laser PowerBot rated payload.",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "differential",
+      "source": "https://www.generationrobots.com/media/PowerBot-PWRB-RevA.pdf",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.9,
+        0.66
+      ],
+      "source": "https://www.cassinis.it/Siti%20ex%20Uni/ARL/docs/documentation/Aria%20documentation/Old%20and%20useless/Misc.%20Mob.%20Robots%20doc/PowerBotMan3.pdf",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": 0.1315,
+      "source": "https://www.cassinis.it/Siti%20ex%20Uni/ARL/docs/documentation/Aria%20documentation/Old%20and%20useless/Misc.%20Mob.%20Robots%20doc/PowerBotMan3.pdf Figure 8.",
+      "level": "datasheet"
+    },
+    "track_gauge_m": {
+      "value": 0.5825,
+      "source": "https://files01.core.ac.uk/download/pdf/205345525.pdf Table 2, PowerBot dataset 1 effective wheel distance.",
+      "level": "model"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction Table 6.1 rubber on dry concrete, sliding coefficient used conservatively. Exceeds 0.15 grade bound.",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 1,
+      "source": "https://www.cassinis.it/Siti%20ex%20Uni/ARL/docs/documentation/Aria%20documentation/Old%20and%20useless/Misc.%20Mob.%20Robots%20doc/PowerBotMan3.pdf AROS TransVelMax. Datasheet physical maximum 2.1 m/s.",
+      "level": "model"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.0471975511965976,
+      "source": "https://www.cassinis.it/Siti%20ex%20Uni/ARL/docs/documentation/Aria%20documentation/Old%20and%20useless/Misc.%20Mob.%20Robots%20doc/PowerBotMan3.pdf AROS RotVelMax.",
+      "level": "model"
+    },
+    "max_accel_m_s2": {
+      "value": 0.1,
+      "source": "https://www.cassinis.it/Siti%20ex%20Uni/ARL/docs/documentation/Aria%20documentation/Old%20and%20useless/Misc.%20Mob.%20Robots%20doc/PowerBotMan3.pdf AROS TransAcc, 100 mm/s².",
+      "level": "model"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 0.6981317007977318,
+      "source": "https://www.cassinis.it/Siti%20ex%20Uni/ARL/docs/documentation/Aria%20documentation/Old%20and%20useless/Misc.%20Mob.%20Robots%20doc/PowerBotMan3.pdf AROS RotAcc.",
+      "level": "model"
+    },
+    "wheel_torque_Nm": {
+      "value": 20.397832,
+      "source": "https://www.cassinis.it/Siti%20ex%20Uni/ARL/docs/documentation/Aria%20documentation/Old%20and%20useless/Misc.%20Mob.%20Robots%20doc/PowerBotMan3.pdf Drive torque 2.08 kgf m converted to Nm.",
+      "level": "datasheet"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.0,
+          0.29125
+        ],
+        [
+          -0.415,
+          0.2
+        ],
+        [
+          -0.415,
+          -0.2
+        ],
+        [
+          0.0,
+          -0.29125
+        ]
+      ],
+      "source": "https://github.com/irsl-sbu/amr-ros-config/blob/3fc4a79/description/urdf/powerbot.urdf Convex hull of nominal support contacts.",
+      "level": "model"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.0,
+          0.29125
+        ],
+        [
+          0.0,
+          -0.29125
+        ]
+      ],
+      "source": "https://github.com/irsl-sbu/amr-ros-config/blob/3fc4a79/description/urdf/powerbot.urdf Compiled nominal tyre centres.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        5.497278749996666,
+        9.590933481253328,
+        11.359950564586667
+      ],
+      "source": "https://github.com/irsl-sbu/amr-ros-config/blob/3fc4a79/description/urdf/powerbot.urdf Corrected link inertias about the assembly COM.",
+      "level": "inferred"
+    },
+    "wheel_type": {
+      "value": "conventional",
+      "source": "https://github.com/irsl-sbu/amr-ros-config/blob/3fc4a79/description/urdf/powerbot.urdf Driven tyres on independently actuated wheel hinges.",
+      "level": "model"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/irsl-sbu/amr-ros-config/blob/3fc4a79/description/urdf/powerbot.urdf",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.48
+        ],
+        "source": "https://www.cassinis.it/Siti%20ex%20Uni/ARL/docs/documentation/Aria%20documentation/Old%20and%20useless/Misc.%20Mob.%20Robots%20doc/PowerBotMan3.pdf Deck above drive axle per mounting instructions.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

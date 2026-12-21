@@ -1,0 +1,81 @@
+# Upstream Source: `agibot-g2`
+
+- URDF: `https://github.com/AgibotTech/genie_sim` (`source/data_collection/config/robot_cfg/G2/G2_omnipicker_fixed_dual.urdf`, MPL-2.0)
+- Meshes & xacro limits: `https://github.com/AgibotTech/genie_sim_robot_model` @ `fb6de335f6a293605204a17608cf0b22b1fef6de` (`robots/genie/g2/`, Apache-2.0)
+- Visual `.dae` meshes are converted into per-material `.obj` sub-meshes in `content/robots/agibot-g2/agibot-g2/visual/` preserving official COLLADA diffuse colors (white, charcoal, AgiBot orange); unmodified `.dae` and `convex/*.STL` files remain under `upstream/`.
+
+## File SHA-256
+
+- `LICENSE`
+- `g2_crsB_drive_params.sysid.yaml`
+- `meshes/G2/base_link.dae`
+- `meshes/G2/body_link1.dae`
+- `meshes/G2/body_link2.dae`
+- `meshes/G2/body_link3.dae`
+- `meshes/G2/body_link4.dae`
+- `meshes/G2/body_link5.dae`
+- `meshes/G2/chassis_lwheel_front_link1.dae`
+- `meshes/G2/chassis_lwheel_front_link2.dae`
+- `meshes/G2/chassis_lwheel_rear_link1.dae`
+- `meshes/G2/chassis_lwheel_rear_link2.dae`
+- `meshes/G2/chassis_rwheel_front_link1.dae`
+- `meshes/G2/chassis_rwheel_front_link2.dae`
+- `meshes/G2/chassis_rwheel_rear_link1.dae`
+- `meshes/G2/chassis_rwheel_rear_link2.dae`
+- `meshes/G2/convex/body_link2.STL`
+- `meshes/G2/convex/body_link3.STL`
+- `meshes/G2/convex/body_link5.STL`
+- `meshes/G2/convex/head_link3.STL`
+- `meshes/G2/head_link1.dae`
+- `meshes/G2/head_link2.dae`
+- `meshes/G2/head_link3.dae`
+- `meshes/arm/crsB/arm_l_link1.dae`
+- `meshes/arm/crsB/arm_l_link2.dae`
+- `meshes/arm/crsB/arm_l_link3.dae`
+- `meshes/arm/crsB/arm_l_link4.dae`
+- `meshes/arm/crsB/arm_l_link5.dae`
+- `meshes/arm/crsB/arm_l_link6.dae`
+- `meshes/arm/crsB/arm_l_link7.dae`
+- `meshes/arm/crsB/arm_r_link1.dae`
+- `meshes/arm/crsB/arm_r_link2.dae`
+- `meshes/arm/crsB/arm_r_link3.dae`
+- `meshes/arm/crsB/arm_r_link4.dae`
+- `meshes/arm/crsB/arm_r_link5.dae`
+- `meshes/arm/crsB/arm_r_link6.dae`
+- `meshes/arm/crsB/arm_r_link7.dae`
+- `meshes/arm/crsB/convex/arm_l_link1.STL`
+- `meshes/arm/crsB/convex/arm_l_link2.STL`
+- `meshes/arm/crsB/convex/arm_l_link3.STL`
+- `meshes/arm/crsB/convex/arm_l_link4.STL`
+- `meshes/arm/crsB/convex/arm_l_link5.STL`
+- `meshes/arm/crsB/convex/arm_l_link6.STL`
+- `meshes/arm/crsB/convex/arm_l_link7.STL`
+- `meshes/arm/crsB/convex/arm_r_link1.STL`
+- `meshes/arm/crsB/convex/arm_r_link2.STL`
+- `meshes/arm/crsB/convex/arm_r_link3.STL`
+- `meshes/arm/crsB/convex/arm_r_link4.STL`
+- `meshes/arm/crsB/convex/arm_r_link5.STL`
+- `meshes/arm/crsB/convex/arm_r_link6.STL`
+- `meshes/arm/crsB/convex/arm_r_link7.STL`
+- `meshes/gripper/omnipicker/base_link.dae`
+- `meshes/gripper/omnipicker/camera_link.dae`
+- `meshes/gripper/omnipicker/convex/base_link.STL`
+- `meshes/gripper/omnipicker/convex/camera_link.STL`
+- `meshes/gripper/omnipicker/convex/inner_link1.STL`
+- `meshes/gripper/omnipicker/convex/inner_link2.STL`
+- `meshes/gripper/omnipicker/convex/inner_link3.STL`
+- `meshes/gripper/omnipicker/convex/inner_link4.STL`
+- `meshes/gripper/omnipicker/convex/outer_link1.STL`
+- `meshes/gripper/omnipicker/convex/outer_link2.STL`
+- `meshes/gripper/omnipicker/convex/outer_link3.STL`
+- `meshes/gripper/omnipicker/convex/outer_link4.STL`
+- `meshes/gripper/omnipicker/inner_link1.dae`
+- `meshes/gripper/omnipicker/inner_link2.dae`
+- `meshes/gripper/omnipicker/inner_link3.dae`
+- `meshes/gripper/omnipicker/inner_link4.dae`
+- `meshes/gripper/omnipicker/outer_link1.dae`
+- `meshes/gripper/omnipicker/outer_link2.dae`
+- `meshes/gripper/omnipicker/outer_link3.dae`
+- `meshes/gripper/omnipicker/outer_link4.dae`
+- `urdf/G2_omnipicker_fixed_dual.urdf`
+- `xacro/G2.body.urdf.xacro`

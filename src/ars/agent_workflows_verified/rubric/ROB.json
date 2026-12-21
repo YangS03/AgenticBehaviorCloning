@@ -1,0 +1,99 @@
+{
+ "area": "ROB",
+ "title": "Robot",
+ "items": [
+  {
+   "id": "ROB-01",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "robot_task",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.task:run",
+   "text": "Every scene robot matches its pack identity and semantics and loads in ARS; its TCP and tip frames agree with the pack within 1e-6 m and 1e-6 rad.",
+   "domain": "scene.json robots[]",
+   "measure": "pack identity and semantic checks; TCP and tip frame errors; ARS load",
+   "threshold_source": "pack checks pass; TCP and tip frames within 1e-6 m and 1e-6 rad of the pack",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "T:robots;S:robots[].pack",
+   "fix": "Fail: a scene.json robots[] pack does not prepare, its identity differs from that pack, or a TCP or tip frame is displaced: check the prepare status, pack identity and frame errors, then correct the pack or pick or compose the robot again. An unknown naming a missing inputs/task.json or its `robots` rows needs no action: leave it.",
+   "doc": "refs/trial.md#running-a-trial"
+  },
+  {
+   "id": "ROB-02",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "robot_task",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.task:run",
+   "text": "Every scene robot records its arm, gripper and mount sources; its assembled mount and TCP poses agree with that record within 1e-6 m and 1e-6 rad, and its joint mappings and composition ports match it.",
+   "domain": "scene robots",
+   "measure": "assembly record against the assembled model",
+   "threshold_source": "mount and TCP poses within 1e-6 m and 1e-6 rad of the record; joint mappings and composition ports equal it",
+   "impact": "record",
+   "rework_cost": "record",
+   "evidence": "T:robots.*.assembly"
+  },
+  {
+   "id": "ROB-03",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "robot_task",
+   "task_relevant_only": false,
+   "thresholds": [
+    "ROB-03"
+   ],
+   "checker": "checks.task:run",
+   "text": "At home plus initial_joints every pair of a robot's own links penetrates at most ROB-03.penetration_max_m.",
+   "domain": "link pairs of each robot itself, scene excluded",
+   "measure": "self-contact depth at home plus initial_joints (pure MuJoCo)",
+   "threshold_source": "ROB-03.penetration_max_m 0.0025 m (physics acceptance)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "T:robots.*.initial_contacts",
+   "fix": "Fail: two parts of one robot overlap deeper than ROB-03.penetration_max_m at its initial joints; change initial_joints until they clear. An unknown naming a missing inputs/task.json or initial_contacts needs no hand-written record: `<C> --robot-evidence --id ROB-01,ROB-02,ROB-03` writes them for every scene robot, pre-assembled, library or composed (~1 s each), so robot problems show before the trial.",
+   "doc": "refs/trial.md#running-a-trial"
+  },
+  {
+   "id": "ROB-05",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "trial",
+   "applies": "replay",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.task:run",
+   "text": "Every replayed robot base declares its mode (fixed, track_pose or dynamic); a non-dynamic base reports that its balance is not validated.",
+   "domain": "replayed robot bases",
+   "measure": "declared base mode in the replay report",
+   "threshold_source": "mode in {fixed, track_pose, dynamic} (no number)",
+   "impact": "record",
+   "rework_cost": "record",
+   "evidence": "T:replay.report;report:base"
+  },
+  {
+   "id": "ROB-06",
+   "level": "hint",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "robot_task",
+   "task_relevant_only": false,
+   "thresholds": [
+    "ROB-06"
+   ],
+   "checker": "checks.task:run",
+   "text": "Every arm has a designated camera rigid with its TCP body; the TCP projects inside that image and the gripper covers at most ROB-06.gripper_fraction_max of it.",
+   "domain": "each arm",
+   "measure": "designated camera rigid with the TCP body; TCP projection inside the image; gripper pixel share",
+   "threshold_source": "ROB-06.gripper_fraction_max 0.5",
+   "impact": "appearance",
+   "rework_cost": "rerender",
+   "evidence": "S:camera_rig,robots;cameras/<id>.png"
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+  "schema": "ars.robot-provenance.v1",
+  "source_url": "https://github.com/DH-Robotics/dh_gripper_ros",
+  "upstream_commit": "f59f9c2f4bc8eb116448b1d798791424bf64e337",
+  "license": "none found (DH-Robotics/dh_gripper_ros)",
+  "upstream_files": [
+    {
+      "path": "dh_robotics_ag95_gripper/dh_robotics_ag95_description/meshes/visual/base_link.STL",
+      "sha256": "9957a3139e4b728bfa8377f56f475fbaba0a7455aa350ad265b861ee0ead09f9",
+      "bytes": 915884,
+      "url": "https://github.com/DH-Robotics/dh_gripper_ros/blob/f59f9c2f4bc8eb116448b1d798791424bf64e337/dh_robotics_ag95_gripper/dh_robotics_ag95_description/meshes/visual/base_link.STL"
+    },
+    {
+      "path": "dh_robotics_ag95_gripper/dh_robotics_ag95_description/meshes/visual/crank_Link.STL",
+      "sha256": "055951d8f431afd252d3d0aa5a5f7e1f9bb00aee3d4719e36a0330c1b0839cb8",
+      "bytes": 67284,
+      "url": "https://github.com/DH-Robotics/dh_gripper_ros/blob/f59f9c2f4bc8eb116448b1d798791424bf64e337/dh_robotics_ag95_gripper/dh_robotics_ag95_description/meshes/visual/crank_Link.STL"
+    },
+    {
+      "path": "dh_robotics_ag95_gripper/dh_robotics_ag95_description/meshes/visual/distal_phalanx_Link.STL",
+      "sha256": "e684d9bfa5fee1cf6c5c59fa1a69b8bd1d6f8a808b746f1e592cd7b226deebee",
+      "bytes": 383384,
+      "url": "https://github.com/DH-Robotics/dh_gripper_ros/blob/f59f9c2f4bc8eb116448b1d798791424bf64e337/dh_robotics_ag95_gripper/dh_robotics_ag95_description/meshes/visual/distal_phalanx_Link.STL"
+    },
+    {
+      "path": "dh_robotics_ag95_gripper/dh_robotics_ag95_description/meshes/visual/proximal_phalanx_Link.STL",
+      "sha256": "83ab0bf1cf41a1f5755f4b8b3d4b9306445be15342bb54bbf7356a4d80940aa7",
+      "bytes": 90584,
+      "url": "https://github.com/DH-Robotics/dh_gripper_ros/blob/f59f9c2f4bc8eb116448b1d798791424bf64e337/dh_robotics_ag95_gripper/dh_robotics_ag95_description/meshes/visual/proximal_phalanx_Link.STL"
+    },
+    {
+      "path": "dh_robotics_ag95_gripper/dh_robotics_ag95_description/meshes/visual/rod_Link.STL",
+      "sha256": "24b1e14b2c64ce8982b1e216a1576bc2f1f26bb71017997391ce01c5d0fe587e",
+      "bytes": 56584,
+      "url": "https://github.com/DH-Robotics/dh_gripper_ros/blob/f59f9c2f4bc8eb116448b1d798791424bf64e337/dh_robotics_ag95_gripper/dh_robotics_ag95_description/meshes/visual/rod_Link.STL"
+    },
+    {
+      "path": "dh_robotics_ag95_gripper/dh_robotics_ag95_description/package.xml",
+      "sha256": "bd211813b298faba646ecb5e9084ffd2a358b4af8446638c134099f768bc580c",
+      "bytes": 537,
+      "url": "https://github.com/DH-Robotics/dh_gripper_ros/blob/f59f9c2f4bc8eb116448b1d798791424bf64e337/dh_robotics_ag95_gripper/dh_robotics_ag95_description/package.xml"
+    },
+    {
+      "path": "dh_robotics_ag95_gripper/dh_robotics_ag95_description/urdf/dh_robotics_ag95.urdf",
+      "sha256": "2ed45136cf9c7cc49cf97f1c2b17c1755af8c68fdcac2a70db004688aa37bd5a",
+      "bytes": 17739,
+      "url": "https://github.com/DH-Robotics/dh_gripper_ros/blob/f59f9c2f4bc8eb116448b1d798791424bf64e337/dh_robotics_ag95_gripper/dh_robotics_ag95_description/urdf/dh_robotics_ag95.urdf"
+    },
+    {
+      "path": "dh_robotics_ag95_gripper/dh_robotics_ag95_moveit_config/config/dh_robotics_ag95_gripper.srdf",
+      "url": "https://raw.githubusercontent.com/DH-Robotics/dh_gripper_ros/f59f9c2f4bc8eb116448b1d798791424bf64e337/dh_robotics_ag95_gripper/dh_robotics_ag95_moveit_config/config/dh_robotics_ag95_gripper.srdf",
+      "sha256": "6522204bf7891c7fc753c32856b15963b5b2b9b38c1ba3e60689e4862a6da5be",
+      "bytes": 7644
+    }
+  ],
+  "adaptations": [
+    "Removed the vendor demonstration stand and its world/ee joints; retained the gripper base frame.",
+    "Explicit adjacent-link exclusions follow URDF joints; bearing/slider housings overlap at the mechanical connection. External collisions remain enabled. AG95 additional pairs are exactly the official SRDF exclusions.",
+    "Driver range 0-0.6396 rad: kinematic sweep of the official mimic couplings gives a 95.98 mm fingertip gap at 0 and contact at 0.6396 rad (official 0.6524 rad drove the tips 1.7 mm into each other and, with the 1000 Nm effort, crossed them); datasheet stroke 0-95 mm (https://uploads.unchainedrobotics.de/media/file_upload/AG-95-User-Manual_v1_e6dd104d.pdf).",
+    "Vendor masses kept (0.989 kg vs 1 kg datasheet); vendor COMs were all (0,0,0) while the vendor inertia values equal the mesh inertia about the mesh centroid, so COM and inertia are recomputed from each link collision mesh (mm STL, scale 0.001) at uniform density scaled to the vendor mass (inferred).",
+    "Grip force calibrated in sim to 160 N per jaw, the datasheet maximum (45-160 N, https://uploads.unchainedrobotics.de/media/file_upload/AG-95-User-Manual_v1_e6dd104d.pdf; https://funduinoshop.com/media/pdf/99/df/20/AG-95-Gripper-User-Guide.pdf).",
+    "Finger contacts and coupling equalities use the Menagerie 2F-85 parameters (third_party/mujoco_menagerie/robotiq_2f85/2f85.xml (pad solref 0.004 1, solimp 0.95 0.99 0.001, friction 0.7, priority 1; equality solref 0.005 1)); fingertip collision meshes are the real contact surfaces (official convex meshes), no weld or attachment.",
+    "kv=27.75 so the force-saturated closing speed is 0.907 (m/s or rad/s): 136 mm/s opening/closing speed (https://uploads.unchainedrobotics.de/media/file_upload/AG-95-User-Manual_v1_e6dd104d.pdf); 150 mm gap per rad of the driver. Without it the fingers closed at ~1 m/s and tunnelled through a 66 mm can at the 5 ms scene substep."
+  ],
+  "asset_storage": "Self-contained mesh copies: references requires an explicit clean Git source root, not an in-repo raw directory.",
+  "files": {
+    "dh-ag95/meshes/mesh_055951d8f431afd252d3d0aa5a5f7e1f9bb00aee3d4719e36a0330c1b0839cb8.stl": "055951d8f431afd252d3d0aa5a5f7e1f9bb00aee3d4719e36a0330c1b0839cb8",
+    "dh-ag95/meshes/mesh_24b1e14b2c64ce8982b1e216a1576bc2f1f26bb71017997391ce01c5d0fe587e.stl": "24b1e14b2c64ce8982b1e216a1576bc2f1f26bb71017997391ce01c5d0fe587e",
+    "dh-ag95/meshes/mesh_83ab0bf1cf41a1f5755f4b8b3d4b9306445be15342bb54bbf7356a4d80940aa7.stl": "83ab0bf1cf41a1f5755f4b8b3d4b9306445be15342bb54bbf7356a4d80940aa7",
+    "dh-ag95/meshes/mesh_9957a3139e4b728bfa8377f56f475fbaba0a7455aa350ad265b861ee0ead09f9.stl": "9957a3139e4b728bfa8377f56f475fbaba0a7455aa350ad265b861ee0ead09f9",
+    "dh-ag95/meshes/mesh_e684d9bfa5fee1cf6c5c59fa1a69b8bd1d6f8a808b746f1e592cd7b226deebee.stl": "e684d9bfa5fee1cf6c5c59fa1a69b8bd1d6f8a808b746f1e592cd7b226deebee",
+    "dh-ag95/model.xml": "46766f9828431d7bdc72f273677a000b80c823e5c3fcb3999d955224db1397b5"
+  },
+  "qualification": "partial: source physical parameters and hardware controller gains/force limits are not fully certified; see README.md",
+  "physics": {
+    "stroke_mm": {
+      "model": 95.98,
+      "datasheet": 95
+    },
+    "mass_kg": {
+      "model": 0.989,
+      "datasheet": 1.0
+    },
+    "com_inertia": "mesh method",
+    "mesh_methods": {
+      "gripper_base_link": "watertight",
+      "gripper_finger1_knuckle_link": "watertight",
+      "gripper_finger1_finger_link": "watertight",
+      "gripper_finger2_knuckle_link": "watertight",
+      "gripper_finger2_finger_link": "watertight",
+      "gripper_finger1_inner_knuckle_link": "watertight",
+      "gripper_finger1_finger_tip_link": "watertight",
+      "gripper_finger2_inner_knuckle_link": "watertight",
+      "gripper_finger2_finger_tip_link": "watertight"
+    },
+    "grip_force_N": {
+      "datasheet": 160,
+      "sim_per_jaw": [
+        159.95646097694055,
+        160.0424844405823
+      ]
+    },
+    "grip_force_calibration": {
+      "first": {
+        "width_mm": 50.0,
+        "closure_fraction": 0.52,
+        "box_centre": [
+          1.0469678845062558e-07,
+          1.1027829119877289e-05,
+          0.1939637414329047
+        ],
+        "per_jaw_N": [
+          159.74035355330236,
+          159.82638695190468
+        ],
+        "actuator_force": 25.121704057620736,
+        "ctrl": 0.6396,
+        "qpos": [
+          0.3366,
+          0.1536,
+          0.3366,
+          0.1536,
+          0.4997,
+          0.5043,
+          0.4997,
+          0.5043
+        ],
+        "finite": true
+      },
+      "forcerange": 25.15576334924519,
+      "kp": 491.631,
+      "check": {
+        "width_mm": 50.0,
+        "closure_fraction": 0.52,
+        "box_centre": [
+          1.0469678845062558e-07,
+          1.1027829119877289e-05,
+          0.1939637414329047
+        ],
+        "per_jaw_N": [
+          159.95646097694055,
+          160.0424844405823
+        ],
+        "actuator_force": 25.15576334924519,
+        "ctrl": 0.6396,
+        "qpos": [
+          0.3366,
+          0.1536,
+          0.3366,
+          0.1536,
+          0.4997,
+          0.5043,
+          0.4997,
+          0.5043
+        ],
+        "finite": true
+      }
+    },
+    "closing_speed": {
+      "rate": 0.9066666666666667,
+      "kv": 27.745327223432195,
+      "source": "136 mm/s opening/closing speed (https://uploads.unchainedrobotics.de/media/file_upload/AG-95-User-Manual_v1_e6dd104d.pdf); 150 mm gap per rad of the driver"
+    }
+  },
+  "grip_force": {
+    "rule": "forcerange = the force limit below; ctrlrange = joint range +- forcerange/kp, so a target past a joint stop saturates at forcerange (the real hand or gripper applies its force or current limit at any posture); kp unchanged; targets inside the joint range keep ctrl = joint position",
+    "root_cause": "gripper servo kp 491.6 N m/rad with the calibrated 25.16 N m limit but ctrlrange = joint range: squeeze <= kp x gap (needs 0.051 rad overtravel); the 50 mm calibration box saturated only because its gap was large.",
+    "force": [
+      {
+        "match": ".*",
+        "keep": true,
+        "level": "existing documented forcerange",
+        "source": "provenance physics.grip_force_N (datasheet 160 N) and physics.grip_force_calibration"
+      }
+    ],
+    "actuators": [
+      {
+        "actuator": "gripper_finger1_joint_position",
+        "kp": 491.631,
+        "joint_range": [
+          0.0,
+          0.6396
+        ],
+        "forcerange_before": [
+          -25.15576334924519,
+          25.15576334924519
+        ],
+        "ctrlrange_before": [
+          0.0,
+          0.6396
+        ],
+        "forcerange": [
+          -25.15576334924519,
+          25.15576334924519
+        ],
+        "ctrlrange": [
+          -0.051167976,
+          0.69076798
+        ]
+      }
+    ]
+  },
+  "look": {
+    "materials": {
+      "dh_black": {
+        "rgba": [
+          0.07,
+          0.07,
+          0.08,
+          1
+        ],
+        "metallic": 0.3,
+        "roughness": 0.45
+      },
+      "dh_aluminium": {
+        "rgba": [
+          0.8,
+          0.81,
+          0.82,
+          1
+        ],
+        "metallic": 1.0,
+        "roughness": 0.35
+      }
+    },
+    "geoms": [
+      {
+        "mesh": "finger_tip_link",
+        "material": "dh_aluminium"
+      },
+      {
+        "mesh": "_visual_",
+        "material": "dh_black"
+      }
+    ],
+    "source": "https://en.dh-robotics.com/product/ag (AG series photo): black anodised housing and linkage, bare aluminium fingertip plates"
+  }
+}

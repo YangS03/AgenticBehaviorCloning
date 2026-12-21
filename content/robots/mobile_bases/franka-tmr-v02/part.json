@@ -1,0 +1,369 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/franka-tmr-v02",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.138289,
+          0,
+          0.35
+        ]
+      },
+      "provenance": {
+        "level": "model",
+        "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/accessories/franka_spine_v0_1/kinematics.yaml"
+      }
+    },
+    {
+      "id": "front_mount",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0.380705,
+          0,
+          0.2345
+        ],
+        "quaternion": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "provenance": {
+        "level": "model",
+        "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2"
+      }
+    },
+    {
+      "id": "rear_mount",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Bolt pattern unverified.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          -0.380705,
+          0,
+          0.2345
+        ],
+        "quaternion": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "provenance": {
+        "level": "model",
+        "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2"
+      }
+    }
+  ],
+  "base": {
+    "kind": "dynamic_planar",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 20000.0,
+        "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2 Sum of both model hub effort caps divided by wheel radius.",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 7211.102550927978,
+        "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2 Opposed tractive effort times pivot lever.",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 1.0929169942120454,
+        "source": "Acceleration divided by full speed and 2 pi.",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 130,
+      "source": "https://franka.de/hubfs/Prototype%20Manual%20and%20Datasheets%20_Mobile%20FR3%20Duo_R04245_EN.pdf",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 125,
+      "source": "https://franka.de/hubfs/Prototype%20Manual%20and%20Datasheets%20_Mobile%20FR3%20Duo_R04245_EN.pdf",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "swerve",
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "steered_hubs_with_passive_casters",
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.05,
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2",
+      "level": "model"
+    },
+    "height_m": {
+      "value": 0.37,
+      "source": "https://franka.de/hubfs/Prototype%20Manual%20and%20Datasheets%20_Mobile%20FR3%20Duo_R04245_EN.pdf",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.8,
+        0.583
+      ],
+      "source": "https://franka.de/hubfs/Prototype%20Manual%20and%20Datasheets%20_Mobile%20FR3%20Duo_R04245_EN.pdf",
+      "level": "datasheet"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.3,
+          -0.2
+        ],
+        [
+          0.265,
+          0.2
+        ],
+        [
+          -0.3,
+          0.2
+        ],
+        [
+          -0.335,
+          -0.2
+        ]
+      ],
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        4.924972026359566,
+        7.896761055607195,
+        10.44229074967346
+      ],
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2 Neutral component tensors rescaled by 130 / source tare.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "OpenStax University Physics vol. 1 table 6.1 rubber sliding on dry concrete.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 500,
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 1.0,
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2 20 rad/s model hub limit times 0.05 m radius; manual quotes 1.5 m/s.",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 6.867,
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2 Lower of summed drive effort / radius / mass and dry traction mu*g.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.773500981126146,
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2 Model rim speed divided by drive lever.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 19.045631237393245,
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2 Tangential acceleration over drive lever.",
+      "level": "inferred"
+    },
+    "traction_radius_m": {
+      "value": 0.3605551275463989,
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2 Distance to either drive pivot.",
+      "level": "inferred"
+    },
+    "wheel_velocity_matrix": {
+      "value": [
+        [
+          20.0,
+          0.0,
+          4.0
+        ],
+        [
+          18.477590650225732,
+          7.653668647301795,
+          5.9916187242356855
+        ],
+        [
+          14.142135623730951,
+          14.142135623730951,
+          7.0710678118654755
+        ],
+        [
+          7.653668647301797,
+          18.477590650225732,
+          7.07401092452808
+        ],
+        [
+          1.224646799147353e-15,
+          20.0,
+          5.999999999999999
+        ],
+        [
+          -7.653668647301794,
+          18.477590650225732,
+          4.0125434656073615
+        ],
+        [
+          -14.14213562373095,
+          14.142135623730951,
+          1.414213562373095
+        ],
+        [
+          -18.477590650225732,
+          7.653668647301798,
+          -1.399417535854608
+        ],
+        [
+          20.0,
+          0.0,
+          -4.0
+        ],
+        [
+          18.477590650225732,
+          7.653668647301795,
+          -5.9916187242356855
+        ],
+        [
+          14.142135623730951,
+          14.142135623730951,
+          -7.0710678118654755
+        ],
+        [
+          7.653668647301797,
+          18.477590650225732,
+          -7.07401092452808
+        ],
+        [
+          1.224646799147353e-15,
+          20.0,
+          -5.999999999999999
+        ],
+        [
+          -7.653668647301794,
+          18.477590650225732,
+          -4.0125434656073615
+        ],
+        [
+          -14.14213562373095,
+          14.142135623730951,
+          -1.414213562373095
+        ],
+        [
+          -18.477590650225732,
+          7.653668647301798,
+          1.399417535854608
+        ]
+      ],
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2 Project both commanded pivot velocities onto 16 signed directions.",
+      "level": "inferred"
+    },
+    "wheel_rate_limit_rad_s": {
+      "value": 19.61570560806461,
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2 Rated hub speed times projection polygon apothem.",
+      "level": "inferred"
+    },
+    "wheel_mode": {
+      "value": "pending",
+      "source": "Driven wheel normal load fell to zero during a straight command with both native joint damping and filtered actuation.",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0.138289,
+          0,
+          0.35
+        ],
+        "level": "model",
+        "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/accessories/franka_spine_v0_1/kinematics.yaml"
+      },
+      {
+        "id": "front_mount",
+        "body": "chassis",
+        "position": [
+          0.380705,
+          0,
+          0.2345
+        ],
+        "level": "model",
+        "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2"
+      },
+      {
+        "id": "rear_mount",
+        "body": "chassis",
+        "position": [
+          -0.380705,
+          0,
+          0.2345
+        ],
+        "level": "model",
+        "source": "https://github.com/frankarobotics/franka_description/tree/7aeeddc449edf8d62b594f9e36a81da53e7796f9/robots/tmrv0_2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,290 @@
+{
+ "schema": "ars.motor-controller.v2",
+ "parts": [
+  {
+   "prefix": "",
+   "controller": {
+    "schema": "ars.motor-controller.v2",
+    "device": {
+     "name": "KUKA LBR iiwa 14 R820",
+     "hardware": "LBR iiwa 14 R820",
+     "firmware": "Sunrise.OS with FRI, version not specified"
+    },
+    "sources": {
+     "driver": {
+      "url": "https://github.com/kroshu/kuka_drivers",
+      "note": "ROS 2 driver: joint impedance stiffness 100 N*m/rad and damping ratio 0.7 as configured"
+     },
+     "drake": {
+      "url": "https://github.com/RobotLocomotion/drake/tree/master/manipulation/kuka_iiwa",
+      "note": "torque limits; command filter 0.04 s"
+     },
+     "data_sheet": {
+      "url": "https://www.kuka.com/products/robot-systems/industrial-robots/lbr-iiwa",
+      "note": "LBR iiwa 14 R820: payload 14 kg, reach 0.82 m, joint speeds"
+     }
+    },
+    "default_mode": "model_pd",
+    "recommended_mode": {
+     "name": "position",
+     "reason": "the position mode of the arm: it follows with a short delay and holds the target under load",
+     "other": [
+      {
+       "mode": "joint_impedance",
+       "when": "contact tasks, and policies that need an arm that gives way"
+      }
+     ]
+    },
+    "simulated_as": "One MuJoCo actuator per joint. Without `controller_mode` it is the servo of the pack model (model_pd); a scene that chooses position or joint_impedance gets the gains of that mode. Gravity is compensated in both.",
+    "simulation": {
+     "kp": {
+      "value": 2000.0,
+      "unit": "N*m/rad",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+     },
+     "kd": {
+      "value": 200.0,
+      "unit": "N*m*s/rad",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+     },
+     "rotor_inertia": {
+      "value": {
+       "joint1": 3.38176,
+       "joint2": 3.38176,
+       "joint3": 3.38176,
+       "joint4": 3.38176,
+       "joint5": 1.321,
+       "joint6": 1.16224,
+       "joint7": 1.16224
+      },
+      "unit": "kg*m^2",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+     },
+     "viscous_friction": {
+      "value": 0.0,
+      "unit": "N*m*s/rad",
+      "source": "the pack model, model XML and manifest overrides",
+      "level": "chosen"
+     }
+    },
+    "modes": {
+     "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it."
+     },
+     "position": {
+      "kind": "position_servo",
+      "law": "torque = kp (target - q) + ki integral(target - q) - kd speed, cut at limits.torque; the integral part at integral_limit",
+      "kp": {
+       "value": {
+        "joint1": 13700.0,
+        "joint2": 13700.0,
+        "joint3": 6840.0,
+        "joint4": 6810.0,
+        "joint5": 8610.0,
+        "joint6": 7550.0,
+        "joint7": 7440.0
+       },
+       "unit": "N*m/rad",
+       "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+       "level": "estimated",
+       "range": [
+        1700.0,
+        38000.0
+       ],
+       "note": "KUKA publishes no gains of the position mode"
+      },
+      "kd": {
+       "value": {
+        "joint1": 685.0,
+        "joint2": 685.0,
+        "joint3": 342.0,
+        "joint4": 341.0,
+        "joint5": 430.0,
+        "joint6": 378.0,
+        "joint7": 372.0
+       },
+       "unit": "N*m*s/rad",
+       "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+       "level": "estimated",
+       "range": [
+        170.0,
+        1200.0
+       ]
+      },
+      "ki": {
+       "value": {
+        "joint1": 27400.0,
+        "joint2": 27400.0,
+        "joint3": 13700.0,
+        "joint4": 13600.0,
+        "joint5": 17200.0,
+        "joint6": 15100.0,
+        "joint7": 14900.0
+       },
+       "unit": "N*m/(rad*s)",
+       "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2), kp / ki = 0.5 s",
+       "level": "estimated",
+       "range": [
+        3400.0,
+        77000.0
+       ]
+      },
+      "integral_limit": {
+       "value": {
+        "joint1": 28.0,
+        "joint2": 28.0,
+        "joint3": 28.0,
+        "joint4": 28.0,
+        "joint5": 6.9,
+        "joint6": 6.9,
+        "joint7": 6.9
+       },
+       "unit": "N*m",
+       "source": "torque of a quarter of the rated payload (14 kg) at full reach (0.82 m), last three joints at 0.2 m",
+       "level": "estimated",
+       "range": [
+        0,
+        113.0
+       ],
+       "note": "bounded because the protective stop of the arm is not simulated: it limits what the integral part adds when the arm is blocked"
+      },
+      "integral": {
+       "value": true,
+       "source": "a position-controlled industrial arm holds its target under load",
+       "level": "estimated"
+      },
+      "tracking_delay_s": {
+       "value": 0.05,
+       "unit": "s",
+       "source": "the 0.04 s command filter of drake and one or two cycles",
+       "level": "estimated",
+       "range": [
+        0.03,
+        0.1
+       ]
+      },
+      "holds_weight": {
+       "value": true,
+       "source": "data_sheet",
+       "level": "datasheet"
+      }
+     },
+     "joint_impedance": {
+      "kind": "joint_impedance",
+      "law": "torque = kp (target - q) - kd speed + gravity, cut at limits.torque",
+      "kp": {
+       "value": 100.0,
+       "unit": "N*m/rad",
+       "source": "driver",
+       "level": "firmware",
+       "note": "a value users set; 1000 N*m/rad is also in use"
+      },
+      "kd": {
+       "value": {
+        "joint1": 33.2,
+        "joint2": 37.4,
+        "joint3": 28.0,
+        "joint4": 28.7,
+        "joint5": 16.2,
+        "joint6": 15.2,
+        "joint7": 15.1
+       },
+       "unit": "N*m*s/rad",
+       "source": "damping ratio 0.7 at the median joint inertia of the pack model, tools/robots/servo_gains.py --kp",
+       "level": "estimated",
+       "range": [
+        7.5,
+        75.0
+       ]
+      },
+      "damping_ratio": {
+       "value": 0.7,
+       "unit": "1",
+       "source": "driver",
+       "level": "firmware"
+      },
+      "integral": {
+       "value": false,
+       "source": "driver",
+       "level": "firmware"
+      },
+      "holds_weight": {
+       "value": true,
+       "source": "data_sheet",
+       "level": "datasheet"
+      }
+     }
+    },
+    "timing": {
+     "command_hz": {
+      "value": 1000,
+      "unit": "Hz",
+      "source": "FRI, send period 1 ms at best",
+      "level": "datasheet"
+     }
+    },
+    "limits": {
+     "torque": {
+      "value": {
+       "joint1": 320.0,
+       "joint2": 320.0,
+       "joint3": 176.0,
+       "joint4": 176.0,
+       "joint5": 110.0,
+       "joint6": 40.0,
+       "joint7": 40.0
+      },
+      "unit": "N*m",
+      "source": "drake",
+      "level": "firmware"
+     },
+     "speed": {
+      "value": {
+       "joint1": 1.48353,
+       "joint2": 1.48353,
+       "joint3": 1.74533,
+       "joint4": 1.309,
+       "joint5": 2.26893,
+       "joint6": 2.35619,
+       "joint7": 2.35619
+      },
+      "unit": "rad/s",
+      "source": "data_sheet",
+      "level": "datasheet"
+     }
+    },
+    "compensation": {
+     "gravity": {
+      "value": "device",
+      "source": "data_sheet",
+      "level": "datasheet",
+      "note": "the controller holds the arm and the load data the user has set"
+     }
+    },
+    "not_modelled": [
+     "the protective stop of the arm: a blocked arm pushes on, up to the torque limit",
+     "the elasticity of the joints"
+    ],
+    "not_published": [
+     {
+      "what": "gains, integral part and delay of the position mode",
+      "instead": "estimated gains that give a delay of 0.05 s; an integral part bounded at integral_limit"
+     },
+     {
+      "what": "speed gain of the impedance mode in physical units",
+      "instead": "computed from the damping ratio"
+     },
+     {
+      "what": "joint torque at which the arm stops by itself",
+      "instead": "no stop"
+     }
+    ]
+   }
+  }
+ ]
+}

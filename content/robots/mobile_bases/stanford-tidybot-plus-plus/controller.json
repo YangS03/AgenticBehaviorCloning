@@ -1,0 +1,79 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "TidyBot++",
+    "hardware": "stanford-tidybot-plus-plus",
+    "firmware": "not stated"
+  },
+  "sources": {
+    "maker": {
+      "url": "https://github.com/jimmyyhwu/tidybot2/blob/HEAD/base_controller.py"
+    }
+  },
+  "default_mode": "velocity command",
+  "recommended_mode": {
+    "name": "velocity command",
+    "reason": "The real base takes speed commands, and the default model already does."
+  },
+  "simulated_as": "The wanted speed runs through the speed and acceleration limits of the base and becomes wheel speeds; velocity actuators drive the wheels up to their torque limit.",
+  "modes": {
+    "velocity command": {
+      "kind": "base_velocity",
+      "law": "jerk-limited trajectory on the host, then speed loops of the wheel motors with a current output",
+      "registers": {
+        "value": [
+          ["k_p", 5.0],
+          ["k_d", 0.1]
+        ],
+        "unit": "",
+        "source": "maker",
+        "level": "firmware",
+        "note": "in the units of the controller"
+      }
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 250,
+      "unit": "Hz",
+      "source": "maker",
+      "level": "firmware"
+    }
+  },
+  "base": {
+    "forward_speed": {
+      "value": 0.5,
+      "unit": "m/s",
+      "source": "maker",
+      "level": "firmware"
+    },
+    "forward_acceleration": {
+      "value": 0.25,
+      "unit": "m/s^2",
+      "source": "maker",
+      "level": "firmware"
+    },
+    "turn_speed": {
+      "value": 1.57,
+      "unit": "rad/s",
+      "source": "maker",
+      "level": "firmware"
+    },
+    "turn_acceleration": {
+      "value": 0.79,
+      "unit": "rad/s^2",
+      "source": "maker",
+      "level": "firmware"
+    }
+  },
+  "not_published": [
+    {
+      "what": "delay",
+      "instead": "nothing: no delay"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: motor heat is not simulated"
+    }
+  ]
+}

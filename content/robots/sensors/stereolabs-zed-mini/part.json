@@ -1,0 +1,66 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/sensors/stereolabs-zed-mini",
+  "roles": [
+    "camera",
+    "sensor"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.sensor_mount",
+      "standard": {
+        "value": null,
+        "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications (4x M2x0.4; max insertion 2.3 mm)",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root = vendor mount frame camera_camera_link (https://github.com/stereolabs/zed-ros2-description/blob/main/urdf/zed_macro.urdf.xacro)",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 0.0629,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 0,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    }
+  },
+  "exposes": {
+    "channels": [],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "stereolabs",
+    "ars:class": {
+      "value": "sensor.camera.stereo.passive",
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "level": "datasheet"
+    },
+    "ars:product": {
+      "value": "stereolabs.zed.mini",
+      "source": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "level": "datasheet"
+    },
+    "ars:data.datasets": [
+      "droid"
+    ]
+  },
+  "labels": [
+    "sensor part: bind with ars_robot_bind_sensor"
+  ]
+}

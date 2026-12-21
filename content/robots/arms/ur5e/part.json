@@ -1,0 +1,204 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/ur5e",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": "ur:base-4xM8",
+        "source": "UR5e Holes for mounting the robot: 4 x diameter 8.4 on diameter 132, 45 degrees: https://www.universal-robots.com/manuals/EN/HTML/SW5_24/Content/GeneratedImages/PDFs/drillInstruction_eseries_UR5_1.png ; UR5e footprint 151 mm: https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/",
+        "level": "datasheet"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "iso9409-1-50-4-M6",
+        "source": "UR e-series tool flange EN ISO 9409-1-50-4-M6: https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/ , https://www.universal-robots.com/articles/ur/application-installation/end-effector-mounting-on-tool-output-flange/",
+        "level": "datasheet"
+      },
+      "frame": {
+        "site": "attachment_site"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 5.0,
+          "source": "UR5e datasheet: https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "Menagerie attachment_site (+Z out of the face)",
+        "level": "datasheet"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "UR e-series joint position controller holds the commanded joint positions under load (industrial servo with the arm gravity model; Freedrive is gravity compensated): https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 20.9949,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 6,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.4647313795989667,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0025,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "universal-robots",
+    "ars:morphology": "serial-6r",
+    "ars:reach_m": {
+      "value": 0.85,
+      "source": "UR5e datasheet: https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/",
+      "level": "datasheet"
+    },
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/ur5e/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "universal-robots.e-series.ur5e",
+      "source": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot",
+    "e-series"
+  ],
+  "actuator_limits": {
+    "shoulder_pan": {
+      "joint": "shoulder_pan_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://a.storyblok.com/f/169662/x/b160692353/ur5e_techsheet_en.pdf (UR5e techsheet: every axis +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "mujoco_menagerie universal_robots_ur5e forcerange (size3 150, size1 28 N*m)",
+        "level": "model"
+      }
+    },
+    "shoulder_lift": {
+      "joint": "shoulder_lift_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://a.storyblok.com/f/169662/x/b160692353/ur5e_techsheet_en.pdf (UR5e techsheet: every axis +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "mujoco_menagerie universal_robots_ur5e forcerange (size3 150, size1 28 N*m)",
+        "level": "model"
+      }
+    },
+    "elbow": {
+      "joint": "elbow_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://a.storyblok.com/f/169662/x/b160692353/ur5e_techsheet_en.pdf (UR5e techsheet: every axis +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 150,
+        "source": "mujoco_menagerie universal_robots_ur5e forcerange (size3 150, size1 28 N*m)",
+        "level": "model"
+      }
+    },
+    "wrist_1": {
+      "joint": "wrist_1_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://a.storyblok.com/f/169662/x/b160692353/ur5e_techsheet_en.pdf (UR5e techsheet: every axis +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "mujoco_menagerie universal_robots_ur5e forcerange (size3 150, size1 28 N*m)",
+        "level": "model"
+      }
+    },
+    "wrist_2": {
+      "joint": "wrist_2_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://a.storyblok.com/f/169662/x/b160692353/ur5e_techsheet_en.pdf (UR5e techsheet: every axis +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "mujoco_menagerie universal_robots_ur5e forcerange (size3 150, size1 28 N*m)",
+        "level": "model"
+      }
+    },
+    "wrist_3": {
+      "joint": "wrist_3_joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://a.storyblok.com/f/169662/x/b160692353/ur5e_techsheet_en.pdf (UR5e techsheet: every axis +-360 deg, max speed +-180 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 28,
+        "source": "mujoco_menagerie universal_robots_ur5e forcerange (size3 150, size1 28 N*m)",
+        "level": "model"
+      }
+    }
+  }
+}

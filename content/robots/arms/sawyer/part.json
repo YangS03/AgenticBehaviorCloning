@@ -1,0 +1,213 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/sawyer",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "Rethink Robotics Sawyer standard tool plate ISO 9409-1-40-4-M6 (support article \"Grippers and End of Arm Tooling\", search summary only; page not readable, no standards row for the 40 mm size yet): https://support.rethinkrobotics.com/support/solutions/articles/80000976711-grippers-and-end-of-arm-tooling",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "attachment_site"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 4.0,
+          "source": "Rethink Robotics Sawyer specifications: https://www.rethinkrobotics.com/sawyer",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "Menagerie attachment_site (+Z out of the face)",
+        "level": "datasheet"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "Rethink Intera SDK publishes and applies gravity compensation torques (Arm Control Systems): https://sdk.rethinkrobotics.com/intera/Arm_Control_Systems",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 20.7345,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 7,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.4298962294301678,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.00125,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "rethink-robotics",
+    "ars:morphology": "serial-7r",
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/arms/sawyer/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "rethink-robotics.sawyer",
+      "source": "https://www.rethinkrobotics.com/sawyer",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "a0": {
+      "joint": "right_j0",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.74,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 80,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      }
+    },
+    "a1": {
+      "joint": "right_j1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.328,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 80,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      }
+    },
+    "a2": {
+      "joint": "right_j2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.957,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 40,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      }
+    },
+    "a3": {
+      "joint": "right_j3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 1.957,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 40,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      }
+    },
+    "a4": {
+      "joint": "right_j4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.485,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 9,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      }
+    },
+    "a5": {
+      "joint": "right_j5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.485,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 9,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      }
+    },
+    "a6": {
+      "joint": "right_j6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.545,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 9,
+        "source": "https://raw.githubusercontent.com/RethinkRobotics/sawyer_robot/master/sawyer_description/urdf/sawyer_base.urdf.xacro (official Rethink URDF joint limits; the Sawyer datasheet lists no joint speeds)",
+        "level": "model"
+      }
+    }
+  }
+}

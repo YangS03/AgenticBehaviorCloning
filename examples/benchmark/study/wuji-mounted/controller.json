@@ -1,0 +1,1007 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "parts": [
+    {
+      "prefix": "hand__",
+      "controller": {
+        "schema": "ars.motor-controller.v2",
+        "device": {
+          "name": "Wuji Hand 2",
+          "hardware": "2.3 (documents); torque limits and recordings from 2.2",
+          "firmware": "3.1.1 (torque limits), 3.2.0 or later (gain sets)"
+        },
+        "sources": {
+          "specs": {
+            "url": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/specs",
+            "note": "Wuji Hand 2.3 specifications"
+          },
+          "mit": {
+            "url": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/mit-control",
+            "note": "MIT_V2 control law, units and ranges"
+          },
+          "gain_sets": {
+            "url": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/best-practices",
+            "note": "named gain sets for Hand 2.3, firmware 3.2.0 or later; temperature behaviour"
+          },
+          "joint_table": {
+            "url": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/joint-table",
+            "note": "command and feedback rates"
+          },
+          "recover": {
+            "url": "https://docs.wuji.tech/docs/en/wuji-hand2/v2.3/fault-levels",
+            "note": "fault levels and how a fault clears"
+          },
+          "errors": {
+            "url": "https://docs.wuji.tech/docs/en/wuji-sdk/latest/api/errors",
+            "note": "code table of the Hand 2"
+          },
+          "sdk": {
+            "url": "https://docs.wuji.tech/docs/en/wuji-sdk/latest/api/wuji-hand-2",
+            "note": "effort_limit, current_scale, joint_diagnostics"
+          },
+          "readback": {
+            "url": "https://github.com/wuji-technology/wuji-description/issues/29",
+            "note": "effort_limit ceilings read back from a Hand 2.2 with firmware 3.1.1; Wuji confirms them there"
+          },
+          "wuji_sim": {
+            "url": "https://github.com/wuji-technology/wuji-sim/blob/af850cabfcd1b4e84b259d8930783c992263607a/examples/_shared/pen_spin.py",
+            "note": "TORQUE_CONSTANT of the maker's simulation"
+          },
+          "wuji_mjlab": {
+            "url": "https://github.com/wuji-technology/wuji-mjlab/blob/5bf954a0/src/wuji_mjlab/tasks/pen_spin/config/wuji_hand2/hand2_constants.py",
+            "note": "joint friction in the maker's training code"
+          },
+          "mjcf": {
+            "url": "https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2",
+            "note": "MJCF files of the maker"
+          },
+          "recording": {
+            "url": "https://huggingface.co/datasets/louis-shadow/ur10e_wuji_2_pipette_better",
+            "note": "real Hand 2, 66 episodes in 3 sessions, current and temperature of 20 joints; the thermal section is fitted to it, and the third session is predicted to 0.39 K when it is left out of the fit"
+          },
+          "maxon": {
+            "url": "https://arxiv.org/abs/2407.08055",
+            "note": "thermal data of a Maxon EC16, a motor of similar size"
+          }
+        },
+        "groups": {
+          "thumb": [
+            "r_thumb_cmc_flex",
+            "r_thumb_cmc_abd",
+            "r_thumb_mcp",
+            "r_thumb_ip"
+          ],
+          "index": [
+            "r_index_finger_mcp_flex",
+            "r_index_finger_mcp_abd",
+            "r_index_finger_pip",
+            "r_index_finger_dip"
+          ],
+          "middle": [
+            "r_middle_finger_mcp_flex",
+            "r_middle_finger_mcp_abd",
+            "r_middle_finger_pip",
+            "r_middle_finger_dip"
+          ],
+          "ring": [
+            "r_ring_finger_mcp_flex",
+            "r_ring_finger_mcp_abd",
+            "r_ring_finger_pip",
+            "r_ring_finger_dip"
+          ],
+          "pinky": [
+            "r_pinky_mcp_flex",
+            "r_pinky_mcp_abd",
+            "r_pinky_pip",
+            "r_pinky_dip"
+          ]
+        },
+        "neighbours": [
+          [
+            "r_thumb_cmc_flex",
+            "r_thumb_cmc_abd"
+          ],
+          [
+            "r_thumb_cmc_abd",
+            "r_thumb_mcp"
+          ],
+          [
+            "r_thumb_mcp",
+            "r_thumb_ip"
+          ],
+          [
+            "r_index_finger_mcp_flex",
+            "r_index_finger_mcp_abd"
+          ],
+          [
+            "r_index_finger_mcp_abd",
+            "r_index_finger_pip"
+          ],
+          [
+            "r_index_finger_pip",
+            "r_index_finger_dip"
+          ],
+          [
+            "r_middle_finger_mcp_flex",
+            "r_middle_finger_mcp_abd"
+          ],
+          [
+            "r_middle_finger_mcp_abd",
+            "r_middle_finger_pip"
+          ],
+          [
+            "r_middle_finger_pip",
+            "r_middle_finger_dip"
+          ],
+          [
+            "r_ring_finger_mcp_flex",
+            "r_ring_finger_mcp_abd"
+          ],
+          [
+            "r_ring_finger_mcp_abd",
+            "r_ring_finger_pip"
+          ],
+          [
+            "r_ring_finger_pip",
+            "r_ring_finger_dip"
+          ],
+          [
+            "r_pinky_mcp_flex",
+            "r_pinky_mcp_abd"
+          ],
+          [
+            "r_pinky_mcp_abd",
+            "r_pinky_pip"
+          ],
+          [
+            "r_pinky_pip",
+            "r_pinky_dip"
+          ]
+        ],
+        "default_mode": "MIT_V2",
+        "policy_mode": "MIT_V2",
+        "simulated_as": "MuJoCo position actuators with the kp and kd of MIT_V2 below, cut to the torque limit. The target speed is always 0 and there is no feed-forward torque.",
+        "simulation": {
+          "joint_friction": {
+            "value": 0,
+            "unit": "N*m",
+            "source": "pack model",
+            "level": "chosen",
+            "note": "the pack has no joint friction; the maker's number holds for one training task"
+          }
+        },
+        "modes": {
+          "MIT_V2": {
+            "kind": "mit_pd",
+            "law": "torque = kp (q_target - q) + kd (dq_target - dq) + feed-forward, cut to effort_limit",
+            "kp": {
+              "value": {
+                "r_thumb_cmc_flex": 4.103175,
+                "r_thumb_cmc_abd": 3.516865,
+                "r_thumb_mcp": 2.198413,
+                "r_thumb_ip": 1.318452,
+                "r_index_finger_mcp_flex": 4.103175,
+                "r_index_finger_mcp_abd": 1.659722,
+                "r_index_finger_pip": 1.659722,
+                "r_index_finger_dip": 1.659722,
+                "r_middle_finger_mcp_flex": 4.103175,
+                "r_middle_finger_mcp_abd": 1.659722,
+                "r_middle_finger_pip": 1.659722,
+                "r_middle_finger_dip": 1.659722,
+                "r_ring_finger_mcp_flex": 4.103175,
+                "r_ring_finger_mcp_abd": 1.659722,
+                "r_ring_finger_pip": 1.659722,
+                "r_ring_finger_dip": 1.659722,
+                "r_pinky_mcp_flex": 4.425595,
+                "r_pinky_mcp_abd": 1.106151,
+                "r_pinky_pip": 1.106151,
+                "r_pinky_dip": 1.106151
+              },
+              "unit": "N*m/rad",
+              "source": "gain_sets",
+              "level": "datasheet",
+              "note": "the maker's basic gain set"
+            },
+            "kd": {
+              "value": {
+                "r_thumb_cmc_flex": 0.082063,
+                "r_thumb_cmc_abd": 0.070337,
+                "r_thumb_mcp": 0.043968,
+                "r_thumb_ip": 0.026369,
+                "r_index_finger_mcp_flex": 0.082063,
+                "r_index_finger_mcp_abd": 0.033194,
+                "r_index_finger_pip": 0.033194,
+                "r_index_finger_dip": 0.033194,
+                "r_middle_finger_mcp_flex": 0.082063,
+                "r_middle_finger_mcp_abd": 0.033194,
+                "r_middle_finger_pip": 0.033194,
+                "r_middle_finger_dip": 0.033194,
+                "r_ring_finger_mcp_flex": 0.082063,
+                "r_ring_finger_mcp_abd": 0.033194,
+                "r_ring_finger_pip": 0.033194,
+                "r_ring_finger_dip": 0.033194,
+                "r_pinky_mcp_flex": 0.088512,
+                "r_pinky_mcp_abd": 0.022123,
+                "r_pinky_pip": 0.022123,
+                "r_pinky_dip": 0.022123
+              },
+              "unit": "N*m*s/rad",
+              "source": "gain_sets",
+              "level": "datasheet",
+              "note": "the maker's basic gain set"
+            },
+            "kp_power_on": {
+              "value": 0,
+              "unit": "N*m/rad",
+              "source": "mit",
+              "level": "datasheet",
+              "note": "gains must be written before every enable"
+            },
+            "kd_power_on": {
+              "value": 0,
+              "unit": "N*m*s/rad",
+              "source": "mit",
+              "level": "datasheet"
+            },
+            "kp_range": {
+              "value": [
+                0,
+                null
+              ],
+              "unit": "N*m/rad",
+              "source": "mit",
+              "level": "datasheet"
+            },
+            "kd_range": {
+              "value": [
+                0,
+                null
+              ],
+              "unit": "N*m*s/rad",
+              "source": "mit",
+              "level": "datasheet"
+            },
+            "kp_start": {
+              "value": [
+                0.5,
+                2.0
+              ],
+              "unit": "N*m/rad",
+              "source": "mit",
+              "level": "datasheet"
+            },
+            "kd_start": {
+              "value": [
+                0.01,
+                0.05
+              ],
+              "unit": "N*m*s/rad",
+              "source": "mit",
+              "level": "datasheet"
+            },
+            "target_speed": {
+              "value": "commanded per joint, rad/s",
+              "unit": "",
+              "source": "mit",
+              "level": "datasheet"
+            },
+            "torque_feedforward": {
+              "value": "commanded per joint, N*m",
+              "unit": "",
+              "source": "mit",
+              "level": "datasheet"
+            },
+            "profiles": {
+              "basic": {
+                "use": "long holding, carrying, everyday objects",
+                "torque_fraction": {
+                  "value": 0.75,
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                }
+              },
+              "soft": {
+                "use": "everyday objects, fine work",
+                "kp_factor": {
+                  "value": 0.6,
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                },
+                "kd_factor": {
+                  "value": 0.5,
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                },
+                "torque_fraction": {
+                  "value": 0.5,
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                }
+              },
+              "stiff": {
+                "use": "everyday objects, fine work",
+                "kp_factor": {
+                  "value": 1.6,
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                },
+                "torque_fraction": {
+                  "value": 0.75,
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                }
+              },
+              "everyday, per finger": {
+                "use": "everyday objects",
+                "torque_fraction": {
+                  "value": {
+                    "thumb": 0.6,
+                    "pinky": 0.4,
+                    "*": 0.5
+                  },
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                }
+              },
+              "first power on": {
+                "use": "first tests",
+                "torque_fraction": {
+                  "value": 0.4,
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                }
+              },
+              "fine work, per finger": {
+                "use": "fine and in-hand work",
+                "kp_factor": {
+                  "value": 1.2,
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                },
+                "torque_fraction": {
+                  "value": {
+                    "thumb": 0.6,
+                    "index": 0.45,
+                    "middle": 0.45,
+                    "ring": 0.35,
+                    "pinky": 0.35
+                  },
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                }
+              },
+              "strong grasp, short": {
+                "use": "tools and strong grasps",
+                "kp_factor": {
+                  "value": 1.2,
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                },
+                "torque_fraction": {
+                  "value": {
+                    "thumb": 0.75,
+                    "pinky": 0.5,
+                    "*": 0.6
+                  },
+                  "unit": "1",
+                  "source": "gain_sets",
+                  "level": "datasheet"
+                }
+              }
+            }
+          },
+          "Position": {
+            "kind": "position_servo",
+            "law": "position loop inside the firmware with an integral part, cut to effort_limit",
+            "integral": {
+              "value": true,
+              "unit": "",
+              "source": "gain_sets",
+              "level": "datasheet",
+              "note": "a blocked finger pushes up to the torque limit"
+            },
+            "command_low_pass_hz": {
+              "value": 40,
+              "unit": "Hz",
+              "source": "gain_sets",
+              "level": "datasheet",
+              "note": "recommended value"
+            },
+            "torque_fraction": {
+              "value": [
+                0.5,
+                0.8
+              ],
+              "unit": "1",
+              "source": "gain_sets",
+              "level": "datasheet"
+            }
+          }
+        },
+        "timing": {
+          "command_hz": {
+            "value": 1000,
+            "unit": "Hz",
+            "source": "joint_table",
+            "level": "datasheet"
+          },
+          "inner_loop_hz": {
+            "value": 1000,
+            "unit": "Hz",
+            "source": "specs",
+            "level": "datasheet"
+          },
+          "feedback_hz": {
+            "value": 1000,
+            "unit": "Hz",
+            "source": "joint_table",
+            "level": "datasheet"
+          },
+          "latency_s": {
+            "value": 0.001,
+            "unit": "s",
+            "source": "specs",
+            "level": "datasheet",
+            "note": "the maker states less than 1 ms"
+          },
+          "watchdog_s": {
+            "value": 3.6,
+            "unit": "s",
+            "source": "specs",
+            "level": "datasheet",
+            "note": "after a crash or a lost link; about 0.2 s after a normal disconnect; firmware 3.2.0 and earlier keep the last command"
+          },
+          "watchdog_action": {
+            "value": "all joints are disabled, zero torque",
+            "unit": "",
+            "source": "specs",
+            "level": "datasheet"
+          }
+        },
+        "limits": {
+          "speed": {
+            "value": {
+              "r_thumb_cmc_flex": 15,
+              "r_thumb_cmc_abd": 17.5,
+              "r_thumb_mcp": 28,
+              "r_thumb_ip": 45,
+              "r_index_finger_mcp_flex": 15,
+              "r_index_finger_mcp_abd": 9.5,
+              "r_index_finger_pip": 38,
+              "r_index_finger_dip": 35,
+              "r_middle_finger_mcp_flex": 15,
+              "r_middle_finger_mcp_abd": 9.5,
+              "r_middle_finger_pip": 38,
+              "r_middle_finger_dip": 35,
+              "r_ring_finger_mcp_flex": 15,
+              "r_ring_finger_mcp_abd": 9.5,
+              "r_ring_finger_pip": 38,
+              "r_ring_finger_dip": 35,
+              "r_pinky_mcp_flex": 15,
+              "r_pinky_mcp_abd": 9.5,
+              "r_pinky_pip": 38,
+              "r_pinky_dip": 35
+            },
+            "unit": "rad/s",
+            "source": "specs",
+            "level": "datasheet",
+            "note": "12 V, no load"
+          },
+          "torque": {
+            "value": {
+              "r_thumb_cmc_flex": 0.8272,
+              "r_thumb_cmc_abd": 0.709,
+              "r_thumb_mcp": 0.4432,
+              "r_thumb_ip": 0.2658,
+              "r_index_finger_mcp_flex": 0.8272,
+              "r_index_finger_mcp_abd": 0.3346,
+              "r_index_finger_pip": 0.3346,
+              "r_index_finger_dip": 0.3346,
+              "r_middle_finger_mcp_flex": 0.8272,
+              "r_middle_finger_mcp_abd": 0.3346,
+              "r_middle_finger_pip": 0.3346,
+              "r_middle_finger_dip": 0.3346,
+              "r_ring_finger_mcp_flex": 0.8272,
+              "r_ring_finger_mcp_abd": 0.3346,
+              "r_ring_finger_pip": 0.3346,
+              "r_ring_finger_dip": 0.3346,
+              "r_pinky_mcp_flex": 0.8922,
+              "r_pinky_mcp_abd": 0.223,
+              "r_pinky_pip": 0.223,
+              "r_pinky_dip": 0.223
+            },
+            "unit": "N*m",
+            "source": "readback",
+            "level": "firmware",
+            "version": "Hand 2.2, firmware 3.1.1",
+            "note": "ceiling of effort_limit; a larger request is cut to it"
+          },
+          "torque_continuous": {
+            "value": {
+              "r_thumb_cmc_flex": 0.6204,
+              "r_thumb_cmc_abd": 0.53175,
+              "r_thumb_mcp": 0.3324,
+              "r_thumb_ip": 0.19935,
+              "r_index_finger_mcp_flex": 0.6204,
+              "r_index_finger_mcp_abd": 0.25095,
+              "r_index_finger_pip": 0.25095,
+              "r_index_finger_dip": 0.25095,
+              "r_middle_finger_mcp_flex": 0.6204,
+              "r_middle_finger_mcp_abd": 0.25095,
+              "r_middle_finger_pip": 0.25095,
+              "r_middle_finger_dip": 0.25095,
+              "r_ring_finger_mcp_flex": 0.6204,
+              "r_ring_finger_mcp_abd": 0.25095,
+              "r_ring_finger_pip": 0.25095,
+              "r_ring_finger_dip": 0.25095,
+              "r_pinky_mcp_flex": 0.66915,
+              "r_pinky_mcp_abd": 0.16725,
+              "r_pinky_pip": 0.16725,
+              "r_pinky_dip": 0.16725
+            },
+            "unit": "N*m",
+            "source": "gain_sets",
+            "level": "datasheet",
+            "note": "a setting, not a rated torque: the torque limit of the basic gain set, which the maker names for long holding; no rated torque is published"
+          }
+        },
+        "compensation": {
+          "gravity": {
+            "value": "nobody; the user may send a feed-forward torque",
+            "unit": "",
+            "source": "mit",
+            "level": "datasheet"
+          }
+        },
+        "motors": {
+          "torque_per_ampere": {
+            "value": {
+              "r_thumb_cmc_flex": 0.4136,
+              "r_thumb_cmc_abd": 0.3545,
+              "r_thumb_mcp": 0.2216,
+              "r_thumb_ip": 0.1329,
+              "r_index_finger_mcp_flex": 0.4136,
+              "r_index_finger_mcp_abd": 0.1673,
+              "r_index_finger_pip": 0.1673,
+              "r_index_finger_dip": 0.1673,
+              "r_middle_finger_mcp_flex": 0.4136,
+              "r_middle_finger_mcp_abd": 0.1673,
+              "r_middle_finger_pip": 0.1673,
+              "r_middle_finger_dip": 0.1673,
+              "r_ring_finger_mcp_flex": 0.4136,
+              "r_ring_finger_mcp_abd": 0.1673,
+              "r_ring_finger_pip": 0.1673,
+              "r_ring_finger_dip": 0.1673,
+              "r_pinky_mcp_flex": 0.4461,
+              "r_pinky_mcp_abd": 0.1115,
+              "r_pinky_pip": 0.1115,
+              "r_pinky_dip": 0.1115
+            },
+            "unit": "N*m/A",
+            "source": "wuji_sim",
+            "level": "firmware",
+            "note": "the no-load speeds suggest up to 1.7 times more"
+          },
+          "max_current": {
+            "value": 2.0,
+            "unit": "A",
+            "source": "limits.torque / motors.torque_per_ampere: exactly 2.0 for all 20 joints",
+            "level": "derived",
+            "note": "not published; the public recordings ran with 1.5 A, the 75 % setting"
+          },
+          "continuous_current": {
+            "value": 1.5,
+            "unit": "A",
+            "source": "limits.torque_continuous / motors.torque_per_ampere",
+            "level": "derived",
+            "note": "a setting, not a rated current"
+          },
+          "rotor_inertia": {
+            "value": {
+              "r_thumb_cmc_flex": 0.000241176,
+              "r_thumb_cmc_abd": 0.000203434,
+              "r_thumb_mcp": 0.000126779,
+              "r_thumb_ip": 7.60108e-05,
+              "r_index_finger_mcp_flex": 0.000241176,
+              "r_index_finger_mcp_abd": 3.86945e-05,
+              "r_index_finger_pip": 3.86945e-05,
+              "r_index_finger_dip": 3.86945e-05,
+              "r_middle_finger_mcp_flex": 0.000241176,
+              "r_middle_finger_mcp_abd": 3.86945e-05,
+              "r_middle_finger_pip": 3.86945e-05,
+              "r_middle_finger_dip": 3.86945e-05,
+              "r_ring_finger_mcp_flex": 0.000241176,
+              "r_ring_finger_mcp_abd": 3.86945e-05,
+              "r_ring_finger_pip": 3.86945e-05,
+              "r_ring_finger_dip": 3.86945e-05,
+              "r_pinky_mcp_flex": 0.000100174,
+              "r_pinky_mcp_abd": 2.64097e-05,
+              "r_pinky_pip": 2.64097e-05,
+              "r_pinky_dip": 2.64097e-05
+            },
+            "unit": "kg*m^2",
+            "source": "mjcf",
+            "level": "firmware"
+          },
+          "resistance": {
+            "value": 1.5,
+            "unit": "ohm",
+            "source": "recording",
+            "level": "fitted",
+            "range": [
+              0.7,
+              3.0
+            ],
+            "note": "heat per ampere squared of the whole joint drive; tied to the 18 W budget"
+          },
+          "supply_voltage": {
+            "value": 12,
+            "unit": "V",
+            "source": "specs",
+            "level": "datasheet",
+            "range": [
+              11,
+              13
+            ]
+          },
+          "joint_friction": {
+            "value": {
+              "r_thumb_cmc_flex": 0.0367,
+              "r_thumb_cmc_abd": 0.0342,
+              "r_thumb_mcp": 0.0188,
+              "r_thumb_ip": 0.0123,
+              "r_index_finger_mcp_flex": 0.0377,
+              "r_index_finger_mcp_abd": 0.0178,
+              "r_index_finger_pip": 0.0298,
+              "r_index_finger_dip": 0.0162,
+              "r_middle_finger_mcp_flex": 0.0356,
+              "r_middle_finger_mcp_abd": 0.0241,
+              "r_middle_finger_pip": 0.0128,
+              "r_middle_finger_dip": 0.0109,
+              "r_ring_finger_mcp_flex": 0.0528,
+              "r_ring_finger_mcp_abd": 0.0267,
+              "r_ring_finger_pip": 0.0149,
+              "r_ring_finger_dip": 0.0216,
+              "r_pinky_mcp_flex": 0.0338,
+              "r_pinky_mcp_abd": 0.0261,
+              "r_pinky_pip": 0.0142,
+              "r_pinky_dip": 0.0129
+            },
+            "unit": "N*m",
+            "source": "wuji_mjlab",
+            "level": "firmware",
+            "note": "identified by the maker for one training task"
+          }
+        },
+        "thermal": {
+          "sensor": {
+            "value": "microcontroller of each joint, not the winding",
+            "unit": "",
+            "source": "specs",
+            "level": "datasheet"
+          },
+          "idle_temperature": {
+            "value": {
+              "r_thumb_cmc_flex": 57.7,
+              "r_thumb_cmc_abd": 56.3,
+              "r_thumb_mcp": 55.5,
+              "r_thumb_ip": 53.5,
+              "r_index_finger_mcp_flex": 56.8,
+              "r_index_finger_mcp_abd": 59.9,
+              "r_index_finger_pip": 58.8,
+              "r_index_finger_dip": 56.4,
+              "r_middle_finger_mcp_flex": 58.8,
+              "r_middle_finger_mcp_abd": 61.7,
+              "r_middle_finger_pip": 61.5,
+              "r_middle_finger_dip": 58.1,
+              "r_ring_finger_mcp_flex": 58.5,
+              "r_ring_finger_mcp_abd": 61.1,
+              "r_ring_finger_pip": 60.6,
+              "r_ring_finger_dip": 58.4,
+              "r_pinky_mcp_flex": 56.4,
+              "r_pinky_mcp_abd": 59.5,
+              "r_pinky_pip": 59.0,
+              "r_pinky_dip": 57.6
+            },
+            "unit": "degC",
+            "source": "recording",
+            "level": "fitted",
+            "range": [
+              42,
+              63
+            ],
+            "note": "per joint, fitted with the other numbers of this file fixed; room temperature was not recorded, 25 degC is assumed. On the session of the recording that was left out of this fit the simulated temperatures are 0.4 degC off"
+          },
+          "ambient": {
+            "value": 25,
+            "unit": "degC",
+            "source": "room temperature of the maker's 18 W test (specs)",
+            "level": "estimated",
+            "range": [
+              18,
+              30
+            ]
+          },
+          "heat_capacity": {
+            "value": 15.0,
+            "unit": "J/K",
+            "source": "recording",
+            "level": "fitted",
+            "range": [
+              7.4,
+              71.0
+            ]
+          },
+          "to_body": {
+            "value": 18.4,
+            "unit": "K/W",
+            "source": "recording",
+            "level": "fitted",
+            "range": [
+              5.6,
+              48.0
+            ]
+          },
+          "neighbour_share": {
+            "value": 0.293,
+            "unit": "1",
+            "source": "recording",
+            "level": "fitted",
+            "range": [
+              0.29,
+              0.3
+            ]
+          },
+          "body_heat_capacity": {
+            "value": 733,
+            "unit": "J/K",
+            "source": "recording",
+            "level": "fitted",
+            "range": [
+              730.0,
+              6700.0
+            ],
+            "note": "the hand weighs 0.83 kg"
+          },
+          "body_to_ambient": {
+            "value": 1.93,
+            "unit": "K/W",
+            "source": "recording",
+            "level": "fitted",
+            "range": [
+              0.45,
+              2.6
+            ]
+          },
+          "winding_heat_capacity": {
+            "value": 1.19,
+            "unit": "J/K",
+            "source": "maxon",
+            "level": "estimated",
+            "range": [
+              0.5,
+              3.0
+            ]
+          },
+          "winding_to_joint": {
+            "value": 4.3,
+            "unit": "K/W",
+            "source": "maxon",
+            "level": "estimated",
+            "range": [
+              2.0,
+              9.0
+            ]
+          },
+          "continuous_power": {
+            "value": 18,
+            "unit": "W",
+            "source": "specs",
+            "level": "datasheet",
+            "note": "25 degC, still air, hottest joint at most 80 degC; 0.4 W less per degree of warmer air"
+          },
+          "idle_power": {
+            "value": 8.5,
+            "unit": "W",
+            "source": "specs",
+            "level": "datasheet"
+          }
+        },
+        "protection": {
+          "warning": {
+            "value": 85,
+            "unit": "degC",
+            "source": "specs",
+            "level": "datasheet"
+          },
+          "warning_clear": {
+            "value": 80,
+            "unit": "degC",
+            "source": "specs",
+            "level": "datasheet"
+          },
+          "derating_start": {
+            "value": 85,
+            "unit": "degC",
+            "source": "gain_sets",
+            "level": "datasheet"
+          },
+          "derating_end": {
+            "value": 95,
+            "unit": "degC",
+            "source": "gain_sets",
+            "level": "datasheet"
+          },
+          "derated_current": {
+            "value": 0.1,
+            "unit": "A",
+            "source": "gain_sets",
+            "level": "datasheet"
+          },
+          "fault": {
+            "value": 100,
+            "unit": "degC",
+            "source": "specs",
+            "level": "datasheet"
+          },
+          "fault_clear": {
+            "value": 85,
+            "unit": "degC",
+            "source": "specs",
+            "level": "datasheet"
+          },
+          "enable_after_fault": {
+            "value": true,
+            "unit": "",
+            "source": "specs",
+            "level": "datasheet"
+          },
+          "overcurrent": {
+            "value": "the joint stops at once; the fault clears by itself within about 2 s; the third one needs a power cycle",
+            "unit": "",
+            "source": "recover",
+            "level": "datasheet"
+          }
+        },
+        "signals": {
+          "current": {
+            "value": true,
+            "unit": "",
+            "source": "sdk",
+            "level": "datasheet"
+          },
+          "temperature": {
+            "value": true,
+            "unit": "",
+            "source": "sdk",
+            "level": "datasheet"
+          },
+          "current_limited": {
+            "value": true,
+            "unit": "",
+            "source": "sdk",
+            "level": "datasheet"
+          },
+          "enabled": {
+            "value": true,
+            "unit": "",
+            "source": "sdk",
+            "level": "datasheet"
+          },
+          "error_code": {
+            "value": true,
+            "unit": "",
+            "source": "sdk",
+            "level": "datasheet"
+          },
+          "rate_hz": {
+            "value": 1000,
+            "unit": "Hz",
+            "source": "sdk",
+            "level": "datasheet"
+          },
+          "torque": {
+            "value": true,
+            "unit": "",
+            "source": "mit",
+            "level": "datasheet"
+          },
+          "torque_error": {
+            "value": "about 20 % in some conditions",
+            "unit": "",
+            "source": "mit",
+            "level": "datasheet"
+          }
+        },
+        "codes": [
+          {
+            "code": 2,
+            "name": "TemperatureApproaching",
+            "severity": "warning",
+            "text": "the joint driver is hot, its torque limit falls",
+            "recovery": "let it cool below 80 degC",
+            "simulated": true,
+            "source": "errors"
+          },
+          {
+            "code": 7,
+            "name": "Stall",
+            "severity": "info",
+            "text": "high current while the joint hardly moves; normal while grasping",
+            "recovery": "none",
+            "simulated": false,
+            "source": "errors"
+          },
+          {
+            "code": 4099,
+            "name": "OverTemperature",
+            "severity": "stop",
+            "text": "the joint driver was too hot, the joint gives no torque",
+            "recovery": "wait until it is below 85 degC, then enable the joint",
+            "simulated": true,
+            "source": "errors"
+          },
+          {
+            "code": 8450,
+            "name": "Overcurrent",
+            "severity": "stop",
+            "text": "the phase current passed the protection threshold",
+            "recovery": "it clears by itself, then enable the joint",
+            "simulated": false,
+            "source": "errors"
+          },
+          {
+            "code": 12802,
+            "name": "MultipleOvercurrent",
+            "severity": "fatal",
+            "text": "third overcurrent since power on",
+            "recovery": "power cycle",
+            "simulated": false,
+            "source": "errors"
+          }
+        ],
+        "not_modelled": [
+          "target speed and feed-forward torque of MIT_V2",
+          "Position mode",
+          "the 1000 Hz sampling of the drive",
+          "the watchdog",
+          "overcurrent and stall codes",
+          "higher copper resistance when hot"
+        ],
+        "not_published": [
+          {
+            "what": "overcurrent threshold and stall threshold",
+            "instead": "these codes never appear"
+          },
+          {
+            "what": "thermal resistances and heat capacities",
+            "instead": "fitted to a recording of a real hand under light load; at full torque the heating time is uncertain by about a factor of 2 to 3"
+          },
+          {
+            "what": "winding temperature and its limit",
+            "instead": "estimated from a similar motor, hidden from the agent, never stops a joint"
+          },
+          {
+            "what": "effect of a glove on cooling",
+            "instead": "the same values with and without glove"
+          },
+          {
+            "what": "rated continuous torque and current of the motors",
+            "instead": "nothing: long loads are limited by the simulated temperature"
+          }
+        ]
+      }
+    }
+  ]
+}

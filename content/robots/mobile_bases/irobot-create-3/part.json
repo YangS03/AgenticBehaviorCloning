@@ -1,0 +1,179 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/irobot-create-3",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "kind": "mech.fixture_top",
+      "direction": "provides",
+      "standard": {
+        "value": null,
+        "source": "https://iroboteducation.github.io/create3_docs/hw/mechanical/ 12 mm square grid of 3 mm holes.",
+        "level": "datasheet"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.089
+        ]
+      },
+      "provenance": {
+        "source": "https://iroboteducation.github.io/create3_docs/hw/mechanical/ Faceplate center on the wheel axle centerline. Nominal mounting height from the side elevation.",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "drive": {
+      "value": "differential",
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description",
+      "level": "model"
+    },
+    "mass_kg": {
+      "value": 2.91,
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Sum of equipped vendor model links.",
+      "level": "model"
+    },
+    "payload_kg": {
+      "value": 9,
+      "source": "https://iroboteducation.github.io/create3_docs/hw/mechanical/ Centered on the chassis COM.",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": 0.03575,
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description",
+      "level": "model"
+    },
+    "track_gauge_m": {
+      "value": 0.233,
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 0.306,
+      "source": "https://iroboteducation.github.io/create3_docs/api/safety/ Default safety profile.",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 0.9,
+      "source": "https://iroboteducation.github.io/create3_docs/api/safety/ Default wheel acceleration.",
+      "level": "datasheet"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 7.725321888412017,
+      "source": "https://iroboteducation.github.io/create3_docs/api/safety/ Opposing wheels at the controller acceleration limit divided by half the gauge.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 1.0,
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description wheel.urdf.xacro mu1 and mu2.",
+      "level": "model"
+    },
+    "wheel_torque_Nm": {
+      "value": 0.046814625,
+      "source": "Unladen mass times controller acceleration and radius divided between the driven wheels.",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.125,
+          0.0
+        ],
+        [
+          0.0,
+          0.1165
+        ],
+        [
+          0.0,
+          -0.1165
+        ]
+      ],
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Convex hull of nominal support contacts.",
+      "level": "model"
+    },
+    "drive_wheel_centres_m": {
+      "value": [
+        [
+          0.0,
+          0.1165
+        ],
+        [
+          0.0,
+          -0.1165
+        ]
+      ],
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Compiled nominal tyre centres.",
+      "level": "model"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        0.024978530511462142,
+        0.01790060650478757,
+        0.040122246853892034
+      ],
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Corrected link inertias about the assembly COM.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 2.6266094420600856,
+      "source": "Differential wheel speed limit divided by half the contact gauge.",
+      "level": "inferred"
+    },
+    "footprint_m": {
+      "value": [
+        0.342652,
+        0.340765
+      ],
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Axis-aligned XY extents of the assembled chassis visuals at the home pose.",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "conventional",
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description Driven tyres on independently actuated wheel hinges.",
+      "level": "model"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/iRobotEducation/create3_sim/tree/6c30584/irobot_create_common/irobot_create_description",
+      "level": "model"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.089
+        ],
+        "source": "https://iroboteducation.github.io/create3_docs/hw/mechanical/ Faceplate center on the wheel axle centerline. Nominal mounting height from the side elevation.",
+        "level": "inferred"
+      }
+    ]
+  }
+}

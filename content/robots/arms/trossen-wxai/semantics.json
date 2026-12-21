@@ -1,0 +1,154 @@
+{
+  "joint_groups": {
+    "arm": [
+      "joint_0",
+      "joint_1",
+      "joint_2",
+      "joint_3",
+      "joint_4",
+      "joint_5"
+    ]
+  },
+  "home": "ars_key_0",
+  "channels": {
+    "arm": {
+      "actuators": [
+        "joint_0",
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "meaning": "native joint position in radians"
+    },
+    "gripper": {
+      "actuators": [
+        "right_carriage_joint"
+      ],
+      "meaning": "native gripper input; not normalized"
+    }
+  },
+  "tcp": {
+    "site": "ee_gripper_link"
+  },
+  "tcp_frames": {
+    "default": {
+      "site": "ee_gripper_link",
+      "joints": [
+        "joint_0",
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "actuators": [
+        "joint_0",
+        "joint_1",
+        "joint_2",
+        "joint_3",
+        "joint_4",
+        "joint_5"
+      ],
+      "gripper": [
+        "right_carriage_joint"
+      ]
+    }
+  },
+  "embedded_sensors": {
+    "wrist_cam": {
+      "schema": "ars.sensor-spec.v1",
+      "body": "camera_link",
+      "streams": {
+        "color": {
+          "kind": "rgb",
+          "projection": "pinhole",
+          "site": "wrist_cam__optical_color",
+          "frame": {
+            "value": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.5,
+                -0.5,
+                0.5,
+                -0.5
+              ]
+            },
+            "level": "inferred",
+            "source": "trossen_wxai/wxai_follower.xml camera wrist_cam"
+          },
+          "modes": [
+            {
+              "width": 1280,
+              "height": 720,
+              "fps": [
+                30
+              ],
+              "intrinsics": {
+                "fx": 710.7920094906834,
+                "fy": 710.7920094906834,
+                "cx": 639.5,
+                "cy": 359.5
+              },
+              "level": "inferred",
+              "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+              "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 84 deg; cx = (W-1)/2, cy = (H-1)/2",
+              "basis": "ideal square-pixel pinhole from the datasheet field of view; rectification and crop change the delivered value"
+            }
+          ],
+          "fov_deg": {
+            "value": [
+              84,
+              58,
+              92
+            ],
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf (basis: horizontal, vertical, diagonal)",
+            "level": "datasheet"
+          },
+          "shutter": {
+            "value": "global",
+            "source": "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf",
+            "level": "datasheet"
+          }
+        }
+      }
+    }
+  },
+  "gripper_tips": {
+    "gripper": {
+      "left_tip": {
+        "body": "gripper_left",
+        "position": [
+          0.055683,
+          -0.022892,
+          -0.00063
+        ],
+        "quaternion": [
+          0.707105,
+          0.001552,
+          -0.001552,
+          0.707105
+        ]
+      },
+      "right_tip": {
+        "body": "gripper_right",
+        "position": [
+          0.055963,
+          0.022867,
+          -0.00062
+        ],
+        "quaternion": [
+          -0.707105,
+          0.001552,
+          0.001552,
+          0.707105
+        ]
+      }
+    }
+  }
+}

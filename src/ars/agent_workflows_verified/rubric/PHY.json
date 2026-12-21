@@ -1,0 +1,216 @@
+{
+ "area": "PHY",
+ "title": "Physics",
+ "items": [
+  {
+   "id": "PHY-01",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "PHY-01"
+   ],
+   "checker": "checks.mj:run",
+   "text": "At the initial (home, closed) state every pair of distinct bodies, parent and child links included, penetrates at most PHY-01.penetration_max_m; geoms of one body and ground contacts are not counted.",
+   "domain": "every pair of distinct bodies at the initial (home, closed) state; geoms of one body and ground contacts excluded",
+   "measure": "MuJoCo contact depth",
+   "threshold_source": "PHY-01.penetration_max_m 0.001 m (physics acceptance)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "S:objects,ground_height;MJCF:body,geom,joint",
+   "fix": "Separate each listed geom pair to at most PHY-01.penetration_max_m in the closed (home) state: move the object (`ars_scene_move_object`) or shrink the overlapping collider. Parent/child links count (parent filtering is off); geoms of one body and ground contacts do not.",
+   "doc": "refs/trial.md#running-a-trial",
+   "knowledge": [
+    "1.5.1.7"
+   ]
+  },
+  {
+   "id": "PHY-02a",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "PHY-02"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Model level: in pure MuJoCo every object moves at most PHY-02.displacement_max_m and turns at most PHY-02.rotation_max_deg over PHY-02.rest_s of simulated rest (held objects PHY-02.held_displacement_max_m; non-task props PHY-02.prop_displacement_max_m and PHY-02.prop_rotation_max_deg).",
+   "domain": "every object, pure MuJoCo rigid model (pre-trial quick check)",
+   "measure": "displacement and rotation over PHY-02.rest_s of simulated rest; unknown with the reached duration when the wall budget ends first",
+   "threshold_source": "PHY-02 displacement_max_m 0.001 m, rotation_max_deg 0.5°; held 0.005 m; non-task props 0.003 m / 2°",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "Stability watch for the committed scene.",
+   "fix": "Correct the placement or support of each unstable object.",
+   "doc": "refs/trial.md#running-a-trial",
+   "knowledge": [
+    "1.1.1.5",
+    "1.5.1.7",
+    "1.5.1.9"
+   ]
+  },
+  {
+   "id": "PHY-02b",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "PHY-02"
+   ],
+   "checker": "checks.ars:run",
+   "text": "ARS level: on the target device, with coupled soft supports, held objects and robots, every object stays within the PHY-02 displacement and rotation limits at rest, and the speed of every body still moving at the end of the rest decays.",
+   "domain": "every object in ARS on the target device, coupled soft supports, held objects and robots included",
+   "measure": "displacement and rotation at rest (ARS stability watch); end-of-rest body speed against the tail state",
+   "threshold_source": "same PHY-02 thresholds",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "Stability watch for the committed scene.",
+   "fix": "Correct the placement or support of each unstable object.",
+   "doc": "refs/trial.md#running-a-trial",
+   "knowledge": [
+    "1.1.1.5",
+    "1.5.1.7",
+    "1.5.1.9"
+   ]
+  },
+  {
+   "id": "PHY-03",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [
+    "PHY-03"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Every task-relevant body has mass above 0, a positive-definite inertia and an equivalent density inside its sidecar material range (no material: inside PHY-03.density_kg_m3).",
+   "domain": "task-relevant bodies",
+   "measure": "mass, inertia eigenvalues and equivalent density",
+   "threshold_source": "PHY-03 density_kg_m3 [50, 25000]; material ranges; inertia_tol 1e-9",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:body,geom,inertial;O:params;thresholds.json:PHY-03"
+  },
+  {
+   "id": "PHY-04",
+   "level": "hint",
+   "unit": "per object",
+   "when": "any",
+   "applies": "robot_task",
+   "task_relevant_only": false,
+   "thresholds": [
+    "PHY-04"
+   ],
+   "checker": "checks.static:run",
+   "text": "Every movable object within robot reach is a separate free body, or its evidence/<object>.json gives a static_reason.",
+   "domain": "movable objects within robot reach (mobile-base reach included)",
+   "measure": "reach and free-body analysis (checks/interactivity.py)",
+   "threshold_source": "PHY-04 constants (existing code constants moved to thresholds.json; to be measured)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "S:objects,robots,ground_height;MJCF:body,geom,joint;O:static_reason",
+   "fix": "Make reachable movable props separate free bodies (free: true, not merged into clusters or furniture), or record why the item is fixed in evidence/<object>.json under static_reason."
+  },
+  {
+   "id": "PHY-05",
+   "level": "hint",
+   "unit": "per link",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": true,
+   "thresholds": [],
+   "checker": "checks.static:run",
+   "text": "Every collision geom sets friction explicitly from a named material class, tagged `prior` in params.",
+   "domain": "collision geoms of task-relevant objects",
+   "measure": "explicit friction attribute and params tag",
+   "threshold_source": "attribute present and tagged prior with a material (no number)",
+   "impact": "physics",
+   "rework_cost": "record",
+   "evidence": "MJCF:geom.friction;O:params",
+   "fix": "Set `friction` explicitly on every collision geom (`ars_scene_set_params`; missing fails) and tag the exact key `<geom>.friction` with level `prior` and a `material` class in evidence/<object>.json params (missing stays unknown).",
+   "doc": "refs/scene.md#object-sidecars"
+  },
+  {
+   "id": "PHY-07",
+   "level": "warning",
+   "unit": "per object",
+   "when": "any",
+   "applies": "observed_motion",
+   "task_relevant_only": true,
+   "thresholds": [
+    "PHY-07"
+   ],
+   "checker": "checks.ars:run",
+   "text": "Every object whose sidecar sets `deformation.visible` is simulated by a deformable effect, and no part thinner than PHY-07.thickness_max_m with span at least PHY-07.span_min_m and aspect at least PHY-07.aspect_min is a rigid body.",
+   "domain": "objects whose sidecar `deformation.visible` is true, and thin parts by geometry",
+   "measure": "soft-body coverage; thin-part test by mesh extents only (thickness, span, aspect)",
+   "threshold_source": "PHY-07 thickness_max_m 0.0045 m, span_min_m 0.03 m, aspect_min 12 (existing code constants)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "O:deformation"
+  },
+  {
+   "id": "PHY-09",
+   "level": "warning",
+   "unit": "per trial",
+   "when": "trial",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "PHY-09"
+   ],
+   "checker": "checks.final:run",
+   "text": "Every sample of the bound trial has a finite state; peak penetration, peak speed and the other health flags are reported.",
+   "domain": "samples of the bound trial",
+   "measure": "run_health over the samples: non-finite count (fail, with the first step); peak penetration, speed and the other health flags reported",
+   "threshold_source": "PHY-09 health limits (existing values; *_fail_* keys renamed *_flag_*); PHY-09.peak_penetration_report_m 0.015 m (13 runs, deepest 10.1 mm)",
+   "impact": "evaluation",
+   "rework_cost": "retrial",
+   "evidence": "trial:samples:run_health",
+   "fix": "A fail names the first trial step with a non-finite state and its cause (health FIXES): fix that scene cause or move more gently, then hand over the next trial. Peak penetration, speed, energy gain and overflow are reported numbers; they never void a success. Unknown before a trial is normal.",
+   "doc": "refs/trial.md#running-a-trial"
+  },
+  {
+   "id": "PHY-10",
+   "level": "hint",
+   "unit": "per object",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [],
+   "checker": "checks.static:run",
+   "text": "Every sphere, capsule or cylinder geom of a free body uses condim 6 and a positive rolling friction.",
+   "domain": "free bodies with sphere, capsule or cylinder colliders",
+   "measure": "condim and rolling friction per such geom",
+   "threshold_source": "condim = 6; rolling friction > 0 (no tuned number)",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "MJCF:joint,geom"
+  },
+  {
+   "id": "PHY-11",
+   "level": "warning",
+   "unit": "per scene",
+   "when": "any",
+   "applies": "always",
+   "task_relevant_only": false,
+   "thresholds": [
+    "PHY-11"
+   ],
+   "checker": "checks.mj:run",
+   "text": "Every jointed part is within PHY-11.gap_max_m of its parent, and every object at its start pose at rest is within PHY-11.gap_max_m of the ground, another object or a robot.",
+   "domain": "jointed parts and every object at its start pose",
+   "measure": "gap between each jointed part and its parent; gap between each object and the ground, another object or a robot",
+   "threshold_source": "PHY-11.gap_max_m 0.003 m",
+   "impact": "physics",
+   "rework_cost": "retrial",
+   "evidence": "S:objects,robots,ground_height;MJCF:body,geom,joint"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/humanoids/unitree-g1-loco",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "ports": [],
+  "controllers": {
+    "locomotion": "locomotion/locomotion.json"
+  },
+  "properties": {
+    "max_speed_m_s": {
+      "value": 0.3,
+      "level": "model",
+      "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/deploy/robots/g1_29dof/config/policy/velocity/v0/params/deploy.yaml commands.base_velocity.ranges: vx [-0.5, 1.0], vy [-0.3, 0.3] m/s. A holonomic planner may point the planar speed anywhere, so the lateral bound caps it."
+    },
+    "max_yaw_rad_s": {
+      "value": 1.0,
+      "level": "inferred",
+      "source": "Trained on yaw commands up to 0.2 rad/s (https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/source/unitree_rl_lab/unitree_rl_lab/tasks/locomotion/robots/g1/29dof/velocity_env_cfg.py limit_ranges; https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/deploy/robots/g1_29dof/config/policy/velocity/v0/params/deploy.yaml clamps the real robot there), but the policy hardly turns below 0.4 rad/s. Measured in ARS (4 ms Euler, 20 iterations): wz 0.2 turns 1.4 deg in 5 s, 0.5 turns 41 deg, 1.0 turns 147 deg (0.51 rad/s) while stepping 1.2 m. The planner turns at this cap and closes the loop on the pose."
+    },
+    "max_accel_m_s2": {
+      "value": 0.5,
+      "level": "designed",
+      "source": "Chosen for the base planner: 0 to the speed cap in 0.6 s (the policy was trained on commands resampled as steps)."
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 2.0,
+      "level": "designed",
+      "source": "Chosen for the base planner: 0 to the yaw cap in 0.5 s."
+    },
+    "mass_kg": {
+      "value": 33.341142,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 29,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0033333333333333335,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ]
+  },
+  "tags": {
+    "ars:vendor": "unitree",
+    "ars:morphology": "humanoid-29dof",
+    "ars:base.type": "legged",
+    "ars:class": {
+      "value": "support.humanoid",
+      "source": "https://github.com/unitreerobotics/unitree_rl_lab/blob/4960b84732b0c2ec593dccbfe963fda1bcd7b1e3/deploy/robots/g1_29dof/config/policy/velocity/v0/params/deploy.yaml",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "locomotion policy",
+    "mesh collision"
+  ]
+}

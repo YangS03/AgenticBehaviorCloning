@@ -1,0 +1,517 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/hands/sharpa-d01-hand-left",
+  "roles": [
+    "hand"
+  ],
+  "ports": [
+    {
+      "id": "mount",
+      "direction": "accepts",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "sharpa:d01-w-wrist",
+        "source": "content/robots/mobile_manipulators/sharpa-d01-w: stock wrist interface",
+        "level": "model"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/sharpa-d01-w: root origin sits on left_arm_link_7 flange face, +Z into end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 1.243402,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 22,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    },
+    "grasp.open_ctrl": {
+      "value": {
+        "left_thumb_CMC_FE": 0.0,
+        "left_thumb_CMC_AA": 0.0,
+        "left_thumb_MCP_FE": 0.0,
+        "left_thumb_MCP_AA": 0.0,
+        "left_thumb_IP": 0.0,
+        "left_index_MCP_FE": 0.0,
+        "left_index_MCP_AA": 0.0,
+        "left_index_PIP": 0.0,
+        "left_index_DIP": 0.0,
+        "left_middle_MCP_FE": 0.0,
+        "left_middle_MCP_AA": 0.0,
+        "left_middle_PIP": 0.0,
+        "left_middle_DIP": 0.0,
+        "left_ring_MCP_FE": 0.0,
+        "left_ring_MCP_AA": 0.0,
+        "left_ring_PIP": 0.0,
+        "left_ring_DIP": 0.0,
+        "left_pinky_CMC": 0.0,
+        "left_pinky_MCP_FE": 0.0,
+        "left_pinky_MCP_AA": 0.0,
+        "left_pinky_PIP": 0.0,
+        "left_pinky_DIP": 0.0
+      },
+      "source": "sharpa-wave-left/part.json (grasp.open_ctrl for the same W01 hand)",
+      "level": "designed"
+    },
+    "grasp.closed_ctrl": {
+      "value": {
+        "left_thumb_CMC_FE": 1.50102,
+        "left_thumb_CMC_AA": 0.0,
+        "left_thumb_MCP_FE": 0.43635,
+        "left_thumb_MCP_AA": 0.0,
+        "left_thumb_IP": 1.04718,
+        "left_index_MCP_FE": 1.1344667499999999,
+        "left_index_MCP_AA": 0.0,
+        "left_index_PIP": 1.308975,
+        "left_index_DIP": 1.047225,
+        "left_middle_MCP_FE": 1.1344667499999999,
+        "left_middle_MCP_AA": 0.0,
+        "left_middle_PIP": 1.308975,
+        "left_middle_DIP": 1.047225,
+        "left_ring_MCP_FE": 1.1344667499999999,
+        "left_ring_MCP_AA": 0.0,
+        "left_ring_PIP": 1.308975,
+        "left_ring_DIP": 1.047225,
+        "left_pinky_CMC": 0.0,
+        "left_pinky_MCP_FE": 1.1344667499999999,
+        "left_pinky_MCP_AA": 0.0,
+        "left_pinky_PIP": 1.308975,
+        "left_pinky_DIP": 1.047225
+      },
+      "source": "sharpa-wave-left/part.json (grasp.closed_ctrl for the same W01 hand)",
+      "level": "designed"
+    },
+    "grasp.object": {
+      "value": {
+        "shape": "cylinder",
+        "radius_m": 0.02,
+        "half_height_m": 0.05,
+        "mass_kg": 0.1,
+        "friction": 1.0,
+        "contact": {
+          "priority": 1,
+          "solref": "0.004 1",
+          "solimp": "0.95 0.99 0.0005"
+        },
+        "in_palm_m": [
+          0.0306,
+          0.0,
+          0.0307
+        ]
+      },
+      "source": "sharpa-wave-left/part.json (grasp.object for the same W01 hand)",
+      "level": "designed"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "hand"
+    ],
+    "tcp_frames": [
+      {
+        "id": "tcp",
+        "site": "tcp",
+        "source": "content/robots/mobile_manipulators/sharpa-d01-w: tcp_left",
+        "level": "model"
+      },
+      {
+        "id": "palm",
+        "site": "palm",
+        "source": "sharpa-wave-left palm frame",
+        "level": "model"
+      },
+      {
+        "id": "thumb_tip",
+        "site": "left_thumb_fingertip",
+        "source": "Stock W01 fingertip body origin",
+        "level": "model"
+      },
+      {
+        "id": "index_tip",
+        "site": "left_index_fingertip",
+        "source": "Stock W01 fingertip body origin",
+        "level": "model"
+      },
+      {
+        "id": "middle_tip",
+        "site": "left_middle_fingertip",
+        "source": "Stock W01 fingertip body origin",
+        "level": "model"
+      },
+      {
+        "id": "ring_tip",
+        "site": "left_ring_fingertip",
+        "source": "Stock W01 fingertip body origin",
+        "level": "model"
+      },
+      {
+        "id": "little_tip",
+        "site": "left_pinky_fingertip",
+        "source": "Stock W01 fingertip body origin",
+        "level": "model"
+      }
+    ],
+    "home": "home"
+  },
+  "actuator_limits": {
+    "left_thumb_CMC_FE": {
+      "joint": "left_thumb_CMC_FE",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 11.84076833,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 3.3,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_thumb_CMC_AA": {
+      "joint": "left_thumb_CMC_AA",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 11.84076833,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 3.3,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_thumb_MCP_FE": {
+      "joint": "left_thumb_MCP_FE",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.07692878,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 1.864,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_thumb_MCP_AA": {
+      "joint": "left_thumb_MCP_AA",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.07692878,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 1.864,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_thumb_IP": {
+      "joint": "left_thumb_IP",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 11.61831603,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 0.638,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_index_MCP_FE": {
+      "joint": "left_index_MCP_FE",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.07692878,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 1.864,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_index_MCP_AA": {
+      "joint": "left_index_MCP_AA",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.07692878,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 1.864,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_index_PIP": {
+      "joint": "left_index_PIP",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 11.61831603,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 0.638,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_index_DIP": {
+      "joint": "left_index_DIP",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 14.66594768,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 0.189369,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_middle_MCP_FE": {
+      "joint": "left_middle_MCP_FE",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.07692878,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 1.864,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_middle_MCP_AA": {
+      "joint": "left_middle_MCP_AA",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.07692878,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 1.864,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_middle_PIP": {
+      "joint": "left_middle_PIP",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 11.61831603,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 0.638,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_middle_DIP": {
+      "joint": "left_middle_DIP",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 14.66594768,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 0.189369,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_ring_MCP_FE": {
+      "joint": "left_ring_MCP_FE",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.07692878,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 1.864,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_ring_MCP_AA": {
+      "joint": "left_ring_MCP_AA",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.07692878,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 1.864,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_ring_PIP": {
+      "joint": "left_ring_PIP",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 11.61831603,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 0.638,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_ring_DIP": {
+      "joint": "left_ring_DIP",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 14.66594768,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 0.189369,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_pinky_CMC": {
+      "joint": "left_pinky_CMC",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 35.07416159,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 0.5285,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_pinky_MCP_FE": {
+      "joint": "left_pinky_MCP_FE",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.07692878,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 1.864,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_pinky_MCP_AA": {
+      "joint": "left_pinky_MCP_AA",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 16.07692878,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 1.864,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_pinky_PIP": {
+      "joint": "left_pinky_PIP",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 11.61831603,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 0.638,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    },
+    "left_pinky_DIP": {
+      "joint": "left_pinky_DIP",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 14.66594768,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 0.189369,
+        "source": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/d01/ha2.0/d01-w-w01/urdf/D01W-W01-T5-WF-FTX-01-precise-collision.urdf",
+        "level": "model"
+      }
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "hand.dexterous",
+      "source": "content/robots/hands/sharpa-d01-hand-left/part.json",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "dexterous-hand"
+  ]
+}

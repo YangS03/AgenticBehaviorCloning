@@ -1,0 +1,179 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/clearpath-ridgeback",
+  "roles": [
+    "support"
+  ],
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Vendor default_mount frame has no declared bolt pattern.",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.295
+        ]
+      },
+      "provenance": {
+        "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416eaf752e1db86fb1c725122dc5a33c758170/clearpath_platform_description/urdf/r100/r100.urdf.xacro default_mount_joint via riser_link.",
+        "level": "model"
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 135.0,
+      "source": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 100,
+      "source": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.96,
+        0.793
+      ],
+      "source": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.311,
+      "source": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/",
+      "level": "datasheet"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        4.528353227809212,
+        6.031460228488555,
+        9.280443941717888
+      ],
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416eaf752e1db86fb1c725122dc5a33c758170/clearpath_platform_description/urdf/r100 Corrected assembly tensor about combined COM.",
+      "level": "inferred"
+    },
+    "drive": {
+      "value": "mecanum",
+      "source": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/",
+      "level": "datasheet"
+    },
+    "wheel_type": {
+      "value": "mecanum",
+      "source": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/",
+      "level": "datasheet"
+    },
+    "wheel_radius_m": {
+      "value": 0.0759,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416eaf752e1db86fb1c725122dc5a33c758170/clearpath_platform_description/urdf/r100",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.319,
+          0.2755
+        ],
+        [
+          -0.319,
+          0.2755
+        ],
+        [
+          -0.319,
+          -0.2755
+        ],
+        [
+          0.319,
+          -0.2755
+        ]
+      ],
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416eaf752e1db86fb1c725122dc5a33c758170/clearpath_platform_description/urdf/r100 Neutral contact patch centres.",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 1.1,
+      "source": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/ May 2025 rated speed; omni controller permits 1.3 m/s.",
+      "level": "datasheet"
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416eaf752e1db86fb1c725122dc5a33c758170/clearpath_control/config/r100/control/omni_4wd.yaml Linear x and y command acceleration limits.",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 4.0,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416eaf752e1db86fb1c725122dc5a33c758170/clearpath_control/config/r100/control/omni_4wd.yaml Angular z maximum velocity.",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 2.0,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416eaf752e1db86fb1c725122dc5a33c758170/clearpath_control/config/r100/control/omni_4wd.yaml Angular z acceleration limit.",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 1.0,
+      "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416eaf752e1db86fb1c725122dc5a33c758170/clearpath_platform_description/urdf/r100/drivetrain/wheels/mecanum.urdf.xacro Vendor rolling-direction contact friction; rubber/dry concrete static reference 1.0 in OpenStax University Physics Table 6.1. The product sheet lists an indoor floor and no grade rating.",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 25.129541250000003,
+      "source": "Traction-limited wheel effort on a level floor, mu times quarter curb weight times wheel radius.",
+      "level": "inferred"
+    },
+    "roller_angles_rad": {
+      "value": [
+        -0.7853981633974483,
+        0.7853981633974483,
+        0.7853981633974483,
+        -0.7853981633974483
+      ],
+      "source": "Equivalent roller contact tangent axes at neutral hub rotation, validated Ridgeback bench.",
+      "level": "designed"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/",
+      "level": "datasheet"
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "top_plate",
+        "body": "chassis",
+        "position": [
+          0,
+          0,
+          0.295
+        ],
+        "source": "https://github.com/clearpathrobotics/clearpath_common/tree/ca416eaf752e1db86fb1c725122dc5a33c758170/clearpath_platform_description/urdf/r100/r100.urdf.xacro default_mount_joint via riser_link.",
+        "level": "model"
+      }
+    ]
+  }
+}

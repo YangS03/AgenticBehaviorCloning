@@ -1,0 +1,190 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_bases/stanford-tidybot-plus-plus",
+  "roles": [
+    "support"
+  ],
+  "base": {
+    "kind": "fixed",
+    "modes": [
+      "fixed",
+      "dynamic_planar",
+      "planar3"
+    ],
+    "actuator_limits": {
+      "force_N": {
+        "value": 124.3406530705401,
+        "source": "https://github.com/jimmyyhwu/tidybot2/blob/c8dd238/base_controller.py; four 10 A drives, 8.14:1, 0.0508 m radius; Kraken X60 FOC 9.37 Nm / 483 A (https://docs.wcproducts.com/kraken-x60)",
+        "level": "inferred"
+      },
+      "torque_Nm": {
+        "value": 29.923914142055487,
+        "source": "Total rim force times minimum caster contact radius",
+        "level": "inferred"
+      }
+    },
+    "servo": {
+      "bandwidth_hz": {
+        "value": 27.29484755869656,
+        "source": "https://github.com/jimmyyhwu/tidybot2/blob/c8dd238/models/stanford_tidybot/base.xml; translation stiffness 1e6 N/m divided by corrected base mass, sqrt(k/m)/(2*pi)",
+        "level": "inferred"
+      }
+    }
+  },
+  "properties": {
+    "mass_kg": {
+      "value": 34,
+      "source": "https://tidybot2.github.io/paper.pdf Weight",
+      "level": "datasheet"
+    },
+    "payload_kg": {
+      "value": 60,
+      "source": "https://tidybot2.github.io/paper.pdf Payload; authors' hard-floor rating",
+      "level": "datasheet"
+    },
+    "footprint_m": {
+      "value": [
+        0.54,
+        0.5
+      ],
+      "source": "https://tidybot2.github.io/paper.pdf Dimensions",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 0.375,
+      "source": "https://tidybot2.github.io/paper.pdf Dimensions",
+      "level": "datasheet"
+    },
+    "wheel_type": {
+      "value": "powered_caster",
+      "source": "https://tidybot2.github.io/paper.pdf Hardware",
+      "level": "datasheet"
+    },
+    "drive": {
+      "value": "swerve",
+      "source": "https://tidybot2.github.io/paper.pdf Hardware",
+      "level": "datasheet"
+    },
+    "traction_radius_m": {
+      "value": 0.2406607445199701,
+      "source": "https://github.com/jimmyyhwu/tidybot2/blob/c8dd238/constants.py and base_controller.py; pivot radius less caster offset norm",
+      "level": "inferred"
+    },
+    "traction_mu": {
+      "value": 0.899,
+      "source": "Colson wheels on field carpet: https://www.chiefdelphi.com/t/spectrum-3847-build-blog-2024/447471/19 ; exceeds tan(6.5 deg) ramp lower bound in paper",
+      "level": "inferred"
+    },
+    "rated_speed_m_s": {
+      "value": 1.0,
+      "source": "https://tidybot2.github.io/paper.pdf Table 1",
+      "level": "datasheet"
+    },
+    "inertia_kg_m2": {
+      "value": [
+        1.1067708333333333,
+        1.2246375,
+        1.5345333333333337
+      ],
+      "source": "Uniform 34 kg box using paper footprint and height",
+      "level": "inferred"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.175,
+          0.155
+        ],
+        [
+          -0.175,
+          0.155
+        ],
+        [
+          -0.175,
+          -0.155
+        ],
+        [
+          0.175,
+          -0.155
+        ]
+      ],
+      "source": "Conservative inner contact rectangle from vendor pivot locations less full offset radius on each axis, rounded inward",
+      "level": "inferred"
+    },
+    "max_speed_m_s": {
+      "value": 0.5,
+      "source": "https://github.com/jimmyyhwu/tidybot2/blob/c8dd238/base_controller.py; Ruckig limits, conservative vector bound for translation",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.57,
+      "source": "https://github.com/jimmyyhwu/tidybot2/blob/c8dd238/base_controller.py; Ruckig limits, conservative vector bound for translation",
+      "level": "inferred"
+    },
+    "max_accel_m_s2": {
+      "value": 0.25,
+      "source": "https://github.com/jimmyyhwu/tidybot2/blob/c8dd238/base_controller.py; Ruckig limits, conservative vector bound for translation",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 0.79,
+      "source": "https://github.com/jimmyyhwu/tidybot2/blob/c8dd238/base_controller.py; Ruckig limits, conservative vector bound for translation",
+      "level": "inferred"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "ports": [
+    {
+      "id": "top_plate",
+      "direction": "provides",
+      "kind": "mech.fixture_top",
+      "standard": {
+        "value": null,
+        "source": "Upstream arm-specific plate; bolt pattern unverified",
+        "level": "inferred"
+      },
+      "frame": {
+        "body": "base_link",
+        "position": [
+          0,
+          0,
+          0.335001
+        ]
+      },
+      "provenance": {
+        "level": "model",
+        "source": "Upper face of arm_plate.stl (0.335000008 m), rounded outward to the next micrometre"
+      }
+    }
+  ],
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base"
+    ],
+    "mount_zones": [
+      {
+        "id": "deck",
+        "body": "base_link",
+        "position": [
+          0,
+          0,
+          0.325
+        ],
+        "source": "Top face of top_plate.stl",
+        "level": "model"
+      }
+    ]
+  },
+  "tags": {
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://tidybot2.github.io/paper.pdf",
+      "level": "datasheet"
+    }
+  }
+}

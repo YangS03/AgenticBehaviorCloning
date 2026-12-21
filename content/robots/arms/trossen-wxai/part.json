@@ -1,0 +1,182 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/trossen-wxai",
+  "roles": [
+    "arm",
+    "gripper"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    }
+  ],
+  "properties": {
+    "controller.gravity_compensation": {
+      "value": false,
+      "source": "position-only hobby servos (Dynamixel/Feetech) without a gravity model; judged against recorded static sag",
+      "level": "inferred"
+    },
+    "mass_kg": {
+      "value": 4.1114821,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 8,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm",
+      "gripper"
+    ],
+    "tcp_frames": [],
+    "home": "ars_key_0"
+  },
+  "tags": {
+    "ars:vendor": "trossen",
+    "ars:morphology": "serial-6r",
+    "ars:gripper.type": "parallel.two_finger",
+    "ars:class": {
+      "value": "arm.serial.6r",
+      "source": "content/robots/arms/trossen-wxai/part.json: morphology and roles",
+      "level": "model"
+    }
+  },
+  "labels": [
+    "built-in gripper"
+  ],
+  "actuator_limits": {
+    "joint_0": {
+      "joint": "joint_0",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.283,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/docs/specifications/wxai.rst (the gripper in m/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/demos/python/default_configurations_wxai_v0.yaml (effort limit; the gripper in N, from the MuJoCo Menagerie model (the maker states 100 N))",
+        "level": "datasheet"
+      }
+    },
+    "joint_1": {
+      "joint": "joint_1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.283,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/docs/specifications/wxai.rst (the gripper in m/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/demos/python/default_configurations_wxai_v0.yaml (effort limit; the gripper in N, from the MuJoCo Menagerie model (the maker states 100 N))",
+        "level": "datasheet"
+      }
+    },
+    "joint_2": {
+      "joint": "joint_2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.283,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/docs/specifications/wxai.rst (the gripper in m/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 27.0,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/demos/python/default_configurations_wxai_v0.yaml (effort limit; the gripper in N, from the MuJoCo Menagerie model (the maker states 100 N))",
+        "level": "datasheet"
+      }
+    },
+    "joint_3": {
+      "joint": "joint_3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.425,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/docs/specifications/wxai.rst (the gripper in m/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/demos/python/default_configurations_wxai_v0.yaml (effort limit; the gripper in N, from the MuJoCo Menagerie model (the maker states 100 N))",
+        "level": "datasheet"
+      }
+    },
+    "joint_4": {
+      "joint": "joint_4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.425,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/docs/specifications/wxai.rst (the gripper in m/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/demos/python/default_configurations_wxai_v0.yaml (effort limit; the gripper in N, from the MuJoCo Menagerie model (the maker states 100 N))",
+        "level": "datasheet"
+      }
+    },
+    "joint_5": {
+      "joint": "joint_5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 9.425,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/docs/specifications/wxai.rst (the gripper in m/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 7.0,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/demos/python/default_configurations_wxai_v0.yaml (effort limit; the gripper in N, from the MuJoCo Menagerie model (the maker states 100 N))",
+        "level": "datasheet"
+      }
+    },
+    "right_carriage_joint": {
+      "joint": "right_carriage_joint",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.25,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/docs/specifications/wxai.rst (the gripper in m/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 35.0,
+        "source": "https://github.com/TrossenRobotics/trossen_arm/blob/802f918403181594c9149a650a1448cca787eaea/demos/python/default_configurations_wxai_v0.yaml (effort limit; the gripper in N, from the MuJoCo Menagerie model (the maker states 100 N))",
+        "level": "datasheet"
+      }
+    }
+  }
+}

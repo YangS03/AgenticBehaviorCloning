@@ -1,0 +1,520 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "third_party/robot_library/flexiv-rizon4-robotiq-2f85",
+  "control_hz": 100.0,
+  "checklist": "playtest",
+  "checklist_inputs_sha256": "23781aa741c9d486365fb144513851ac6174bccd06feb9fd4aee32b8667cc910",
+  "engines": {
+    "mujoco": "3.15.0",
+    "newton": "1.7.0",
+    "warp-lang": "1.18.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.0005,
+    0.001,
+    0.00125,
+    0.0016666666666666668,
+    0.0025,
+    0.005
+  ],
+  "verified_timestep_s": 0.005,
+  "failing_at_finest": [
+    "grasp"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.0005,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 5.356585016272393e-05,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.652947364572721e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.00014816565289589058,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 8.652944987429531e-05,
+            "rotation_deg": 0.08634412931826663
+          },
+          "stretched": {
+            "displacement_m": 0.00023315247577283547,
+            "rotation_deg": 0.014832628216709266
+          },
+          "failed": []
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "objects": [
+            {
+              "passed": false,
+              "failed": [
+                "penetration 5.3 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+                "lift -27.0 mm outside 95..105 mm",
+                "slip 87.1 mm > 5 mm",
+                "place error 131.1 mm > 10 mm"
+              ]
+            },
+            {
+              "passed": false,
+              "failed": [
+                "lift 0.0 mm outside 95..105 mm",
+                "slip 14.2 mm > 5 mm"
+              ]
+            }
+          ],
+          "failed": [
+            "cylinder: penetration 5.3 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+            "cylinder: lift -27.0 mm outside 95..105 mm",
+            "cylinder: slip 87.1 mm > 5 mm",
+            "cylinder: place error 131.1 mm > 10 mm",
+            "box: lift 0.0 mm outside 95..105 mm",
+            "box: slip 14.2 mm > 5 mm",
+            "penetration 5.3 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+            "lift -27.0 mm outside 95..105 mm",
+            "slip 87.1 mm > 5 mm",
+            "place error 131.1 mm > 10 mm",
+            "lift 0.0 mm outside 95..105 mm",
+            "slip 14.2 mm > 5 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.001,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 5.360321314812228e-05,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.666480266412287e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.00014801765954262078,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 8.666505352246985e-05,
+            "rotation_deg": 0.08659043038519394
+          },
+          "stretched": {
+            "displacement_m": 0.00023813275110858654,
+            "rotation_deg": 0.015587228537359844
+          },
+          "failed": []
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "objects": [
+            {
+              "passed": false,
+              "failed": [
+                "penetration 15.1 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+                "lift -1027.0 mm outside 95..105 mm",
+                "slip 3103.5 mm > 5 mm",
+                "place error 7883.7 mm > 10 mm"
+              ]
+            },
+            {
+              "passed": false,
+              "failed": [
+                "lift 0.0 mm outside 95..105 mm",
+                "slip 14.2 mm > 5 mm"
+              ]
+            }
+          ],
+          "failed": [
+            "cylinder: penetration 15.1 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+            "cylinder: lift -1027.0 mm outside 95..105 mm",
+            "cylinder: slip 3103.5 mm > 5 mm",
+            "cylinder: place error 7883.7 mm > 10 mm",
+            "box: lift 0.0 mm outside 95..105 mm",
+            "box: slip 14.2 mm > 5 mm",
+            "penetration 15.1 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+            "lift -1027.0 mm outside 95..105 mm",
+            "slip 3103.5 mm > 5 mm",
+            "place error 7883.7 mm > 10 mm",
+            "lift 0.0 mm outside 95..105 mm",
+            "slip 14.2 mm > 5 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.00125,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 5.3606937963423824e-05,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.673702203711751e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.00014848758736964784,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 8.673734878209249e-05,
+            "rotation_deg": 0.08671252867873815
+          },
+          "stretched": {
+            "displacement_m": 0.00023959878716825136,
+            "rotation_deg": 0.01583272896452162
+          },
+          "failed": []
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "objects": [
+            {
+              "passed": false,
+              "failed": [
+                "penetration 16.6 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], place)",
+                "lift 5.2 mm outside 95..105 mm",
+                "slip 22.1 mm > 5 mm",
+                "place error 39372.7 mm > 10 mm"
+              ]
+            },
+            {
+              "passed": false,
+              "failed": [
+                "lift 0.0 mm outside 95..105 mm",
+                "slip 14.2 mm > 5 mm"
+              ]
+            }
+          ],
+          "failed": [
+            "cylinder: penetration 16.6 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], place)",
+            "cylinder: lift 5.2 mm outside 95..105 mm",
+            "cylinder: slip 22.1 mm > 5 mm",
+            "cylinder: place error 39372.7 mm > 10 mm",
+            "box: lift 0.0 mm outside 95..105 mm",
+            "box: slip 14.2 mm > 5 mm",
+            "penetration 16.6 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], place)",
+            "lift 5.2 mm outside 95..105 mm",
+            "slip 22.1 mm > 5 mm",
+            "place error 39372.7 mm > 10 mm",
+            "lift 0.0 mm outside 95..105 mm",
+            "slip 14.2 mm > 5 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0016666666666666668,
+      "substeps": 6,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 5.360152664659669e-05,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.686988254299166e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.00014915577996521532,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 8.687024809179198e-05,
+            "rotation_deg": 0.08691597636497878
+          },
+          "stretched": {
+            "displacement_m": 0.00024155071672515895,
+            "rotation_deg": 0.015970316029806773
+          },
+          "failed": []
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "objects": [
+            {
+              "passed": false,
+              "failed": [
+                "penetration 4.8 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+                "lift -27.0 mm outside 95..105 mm",
+                "slip 12.3 mm > 5 mm",
+                "place error 127.8 mm > 10 mm"
+              ]
+            },
+            {
+              "passed": false,
+              "failed": [
+                "lift 0.0 mm outside 95..105 mm",
+                "slip 14.1 mm > 5 mm"
+              ]
+            }
+          ],
+          "failed": [
+            "cylinder: penetration 4.8 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+            "cylinder: lift -27.0 mm outside 95..105 mm",
+            "cylinder: slip 12.3 mm > 5 mm",
+            "cylinder: place error 127.8 mm > 10 mm",
+            "box: lift 0.0 mm outside 95..105 mm",
+            "box: slip 14.1 mm > 5 mm",
+            "penetration 4.8 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+            "lift -27.0 mm outside 95..105 mm",
+            "slip 12.3 mm > 5 mm",
+            "place error 127.8 mm > 10 mm",
+            "lift 0.0 mm outside 95..105 mm",
+            "slip 14.1 mm > 5 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 4,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 8.227545377960392e-05,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 8.722421679657783e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.00015007829140051079,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 8.722462655633901e-05,
+            "rotation_deg": 0.08733328463565775
+          },
+          "stretched": {
+            "displacement_m": 0.0002446539485290653,
+            "rotation_deg": 0.01637421937006501
+          },
+          "failed": []
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "objects": [
+            {
+              "passed": false,
+              "failed": [
+                "penetration 5.2 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)"
+              ]
+            },
+            {
+              "passed": false,
+              "failed": [
+                "lift 0.0 mm outside 95..105 mm",
+                "slip 14.1 mm > 5 mm"
+              ]
+            }
+          ],
+          "failed": [
+            "cylinder: penetration 5.2 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+            "box: lift 0.0 mm outside 95..105 mm",
+            "box: slip 14.1 mm > 5 mm",
+            "penetration 5.2 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+            "lift 0.0 mm outside 95..105 mm",
+            "slip 14.1 mm > 5 mm"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 2,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "actuation.health",
+          "passed": true,
+          "finite": true,
+          "penetration_m": 0.0016238183801525886,
+          "fault": null,
+          "failed": []
+        },
+        {
+          "check": "actuation.rest",
+          "passed": true,
+          "displacement_m": 6.936175942013386e-05,
+          "threshold": 0.001
+        },
+        {
+          "check": "actuation.return",
+          "passed": true,
+          "displacement_m": 0.00015569020773469744,
+          "threshold": 0.001,
+          "actuators": 8
+        },
+        {
+          "check": "sweep",
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "hold",
+          "passed": true,
+          "home": {
+            "displacement_m": 6.936224089429718e-05,
+            "rotation_deg": 0.08914886623959806
+          },
+          "stretched": {
+            "displacement_m": 0.00025532315160931935,
+            "rotation_deg": 0.017297625517613324
+          },
+          "failed": []
+        },
+        {
+          "check": "grasp",
+          "passed": false,
+          "objects": [
+            {
+              "passed": false,
+              "failed": [
+                "penetration 6.5 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+                "lift 0.0 mm outside 95..105 mm",
+                "slip 12.2 mm > 5 mm",
+                "place error 55.7 mm > 10 mm"
+              ]
+            },
+            {
+              "passed": false,
+              "failed": [
+                "lift 0.0 mm outside 95..105 mm",
+                "slip 14.2 mm > 5 mm"
+              ]
+            }
+          ],
+          "failed": [
+            "cylinder: penetration 6.5 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+            "cylinder: lift 0.0 mm outside 95..105 mm",
+            "cylinder: slip 12.2 mm > 5 mm",
+            "cylinder: place error 55.7 mm > 10 mm",
+            "box: lift 0.0 mm outside 95..105 mm",
+            "box: slip 14.2 mm > 5 mm",
+            "penetration 6.5 mm > 3 mm (['object_playtest_object_worldbody_probe', 'arm_A02L-M4_worldbody_base_link1_link2_link3_link4_link5_link6_link7_assembly_flange_assembly_adapter_gripper__base_mount_gripper__base_gripper__left_spring_link_gripper__left_follower_gripper__left_pad'], approach)",
+            "lift 0.0 mm outside 95..105 mm",
+            "slip 12.2 mm > 5 mm",
+            "place error 55.7 mm > 10 mm",
+            "lift 0.0 mm outside 95..105 mm",
+            "slip 14.2 mm > 5 mm"
+          ]
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

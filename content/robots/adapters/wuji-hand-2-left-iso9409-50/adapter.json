@@ -1,0 +1,265 @@
+{
+ "schema": "ars.robot-mount-adapter.v1",
+ "id": "wuji-hand-2-left-iso9409-50",
+ "parent": {
+  "standard": "iso9409-1-50-4-M6"
+ },
+ "child": {
+  "pack": "content/robots/hands/wuji-hand-2-left",
+  "port": "mount"
+ },
+ "params": {
+  "hub_height_m": {
+   "default": 0.01,
+   "min": 0.005,
+   "max": 0.04,
+   "unit": "m",
+   "why": "hub between flange plate and hand plate (clearance for the wrist cabling); range = the 5-40 mm adapter blocks sold for ISO 50 tools that pass the assembly checks"
+  },
+  "x_m": {
+   "default": 0.0,
+   "min": -0.005,
+   "max": 0.005,
+   "unit": "m",
+   "why": "hand offset across the flange (hand plate drilled off-centre); bounded so the hand plate stays over the hub"
+  },
+  "y_m": {
+   "default": 0.0,
+   "min": -0.005,
+   "max": 0.005,
+   "unit": "m",
+   "why": "hand offset across the flange (hand plate drilled off-centre); bounded so the hand plate stays over the hub"
+  },
+  "yaw_deg": {
+   "default": 0.0,
+   "min": -180.0,
+   "max": 180.0,
+   "unit": "deg",
+   "why": "hand turn about the flange axis; the hand plate is drilled for it"
+  }
+ },
+ "values": {
+  "hub_height_m": 0.01,
+  "x_m": 0.0,
+  "y_m": 0.0,
+  "yaw_deg": 0.0
+ },
+ "mount": {
+  "offset_m": [
+   0.0,
+   0.0,
+   0.028
+  ],
+  "yaw_deg": 0.0,
+  "source": "designed: hand face on the hand plate top (flange plate + hub_height + hand plate), hand at (x_m, y_m), turned yaw_deg (PARAMS)",
+  "overhang_reason": "the hand flange face (39.5 mm contact radius) rests on the 56 mm hand plate; only the hand overhangs the flange"
+ },
+ "geometry": [
+  {
+   "name": "flange_plate",
+   "type": "box",
+   "size": [
+    0.028,
+    0.028,
+    0.005
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.005
+   ],
+   "mass": 0.08467200000000003,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "hub",
+   "type": "box",
+   "size": [
+    0.02,
+    0.02,
+    0.005
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.015
+   ],
+   "mass": 0.0432,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  },
+  {
+   "name": "hand_plate",
+   "type": "box",
+   "size": [
+    0.028,
+    0.028,
+    0.004
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.024
+   ],
+   "mass": 0.06773760000000002,
+   "rgba": [
+    0.62,
+    0.64,
+    0.68,
+    1.0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "flange_plate",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.01,
+   "size_m": [
+    0.056,
+    0.056
+   ],
+   "top_m": 0.01,
+   "holes": [
+    [
+     0.01767766952966369,
+     0.017677669529663688,
+     0.0066
+    ],
+    [
+     -0.017677669529663688,
+     0.01767766952966369,
+     0.0066
+    ],
+    [
+     -0.01767766952966369,
+     -0.017677669529663688,
+     0.0066
+    ],
+    [
+     0.017677669529663684,
+     -0.01767766952966369,
+     0.0066
+    ]
+   ],
+   "side": "parent"
+  },
+  {
+   "name": "hub",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.01,
+   "size_m": [
+    0.04,
+    0.04
+   ],
+   "top_m": 0.02,
+   "holes": [],
+   "side": null
+  },
+  {
+   "name": "hand_plate",
+   "kind": "plate",
+   "material": "aluminium",
+   "thickness_m": 0.008,
+   "size_m": [
+    0.056,
+    0.056
+   ],
+   "top_m": 0.028,
+   "holes": [
+    [
+     0.01767766952966369,
+     0.017677669529663688,
+     0.0066
+    ],
+    [
+     -0.017677669529663688,
+     0.01767766952966369,
+     0.0066
+    ],
+    [
+     -0.01767766952966369,
+     -0.017677669529663688,
+     0.0066
+    ],
+    [
+     0.017677669529663684,
+     -0.01767766952966369,
+     0.0066
+    ]
+   ],
+   "side": "child"
+  }
+ ],
+ "mass_kg": 0.19560960000000005,
+ "com_m": [
+  0.0,
+  0.0,
+  0.013787985865724382
+ ],
+ "task": null,
+ "references": [
+  {
+   "url": "https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/",
+   "copied": "UR e-Series tool flange EN ISO 9409-1-50-4-M6 (datasheet Physical table)"
+  },
+  {
+   "url": "https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.6_EN_July%202026.pdf",
+   "copied": "Franka Research 3 mechanical interface to end-effector DIN ISO 9409-1-A50"
+  },
+  {
+   "url": "https://cdn.standards.iteh.ai/samples/20624/26c34755c9c545da848669c8338f504f/ISO-9409-1-1996.pdf",
+   "copied": "ISO 9409-1 A50: 4 x M6 on a 50 mm pitch circle, 6 H7 locating pin on the circle (content/robots/standards.json iso9409-1-50-4-M6); holes at 45 deg to the pin as on the UR e-Series tool flange drawing; M6 clearance 6.6 mm per ISO 273 medium"
+  },
+  {
+   "url": "https://github.com/wuji-technology/wuji-description/tree/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-adapter-flange_hand2_3.pdf",
+   "copied": "Wuji Hand 2.3 adapter flange: four 6.4 mm slots for M6 on a 50 mm circle at 45 degrees to +X (as recorded in content/robots/hands/wuji-hand-2-left/hand.json mount)"
+  }
+ ],
+ "licence": "Pages read only, no files downloaded; dimensions re-drawn here. Vendor material (c) its owners; catalogue values used as data.",
+ "notes": "Arm side checked against the iso9409-1-50-4-M6 standard row; hand side: the hand flange ISO 50 4 x M6 pattern (vendor flange drawing, via the pack hand.json). Aluminium 6061 plates. Serves an arm only when its rated flange payload carries hand + adapter (mounts.serving).",
+ "section": {
+  "HFS8-4040": {
+   "area_m2": 0.00064,
+   "inertia_m4": 1.04e-07,
+   "source": "MiSUMi HFS8 series 40 x 40 catalogue table: mass 1.73 kg/m, area 640 mm^2, Ix = Iy = 10.4 x 10^4 mm^4: https://uk.misumi-ec.com/pdf/fa/2014/P2_0629-0630_F40_EN.pdf",
+   "level": "datasheet"
+  }
+ },
+ "modulus": {
+  "aluminium": 69000000000.0,
+  "steel": 200000000000.0,
+  "source": "Young modulus: aluminium 6063-T5 69 GPa, structural steel 200 GPa (handbook values, e.g. ASM / EN 1993-1-1 3.2.6)"
+ },
+ "check_parents": [
+  {
+   "pack": "content/robots/arms/ur5e",
+   "port": "flange"
+  },
+  {
+   "pack": "content/robots/arms/franka-panda-nohand",
+   "port": "flange"
+  },
+  {
+   "pack": "content/robots/arms/kuka-iiwa-14",
+   "port": "flange"
+  }
+ ],
+ "review": {
+  "verdict": "accept",
+  "reviewer": null,
+  "date": null,
+  "reason": "build+check passed on ur5e, franka-panda-nohand, kuka-iiwa-14 (all 27 variants); ISO 50 4xM6 both sides per vendor flange drawing"
+ }
+}

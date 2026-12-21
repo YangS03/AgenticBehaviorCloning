@@ -1,0 +1,634 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/mobile_manipulators/tianji-gento-skye-v4-nohand",
+  "roles": [
+    "whole_robot",
+    "support",
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "left_flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "tianji:gento-wrist",
+        "source": "content/robots/mobile_manipulators/tianji-gento-skye-v4: left wrist mount interface",
+        "level": "model"
+      },
+      "frame": {
+        "site": "left_flange"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 6.0,
+          "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S-696 rated payload 6 kg per arm)",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/tianji-gento-skye-v4: left_flange site on Arm_L7_Link, +Z outward toward end-effector",
+        "level": "model"
+      }
+    },
+    {
+      "id": "right_flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": "tianji:gento-wrist",
+        "source": "content/robots/mobile_manipulators/tianji-gento-skye-v4: right wrist mount interface",
+        "level": "model"
+      },
+      "frame": {
+        "site": "right_flange"
+      },
+      "load": {
+        "payload_kg": {
+          "value": 6.0,
+          "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S-696 rated payload 6 kg per arm)",
+          "level": "datasheet"
+        }
+      },
+      "provenance": {
+        "source": "content/robots/mobile_manipulators/tianji-gento-skye-v4: right_flange site on Arm_R7_Link, +Z outward toward end-effector",
+        "level": "model"
+      }
+    }
+  ],
+  "base": {
+    "kind": "physics",
+    "modes": [
+      "physics"
+    ]
+  },
+  "properties": {
+    "drive": {
+      "value": "swerve",
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+      "level": "model"
+    },
+    "wheel_type": {
+      "value": "steerable_hub",
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+      "level": "model"
+    },
+    "wheel_radius_m": {
+      "value": 0.07,
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf): tyre visual/collision cylinder radius 0.070 m",
+      "level": "model"
+    },
+    "support_polygon_m": {
+      "value": [
+        [
+          0.23,
+          -0.218
+        ],
+        [
+          -0.23,
+          -0.218
+        ],
+        [
+          -0.23,
+          0.218
+        ],
+        [
+          0.23,
+          0.218
+        ]
+      ],
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf): four swerve wheel contact centres (+-0.230, +-0.218) m",
+      "level": "model"
+    },
+    "footprint_m": {
+      "value": [
+        1.01,
+        0.577
+      ],
+      "source": "https://gentorobotics.ai/ (folded dimensions 1010 x 577 x 1509 mm)",
+      "level": "datasheet"
+    },
+    "height_m": {
+      "value": 2.079,
+      "source": "https://gentorobotics.ai/ (max extended height 2079 mm)",
+      "level": "datasheet"
+    },
+    "traction_mu": {
+      "value": 0.7,
+      "source": "Indoor rubber tyre on dry concrete (OpenStax University Physics vol. 1 table 6.1)",
+      "level": "inferred"
+    },
+    "wheel_torque_Nm": {
+      "value": 100.0,
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf): wheel_Joint2 effort 100 N*m",
+      "level": "model"
+    },
+    "max_speed_m_s": {
+      "value": 0.44,
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf): wheel velocity limit 6.283 rad/s * 0.070 m radius (hardware datasheet rated 1.5 m/s)",
+      "level": "model"
+    },
+    "max_accel_m_s2": {
+      "value": 1.0,
+      "source": "Inferred indoor mobile base linear acceleration cap (bounded by traction mu*g)",
+      "level": "inferred"
+    },
+    "max_yaw_rad_s": {
+      "value": 1.38,
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf): 0.44 m/s / 0.317 m wheel radial distance",
+      "level": "inferred"
+    },
+    "max_yaw_accel_rad_s2": {
+      "value": 1.5,
+      "source": "Inferred indoor mobile base yaw acceleration cap",
+      "level": "inferred"
+    },
+    "payload_kg": {
+      "value": 6.0,
+      "source": "https://en.tianjizn.com/products/marvin-series/ (Marvin M6S-696 rated payload 6 kg per arm)",
+      "level": "datasheet"
+    },
+    "controller.gravity_compensation": {
+      "value": true,
+      "source": "https://gentorobotics.ai/: Skye V4 / M6S full-joint torque-sensor force control with active gravity compensation",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 222.9471776,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 27,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo",
+        "velocity"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 1.721268370139949,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.0016666666666666668,
+      "level": "measured",
+      "source": "timestep_checks.json"
+    }
+  },
+  "actuator_limits": {
+    "act_left_front_wheel_Joint1": {
+      "joint": "left front wheel_Joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.28,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_left_front_wheel_Joint2": {
+      "joint": "left front wheel_Joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2831853,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_right_front_wheel_Joint1": {
+      "joint": "right front wheel_Joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.28,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_right_front_wheel_Joint2": {
+      "joint": "right front wheel_Joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2831853,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_left_rear_wheel_Joint1": {
+      "joint": "left rear wheel_Joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.28,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_left_rear_wheel_Joint2": {
+      "joint": "left rear wheel_Joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2831853,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_right_rear_wheel_Joint1": {
+      "joint": "right rear wheel_Joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.28,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_right_rear_wheel_Joint2": {
+      "joint": "right rear wheel_Joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 6.2831853,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 100.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_waist_Joint1_prismatic": {
+      "joint": "waist_Joint1_prismatic",
+      "speed_unit": "m/s",
+      "effort_unit": "N",
+      "max_speed": {
+        "value": 0.5,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf); https://gentorobotics.ai/ (0.5 m/s lift)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 1000.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_waist_Joint2": {
+      "joint": "waist_Joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.617,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf); https://gentorobotics.ai/ (150 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 194.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Waist_Joint3": {
+      "joint": "Waist_Joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 2.617,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf); https://gentorobotics.ai/ (150 deg/s)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 194.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_L1_Joint": {
+      "joint": "Arm_L1_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 108.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_L2_Joint": {
+      "joint": "Arm_L2_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 108.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_L3_Joint": {
+      "joint": "Arm_L3_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_L4_Joint": {
+      "joint": "Arm_L4_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_L5_Joint": {
+      "joint": "Arm_L5_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_L6_Joint": {
+      "joint": "Arm_L6_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_L7_Joint": {
+      "joint": "Arm_L7_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_R1_Joint": {
+      "joint": "Arm_R1_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 108.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_R2_Joint": {
+      "joint": "Arm_R2_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 108.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_R3_Joint": {
+      "joint": "Arm_R3_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_R4_Joint": {
+      "joint": "Arm_R4_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 66.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_R5_Joint": {
+      "joint": "Arm_R5_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_R6_Joint": {
+      "joint": "Arm_R6_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Arm_R7_Joint": {
+      "joint": "Arm_R7_Joint",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.1416,
+        "source": "https://en.tianjizn.com/products/marvin-series/ (180 deg/s); https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "datasheet"
+      },
+      "max_effort": {
+        "value": 18.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Head_Joint1": {
+      "joint": "Head_Joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 22.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    },
+    "act_Head_Joint2": {
+      "joint": "Head_Joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.14,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 22.0,
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf)",
+        "level": "model"
+      }
+    }
+  },
+  "exposes": {
+    "home": "home",
+    "channels": [
+      "base",
+      "torso",
+      "head",
+      "left_arm",
+      "right_arm"
+    ],
+    "tcp_frames": [
+      {
+        "id": "left",
+        "site": "tcp_left",
+        "level": "model",
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf): Arm_L9_Link pad centre (0, 0, 0.140 m)"
+      },
+      {
+        "id": "right",
+        "site": "tcp_right",
+        "level": "model",
+        "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf): Arm_R9_Link pad centre (0, 0, 0.140 m)"
+      }
+    ]
+  },
+  "tags": {
+    "ars:vendor": "tianji",
+    "ars:morphology": "bimanual-2x7r",
+    "ars:class": {
+      "value": "support.mobile_base",
+      "source": "https://github.com/tianjizn/robot-assets/releases/download/Skye_V4_URDF/Gento_Skye_V4.0_M6S_696_D405GA_Gripper.tar.gz (Gento Skye_V4.0_M6S_696_D405GA_Gripper.urdf): 4-wheel swerve omnidirectional mobile base with 0.9 m lift, 2-DoF waist, dual 7-DoF M6S-696 arms and TJ grippers",
+      "level": "model"
+    },
+    "ars:base.type": "wheeled"
+  },
+  "labels": [
+    "bare-flange",
+    "bimanual",
+    "built-in gripper",
+    "lifting torso",
+    "mobile manipulator",
+    "swerve drive"
+  ]
+}

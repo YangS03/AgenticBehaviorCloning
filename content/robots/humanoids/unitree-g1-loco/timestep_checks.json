@@ -1,0 +1,403 @@
+{
+  "schema": "ars.robot-timestep-checks.v1",
+  "pack": "content/robots/unitree-g1-loco",
+  "control_hz": 50.0,
+  "checklist": "locomotion",
+  "checklist_inputs_sha256": "b644bfbb522865bda283c3645ffd2a6c9c1df13a8603765b91d08300c7a8072d",
+  "engines": {
+    "mujoco": "3.15.0",
+    "newton": "1.7.0",
+    "warp-lang": "1.18.0+cu12"
+  },
+  "rule": "a step passes when every check passing at the finest candidate passes there; verified = the coarsest candidate passing with every finer one",
+  "candidates_s": [
+    0.001,
+    0.002,
+    0.0025,
+    0.0033333333333333335,
+    0.005,
+    0.01
+  ],
+  "verified_timestep_s": 0.0033333333333333335,
+  "failing_at_finest": [
+    "locomotion.turn.vx",
+    "locomotion.turn.vy",
+    "locomotion.turn.yaw"
+  ],
+  "non_monotonic": false,
+  "results": [
+    {
+      "timestep_s": 0.001,
+      "substeps": 20,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "locomotion.stand.lin",
+          "value": 0.0005123592779152965,
+          "threshold": 0.02,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.stand.yaw",
+          "value": 7.20086804813036e-05,
+          "threshold": 0.03490658503988659,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vx",
+          "measured": 0.28074931804922715,
+          "target": 0.3,
+          "value": 0.01925068195077284,
+          "threshold": 0.16,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vy",
+          "measured": -0.006717227056554963,
+          "target": 0.0,
+          "value": 0.006717227056554963,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.yaw",
+          "measured": 0.002143254166003317,
+          "target": 0.0,
+          "value": 0.002143254166003317,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.turn.vx",
+          "measured": -0.27434976390525817,
+          "target": 0.0,
+          "value": 0.27434976390525817,
+          "threshold": 0.1,
+          "passed": false,
+          "failed": [
+            "turn vx error 0.274 > 0.100"
+          ]
+        },
+        {
+          "check": "locomotion.turn.vy",
+          "measured": 0.11356632086175647,
+          "target": 0.0,
+          "value": 0.11356632086175647,
+          "threshold": 0.1,
+          "passed": false,
+          "failed": [
+            "turn vy error 0.114 > 0.100"
+          ]
+        },
+        {
+          "check": "locomotion.turn.yaw",
+          "measured": 0.5930980667471886,
+          "target": 1.0,
+          "value": 0.40690193325281143,
+          "threshold": 0.30000000000000004,
+          "passed": false,
+          "failed": [
+            "turn yaw error 0.407 > 0.300"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.002,
+      "substeps": 10,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "locomotion.stand.lin",
+          "value": 0.0005162663059584146,
+          "threshold": 0.02,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.stand.yaw",
+          "value": 0.00011564262518731994,
+          "threshold": 0.03490658503988659,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vx",
+          "measured": 0.2819764403129213,
+          "target": 0.3,
+          "value": 0.018023559687078694,
+          "threshold": 0.16,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vy",
+          "measured": -0.006497129466492355,
+          "target": 0.0,
+          "value": 0.006497129466492355,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.yaw",
+          "measured": 0.002051996747031808,
+          "target": 0.0,
+          "value": 0.002051996747031808,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.turn.vx",
+          "measured": -0.2786824071023528,
+          "target": 0.0,
+          "value": 0.2786824071023528,
+          "threshold": 0.1,
+          "passed": false,
+          "failed": [
+            "turn vx error 0.279 > 0.100"
+          ]
+        },
+        {
+          "check": "locomotion.turn.vy",
+          "measured": 0.12348346273782272,
+          "target": 0.0,
+          "value": 0.12348346273782272,
+          "threshold": 0.1,
+          "passed": false,
+          "failed": [
+            "turn vy error 0.123 > 0.100"
+          ]
+        },
+        {
+          "check": "locomotion.turn.yaw",
+          "measured": 0.5927876876294613,
+          "target": 1.0,
+          "value": 0.4072123123705387,
+          "threshold": 0.30000000000000004,
+          "passed": false,
+          "failed": [
+            "turn yaw error 0.407 > 0.300"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0025,
+      "substeps": 8,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "locomotion.stand.lin",
+          "value": 0.0036025364369979378,
+          "threshold": 0.02,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.stand.yaw",
+          "value": 0.0003761199574364582,
+          "threshold": 0.03490658503988659,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vx",
+          "measured": 0.30051904677742447,
+          "target": 0.3,
+          "value": 0.0005190467774244811,
+          "threshold": 0.16,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vy",
+          "measured": 0.006106023694818932,
+          "target": 0.0,
+          "value": 0.006106023694818932,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.yaw",
+          "measured": 0.00529475755058229,
+          "target": 0.0,
+          "value": 0.00529475755058229,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.turn.vx",
+          "measured": -0.26198700248673773,
+          "target": 0.0,
+          "value": 0.26198700248673773,
+          "threshold": 0.1,
+          "passed": false,
+          "failed": [
+            "turn vx error 0.262 > 0.100"
+          ]
+        },
+        {
+          "check": "locomotion.turn.vy",
+          "measured": 0.13878229744330278,
+          "target": 0.0,
+          "value": 0.13878229744330278,
+          "threshold": 0.1,
+          "passed": false,
+          "failed": [
+            "turn vy error 0.139 > 0.100"
+          ]
+        },
+        {
+          "check": "locomotion.turn.yaw",
+          "measured": 0.61030481249094,
+          "target": 1.0,
+          "value": 0.38969518750905996,
+          "threshold": 0.30000000000000004,
+          "passed": false,
+          "failed": [
+            "turn yaw error 0.390 > 0.300"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.0033333333333333335,
+      "substeps": 6,
+      "passed": true,
+      "regressions": [],
+      "rows": [
+        {
+          "check": "locomotion.stand.lin",
+          "value": 0.010716621853600719,
+          "threshold": 0.02,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.stand.yaw",
+          "value": 0.005855215229094029,
+          "threshold": 0.03490658503988659,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vx",
+          "measured": 0.2851788754274354,
+          "target": 0.3,
+          "value": 0.01482112457256457,
+          "threshold": 0.16,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.vy",
+          "measured": 0.029373498834298156,
+          "target": 0.0,
+          "value": 0.029373498834298156,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.walk.yaw",
+          "measured": 0.02113744349218905,
+          "target": 0.0,
+          "value": 0.02113744349218905,
+          "threshold": 0.1,
+          "passed": true,
+          "failed": []
+        },
+        {
+          "check": "locomotion.turn.vx",
+          "measured": -0.2092925168232683,
+          "target": 0.0,
+          "value": 0.2092925168232683,
+          "threshold": 0.1,
+          "passed": false,
+          "failed": [
+            "turn vx error 0.209 > 0.100"
+          ]
+        },
+        {
+          "check": "locomotion.turn.vy",
+          "measured": 0.18324375903801543,
+          "target": 0.0,
+          "value": 0.18324375903801543,
+          "threshold": 0.1,
+          "passed": false,
+          "failed": [
+            "turn vy error 0.183 > 0.100"
+          ]
+        },
+        {
+          "check": "locomotion.turn.yaw",
+          "measured": 0.5063754435628652,
+          "target": 1.0,
+          "value": 0.49362455643713476,
+          "threshold": 0.30000000000000004,
+          "passed": false,
+          "failed": [
+            "turn yaw error 0.494 > 0.300"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.005,
+      "substeps": 4,
+      "passed": false,
+      "regressions": [
+        "locomotion.stand.lin",
+        "locomotion.stand.yaw",
+        "locomotion.walk.vx",
+        "locomotion.walk.vy",
+        "locomotion.walk.yaw"
+      ],
+      "rows": [
+        {
+          "check": "checklist",
+          "passed": false,
+          "failed": [
+            "ValueError: part: its locomotion policy needs mujoco_integrator='euler', a physics step of at most 0.004 s and solver_iterations of at least 20; the scene has 'euler', 0.005 s and 20"
+          ]
+        }
+      ]
+    },
+    {
+      "timestep_s": 0.01,
+      "substeps": 2,
+      "passed": false,
+      "regressions": [
+        "locomotion.stand.lin",
+        "locomotion.stand.yaw",
+        "locomotion.walk.vx",
+        "locomotion.walk.vy",
+        "locomotion.walk.yaw"
+      ],
+      "rows": [
+        {
+          "check": "checklist",
+          "passed": false,
+          "failed": [
+            "ValueError: part: its locomotion policy needs mujoco_integrator='euler', a physics step of at most 0.004 s and solver_iterations of at least 20; the scene has 'euler', 0.01 s and 20"
+          ]
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "device": "cpu"
+  }
+}

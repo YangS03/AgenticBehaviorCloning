@@ -1,0 +1,45 @@
+{
+  "schema": "ars.robot-composition.v1",
+  "name": "ur10e-piper-stacked",
+  "root": {
+    "part": {
+      "pack": "content/robots/arms/ur10e"
+    },
+    "instance": "base_arm"
+  },
+  "edges": [
+    {
+      "parent": "base_arm",
+      "port": "flange",
+      "child_port": "base",
+      "child": {
+        "part": {
+          "pack": "content/robots/arms/agilex-piper"
+        },
+        "instance": "piper"
+      },
+      "params": {
+        "rpy_deg": {
+          "value": [
+            0,
+            0,
+            0
+          ],
+          "source": "S-E range centre, yaw indexed by the generated plate",
+          "level": "designed"
+        }
+      }
+    }
+  ],
+  "semantics": {
+    "tcp_frames": {
+      "chain": {
+        "frame": "piper",
+        "through": [
+          "base_arm",
+          "piper"
+        ]
+      }
+    }
+  }
+}

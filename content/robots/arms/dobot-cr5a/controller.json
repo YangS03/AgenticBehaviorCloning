@@ -1,0 +1,265 @@
+{
+  "schema": "ars.motor-controller.v2",
+  "device": {
+    "name": "Dobot CR5A",
+    "hardware": "CR5A",
+    "firmware": "TCP/IP interface V4.6.6"
+  },
+  "sources": {
+    "interface": {
+      "url": "https://a.storyblok.com/f/298593/x/ce7fbaa06a/dobot-tcp_ip-remote-control-interface-guide-v4-6-6_20260527_en.pdf",
+      "note": "ServoJ, ServoP, MovJ and MovL"
+    },
+    "page": {
+      "url": "https://www.dobot-robots.com/products/crs-series/cr5as.html",
+      "note": "CR5AS: joint speeds 180 and 223 deg/s"
+    }
+  },
+  "groups": {
+    "large": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "small": [
+      "joint4",
+      "joint5",
+      "joint6"
+    ]
+  },
+  "default_mode": "model_pd",
+  "recommended_mode": {
+    "name": "ServoJ",
+    "reason": "the position mode of the real controller: its integral part holds the arm at the target under load"
+  },
+  "simulated_as": "One MuJoCo actuator per joint. Without `controller_mode` it is the servo of the pack model (model_pd); a scene that chooses another mode with kp and kd gets the gains of that mode. Gravity is compensated in every mode; the control stack keeps the target below the joint speed.",
+  "simulation": {
+    "kp": {
+      "value": {
+        "joint1": 2000.0,
+        "joint2": 2000.0,
+        "joint3": 2000.0,
+        "joint4": 500.0,
+        "joint5": 500.0,
+        "joint6": 500.0
+      },
+      "unit": "N*m/rad",
+      "source": "gain of the pack model; not published by the maker",
+      "level": "chosen"
+    },
+    "kd": {
+      "value": {
+        "joint1": 400.0,
+        "joint2": 400.0,
+        "joint3": 400.0,
+        "joint4": 100.0,
+        "joint5": 100.0,
+        "joint6": 100.0
+      },
+      "unit": "N*m*s/rad",
+      "source": "gain of the pack model; not published by the maker",
+      "level": "chosen"
+    },
+    "rotor_inertia": {
+      "value": 0.1,
+      "unit": "kg*m^2",
+      "source": "value of the pack model",
+      "level": "chosen"
+    },
+    "joint_friction": {
+      "value": 0.0,
+      "unit": "N*m",
+      "source": "value of the pack model",
+      "level": "chosen"
+    },
+    "viscous_friction": {
+      "value": 0.0,
+      "unit": "N*m*s/rad",
+      "source": "value of the pack model",
+      "level": "chosen"
+    },
+    "torque": {
+      "value": {
+        "joint1": 230.0,
+        "joint2": 230.0,
+        "joint3": 230.0,
+        "joint4": 36.0,
+        "joint5": 36.0,
+        "joint6": 36.0
+      },
+      "unit": "N*m",
+      "source": "value of the pack model; not published by the maker",
+      "level": "chosen"
+    }
+  },
+  "modes": {
+    "model_pd": {
+      "kind": "mit_pd",
+      "law": "torque = kp (target - q) - kd speed, cut at the torque limit",
+      "note": "The servo of the pack model, not a mode of the device: numbers in `simulation`. Recordings and policies of this pack were made with it."
+    },
+    "ServoJ": {
+      "kind": "position_servo",
+      "law": "torque = kp (target - q) + ki integral(target - q) - kd speed, cut at the torque limit; the integral part at integral_limit",
+      "kp": {
+        "value": {
+          "joint1": 8920.0,
+          "joint2": 8460.0,
+          "joint3": 1510.0,
+          "joint4": 856.0,
+          "joint5": 683.0,
+          "joint6": 642.0
+        },
+        "unit": "N*m/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+        "level": "estimated",
+        "range": [
+          160.0,
+          25000.0
+        ],
+        "note": "the maker publishes no gains; the range is a delay of 0.03 to 0.1 s"
+      },
+      "kd": {
+        "value": {
+          "joint1": 446.0,
+          "joint2": 423.0,
+          "joint3": 75.7,
+          "joint4": 42.8,
+          "joint5": 34.2,
+          "joint6": 32.1
+        },
+        "unit": "N*m*s/rad",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2)",
+        "level": "estimated",
+        "range": [
+          16.0,
+          740.0
+        ]
+      },
+      "ki": {
+        "value": {
+          "joint1": 17800.0,
+          "joint2": 16900.0,
+          "joint3": 3030.0,
+          "joint4": 1710.0,
+          "joint5": 1370.0,
+          "joint6": 1280.0
+        },
+        "unit": "N*m/(rad*s)",
+        "source": "from the tracking delay with tools/robots/servo_gains.py: largest joint inertia of the pack model, delay 0.05 s, damping ratio 1 (last three joints 2), kp / ki = 0.5 s",
+        "level": "estimated",
+        "range": [
+          320.0,
+          49000.0
+        ]
+      },
+      "integral_limit": {
+        "value": {
+          "joint1": 11.0,
+          "joint2": 11.0,
+          "joint3": 11.0,
+          "joint4": 2.45,
+          "joint5": 2.45,
+          "joint6": 2.45
+        },
+        "unit": "N*m",
+        "source": "torque of a quarter of the rated payload (5 kg) at full reach (0.9 m), last three joints at 0.2 m",
+        "level": "estimated",
+        "range": [
+          0,
+          44.1
+        ],
+        "note": "bounded because the protective stop of the arm is not simulated: it limits what the integral part adds when the arm is blocked"
+      },
+      "integral": {
+        "value": true,
+        "unit": "",
+        "source": "the arm keeps its repeatability with the rated payload in the hand, which a servo without an integral part or a load model would not",
+        "level": "derived"
+      },
+      "holds_weight": {
+        "value": true,
+        "unit": "",
+        "source": "teaching by hand or the collision stop of the maker needs a load model of the arm",
+        "level": "derived"
+      },
+      "tracking_delay_s": {
+        "value": 0.05,
+        "unit": "s",
+        "source": "usual for a streamed position servo of this class of arm; not published",
+        "level": "estimated",
+        "range": [
+          0.03,
+          0.1
+        ]
+      },
+      "note": "on the arm: streamed joint targets, each reached in the given time",
+      "gain": {
+        "value": 500,
+        "unit": "1",
+        "source": "interface",
+        "level": "datasheet",
+        "note": "acts like a proportional gain; `aheadtime`, 20 to 100 and 50 by default, acts like a derivative gain"
+      },
+      "gain_range": {
+        "value": [
+          200,
+          1000
+        ],
+        "unit": "1",
+        "source": "interface",
+        "level": "datasheet"
+      }
+    },
+    "ServoP": {
+      "kind": "position_servo",
+      "law": "as ServoJ with tool poses"
+    },
+    "MovJ": {
+      "kind": "position_servo",
+      "law": "the controller plans to the target; the drive follows with its own loops"
+    }
+  },
+  "timing": {
+    "command_hz": {
+      "value": 250,
+      "unit": "Hz",
+      "source": "interface: a period of at least 0.004 s",
+      "level": "derived",
+      "note": "the maker proposes 33 Hz"
+    }
+  },
+  "limits": {
+    "speed": {
+      "value": {
+        "large": 3.1416,
+        "small": 3.8921
+      },
+      "unit": "rad/s",
+      "source": "page: the CR5AS is the CR5A with a skin",
+      "level": "derived",
+      "note": "the older CR5 has 180 deg/s on all joints"
+    }
+  },
+  "not_modelled": [
+    "the protective stop: the real arm stops and holds still when the joint torque leaves the expected value; the simulated arm keeps pushing up to its torque limit"
+  ],
+  "not_published": [
+    {
+      "what": "gains, integral part and tracking delay of the joint position loop",
+      "instead": "estimated gains that give a delay of 0.05 s; an integral part bounded at integral_limit"
+    },
+    {
+      "what": "joint torque limits",
+      "instead": "230 and 36 N*m, an estimate from the static load, see README"
+    },
+    {
+      "what": "temperature limits",
+      "instead": "nothing: it is not simulated"
+    },
+    {
+      "what": "rotor inertia and joint friction",
+      "instead": "chosen values, see simulation"
+    }
+  ]
+}

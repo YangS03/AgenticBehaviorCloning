@@ -1,0 +1,201 @@
+{
+  "schema": "ars.robot-part.v1",
+  "pack": "content/robots/arms/rokae-ar5-5-07r",
+  "roles": [
+    "arm"
+  ],
+  "ports": [
+    {
+      "id": "base",
+      "direction": "accepts",
+      "kind": "mech.base_pattern",
+      "standard": {
+        "value": null,
+        "source": "base bolt pattern: no public pattern on disk; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {},
+      "provenance": {
+        "source": "model root (worldbody origin) is the base mounting face",
+        "level": "inferred"
+      }
+    },
+    {
+      "id": "flange",
+      "direction": "provides",
+      "kind": "mech.flange",
+      "standard": {
+        "value": null,
+        "source": "ROKAE AR5 tool flange pattern: no readable public datasheet; adapters are generated",
+        "level": "inferred"
+      },
+      "frame": {
+        "site": "tool_flange"
+      },
+      "provenance": {
+        "source": "content/robots/arms/rokae-ar5-5-07r model site tool_flange at the official flange frame (distal face, +Z out; no geometry past it)",
+        "level": "model"
+      }
+    }
+  ],
+  "properties": {
+    "mass_kg": {
+      "value": 11.47354326928392,
+      "source": "ir:sum(bodies.mass)",
+      "level": "derived"
+    },
+    "dof": {
+      "value": 7,
+      "source": "ir:count(joints hinge|slide)",
+      "level": "derived"
+    },
+    "actuation": {
+      "value": [
+        "position_servo"
+      ],
+      "source": "ir:actuators(gaintype, biastype, trntype)",
+      "level": "derived"
+    },
+    "chain_length_m": {
+      "value": 0.8676838166290426,
+      "source": "ir:chain-length(root -> flange port): sum of link offsets, an upper bound of reach",
+      "level": "derived"
+    },
+    "verified_timestep_s": {
+      "value": 0.005,
+      "level": "measured",
+      "source": "timestep_checks.json: coarsest of 0.0005, 0.001, 0.00125, 0.00166667, 0.0025, 0.005 s at which the playtest checklist passes with every finer one"
+    }
+  },
+  "exposes": {
+    "channels": [
+      "arm"
+    ],
+    "tcp_frames": [],
+    "home": "home"
+  },
+  "tags": {
+    "ars:vendor": "rokae",
+    "ars:morphology": "serial-7r",
+    "ars:class": {
+      "value": "arm.serial.7r",
+      "source": "content/robots/arms/rokae-ar5-5-07r/part.json: morphology and roles",
+      "level": "model"
+    },
+    "ars:product": {
+      "value": "rokae.ar.ar5",
+      "source": "https://github.com/RokaeRobot/rokae_ros2",
+      "level": "datasheet"
+    }
+  },
+  "labels": [
+    "cobot"
+  ],
+  "actuator_limits": {
+    "joint1_motor": {
+      "joint": "joint1",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.054,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 rokae_xMateAR5L_moveit_config/config/joint_limits.yaml (175 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 108,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 AR5-5_07R-W4C4A2.urdf.xacro (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint2_motor": {
+      "joint": "joint2",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 3.054,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 rokae_xMateAR5L_moveit_config/config/joint_limits.yaml (175 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 108,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 AR5-5_07R-W4C4A2.urdf.xacro (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint3_motor": {
+      "joint": "joint3",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.712,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 rokae_xMateAR5L_moveit_config/config/joint_limits.yaml (270 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 66,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 AR5-5_07R-W4C4A2.urdf.xacro (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint4_motor": {
+      "joint": "joint4",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 5.236,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 rokae_xMateAR5L_moveit_config/config/joint_limits.yaml (300 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 66,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 AR5-5_07R-W4C4A2.urdf.xacro (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint5_motor": {
+      "joint": "joint5",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.189,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 rokae_xMateAR5L_moveit_config/config/joint_limits.yaml (240 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 19,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 AR5-5_07R-W4C4A2.urdf.xacro (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint6_motor": {
+      "joint": "joint6",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.189,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 rokae_xMateAR5L_moveit_config/config/joint_limits.yaml (240 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 19,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 AR5-5_07R-W4C4A2.urdf.xacro (effort of the maker's description)",
+        "level": "model"
+      }
+    },
+    "joint7_motor": {
+      "joint": "joint7",
+      "speed_unit": "rad/s",
+      "effort_unit": "N*m",
+      "max_speed": {
+        "value": 4.189,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 rokae_xMateAR5L_moveit_config/config/joint_limits.yaml (240 deg/s)",
+        "level": "model"
+      },
+      "max_effort": {
+        "value": 19,
+        "source": "https://github.com/RokaeRobot/rokae_ros2/tree/d6a508c38513d4c39b2f10f14275d0e26df7fb43 AR5-5_07R-W4C4A2.urdf.xacro (effort of the maker's description)",
+        "level": "model"
+      }
+    }
+  }
+}

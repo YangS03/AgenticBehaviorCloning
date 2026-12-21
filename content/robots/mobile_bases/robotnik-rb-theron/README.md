@@ -1,0 +1,7 @@
+# Robotnik RB-THERON
+
+## Physics checklist
+
+- Source assembly 54 kg, equipped base 70 kg, payload 200 kg. Vendor wheel and housing link masses underrepresent the equipped base. The datasheet includes battery, compute and sensing equipment. Allocate the mass difference to the enclosure and estimate its central inertia using the footprint and height. The corrected housing uses a rectangular enclosure. [Manufacturer datasheet](https://robotnik.eu/wp-content/uploads/2024/09/Robotnik_Datasheet_RB-THERON_EN_2024.pdf)
+- Four passive trailing casters retain the fork masses, trail, swivel damping and tyre radii from the vendor model. Six independent vertical compliances represent radial tyre deformation. The inferred stiffness uses 5% of rolling radius at one sixth of curb weight, with critical damping (framework wheel fixture). The caster-wheel Gazebo surface specifies 0.2 on both tangents and the spin hinge has 0.001 damping. Tyre priority preserves the supplied surface parameters on the bench floor. The carrier retains 10% of its original hub or fork inertial at the same center. Independent joint bodies preserve the mounted drive axes in the recording backend. Four no-slip solver iterations remove soft-contact creep below the Coulomb limit. Drive wheels retain the 1 kg vendor mass and disc inertia. [Vendor description](https://github.com/RobotnikAutomation/robotnik_description/tree/48b4d3c/urdf)
+- The 6% grade gives an inferred 0.588 m/s² traction bound. Speed is capped at 1.25 m/s. The top mounting face follows the chassis skin. Hole pattern unverified.

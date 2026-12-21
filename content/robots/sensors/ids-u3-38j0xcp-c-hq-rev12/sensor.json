@@ -1,0 +1,131 @@
+{
+  "schema": "ars.sensor-spec.v1",
+  "id": "ids-u3-38j0xcp-c-hq-rev12",
+  "pack": "content/robots/sensors/ids-u3-38j0xcp-c-hq-rev12",
+  "kind": "sensor.camera.rgb.pinhole",
+  "product": "ids.ueye_xcp.u3_38j0xcp_c_hq_rev12",
+  "body": {
+    "dimensions_mm": {
+      "value": [
+        29,
+        29,
+        17
+      ],
+      "source": "https://en.ids-imaging.com/IDS/pdfsheet_pdf.php?sku=1008735 (basis: width, height, depth)",
+      "level": "datasheet"
+    },
+    "mass_kg": {
+      "value": 0.061,
+      "source": "https://en.ids-imaging.com/IDS/pdfsheet_pdf.php?sku=1008735 (basis:  camera body; the example lens mass is not included)",
+      "level": "datasheet"
+    },
+    "inertia": {
+      "value": {
+        "com_m": [
+          0.014364278,
+          -0.0,
+          0.0145
+        ],
+        "tensor_at_com_kg_m2": [
+          [
+            8.5721956911e-06,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.46071058717e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.46071058717e-05
+          ]
+        ]
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: mass over the generated volume (39.233 cm^3) at uniform density",
+      "level": "inferred"
+    }
+  },
+  "mount": {
+    "site": "mount",
+    "frame": {
+      "value": {
+        "face": "bottom"
+      },
+      "source": "ars.world.robots.parts.sensors.procedural: centre of the bottom face, +Z into the part",
+      "level": "designed"
+    },
+    "standard": null,
+    "interface": {
+      "value": "4 x M3, maximum insertion depth 3 mm.",
+      "source": "https://en.ids-imaging.com/tl_files/downloads/STORE/drawings/drawings-ueye-xcp-usb3-housed.pdf",
+      "level": "datasheet"
+    }
+  },
+  "default_stream": "color",
+  "streams": {
+    "color": {
+      "kind": "rgb",
+      "projection": "pinhole",
+      "site": "optical_color",
+      "frame": {
+        "value": {
+          "position": [
+            0.0367,
+            0.0,
+            0.0145
+          ],
+          "quaternion": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        "source": "ars.world.robots.parts.sensors.procedural: lens axis at the front of the barrel (housing face without a barrel)",
+        "level": "inferred"
+      },
+      "fov_deg": {
+        "value": [
+          26.281,
+          null,
+          null
+        ],
+        "source": "https://www2.baslerweb.cn/media/downloads/documents/accessories_datasheets/lenses/Computar_Lens_M1214-MP2_F1.4_f12mm_data_sheet.pdf (basis: Rectilinear estimate at infinity: 2 * atan((3864 * 1.45 / 1000) / (2 * 12)) * 180 / pi. Uses full declared horizontal resolution. Distortion and focus breathing excluded.) (horizontal, vertical, diagonal)",
+        "level": "inferred"
+      },
+      "modes": [
+        {
+          "width": 3864,
+          "height": 2176,
+          "fps": [],
+          "intrinsics": {
+            "fx": 8275.771711149464,
+            "fy": 8275.771711149464,
+            "cx": 1931.5,
+            "cy": 1087.5
+          },
+          "level": "inferred",
+          "source": "https://www2.baslerweb.cn/media/downloads/documents/accessories_datasheets/lenses/Computar_Lens_M1214-MP2_F1.4_f12mm_data_sheet.pdf (basis: Rectilinear estimate at infinity: 2 * atan((3864 * 1.45 / 1000) / (2 * 12)) * 180 / pi. Uses full declared horizontal resolution. Distortion and focus breathing excluded.) (HFOV, inferred); https://en.ids-imaging.com/IDS/pdfsheet_pdf.php?sku=1008735 (basis: Sony IMX415-AAQR-C 1/2.8\") (resolution, datasheet)",
+          "formula": "fx = fy = (W/2)/tan(HFOV/2), HFOV 26.281 deg; cx = (W-1)/2, cy = (H-1)/2",
+          "basis": "ideal square-pixel pinhole from the stated horizontal field of view; lens distortion and crop change the delivered value"
+        }
+      ]
+    }
+  },
+  "collision": {
+    "hulls": 2,
+    "inward_violation_mm": 0.0,
+    "outward_gap_upper_mm": 0.0,
+    "method": "procedural: every visual primitive is its own convex collision hull"
+  },
+  "properties": {
+    "geometry": {
+      "value": "procedural",
+      "source": "ars.world.robots.parts.sensors.procedural (ars.procedural-camera.v1, procedural.json)",
+      "level": "designed"
+    }
+  }
+}
