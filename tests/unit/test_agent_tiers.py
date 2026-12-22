@@ -108,7 +108,7 @@ class TierCallTests(unittest.IsolatedAsyncioTestCase):
         from ars.front.agent_terminal.tools.core import ArsTools
         fixtures = [(tags.FULL, 'c8c35320faaccacc6d22653cae231a5c698c3178ca36b3af885ba0493ca8a3e0'),
                     (T2, '509a56c7948dda6bcee8ee9e84dd2adf1659ec30205b3fc65fbab28e192fe28c'),
-                    (tags.access(2, 'teacher'), '68ad21bae87da649a7b50bb7c94bb1c431599b9536fc515eb12b8b1cd9ad0b69')]
+                    (tags.access(2, 'teacher'), '5fb2615a53532b7e4e522c5e02233061a19cbca25e7752b1ac4d79b397d1aaab')]
         student = tags.access(3, 'student')._replace(policy=check(POLICY))
         with patch('ars.front.agent_terminal.tools.core.route_config', return_value=None):
             raw = json.dumps(ArsTools.catalogue(student), sort_keys=True, ensure_ascii=False, separators=(',', ':'))
@@ -785,6 +785,33 @@ class TeacherPolicyTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(set(names(joint)['ars_act']['inputSchema']['properties']), {'actuators', 'gripper', 'end_effector', 'robot'})
         self.assertEqual(set(names(eef)['ars_act']['inputSchema']['properties']), {'delta_position', 'delta_rotation', 'gripper', 'end_effector', 'robot'})
 
+    async def test_the_first_turn_of_a_student_has_the_task_whoever_starts_it(self):
+        student, sent, joint = self.student, self.student.backend.sent, {**POLICY, 'action_space': 'joint', 'joint': {'mode': 'delta', 'max_delta_rad': .05}}
+        student.task = student.task_text = 'Open the box.'
+        # A policy and at once a hint: the notice, the task, the hint.
+        await self.call('ars_student_policy_write', {'policy': POLICY}, self.teacher)
+        await self.call('ars_student_send', {'text': 'open the gripper'}, self.teacher)
+        self.assertEqual(sent[-1].split('\n\n')[1:], ['Task: Open the box.', 'open the gripper'])
+        self.assertTrue(sent[-1].startswith('[ARS notice]'))
+        await self.service.send('next', session=2)
+        self.assertEqual(sent[-1], 'next')
+        # A policy alone: the driver's turn is the task; once in it, and not among the earlier messages.
+        await self.call('ars_student_policy_write', {'policy': joint}, self.teacher)
+        await self.service.send('Open the box.', session=2)
+        self.assertEqual(sent[-1].count('Open the box.'), 1)
+        self.assertTrue(sent[-1].endswith('\n\nOpen the box.')); self.assertIn('- user: next', sent[-1])
+        # A turn that did not start leaves the task due.
+        await self.call('ars_student_policy_write', {'policy': POLICY}, self.teacher)
+        with patch.object(student.backend, 'send', side_effect=ValueError('refused')), self.assertRaises(ValueError):
+            await self.service.send('again', session=2)
+        await self.service.send('again', session=2)
+        self.assertEqual(sent[-1], 'Task: Open the box.\n\nagain')
+
+    async def test_a_hint_before_the_policy_starts_with_the_task(self):
+        self.student.task = 'Open the box.'
+        await self.call('ars_student_send', {'text': 'wait for a policy'}, self.teacher)
+        self.assertEqual(self.student.backend.sent[-1], 'Task: Open the box.\n\nwait for a policy')
+
     async def test_teacher_writes_the_policy_and_it_applies_from_the_next_student_turn(self):
         out, _ = await self.call('ars_student_send', {'text': 'hello'}, self.teacher)
         self.assertIn('ars_student_policy_write', out['policy_needed'])
@@ -872,9 +899,21 @@ class TeacherPolicyTests(unittest.IsolatedAsyncioTestCase):
                 break
             pages += 1
             seen += [e['text'] for e in page['events']]
+            self.assertEqual(page['more'], 40-len(seen))
             since = page['next']
         self.assertGreater(pages, 1)
         self.assertEqual([t.split()[0] for t in seen], [str(i) for i in range(40)])
+
+    async def test_a_wait_that_times_out_gives_a_reply_once_and_the_simulation_step(self):
+        self.student.sent_seq = self.service.log.emit('message', session=2, role='user', text='go', final=True)['seq']
+        self.service.published_sample = lambda: ('worker', {'generation': 0, 'step': 40, 'time_s': .4})
+        wait = lambda: self.call('ars_student_wait', {'timeout_s': 1}, self.teacher)
+        self.service.log.emit('message', session=2, role='assistant', text='above the cup', final=True)
+        first, second = (await wait())[0], (await wait())[0]
+        self.assertEqual((first['status'], first['reply'], first['step'], first['time_s']), ('TIMEOUT', 'above the cup', 40, .4))
+        self.assertEqual((second['status'], 'reply' in second), ('TIMEOUT', False))
+        self.service.log.emit('done', session=2, status='completed')
+        self.assertEqual(((await wait())[0])['reply'], 'above the cup')  # the end of a turn always has its reply
 
     async def test_a_fresh_thread_lists_the_new_tools_when_it_starts(self):
         """Codex reads the MCP tool list and server instructions once, while it starts a thread: the session must answer

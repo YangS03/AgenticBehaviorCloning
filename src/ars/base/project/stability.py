@@ -1,5 +1,6 @@
 """Baked rigid starts for versioned scene loads and seal."""
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -58,14 +59,17 @@ def seal_start(repo, commit, work, path, data):
     status = rest_record(repo, commit, work)
     rest = _valid(status)
     if status.get('initial_checkpoint') and not data.get('initial_checkpoint'):
-        from ars.base.records.checkpoint.store import copy_settled_store
+        from ars.base.records.checkpoint.packaged import copy_settled_store
         data['initial_checkpoint'] = copy_settled_store(status['initial_checkpoint'], path.parent)
         return True, rest
     if status.get('coupled'):
-        result = work/'coupled-rest.json'
+        from ars.base.project.bundle import _source_repositories
+        copy, result = work/'coupled-rest', work/'coupled-rest.json'
+        shutil.copytree(path.parent, copy, ignore=shutil.ignore_patterns('.git'))
+        _source_repositories(copy, data)  # a robot of an upstream checkout loads only from a Git repository
         log = StabilityWatch.for_repo(repo).directory/(status['tree'] + '.log')
         with log.open('ab') as stream:
-            cmd = [sys.executable, '-m', 'ars', 'stability-coupled', str(path), commit, str(result)]
+            cmd = [sys.executable, '-m', 'ars', 'stability-coupled', str(copy/path.name), commit, str(result)]
             for _ in range(2):
                 if not subprocess.run(cmd, stdout=stream, stderr=stream).returncode:
                     row = json.loads(result.read_bytes())
@@ -73,11 +77,13 @@ def seal_start(repo, commit, work, path, data):
                     status['settled'] = (row.get('measure') or {}).get('settled', {})
                     reference = (row.get('measure') or {}).get('initial_checkpoint')
                     if rest['verdict'] == 'pass' and reference:
+                        store = Path(*Path(reference).parts[:2])
+                        shutil.copytree(copy/store, path.parent/store, dirs_exist_ok=True)
                         data['initial_checkpoint'] = reference
                         return True, rest
                     break
-        if rest['verdict'] == 'incomplete':
-            rest['reason'] += f'; see {log}'
+        if rest['verdict'] == 'incomplete':  # the log goes with a temporary repository: quote its last line
+            rest['reason'] += ': ' + next(iter(log.read_text(errors='replace').strip().splitlines()[::-1]), f'see {log}')
     poses = status.get('settled')
     if poses:
         apply_settled(data, poses)
@@ -96,7 +102,8 @@ def apply_recorded_start(data, recorded, directory):
                     item.pop(field, None)
     data.pop('initial_checkpoint', None)
     if recorded.get('initial_checkpoint'):
-        from ars.base.records.checkpoint.store import copy_settled_store, read_scene_checkpoint
+        from ars.base.records.checkpoint.packaged import copy_settled_store
+        from ars.base.records.checkpoint.store import read_scene_checkpoint
         import hashlib
         source = Path(recorded['initial_checkpoint'])
         read_scene_checkpoint(source)

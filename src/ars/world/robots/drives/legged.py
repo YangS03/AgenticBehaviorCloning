@@ -34,6 +34,7 @@ import numpy as np
 import torch
 import warp as wp
 
+from ars.base.contracts.physics.seam import FAULT_CONTROL
 from ars.base.contracts.robots.parts import value
 from ars.world.robots.drives.limiter import BaseLimits
 from ars.world.robots.drives.live import GenericBase
@@ -79,7 +80,14 @@ def _observe(body_q: wp.array(dtype=wp.transform), body_qd: wp.array(dtype=wp.sp
 def _actuate(action: wp.array(dtype=float), home: wp.array(dtype=float), scale: wp.array(dtype=float),
              actuators: wp.array(dtype=int), ctrl: wp.array(dtype=float)):
     i = wp.tid()
-    ctrl[actuators[i]] = home[i] + scale[i] * action[i]
+    if wp.isfinite(action[i]):  # else the motor holds its previous target; LeggedDrive.check and .flag report it
+        ctrl[actuators[i]] = home[i] + scale[i] * action[i]
+
+
+@wp.kernel
+def _flag_nonfinite(action: wp.array(dtype=float), world: int, faults: wp.array(dtype=int)):
+    if not wp.isfinite(action[wp.tid()]):
+        wp.atomic_or(faults, world, FAULT_CONTROL)
 
 
 class _Stack:
@@ -241,6 +249,15 @@ class LeggedDrive(GenericBase):
         """Set the policy's twist command; the policy writes the joint inputs itself, so there is nothing to write."""
         self.drive(twist)
         return {}
+
+    def check(self):
+        """Raise when the policy gave a non-finite action (the motors held their previous targets since)."""
+        if not np.isfinite(self.action.numpy()).all():
+            raise FloatingPointError(f'{self.binding.instance}: the gait policy gave a non-finite action (or observed a state that was already invalid); reset the scene')
+
+    def flag(self, faults, world):
+        """The same check of one world of a batch, on the device: sets the fault bit FAULT_CONTROL."""
+        wp.launch(_flag_nonfinite, len(self.action), (self.action, world, faults), device=self.device)
 
     def restart_feedback(self):
         pass

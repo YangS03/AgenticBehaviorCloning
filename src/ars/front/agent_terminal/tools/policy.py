@@ -10,7 +10,7 @@ POLICY_TOOLS = {
         'Every retry starts a fresh student context. At most eight attempts; success closes the episode.',
         obj({'reason': REASON, 'start': {'type': 'string', 'enum': ['start']}}, ['reason'])),
     'ars_episode_end': (False, 'Close this episode and retain accepted segments.', obj({'reason': REASON}, ['reason'])),
-    'ars_trace_read': (False, 'Read attempt outcomes and indexed trace rows. Images remain available by student image ID.',
+    'ars_trace_read': (False, 'Read attempt outcomes and indexed trace rows, at most 200 per call. Images remain available by student image ID.',
         obj({'since': {'type': 'integer', 'minimum': 0}, 'limit': {'type': 'integer', 'minimum': 1, 'maximum': 200}})),
     'ars_segment_put': (False, 'Create, update or reject a segment of one attempt. S1 accepts full segments ending '
         'at evaluator success, lasting at least one simulation second with two completed actor actions and valid health. '

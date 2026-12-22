@@ -102,20 +102,22 @@ Cameras, depth cameras and LiDARs are packs like robots are: each names the real
 
 | | First start | Later starts | RAM | GPU memory |
 |---|---|---|---|---|
-| ARS, physics on the CPU | 7.1 s | 2.2 s | 0.5 GB | no GPU needed |
-| ARS, GPU + fast camera | 18.5 s | 3.7 s | 1.1 GB | 0.2 GB |
-| ARS, GPU + Nyx | 23.2 s | 4.5 s | 1.9 GB | 0.7 GB |
-| ARS, GPU + OVRTX | – | 5.8 s | 5.5 GB | 2.0 GB |
+| ARS, physics on the CPU | 7.1 s | 2.3 s | 0.5 GB | no GPU needed |
+| ARS, GPU + fast camera | 18.3 s | 3.6 s | 1.1 GB | 0.3 GB |
+| ARS, GPU + Nyx | 23.1 s | 4.5 s | 1.9 GB | 0.7 GB |
+| ARS, GPU + OVRTX | 250 s | 6.0 s | 5.4 GB | 2.0 GB |
 | Isaac Sim 6.3 | 263 s | 4.43 s | 32 GB minimum requirement | 16 GB minimum requirement |
 
 <details>
 <summary>Notes</summary>
 
-- The first start compiles once. With OVRTX it needs more than 16 GB of RAM; RAM and GPU memory in the table are those of later starts.
+- The first start compiles once; with OVRTX it needs about 10 GB of RAM. In the table, RAM is that of later starts and GPU memory that of the first start.
 - The Isaac Sim values are NVIDIA's published ones ([start-up times](https://docs.isaacsim.omniverse.nvidia.com/6.3.0/reference_material/benchmarks.html), [requirements](https://docs.isaacsim.omniverse.nvidia.com/6.3.0/installation/requirements.html)); we did not install or test it. Its RAM and GPU memory are the official minimum requirements, not measured use.
 - Start is counted from the start of Python: with a camera until the first picture, on the CPU until the simulation can step, for Isaac Sim until "app ready".
 
 </details>
+
+More scenes, the machine and the method are in [What ARS needs](docs/requirements.md).
 
 ## Quick start
 
@@ -130,7 +132,7 @@ python3 tools/env/provision_env.py build                      # build the main e
 ./tools/scripts_linux/editor.sh tests/fixtures/drop.json --device cuda:0 --port 8090   # open the editor
 ```
 
-[SETUP.md](SETUP.md) is the full installation guide for Linux and Windows.
+The clone downloads about 1 GB. [SETUP.md](SETUP.md) is the full installation guide for Linux and Windows.
 
 ### Environment and launch
 
@@ -153,6 +155,7 @@ The full lists are in [tools/env](tools/env).
 | Topic | Where |
 |---|---|
 | Installation and checks | [SETUP.md](SETUP.md) |
+| Start times, RAM and GPU memory | [What ARS needs](docs/requirements.md) |
 | All documents, and which feature is where | [Docs map](docs/README.md) |
 | Example scenes by category | [Examples](examples/README.md) |
 | Architecture and package layers | [Architecture](docs/architecture/README.md), [layers](docs/architecture/layers.md) |

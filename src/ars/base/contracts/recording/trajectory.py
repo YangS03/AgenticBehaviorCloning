@@ -38,7 +38,7 @@ def validate_trajectory(header, states, samples_sha256):
         raise ValueError('trajectory control_dt_s must be positive')
     if header['max_gap_s'] != max((b - a for a, b in zip(times, times[1:])), default=0.):
         raise ValueError('trajectory max_gap_s differs from t_s')
-    if any(s['schema'] not in ('ars.robot-state.v6', 'ars.world-state.v3') for s in states):
+    if any(s['schema'] not in ('ars.robot-state.v6', 'ars.robot-particle-state.v1', 'ars.world-state.v3') for s in states):
         raise ValueError('trajectory needs published per-world states')
     if any(s['body_names'] != states[0]['body_names'] for s in states):
         raise ValueError('trajectory sample bodies differ')

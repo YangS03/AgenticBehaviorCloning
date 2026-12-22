@@ -35,6 +35,36 @@ class FloatingClutch(Clutch):
         locked = inertia.sum(axis=0) + np.eye(3)*np.trace(second)-second
         return basis, arms, angular, inertia, com, r, locked
 
+    def unlocked(self, impulse, masks, arms, inertia, frame, velocity, before, relative, residual, dt):
+        """The face the outside load starts to turn, or -1: the most loaded one whose torque lies within its cone.
+        A grip can load another face more, across its axis; that face stays locked and must not hide this one. The face
+        opposite a locked one is passed over: what loads it is mostly the recoil of the same torque. Without
+        `unlock_cone` only the most loaded face is tried."""
+        locked = set()
+        for face in np.argsort(-abs(impulse),kind='stable'):
+            if abs(impulse[face]) <= dt*self.spec.friction_torque or (locked and self.spec.unlock_cone is None):break
+            if (face+3) % 6 in locked:continue
+            moving = masks[:,face]
+            axis = NORMAL[face]
+            axial = abs(impulse[face])
+            if self.spec.unlock_cone is None:
+                hub = arms[:26][moving].mean(axis=0)
+                torque = relative[:26][moving].sum(axis=0) - np.cross(hub,residual[:26][moving].sum(axis=0))
+            else:
+                # Test the applied impulse about the face COM, before projecting out rigid recoil.
+                mass = self.m[:26][moving]
+                hub = np.average(arms[:26][moving], axis=0, weights=mass)
+                delta = (velocity-before)[:26][moving]
+                linear_kick = mass[:,None]*frame.inv().apply(delta[:,:3])
+                spin_kick = frame.inv().apply(delta[:,3:])
+                torque = (np.cross(arms[:26][moving]-hub,linear_kick)
+                          + (inertia[:26][moving] @ spin_kick[:,:,None])[:,:,0]).sum(axis=0)
+                axial = abs(torque @ axis)
+            if axial > 0 and np.linalg.norm(np.cross(torque,axis)) <= axial*np.tan(self.spec.unlock_angle):
+                return int(face)
+            locked.add(int(face))
+        return -1
+
     def exchange(self, state, dt, previous, switched=False):
         # The opposite double buffer is the accepted state at the beginning of this substep.
         root = previous.body_q.numpy()[self.core]
@@ -53,26 +83,9 @@ class FloatingClutch(Clutch):
         if not switched and self.switch(masks, impulse, dt):
             return self.exchange(state, dt, previous, switched=True)
         face = int(self.motion[0])
-        if face < 0 and np.max(abs(impulse)) > dt*self.spec.friction_torque:
-            face = int(np.argmax(abs(impulse)))
-            moving = masks[:,face]
-            axis = NORMAL[face]
-            axial = abs(impulse[face])
-            if self.spec.unlock_cone is None:
-                hub = arms[:26][moving].mean(axis=0)
-                torque = relative[:26][moving].sum(axis=0) - np.cross(hub,residual[:26][moving].sum(axis=0))
-            else:
-                # Test the applied impulse about the face COM, before projecting out rigid recoil.
-                mass = self.m[:26][moving]
-                hub = np.average(arms[:26][moving], axis=0, weights=mass)
-                delta = velocity[:26][moving] - previous.body_qd.numpy()[self.ids[moving]]
-                linear_kick = mass[:,None]*frame.inv().apply(delta[:,:3])
-                spin_kick = frame.inv().apply(delta[:,3:])
-                torque = (np.cross(arms[:26][moving]-hub,linear_kick)
-                          + (inertia[:26][moving] @ spin_kick[:,:,None])[:,:,0]).sum(axis=0)
-                axial = abs(torque @ axis)
-            if axial == 0 or np.linalg.norm(np.cross(torque,axis)) > axial*np.tan(self.spec.unlock_angle):
-                face = -1
+        if face < 0:
+            face = self.unlocked(impulse, masks, arms, inertia, frame, velocity,
+                                 previous.body_qd.numpy()[self.bodies], relative, residual, dt)
         if face >= 0:
             axis = NORMAL[face]
             def mode(layer, axis):

@@ -29,12 +29,11 @@ CALL_SECONDS = 0.05
 
 def _helpers():
     from ars.base.tasks.measures import body_points, _frame, _local
-    from ars.base.tasks.particle_goals import particle_points
-    from ars.base.contracts.scene.rules import resolve
+    from ars.base.tasks.particle_goals import body_index, particle_points
 
     def body_pose(s, name):
         """[x, y, z, qx, qy, qz, qw] of a body ('<instance>/<link>' or a scene body)."""
-        return [float(v) for v in s['body_q'][resolve(s['body_names'], name)]]
+        return [float(v) for v in s['body_q'][body_index(s, name)]]
 
     def body_point(s, name, local):
         """World position of a body-local point."""

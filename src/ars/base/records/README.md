@@ -24,6 +24,7 @@ Decides where run artifacts are stored, and writes, checks and reads published s
 | [operation_journal.py](operation_journal.py) | Request identity and automatic play intervals of the operation mode (`operations.sqlite`, no continuous frames) | Command service |
 | [episode_commands.py](episode_commands.py) | Exports a portable command segment of an episode from the worker journal | app.evaluation.episode_replay, editor |
 | [checkpoint/store.py](checkpoint/store.py) | Checkpoint format v3: one `checkpoints/` folder per RunContext (NPZ blocks, SQLite index, branch queries, range export) | app.runtime.session.checkpoint, editor, offline readers |
+| [checkpoint/packaged.py](checkpoint/packaged.py) | Copies the checkpoint of a settled start into `dependencies/` of the scene; its identity names files by content | Sealing, `ars settle-start`, scene tools |
 | [library_files.py](library_files.py) | Location of your own asset library (`ARS_ASSET_LIBRARY`, or ars-env.json of the environment) and file reading; remote files are copied over ssh to a local cache | Asset tools, Blender settings |
 | [example_assets.py](example_assets.py) | Assets of the example scenes shipped in the repository (`content/examples/<scene>`, checked with `SHA256SUMS`) | Examples, scene loading |
 | [png.py](png.py) | RGB8 PNG encoder without dependencies | Evidence images |

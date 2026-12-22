@@ -114,12 +114,12 @@ class SceneBundleTests(unittest.TestCase):
 
     def test_unshipped_material_lines_are_dropped_only_at_line_starts(self):
         # open_scene rebuilds referenced catalogue meshes with this transform, so it is find-based, not a (?m)^ regex.
-        from ars.base.project.bundle import _mjcf_mesh_bytes
+        from ars.base.project.mesh_files import mjcf_mesh_bytes
         mesh = self.external / "mesh.obj"
         raw = b"mtllib gone.mtl\r\nv 0 0 0\nusemtl a\n xusemtl b\nusemtlx c\nf mtllib d\nusemtl\nusemtl  e"
-        self.assertEqual(_mjcf_mesh_bytes(mesh, raw), b"v 0 0 0\n xusemtl b\nusemtlx c\nf mtllib d\nusemtl\n")
+        self.assertEqual(mjcf_mesh_bytes(mesh, raw), b"v 0 0 0\n xusemtl b\nusemtlx c\nf mtllib d\nusemtl\n")
         (self.external / "gone.mtl").write_text("")
-        self.assertEqual(_mjcf_mesh_bytes(mesh, raw), raw)  # a shipped MTL keeps every line
+        self.assertEqual(mjcf_mesh_bytes(mesh, raw), raw)  # a shipped MTL keeps every line
 
     def test_model_directory_in_scene_is_checked_like_seal(self):
         # An object model directory next to scene.json stays in the sealed payload, file by file (the lathe case:

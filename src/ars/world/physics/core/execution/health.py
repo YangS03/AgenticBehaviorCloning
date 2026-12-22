@@ -96,6 +96,9 @@ class SingleWorldSignals:
         joint_q = host['joint_q']
         particle_q, particle_qd = host['particle_q'], host['particle_qd']
         out['nonfinite'] = sum(a.size - int(np.count_nonzero(np.isfinite(a))) for a in host.values() if a is not None)
+        if e.model_bindings and host.get('joint_qd') is not None:  # a diverged robot is finite for a while
+            from ars.world.physics.core.execution.speed_bounds import bound_of
+            out['nonfinite'] += int(np.count_nonzero(np.abs(host['joint_qd']) > bound_of(e)))
 
         if e.config.particles:
             out['particle_pass_through'] = int(e.solver.pbf.measures.count.numpy()[0])

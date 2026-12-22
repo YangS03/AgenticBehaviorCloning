@@ -297,7 +297,9 @@ def inventory(ctx, *, tracked=None):
         if not replays(ctx.ws.profile):
             refs.extend(data.get("indexes") or [])
         root = ctx.ws.root.resolve()
-        for ref in filter(None, refs):
+        for ref in refs:
+            if not isinstance(ref, dict) or not ref.get("path"):  # its form is what the video checks report
+                continue
             path = (root / ref["path"]).resolve()
             if path.is_relative_to(root):
                 allowed.add(path.relative_to(root).as_posix())

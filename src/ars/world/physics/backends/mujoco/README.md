@@ -12,7 +12,7 @@ Use `solver: "mujoco"` in the scene. `core/assembly.py` builds the solver and pa
 | `extension.py` | `SpecMutator`, `compose`, `CheckpointPin`, `checkpoint_owners` |
 | `checkpoint.py` | `MuJoCoCheckpoint`: integration state, step count, extra MuJoCo-Warp state |
 | `bvh.py`, `cpu_worlds.py`, `cuda_codec.py`, `sleep.py` | Bounding volumes, CPU worlds, MuJoCo-Warp state, sleeping |
-| `newton_collision_masks.py`, `mjwarp_multiccd.py`, `mjwarp_flex_bending.py` | Patches of upstream code, checked by fingerprint |
+| `newton_collision_masks.py`, `mjwarp_multiccd.py`, `mjwarp_flex_bending.py`, `mjwarp_sort_width.py`, `mjwarp_ccd_scratch.py` | Patches of upstream code, checked by fingerprint |
 | `static_positions.py`, `health.py` | Moves declared static objects; health data and contacts of the last substep |
 
 ## Interface

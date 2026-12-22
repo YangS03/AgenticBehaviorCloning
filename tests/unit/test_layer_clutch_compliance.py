@@ -6,6 +6,7 @@ from scipy.spatial.transform import Rotation
 
 from ars.base.contracts.scene.behavior import ObjectBehavior
 from ars.base.contracts.scene.layer_clutch import SLOTS, LayerClutch
+from ars.world.physics.effects.common.scene_rules.floating_clutch import FloatingClutch
 from ars.world.physics.effects.common.scene_rules.layer_clutch import NORMAL, PITCH, Clutch
 
 CENTER = np.array([0., 0., .09])
@@ -155,6 +156,32 @@ class Compliance(unittest.TestCase):
         self.assertTrue(all(b <= a for a, b in zip(errors, errors[1:])))
         self.assertLess(errors[-1], .01)
         self.assertEqual(sum(cube.clutch.states()[f'cube.cubie_{i}'] != i for i in range(26)), 8)
+
+
+class FreeCore(unittest.TestCase):
+    def test_grip_does_not_hide_the_turned_face(self):
+        """A grip loads R across its axis more than the fingers load U about theirs: U starts, R stays locked."""
+        m = model()
+        m.body_label.append('core')
+        for name, row in (('body_q', [*CENTER, 0, 0, 0, 1.]), ('body_mass', MASS), ('body_inertia', np.eye(3)*INERTIA)):
+            getattr(m, name).values = np.concatenate((getattr(m, name).values, [row]))
+        for name, width in (('joint_child', 1), ('joint_q_start', 7), ('joint_qd_start', 6)):
+            getattr(m, name).values = np.arange(27)*width
+        clutch = FloatingClutch(m, spec(core='core', capture_angle=.10, unlock_cone=.50))
+        slots = clutch.slots()
+        turn, grip = .02*DT, np.array([.03, .08, 0.])*DT  # N m s
+        for gripped, expected in ((False, U), (True, U)):
+            clutch.reset()
+            twist = np.zeros((27, 6))
+            top = np.flatnonzero(slots @ NORMAL[U] == 1)
+            twist[top, 5] = turn/(9*INERTIA)
+            if gripped:
+                centre = np.flatnonzero((slots == NORMAL[R]).all(axis=1))
+                twist[centre, 3:] += grip/INERTIA
+            before, state = (type('State', (), dict(body_q=Rows(m.body_q.values), body_qd=Rows(v), joint_q=Rows(np.zeros(27*7)),
+                                                    joint_qd=Rows(np.zeros(27*6))))() for v in (np.zeros((27, 6)), twist))
+            clutch.exchange(state, DT, before)
+            self.assertEqual(int(clutch.motion[0]), expected, f'gripped={gripped}')
 
 
 if __name__ == '__main__':

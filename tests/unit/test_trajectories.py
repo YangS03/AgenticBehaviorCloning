@@ -65,6 +65,9 @@ class Trajectories(unittest.TestCase):
                                      range=dict(t_start_s=2., t_end_s=3., step_start=200, step_end=300,
                                                 sample_start=0, sample_end=2),
                                      curator=dict(role='teacher', tier=2), reason='successful placement')
+            particles = [dict(s, schema='ars.robot-particle-state.v1') for s in clean]
+            self.assertEqual(load(write(root / 'particles', particles, header))[0][0]['state']['schema'],
+                             'ars.robot-particle-state.v1')  # a robot scene with a liquid, grains or cloth
             segmented = write(root / 'segment', clean, header)
             self.assertEqual(json.loads(Path(segmented).read_bytes())['segment'], header['segment'])
             curated = dict(header, outcome=dict(header['outcome'], state='subgoal'),

@@ -53,7 +53,7 @@ def _rollout(scene, raw, commit, device, limits, cache):
     if row['verdict'] == 'n/a':
         raise RuntimeError('Missing coupled rest observations')
     if coupled and not row['reason']:
-        from ars.base.records.checkpoint.store import copy_settled_store
+        from ars.base.records.checkpoint.packaged import copy_settled_store
         raw['initial_checkpoint'] = copy_settled_store(report['checkpoint'], scene.parent)
     elif not row['reason']:
         apply_settled(raw, row['measure']['settled'])

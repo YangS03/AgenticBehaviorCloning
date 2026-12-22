@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from ars.world.assets.sources import contained, digest
+from ars.base.contracts.checkpoint import without_host_paths
 from ars.base.contracts.robots.pack import read_manifest
 
 
@@ -57,25 +58,29 @@ def identity(execution):
                 if digest(Path(objective['path'])) != objective['sha256']:
                     raise ValueError('checkpoint IK objective content mismatch: ' + objective['path'])
                 record['ik_objective_sha256']=objective['sha256']
-            records.append(record)
+            records.append(without_host_paths(record))
     return records
 
 
 
+# How the files of a robot are packaged. A sealed scene carries a copy of the pack: its own Git commit, meshes renamed and
+# written in one form, an XML that names them, no provenance references.
+PACKAGING = ('revision', 'repository', 'source', 'entry', 'files', 'references', 'asset_digests', 'authored_xml', 'manifest_sha256')
+
+
 def portable_assets(assets):
-    """`identity` records without what only names the Git checkout the sources were read from. A sealed scene carries
-    the same source files in a repository of its own, so its commit differs, and with it the digest of the IR, which
-    contains the commit. The digests of the source and prepared files, the bindings and the semantics stay."""
-    def unnamed(source):
-        source = {k:v for k,v in source.items() if k != 'revision'}
+    """`identity` records without how the files of the robot are packaged. Their content is compared where it acts: the
+    checkpoint identity also holds the digest of the compiled model (geometry, joints, inertia) and those of the solver.
+    The bindings, semantics, ranges and controller settings stay; how a surface looks does not count."""
+    def unpackaged(source):
+        source = {k:v for k,v in source.items() if k not in PACKAGING}
         if source.get('attachment_source'):
-            source['attachment_source'] = unnamed(source['attachment_source'])
+            source['attachment_source'] = unpackaged(source['attachment_source'])
         if isinstance(source.get('composition'), dict):
             source['composition'] = {k:v for k,v in source['composition'].items() if k not in ('parent','child')}
         return source
-    return [{**{k:v for k,v in record.items() if k != 'model_sha256'}, 'source':unnamed(record['source']),
-             'prepared_files':{k:v for k,v in record['prepared_files'].items() if Path(k).name != 'ir.json'}}
-            for record in assets]
+    return [{**{k:v for k,v in record.items() if k not in ('model_sha256', 'prepared_files', 'render_materials', 'render_srgb')},
+             'source': unpackaged(record['source'])} for record in assets]
 
 
 def portable_config(config):

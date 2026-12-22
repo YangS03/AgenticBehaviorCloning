@@ -21,6 +21,7 @@ Rendering of the viewport and of camera observations: renderers selected by id, 
 - **Viewport:** the `renderer` of each view (renderer menu in the editor). If a renderer cannot be used, a fixed reason code says why, for example `NYX_UNAVAILABLE`, `CUDA_REQUIRED` or `MULTI_WORLD_UNSUPPORTED`.
 - **Camera observations:** scene field `camera_renderer`, or `ars eval --camera-renderer` for one run. If the renderer cannot draw a changing texture of the scene, another one is used and noted in `renderer_choice`.
 - **Videos and pictures** use `renderer: auto`, light checks use `check`. ARS takes OVRTX if it is installed and has enough GPU memory, else Nyx. It also falls back to Nyx if OVRTX cannot draw the scene or cannot start. A renderer that you name is never replaced. On the CPU, `auto` is `newton_warp`, the only renderer that works there; `check` needs CUDA.
+- **First start of OVRTX:** with an empty shader cache the first picture compiles the ray tracing pipelines, one per thread at a time, which takes about 16 GB of RAM. When less than 24 GB is free (cgroup limits count), ARS uses 4 threads: about 10 GB and twice the time, and one log line says so. This works with OVRTX 0.6; other versions start as they are.
 - Options per renderer (`spp`, `denoise`, `supersample_2x`, `transmission` and so on) are `RendererOption` entries in [registry.py](registry.py).
 
 | Environment variable | Effect |

@@ -15,6 +15,7 @@ Reads explicit project configurations and their assets and returns immutable, re
 | [scene_merge.py](scene_merge.py) | Semantic three-way merge of scene repositories, which brings the scene line of a child session back |
 | [store.py](store.py) | Content-addressed `ProjectStore` and SQLite packs: `pack`, `unpack`, `verify`, `migrate`, `PackReader` |
 | [bundle.py](bundle.py) | Reconstruction packages `pack_recon`/`unpack_recon`, `seal`, `open_scene`, `import_robot`, and evidence comparison `evidence_identity`/`same_physics`/`evidence_equivalent` |
+| [mesh_files.py](mesh_files.py) | Material lines of an OBJ mesh in a sealed scene, with the MTL file and the textures it names |
 | [sealed_scene.py](sealed_scene.py) | Reads the records of a sealed scene without unpacking it: manifest, plan id, file references, rest check |
 | [references.py](references.py) | Reads catalogue or asset library references of a sealed scene and checks their SHA-256 |
 | [plan.py](plan.py) | Saves and reads illustrated step plans and checks their trial binding |

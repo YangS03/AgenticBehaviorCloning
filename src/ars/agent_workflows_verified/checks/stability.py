@@ -19,7 +19,7 @@ def save_coupled_start(ctx, poses, reference=None):
             status = json.loads(path.read_text())
             if status.get('coupled') and not status.get('initial_checkpoint'):
                 if reference:
-                    from ars.base.records.checkpoint.store import copy_settled_store
+                    from ars.base.records.checkpoint.packaged import copy_settled_store
                     relative = copy_settled_store(reference, watch.directory)
                     reference = dict(reference, path=str(watch.directory/relative))
                 temp = path.with_suffix('.tmp')

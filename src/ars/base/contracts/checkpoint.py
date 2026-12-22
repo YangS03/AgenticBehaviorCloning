@@ -1,9 +1,28 @@
 """Immutable host-only checkpoint values; no engine imports."""
 import hashlib
 from dataclasses import dataclass
+from pathlib import PurePosixPath, PureWindowsPath
 from typing import Protocol
 
 from ars.base.contracts import solvers
+
+
+def _host_path(text):
+    return PurePosixPath(text).is_absolute() or PureWindowsPath(text).is_absolute()
+
+
+def without_host_paths(value):
+    """`value` with each {absolute path: digest} table as the sorted digests, and each absolute path of a file as its
+    file name. An identity travels with its checkpoint and names no folder of the machine that wrote it."""
+    if isinstance(value, dict):
+        if value and all(map(_host_path, map(str, value))):
+            return sorted(set(value.values()))
+        return {k: without_host_paths(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [without_host_paths(v) for v in value]
+    if isinstance(value, str) and _host_path(value) and PureWindowsPath(value).suffix:
+        return PureWindowsPath(value).name
+    return value
 
 
 CHECKPOINT_PROTOCOLS = ('operations', 'boundaries')

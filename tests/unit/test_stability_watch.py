@@ -380,6 +380,8 @@ class SealAnswer(unittest.TestCase):
                 return worker(cmd, *args, **kwargs)
             if coupled is not None:
                 Path(cmd[-1]).write_text(json.dumps(coupled))
+            else:
+                kwargs['stderr'].write(b'ValueError: no such joint')
             return SimpleNamespace(returncode=int(coupled is None))
         replaced = nullcontext() if record is None else patch(
             'ars.base.project.stability.rest_record', return_value=dict(record, tree=repo.tree()))
@@ -434,7 +436,7 @@ class SealAnswer(unittest.TestCase):
                      findings=[], horizon=1.)
         coupled = dict(failure=None, coupled=True)
         cases = [('wall', short, None, '1.00 of 10.00 simulated seconds'),
-                 ('crash', coupled, None, 'did not finish'),
+                 ('crash', coupled, None, 'did not finish: ValueError: no such joint'),
                  ('absent', coupled, dict(verdict='n/a', reason=None, measure=None), 'did not finish')]
         for name, record, row, reason in cases:
             with self.subTest(case=name):
@@ -617,17 +619,26 @@ class PlacementEvidence(unittest.TestCase):
             self.assertTrue(watch.wait()['coupled'])
             self.assertIsNone(watch.event())
             from ars.base.project.stability import seal_start
-            def coupled(cmd, **kw):
+            arm = repo.root/'dependencies'/'arm'
+            arm.mkdir(parents=True)
+            (arm/'arm.xml').write_text('<mujoco/>')
+            worker, calls = subprocess.run, []
+            def coupled(cmd, *args, **kw):
+                if 'stability-coupled' not in cmd:
+                    return worker(cmd, *args, **kw)
+                calls.append(cmd)  # a robot of an upstream checkout loads only from a Git repository
+                self.assertTrue((Path(cmd[-3]).parent/'dependencies'/'arm'/'.git').is_dir())
                 Path(cmd[-1]).write_text(json.dumps(dict(reason='block falls near (1.00, 0.00, 1.00): nothing under it.')))
                 return SimpleNamespace(returncode=0)
             with patch('ars.base.project.stability.rest_record', return_value=watch.wait()), \
                     patch('ars.base.process.stability.StabilityWatch.for_repo', return_value=watch), \
-                    patch('ars.base.project.stability.subprocess.run', side_effect=coupled) as fallback:
-                changed, rest = seal_start(repo, 'f'*40, Path(directory), repo.scene_json, {})
+                    patch('ars.base.project.stability.subprocess.run', side_effect=coupled):
+                changed, rest = seal_start(repo, 'f'*40, Path(directory), repo.scene_json,
+                                           dict(robots=[dict(source_root='dependencies/arm')]))
                 self.assertFalse(changed)
                 self.assertEqual(rest['verdict'], 'fail')
                 self.assertIn('block falls near', rest['reason'])
-                self.assertEqual(fallback.call_count, 1)
+                self.assertEqual(len(calls), 1)
             ctx = SimpleNamespace(ws=repo, tree=tree)
             with patch('ars.agent_workflows_verified.checks.stability.StabilityWatch', return_value=watch):
                 self.assertIsNone(verdict(ctx, 'PHY-02a', 'mj')['reason'])

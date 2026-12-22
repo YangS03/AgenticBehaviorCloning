@@ -11,6 +11,7 @@ from pathlib import Path
 from ars.base.contracts.checkpoint import Field, ProviderEntry, SceneCheckpoint
 from ars.base.records.artifacts import RunContext
 from ars.base.records.checkpoint import store
+from ars.base.records.checkpoint.packaged import copy_settled_store
 
 
 def point(step=0, value=0., identity='{"config":"c"}'):
@@ -68,6 +69,26 @@ class FormatV3(unittest.TestCase):
         self.assertIn('corrupt blob', report['errors'][0])
         (self.root / 'identity' / (point().identity_sha256 + '.json')).unlink()
         self.assertTrue(any('identity file missing' in e for e in store.verify(self.root, deep=True)['errors']))
+
+    def test_a_packaged_start_names_no_folder_of_the_machine_that_wrote_it(self):
+        identity = json.dumps({'assets': [{'source': {'references': {'/one/arm.stl': 'b', '/one/base.stl': 'a'}},
+                                           'render_materials': {'0': {'texture': '/one/skin.png'}}}], 'device': 'cpu'})
+        saved = point(5, 5., identity)
+        receipt = store.write_checkpoint(self.context, saved, transaction_id='tx', branch='main', parent=None)
+        scene = self.context.path / 'scene'
+        relative = copy_settled_store(receipt, scene)
+        checkpoint, _ = store.read_scene_checkpoint(scene / relative)
+        self.assertNotIn('/one/', checkpoint.identity)
+        self.assertEqual(json.loads(checkpoint.identity)['assets'][0]['source'], {'references': ['a', 'b']})
+        self.assertEqual((checkpoint.fields, checkpoint.providers, checkpoint.step), (saved.fields, saved.providers, 5))
+        packaged = (scene / relative).parent.parent
+        self.assertEqual(packaged.name, store._file_sha(scene / relative))
+        self.assertTrue(store.verify(packaged, deep=True)['ok'])
+        self.assertNotIn(b'/one/', b''.join(p.read_bytes() for p in packaged.rglob('*') if p.is_file()))
+        # The source is unchanged, and a packaged start is copied as it is.
+        self.assertEqual(store.read_checkpoint(receipt['path'])[0], saved)
+        again = {'path': scene / relative, 'sha256': packaged.name}
+        self.assertEqual(copy_settled_store(again, self.context.path / 'other'), relative)
 
     def test_orphan_blob_and_transaction_recovery(self):
         receipt = self.write(1)

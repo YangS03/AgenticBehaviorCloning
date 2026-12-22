@@ -10,6 +10,7 @@ import tempfile
 import types
 import unittest
 from unittest import mock
+import warnings
 
 import numpy as np
 
@@ -105,7 +106,19 @@ class SceneLightingTests(unittest.TestCase):
         look = self.root / 'evidence' / 'look'
         (look / 'old.json').write_text(json.dumps({'schema': 'scene-recon.look.v1', 'object': 'old'}), encoding='utf-8')
         (look / 'bad.json').write_text('{"schema": "scene-recon.look.v2"', encoding='utf-8')
-        self.assertEqual(list(read_scene_looks(self.root, ['old', 'bad', 'cup'])), ['cup'])
+        with self.assertWarns(UserWarning):
+            self.assertEqual(list(read_scene_looks(self.root, ['old', 'bad', 'cup'])), ['cup'])
+
+    def test_an_ignored_look_file_is_named_with_its_fault(self):
+        look = json.loads(json.dumps(LOOK))
+        look['object'] = 'plate'
+        look['materials']['glaze']['base_color_texture'] = {'path': 'cup/glaze.png', 'projection': 'triplanar', 'size': [1, 1]}
+        (self.root / 'evidence' / 'look' / 'plate.json').write_text(json.dumps(look), encoding='utf-8')
+        with self.assertWarnsRegex(UserWarning, r'plate\.json ignored.*projection must be one of'):
+            self.assertEqual(read_scene_looks(self.root, ['plate']), {})
+        with warnings.catch_warnings():
+            warnings.simplefilter('error')
+            self.assertEqual(list(read_scene_looks(self.root, ['cup', 'no_look_file'])), ['cup'])
 
     def test_every_renderer_gets_the_composed_profile(self):
         """The Nyx and OVRTX factories (viewport stream, designated cameras, recording render) all draw with

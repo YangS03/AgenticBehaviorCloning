@@ -9,6 +9,7 @@ import warp as wp
 
 from .convergence import IterationLimit
 from .graphs import GraphOwner
+from .state_validity import require_valid_state
 
 device_lock = threading.RLock()
 
@@ -192,6 +193,7 @@ class Execution(GraphOwner, IterationLimit):
         wheels = {key:drive for key,drive in self.base_drives.items() if drive.mode == 'physics'}
         self._wheel_drives = {} if batched_controls else wheels
         self._legged = {key:drive for key,drive in self.base_drives.items() if drive.mode == 'legged'}
+        self.speed_bound = None  # speed_bounds.impossible_speeds, built on first use
         self._parked = {key: np.ones(1, dtype=np.int32) for key, drive in self.base_drives.items()
                         if not batched_controls and (drive.mode == 'dynamic_planar' or (drive.mode == 'physics' and drive.torque.any()))}
         self._odom_steps = np.zeros(1, dtype=np.int64)
@@ -617,6 +619,7 @@ class Execution(GraphOwner, IterationLimit):
     def _check_capacity(self, *, ahead=1):
         # ahead: steps between step_count and the checked state (1 inside a step, 0 at a boundary).
         for hook in self._check_hooks:hook()
+        for drive in self._legged.values():drive.check()
         if self.config.solver=="mujoco" and self.model.device.is_cuda:
             d=self.solver.mjw_data
             flags=d.overflow.numpy()
@@ -661,19 +664,7 @@ class Execution(GraphOwner, IterationLimit):
         return text+" (declare larger mujoco_njmax/mujoco_nconmax in the scene)" if auto else text
 
     def _check_finite(self):
-        # Declared policy only: legacy scenes and evaluation divergence keep their behavior.
-        options=self.config.solver_options
-        if options is None or options.nonfinite!='fault':return
-        import numpy as np
-        for name in ('body_q','body_qd','joint_q','joint_qd','particle_q','particle_qd'):
-            value=getattr(self.state_0,name,None)
-            if value is None or not len(value):continue
-            rows=value.numpy().reshape(len(value),-1)
-            bad=np.flatnonzero(~np.isfinite(rows).all(axis=1))
-            if len(bad):
-                index=int(bad[0])
-                label=self.model.body_label[index] if name.startswith('body_') else str(index)
-                raise FloatingPointError(f'non-finite {name}[{index}] ({label}) after control step; state is not a valid result')
+        require_valid_state(self)  # WorldExecution flags its worlds instead
 
     def _warmup(self, capture=False):
         """Two real control blocks, then the restore to the initial state; the startup captures its CUDA graph between

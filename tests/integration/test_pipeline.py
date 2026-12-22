@@ -397,7 +397,10 @@ class PipelineIntegration(NoWorkerLeft, unittest.IsolatedAsyncioTestCase):
         self.assertEqual(read_scene_plan_id(sealed['scene']), sealed['plan_id'])
         self.assertEqual(ScriptedAgent.teacher_plans[0]['plan_id'], sealed['plan_id'])
         self.assertTrue(all('ars_plan_read' not in names for names in ScriptedAgent.student_catalogues))
-        self.assertEqual('Move the arm.', ScriptedAgent.initial_student_inputs[0])  # the task card statement, not task.md
+        # The task card statement, not task.md: once, in the first turn, whether the hint or the driver starts it.
+        notice, *first = ScriptedAgent.initial_student_inputs[0].split('\n\n')
+        self.assertTrue(notice.startswith('[ARS notice]'), notice)
+        self.assertIn(first, (['Task: Move the arm.', 'Move your arm a little.'], ['Move the arm.']))
         self.assertEqual(ScriptedAgent.first_joint_values[0]['step'], 0)
         self.assertTrue(all(abs(joint['q']) < 1e-7 for joint in ScriptedAgent.first_joint_values[0]['proprio']['joints'].values()))
         self.assertEqual([tier for _, tier in ScriptedAgent.started], [1,2,3,1])

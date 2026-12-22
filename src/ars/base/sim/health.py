@@ -10,7 +10,7 @@ key                                   dtype     unit       meaning
 ====================================  ========  =========  ==============================================================
 step                                  int       -          control step index
 time_s                                float     s          simulated time (dwell rules use the gap between samples)
-nonfinite                             int       count      non-finite elements in the state
+nonfinite                             int       count      non-finite elements in the state, and robot joint speeds no step resolves
 max_body_speed                        float     m/s        largest free-body linear speed
 max_body_up_speed                     float     m/s        largest +z speed of a free body that has touched something
 max_contact_depth                     float     m          deepest contact involving a free body

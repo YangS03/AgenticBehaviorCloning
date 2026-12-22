@@ -3,24 +3,51 @@ package check, seals, and loads from another directory with every mesh present a
 The packs cover the failure classes seen in agent runs: archived upstream URDFs with package:// meshes the pack does
 not ship (agilex-piper-x), generator paths in provenance (ur3e), and MJCF assets named only by their file (trossen-vx300s,
 robotiq-2f85), plus hand packs whose look is MJCF materials in the pack model (wuji-hand-left: vendor meshes in the
-pack's meshes directory; sharpa-wave-left: meshes in the Menagerie submodule)."""
+pack's meshes directory; sharpa-wave-left: meshes in the Menagerie submodule).
+Every scene has a saved start, whose identity names the source files of the robot."""
 import json
 import os
 from pathlib import Path
 import re
 import tempfile
 import unittest
+from unittest.mock import patch
 
 REPO = Path(__file__).resolve().parents[2]
 PACKS = ['content/robots/arms/agilex-piper-x', 'content/robots/arms/ur3e', 'content/robots/arms/trossen-vx300s',
          'content/robots/grippers/robotiq-2f85', 'content/robots/hands/wuji-hand-left',
          'content/robots/hands/sharpa-wave-left', 'content/robots/arms/dobot-cr5a',
          'content/robots/grippers/dh-ag95', 'content/robots/assemblies/dobot-cr5a-dh-ag95']
+LINKED = ['content/robots/arms/ufactory-xarm7', 'content/robots/arms/trossen-vx300s', 'content/robots/arms/franka-panda',
+          'content/robots/arms/hello-robot-stretch-3-fixed']  # the last: OBJ meshes with material libraries
 HOST = re.compile(r'(?<![A-Za-z])[A-Za-z]:[\\/][^\s"\'/]|(?<![\w.:])/(?:data|tmp|home)/')  # not a URL scheme or path
 TEXT = {'.json', '.xml', '.urdf', '.xacro', '.md', '.txt', '.yaml', '.obj', '.mtl'}
 
 
-def seal_one(pack_dir, root):
+def save_start(repo, root):
+    """Give the scene a saved start, as a settle rollout does for a scene with liquid, grains or cloth."""
+    from ars.base.project.bundle import canonical
+    from ars.base.project.loading import load_project
+    from ars.base.records.artifacts import RunContext
+    from ars.base.records.checkpoint.packaged import copy_settled_store
+    from ars.base.records.checkpoint.store import write_checkpoint
+    from ars.world.scene.compiler import compile_scene
+    path = repo / 'scene.json'
+    context = RunContext.create(task_id='start', candidate_commit="0" * 40, root=root / 'runs')
+    execution = compile_scene(load_project(path)[0], device='cpu', use_cuda_graph=False, checkpoints="boundaries",
+                              cache=root / 'start-cache')
+    try:
+        execution.step(5)
+        receipt = write_checkpoint(context, execution.capture_checkpoint(), transaction_id='start', branch='main', parent=None)
+    finally:
+        execution.close()
+    scene = json.loads(path.read_bytes())
+    scene['initial_checkpoint'] = copy_settled_store(receipt, repo)
+    path.write_bytes(canonical(scene))
+    return scene
+
+
+def seal_one(pack_dir, root, *, start=False):
     from ars.front.cli.main import _validate_sealed_scene
     from ars.base.contracts.scene.repo import package_errors
     from ars.base.project.bundle import canonical, import_robot, pack_recon, seal
@@ -39,6 +66,8 @@ def seal_one(pack_dir, root):
     scene = dict(schema_version=1, bodies=[], solver='mujoco', control_hz=100, substeps=2, solver_iterations=100,
                  ground_height=0, contact_gap=0, robots=[robot])
     (repo / 'scene.json').write_bytes(canonical(scene))
+    if start:
+        scene = save_start(repo, root)
     scene_repo = SceneRepo.open(repo / 'scene.json')
     scene_repo.commit('robot', {})
     errors = package_errors(repo, scene, filter(None, _run(repo, 'ls-files', '-z').split('\0')))
@@ -69,15 +98,24 @@ def open_and_check(sealed, dest):
 
 
 class RobotPackSealTest(unittest.TestCase):
-    def test_minimal_robot_scenes_seal_and_load_elsewhere(self):
-        os.environ.pop('ARS_CATALOGUE_ROOT', None)  # absolute packs are copied into the scene repository
-        for pack_dir in PACKS:
+    def check_packs(self, packs, catalogue):
+        for pack_dir in packs:
             with self.subTest(pack=pack_dir), tempfile.TemporaryDirectory(dir=os.environ.get('ARS_TEST_TMP')) as tmp:
                 root = Path(tmp)
-                errors, sealed = seal_one(pack_dir, root / 'build')
+                with patch.dict(os.environ, {'ARS_CATALOGUE_ROOT': str(REPO)}):
+                    if not catalogue:
+                        del os.environ['ARS_CATALOGUE_ROOT']  # absolute packs are copied into the scene repository
+                    errors, sealed = seal_one(pack_dir, root / 'build', start=True)
                 self.assertEqual(errors, [])
                 problems = open_and_check(sealed, root / 'elsewhere' / 'scene')
                 self.assertEqual(problems, [], '; '.join(problems))
+
+    def test_minimal_robot_scenes_seal_and_load_elsewhere(self):
+        self.check_packs(PACKS, catalogue=False)
+
+    def test_packs_of_the_checkout_seal_with_a_saved_start(self):
+        # As agent runs seal: the scene names the pack in the ARS checkout, and seal copies it.
+        self.check_packs(LINKED, catalogue=True)
 
     def test_old_sealed_scene_without_controller_record(self):
         # Scenes sealed before packs had controller.json do not hold it: they load and replay a recording as before.

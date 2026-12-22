@@ -9,6 +9,7 @@ Helpers for child processes, standard library only: a watchdog for stalled outpu
 | [pending_commits.py](pending_commits.py) | Registers background work that still reads or writes a scene revision (`commit`, `checks`, `render`), so later operations can wait for it |
 | [stability.py](stability.py) | Scene version coordination and journal of the background worker for rigid stability |
 | [blender.py](blender.py) | Thread budget of Blender child processes |
+| [resources.py](resources.py) | `free_memory()`: memory this process may still use, the smaller of what the host has free and what its cgroup limit leaves |
 | [ffmpeg.py](ffmpeg.py) | Finds the ffmpeg executable |
 
 The watchdog looks only at output, not at run time. A long task should write a progress line regularly.

@@ -430,14 +430,6 @@ def scene_start_device(path):
     return 'cuda:0' if backend == 'cuda' else backend
 
 
-def copy_settled_store(receipt, directory):
-    """Package the single boundary written by a settle rollout."""
-    source = Path(receipt['path'])
-    relative = Path('dependencies') / receipt['sha256']
-    shutil.copytree(source.parent.parent, Path(directory)/relative, dirs_exist_ok=True)
-    return (relative/'blobs'/source.name).as_posix()
-
-
 def read_scene_checkpoint(path):
     """Read a packaged scene start without opening the store for writing."""
     return read_checkpoint(path, scene_start=True)

@@ -51,18 +51,24 @@ class AssetVerification(unittest.TestCase):
         expected['prepared_files'] = self.prepared
         self.assertEqual(identity(self.execution), [expected])
 
-    def test_the_commit_of_the_source_checkout_does_not_decide_compatibility(self):
-        def record(revision, ir, **changed):
-            files = {'arm.xml': changed.get('arm', 'a')}
-            return [{'instance': 'robot', 'model_sha256': ir, 'semantics': {'tcp': [0, 0, .1]},
-                     'source': {'revision': revision, 'files': files, 'composition': {'parent': ir, 'child': ir, 'name': 'hand'},
-                                'attachment_source': {'revision': revision, 'files': {'hand.xml': changed.get('hand', 'h')}}},
-                     'prepared_files': {'ir.json': ir, 'ars_resolved.xml': changed.get('xml', 'x')}}]
-        first = record('c1', 'ir1')
-        self.assertEqual(portable_assets(first), portable_assets(record('c2', 'ir2')))
-        self.assertEqual(first, record('c1', 'ir1'))
-        for name in ('arm', 'hand', 'xml'):
-            self.assertNotEqual(portable_assets(first), portable_assets(record('c1', 'ir1', **{name: 'other'})), name)
+    def test_how_the_files_are_packaged_does_not_decide_compatibility(self):
+        def record(source, **changed):
+            return [{'instance': 'robot', 'model_sha256': 'ir', 'semantics': {'tcp': changed.get('tcp', [0, 0, .1])},
+                     'source': {'pack_id': 'arm', 'actuator_limits': {'j1': changed.get('limit', 10.)}, **source,
+                                'attachment_source': {'pack_id': changed.get('hand', 'hand'), **source}},
+                     'prepared_files': {'ars_resolved.xml': str(source)}, 'render_materials': {0: str(source)}}]
+        checkout = record({'revision': 'c1', 'files': {'arm.xml': 'a'}, 'references': {'/one/mesh.stl': 'm'}})
+        sealed = {'revision': 'c2', 'files': {'arm.xml': 'b', 'sealed-assets/m-mesh.stl': 'm'}}
+        self.assertEqual(portable_assets(checkout), portable_assets(record(sealed)))
+        for name, value in (('tcp', [0, 0, .2]), ('limit', 11.), ('hand', 'other')):
+            self.assertNotEqual(portable_assets(checkout), portable_assets(record(sealed, **{name: value})), name)
+
+    def test_the_record_names_no_folder_of_this_machine(self):
+        source = {'files': self.files, 'references': {str(self.root / 'arm.stl'): 'b', 'C:/ars/base.stl': 'a'},
+                  'asset_digests': {'/one/skin.png': 'c'}}
+        self.execution.model_bindings = [Binding('robot', source, self.binding.kinematic_xml)]
+        self.assertEqual(identity(self.execution)[0]['source'],
+                         {'files': self.files, 'references': ['a', 'b'], 'asset_digests': ['c']})
 
     def test_the_folder_of_the_environment_map_does_not_decide_compatibility(self):
         def digest_of(hdr):

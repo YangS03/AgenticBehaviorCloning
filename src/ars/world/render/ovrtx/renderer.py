@@ -20,6 +20,7 @@ view with ``fy != fx`` is drawn with ``fy = fx`` and says so in ``notes``. A ses
 when the set of image sizes or the sample settings change; focal length and principal point
 changes are written to the live camera prims.
 """
+from contextlib import nullcontext
 import gc
 import os
 from fnmatch import fnmatchcase
@@ -38,6 +39,7 @@ from ars.base.contracts.render.scene import surface_material, ribbon_layout
 from ars.world.physics.core.render_export import export_particle_surface, is_surface_splat
 from ars.world.render.ovrtx import looks
 from ars.world.render.ovrtx.film import film_back, square_pixels
+from ars.world.render.ovrtx.memory import limit_compile_threads, trimmed_compile
 from ars.world.render.ovrtx.stage import (COLOR_VAR, DEFAULT_GLASS, DEPTH_VAR, GLASS_ROUTES, LIGHTS, SHAPES, CameraPrim,
                                             MeshPrim, PointsPrim, author, camera_path, product_path)
 from ars.world.render.poses import shape_world_poses, usd_camera_matrix
@@ -221,6 +223,7 @@ class _Session:
         import warp as wp
         self.ovrtx, self.rtx, self.binding, self.cache = ovrtx, None, None, None
         self.sizes = tuple((c.width, c.height) for c in cameras)
+        self.compiled = False
         self.closed, self.device = False, wp.get_device(description.device)  # base.contracts.render.scene
         sources = description.meshes
         stains, lost = drawn_stains(description, fields, shapes) if fields else ({}, [])
@@ -354,6 +357,7 @@ class _Session:
                                       int(self.device.ordinal) if self.device.is_cuda else 0)
             config.cache_root_path = str(self.cache.path.resolve())
             config.log_file_path = str(self.cache.log.resolve())
+            limit_compile_threads(ovrtx, self.cache.path)
             self.rtx = start_renderer(ovrtx, config)
             report('load')
             self.rtx.open_usd_from_string(stage.GetRootLayer().ExportToString())
@@ -489,7 +493,10 @@ class _Session:
         Returns ``[{'rgb': uint8[H, W, 3], 'depth'?: float32[H, W], 'hdr'?: [H, W, 4]}]``; the linear
         ``HdrColor`` is copied to the host only when ``hdr`` is asked for."""
         ovrtx = self.ovrtx
-        outputs = self.rtx.step(render_products={product_path(j) for j in range(len(views))}, delta_time=1. / 60.)
+        products = {product_path(j) for j in range(len(views))}
+        with nullcontext() if self.compiled else trimmed_compile():  # the pipelines compile in the first step
+            outputs = self.rtx.step(render_products=products, delta_time=1. / 60.)
+        self.compiled = True
         frames = []
         for j in range(len(views)):
             path = product_path(j)

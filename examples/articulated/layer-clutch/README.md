@@ -18,7 +18,7 @@ Add a `layer_clutches` entry to the `ars.object-behavior.v1` sidecar. It names 2
 | Field | Meaning |
 |---|---|
 | `capture_angle` (rad) | A layer this close to a quarter turn snaps in |
-| `unlock_cone` (rad) | Half-angle of the torque cone that starts a turn; default: `capture_angle`. For off-axis fingers on a free core, start with 0.5 for unlocking and 0.1 for capture |
+| `unlock_cone` (rad) | Half-angle of the torque cone that starts a turn; default: `capture_angle`. The most loaded layer inside its cone turns. For off-axis fingers on a free core, start with 0.5 for unlocking and 0.1 for capture |
 | `play` (rad) | Backlash of the blocked layers, about 0.017–0.035 on speedcubes |
 | `switch_window` (rad) | Corner cutting, about 0.1–0.2 and below π/4 |
 | `detent_stiffness` (N·m/rad), `detent_damping` (N·m·s/rad) | Soft click instead of a snap, about 0.2–1 N·m/rad |

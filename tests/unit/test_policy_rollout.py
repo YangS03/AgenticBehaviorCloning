@@ -80,7 +80,7 @@ class PolicyRolloutTests(unittest.IsolatedAsyncioTestCase):
         async def start(tier):
             f.starts.append(tier);number=len(f.starts)
             service.sessions[number]=SimpleNamespace(number=number, budget=Budget(), backend=SimpleNamespace(model='mock', turn=None),
-                                                     policy_pending=None, policy_version=0, queued=[])
+                                                     policy_pending=None, policy_version=0, queued=[], input_lock=asyncio.Lock())
             return number
         f.editor.start = start
         return f
@@ -129,8 +129,8 @@ class PolicyRolloutTests(unittest.IsolatedAsyncioTestCase):
             if roles=='teacher+student':self.assertEqual([a['student']['session'] for a in report['attempts']],[2,3])
 
     async def test_policy_write_starts_the_idle_student_without_a_hint(self):
-        # The cold student gets the task before any policy and ends its turn; the teacher only writes a policy. Before
-        # the fix nothing but a teacher message (a hint) could start the turn the policy applies from: M1 was always 0.
+        # The student gets the task once, when it has a policy to act with; the teacher only writes a policy. Without the
+        # driver's input nothing but a teacher message (a hint) could start the turn the policy applies from.
         directory = self.root/'policy-write';directory.mkdir()
         f = self.fixture(directory, 'teacher+student')
         f.reset_first = False
@@ -139,7 +139,7 @@ class PolicyRolloutTests(unittest.IsolatedAsyncioTestCase):
             if number == 2:
                 student_inputs.append(text)
                 student = f.service.sessions[2]
-                if student.policy_pending is None:return  # no policy, nothing to act with: the turn ends idle
+                self.assertIsNotNone(student.policy_pending)
                 student.policy_pending = None  # applied from this turn
                 await f.finish('succeeded','success',f.episode.coord(),{})
             elif text.startswith('Task:'):
@@ -151,31 +151,44 @@ class PolicyRolloutTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(Rollout,'contacts',new=AsyncMock()):
             result=await asyncio.wait_for(rollout(f.editor,task,roles='teacher+student'),3)
         self.assertEqual(result['outcome']['state'],'succeeded')
-        self.assertEqual(student_inputs,['fixture','fixture'])
+        self.assertEqual(student_inputs,['fixture'])
         report=json.loads((directory/'rollout.json').read_bytes())
         full=next(r for r in report['trajectories'] if r['header']['segment']['kind']=='full')
         self.assertEqual(full['header']['segment']['hints'],
                          dict(before_start=0, inside=0, hint_free=True, intervention_ids=[]))
 
-    async def test_a_student_a_hint_started_still_gets_its_task(self):
+    async def test_a_turn_a_hint_starts_is_not_doubled_and_a_reset_student_has_its_task(self):
         directory = self.root/'hint-first';directory.mkdir()
         f = self.fixture(directory, 'teacher+student')
         f.reset_first = False
-        student_inputs = []
+        inputs, tasks = [], []
+        async def hint(student):
+            async with student.input_lock:  # as AgentTerminalService.send: the leak check comes before the turn starts
+                await asyncio.sleep(.2)
+                student.policy_pending, student.backend.turn = None, 'hint'
         async def send(number, text):
-            student = f.service.sessions.get(2)
-            if number == 2:
-                student_inputs.append(text)
+            if number != 1:
+                inputs.append((number, text))
                 await f.finish('succeeded','success',f.episode.coord(),{})
-            elif text.startswith('Task:'):  # a policy and at once a hint, which starts the turn the policy applies from
-                student.policy_version, student.backend.turn = 1, 'hint'
-            elif json.loads(text)['event']=='attempt_ended':
-                self.curate(f)
+                return
+            event = None if text.startswith('Task:') else json.loads(text)['event']
+            if event is None:  # a policy and at once a hint
+                student = f.service.sessions[2]
+                tasks.append(student.task);student.policy_pending = dict(version=1)
+                f.hint = asyncio.create_task(hint(student))
+                await asyncio.sleep(0)
+                asyncio.get_running_loop().call_later(.5, f.episode.rollout.reset, 'retry')
+            elif event=='attempt_started':
+                student = f.service.sessions[3]
+                tasks.append(student.task);student.policy_pending = dict(version=1)  # a policy alone
+            elif event=='attempt_ended' and f.episode.rollout.success:self.curate(f)
         f.editor.send=send
         task=dict(text='fixture', instructions=['fixture'], scene_file_id='b'*64, scene_sha256='c'*64, plan_id=None)
         with patch.object(Rollout,'contacts',new=AsyncMock()):
-            await asyncio.wait_for(rollout(f.editor,task,roles='teacher+student'),3)
-        self.assertEqual(student_inputs,['fixture'])
+            await asyncio.wait_for(rollout(f.editor,task,roles='teacher+student'),30)
+        again = 'fixture\nThe scene was reset by the teacher.'
+        self.assertEqual(tasks,['fixture',again])
+        self.assertEqual(inputs,[(3,again)])  # none to the student whose turn the hint started
 
     async def limited(self, name, reason, on_ended):
         """A teacher-only episode whose first attempt ends with the budget `reason`; the teacher answers with on_ended."""

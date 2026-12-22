@@ -41,7 +41,7 @@ async def drop(self, names, release_height=None):
             path = repo.materialise_tree(repo.tree(commit), Path(directory)/'scene')
             raw = json.loads(path.read_bytes())
             from ars.base.project.stability import loaded_start
-            from ars.base.records.checkpoint.store import copy_settled_store
+            from ars.base.records.checkpoint.packaged import copy_settled_store
             if not raw.get('initial_checkpoint') and (saved := loaded_start(repo.scene_json).get('initial_checkpoint')):
                 raw['initial_checkpoint'] = copy_settled_store(saved, path.parent)
             authored = {}

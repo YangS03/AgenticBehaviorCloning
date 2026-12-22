@@ -39,6 +39,14 @@ def not_judged(item, batch):
     return V(item, "scene", "unknown", LEVEL, reason=f"not judged: checker ships in batch {batch}")
 
 
+def trial_device(ctx, data):
+    """The device the bound trial ran on, or None when neither its binding nor its outcome names one."""
+    from ars.agent_workflows_verified.checks.video import file_ref
+    binding = data.get("driver_trial") or {}
+    outcome = load_json(file_ref(ctx, binding["outcome"])) if binding.get("outcome") else {}
+    return outcome.get("device") or binding.get("device")
+
+
 def bound_task(ctx, data):
     """(task.json dict, trial steps) of the bound trial (driver_trial) or the replay's task."""
     from ars.agent_workflows_verified.checks.video import file_ref
@@ -71,7 +79,7 @@ def idle_rollout(ctx, data):
     (work / "task.json").write_text(json.dumps(idle_task, indent=1), encoding="utf-8")
     (work / "idle.json").write_text(json.dumps(IDLE), encoding="utf-8")
     ok, parsed, _, err = run_ars(ctx.ws, ["eval", str(work / "task.json"), "--actions", str(work / "idle.json"),
-                                          "--device", "cpu", "--candidate", ctx.ws.config["ars"]["candidate"]], work)
+                                          "--device", str(trial_device(ctx, data) or "cpu"), "--candidate", ctx.ws.config["ars"]["candidate"]], work)
     out = dict(steps=steps, trial_steps=trial_steps, first_success=None, metrics=None, error=None)
     episode = ((parsed or {}).get("episodes") or [{}])[0]
     if not ok or episode.get("status") != "COMPLETE":

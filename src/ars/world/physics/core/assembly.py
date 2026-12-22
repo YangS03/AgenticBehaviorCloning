@@ -437,8 +437,10 @@ def configure_mjwarp(model, options):
     import mujoco_warp
     model.opt.disableflags |= mjwarp_disable_bits(options)
     if getattr(mujoco_warp, "__version__", None) == "4.1.0":
-        from ars.world.physics.backends.mujoco.mjwarp_multiccd import install
-        install()
+        from ars.world.physics.backends.mujoco import mjwarp_ccd_scratch, mjwarp_multiccd, mjwarp_sort_width
+        mjwarp_multiccd.install()
+        mjwarp_sort_width.install()
+        mjwarp_ccd_scratch.install()
 
 
 # MuJoCo 4 speculative contacts (mjENBL_SPECULATIVE): MuJoCo C adds contacts for convex pairs that will close within the

@@ -994,7 +994,7 @@ Write the student's control spec (policy ars.agent-policy.v1: schema, robot, act
 
 Class: `peer`.
 
-Read the student session's events after `since` (an event seq; default 0): messages, tool calls with their results, approvals and turn ends, at most 50 per call (`next` continues). `kinds` narrows them (message, tool_call, approval, done, error). `images` lists every image the student received in this session (from ARS tools and screenshots the user attached), newest first: index (0 = newest), id, source, step, size. Image content is returned only when selected: `image_count` (the newest N), `image_range` [first, last] (indices, inclusive) or `image_ids`. Each returned image costs input tokens (about 1,200 at a 1024 px long side, about 200 at 256 px; the list gives each one's size). `text_only` returns no image content whatever is selected.
+Read the student session's events after `since` (an event seq; default 0): messages, tool calls with their results, approvals and turn ends, at most 50 per call (`next` continues, `more` counts the events left). `kinds` narrows them (message, tool_call, approval, done, error). `images` lists every image the student received in this session (from ARS tools and screenshots the user attached), newest first: index (0 = newest), id, source, step, size. Image content is returned only when selected: `image_count` (the newest N), `image_range` [first, last] (indices, inclusive) or `image_ids`. Each returned image costs input tokens (about 1,200 at a 1024 px long side, about 200 at 256 px; the list gives each one's size). `text_only` returns no image content whatever is selected.
 
 ### ars_student_send
 
@@ -1006,13 +1006,13 @@ Send one user message to the student session: steer its running turn, or start a
 
 Class: `peer`.
 
-Wait until the student's current turn ends (timeout_s 1..600, default 60): status IDLE, TIMEOUT or CLOSED, the turn result and the student's last reply since your last message.
+Wait until the student's current turn ends (timeout_s 1..600, default 60): status IDLE, TIMEOUT or CLOSED, the turn result, the simulation step and time, and the student's last reply since your last message. A TIMEOUT gives each reply once.
 
 ### ars_trace_read
 
 Class: `curate`.
 
-Read attempt outcomes and indexed trace rows. Images remain available by student image ID.
+Read attempt outcomes and indexed trace rows, at most 200 per call. Images remain available by student image ID.
 
 ## 8.13 Checks and scorecard
 

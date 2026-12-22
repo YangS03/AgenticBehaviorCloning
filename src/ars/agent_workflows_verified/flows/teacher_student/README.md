@@ -18,7 +18,8 @@ interventions.
   time, tokens and messages end the episode.
 - With a student, the teacher cannot write to the robot. It receives notices about the end of an attempt, stalls and budgets.
   When it ends its turn after an attempt without starting a new one, the episode closes.
-- The student gets its task at the start of each attempt. When it is idle, it gets the task again with each new policy.
+- The student's first turn in an attempt contains its task, whether a new policy or a hint starts it. When the student is idle, each new policy
+  starts a turn with the task.
 - A policy that the teacher writes takes effect in the student's next turn. Only messages from the teacher to the student count
   as hints. A hint or label must not copy 40 consecutive normalised characters of the plan.
 - Every attempt keeps all samples and its Outcome. The teacher submits only ranges and labels. A `full` segment ends at a

@@ -37,6 +37,7 @@ class Session:
         self.drain_task = None
         # Seq of the event log when the teacher last sent a message (ars_student_wait reads the turn after it).
         self.sent_seq = 0
+        self.reply_seq = 0  # seq of the student's last message ars_student_wait has given to the teacher
         # Images this session received (ARS tools, panel attachments), oldest first: id -> dict(source, mime, data, step,
         # width, height, bytes, t), for the teacher's ars_student_read; outside the event log.
         self.images = collections.OrderedDict()
@@ -63,6 +64,8 @@ class Session:
         self.token_usage = 0
         self.articulation = {}
         self.task_text = ''
+        # A student's task as the driver gives it, and the thread (number) whose first turn had it: see task_due.
+        self.task, self.task_thread = '', 0
         # A delegated worker (service.start `worker`): {id, parent, item}; else None. A session started with `delegation`
         # (session/delegate.py config: prompt, budget_tokens, max_workers, timeout_s, model) may delegate items.
         self.worker = None
@@ -71,6 +74,13 @@ class Session:
     @property
     def active(self):
         return self.backend is not None and self.state not in {'closed', 'failed'}
+
+    def task_due(self, texts):
+        """The driver's task for the first turn of a thread, whoever starts it, when it is not one of `texts`; else ''."""
+        if not self.task or self.task_thread == self.threads:
+            return ''
+        self.task_thread = self.threads
+        return '' if self.task in texts else 'Task: ' + self.task
 
     def chosen_images(self, count=None, span=None, ids=None):
         """The images of this session one ars_student_read call selects, as (id, item); without a selection none."""

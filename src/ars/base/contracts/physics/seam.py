@@ -37,7 +37,9 @@ MUJOCO_WARP_STEP_CARRY = ('cvel', 'cdof_dot')
 MUJOCO_WARP_SLEEP_CARRY = ('tree_asleep', 'tree_awake', 'ntree_awake', 'body_awake', 'body_awake_ind', 'nbody_awake',
                            'dof_awake_ind', 'nv_awake')
 # Per-world fault bits of a batched session (world.physics.core.execution.worlds health signals; learning reads them).
-FAULT_OVERFLOW, FAULT_NONFINITE = 1, 2
+# FAULT_NONFINITE: invalid state, non-finite or a robot speed no simulation step resolves. FAULT_CONTROL: a non-finite
+# actuator input was refused.
+FAULT_OVERFLOW, FAULT_NONFINITE, FAULT_CONTROL = 1, 2, 4
 # MuJoCo 4 spring yield (elasto-plastic joints/tendons): the Newton custom attributes the robot importer declares
 # (world.robots.adapters.newton) and the MuJoCo solver writes into the MjSpec (world.physics.effects.mujoco.plasticity).
 SPRINGYIELD_ATTRIBUTES = ('mujoco:dof_springyield', 'mujoco:tendon_springyield')

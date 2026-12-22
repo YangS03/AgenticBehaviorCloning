@@ -22,6 +22,7 @@ MAX_ATTEMPTS = 8
 class NoticeLimits:
     tcp_m: float = .01
     actions: int = 8
+    still_s: float = 10.  # simulated time: a slow grasp makes eight small calls within one or two seconds
     idle_s: float = 60.
 
 
@@ -133,12 +134,15 @@ class Rollout:
         anchor = attempt['anchor']
         if anchor is None or any(sum((x-y)**2 for x,y in zip(a,b)) >= limits.tcp_m**2 for a,b in zip(anchor,positions)):
             if anchor is not None:self.progress += 1
-            attempt.update(anchor=positions, still=1, applied=1)
+            attempt.update(anchor=positions, still=1, applied=1, still_since=self.episode.sample['time_s'], still_told=False)
             return
         attempt['still'] += 1
         attempt['applied'] += 1
-        if positions and attempt['applied'] == limits.actions:
-            self.notice('stall', fact='TCP displacement below threshold', metres=limits.tcp_m, actions=limits.actions)
+        still_s = self.episode.sample['time_s']-attempt['still_since']
+        if positions and not attempt['still_told'] and attempt['applied'] >= limits.actions and still_s >= limits.still_s:
+            attempt['still_told'] = True
+            self.notice('stall', fact='TCP displacement below threshold', metres=limits.tcp_m, actions=attempt['applied'],
+                        time_s=round(still_s, 2))
 
     def stuck(self):
         """The actor kept calling motion tools without any progress after a silent teacher turn. The time limit leaves room
@@ -249,16 +253,18 @@ class Rollout:
         self.progress += 1
         self.last_activity = time.monotonic()
         if self.student is not None:
-            await editor.send(self.student, self.task['text']+
-                              ('\nThe scene was reset by the teacher.' if len(self.attempts)>1 else ''))
+            student = editor.service.sessions[self.student]
+            student.task = student.task_text = self.task['text'] + (
+                '\nThe scene was reset by the teacher.' if len(self.attempts) > 1 else '')
 
     async def task_to_student(self):
-        """A policy applies from the student's next turn, and only an input starts one: an idle student gets the task again
-        with each policy, so it needs no teacher message (a hint) to act on it."""
+        """Start the turn a new policy applies from: an idle student gets its task again, so it needs no teacher message
+        (a hint). A turn a hint starts has the task from the session (Session.task_due)."""
         editor, student = self.editor, self.editor.service.sessions.get(self.student)
+        # A held input lock is a hint on its way to start that turn.
         if (self.episode.active and student is not None and student.policy_pending is not None
-                and not editor.service.busy(student) and not student.queued):
-            await editor.send(self.student, self.task['text'])
+                and not editor.service.busy(student) and not student.queued and not student.input_lock.locked()):
+            await editor.send(self.student, student.task)
 
     async def finish_attempt(self):
         await asyncio.shield(self.episode.runner)

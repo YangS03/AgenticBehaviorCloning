@@ -554,7 +554,7 @@ class AgentTerminalService:
         target.turn_origin = entries[0]['origin']
         target.next_inputs = entries
         try:
-            prefix = await self._apply_pending(target, [e['text'] for e in entries])
+            prefix = '\n\n'.join(filter(None, [await self._apply_pending(target, texts := [e['text'] for e in entries]), target.task_due(texts)]))
             text = entries[0]['text'] if len(entries) == 1 and entries[0]['mode'] == 'start' else '\n\n'.join(
                 f"[origin={e['origin']}, session={e['origin_session']}]\n{e['text']}" for e in entries)
             images = [e['image'] for e in entries if e['image'] is not None]
@@ -566,7 +566,7 @@ class AgentTerminalService:
                     self._input_event(target, entry, 'unknown', reason=str(exc) or 'turn/start timed out')
         except Exception as exc:
             target.turn_origin, target.next_origin = previous
-            target.next_inputs = []
+            target.next_inputs, target.task_thread = [], 0
             for entry in entries:
                 self._input_event(target, entry, 'rejected', reason=str(exc))
             raise
@@ -625,7 +625,7 @@ class AgentTerminalService:
         before, updated = session.access, session.access.policy is not None
         after = before._replace(policy=pending['policy'])
         fresh = self.fresh_thread(before, after)
-        carried = [(origin, message) for origin, message in session.inbox if message not in sending]
+        carried = [(origin, message) for origin, message in session.inbox if message not in (*sending, session.task)]
         if fresh:
             instructions = rules(after, self._python(after))
             # The CLI reads the MCP tool list and server instructions while it starts the thread (codex.new_thread),
@@ -1014,16 +1014,10 @@ class AgentTerminalService:
         return out
 
     def _student_turn(self, student):
-        """(done event, last assistant reply) of the student's events after the teacher's last message."""
-        done = reply = None
-        for e in self.log.events:
-            if e.get('session') != student.number or e['seq'] <= student.sent_seq:
-                continue
-            if e['kind'] == 'done':
-                done = e
-            elif e['kind'] == 'message' and e.get('role') == 'assistant' and e.get('final'):
-                reply = e.get('text')
-        return done, reply
+        """(done event, last assistant message event) of the student after the teacher's last message."""
+        later = [e for e in reversed(self.log.events) if e.get('session') == student.number and e['seq'] > student.sent_seq]
+        return (next((e for e in later if e['kind'] == 'done'), None),
+                next((e for e in later if e['kind'] == 'message' and e.get('role') == 'assistant' and e.get('final')), None))
 
     async def peer_wait(self, access, timeout_s):
         student = self._peer_student(access)
@@ -1034,11 +1028,14 @@ class AgentTerminalService:
                 break
             await asyncio.sleep(.2)
         status = 'CLOSED' if not student.active else 'IDLE' if done is not None else 'TIMEOUT'
-        out = {'status': status, 'session': student.number, **self._nudge(student)}
+        sample = (self.published_sample() or (None, {}))[1]
+        out = {'status': status, 'session': student.number, **{k: sample[k] for k in ('step', 'time_s') if k in sample},
+               **self._nudge(student)}
         if done is not None:
             out['turn'] = {k: done.get(k) for k in ('status', 'error') if done.get(k) is not None}
-        if reply is not None:
-            out['reply'] = reply[-PEER_TEXT:]
+        # A wait that timed out gives a reply once: an old one read again looks like news.
+        if reply is not None and (done is not None or reply['seq'] > student.reply_seq):
+            out['reply'], student.reply_seq = (reply.get('text') or '')[-PEER_TEXT:], reply['seq']
         return out
 
     @staticmethod
@@ -1067,7 +1064,7 @@ class AgentTerminalService:
         picked = [e for e in self.log.events if e.get('session') == student.number and e['seq'] > (since or 0)
                   and e['kind'] in wanted and not ('delta' in e and not e.get('final'))
                   and not (e['kind'] in {'message', 'tool_call'} and not e.get('final'))]
-        out = {'session': student.number, 'state': student.state, 'events': [], 'next': since or 0, 'images': listed, 'returned': [key for key, _ in chosen],
+        out = {'session': student.number, 'state': student.state, 'events': [], 'next': since or 0, 'more': len(picked), 'images': listed, 'returned': [key for key, _ in chosen],
                'budget': {'bytes': student.image_bytes, 'limit_bytes': PEER_IMAGE_BYTES, 'evicted_oldest': student.images_evicted},
                'policy': self._peer_policy(student), **self._nudge(student)}
         # A page is cut between events, so the result is whole JSON within RESULT_LIMIT and its `next` is never lost.
@@ -1078,7 +1075,7 @@ class AgentTerminalService:
             if out['events'] and size > RESULT_LIMIT:
                 break
             out['events'].append(event)
-            out['next'] = e['seq']
+            out['next'], out['more'] = e['seq'], out['more'] - 1
         if not chosen:
             return out
         # One image block per selected image (in the order selected), then the JSON text.

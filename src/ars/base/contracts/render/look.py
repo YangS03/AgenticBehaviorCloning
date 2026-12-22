@@ -11,6 +11,7 @@ import json
 from fnmatch import fnmatchcase
 from pathlib import Path, PurePosixPath
 import posixpath
+import warnings
 import xml.etree.ElementTree as ET
 
 from ars.base.contracts.render.appearance import TEXTURE_SLOTS, material_fields
@@ -142,16 +143,18 @@ def appearance_rules(look, label_prefix, scene_root):
 
 def read_scene_looks(scene_root, objects):
     """{object: normalized look} of the v2 look files of ``objects`` under ``scene_root`` (texture ``file`` paths
-    absolute). Left out: objects without a look file and invalid files,
-    so a look never stops a scene from loading; the look checks (rubric VIS-04) report invalid ones."""
+    absolute). Left out: objects without a look file, and invalid files with
+    a warning that names the file and the fault, so a look never stops a scene from loading."""
     root, looks = Path(scene_root), {}
     for name in objects:
         path = root / LOOK_DIR / f'{name}.json'
         try:
             raw = json.loads(path.read_text(encoding='utf-8'))
             looks[name] = normalize_look(raw, name, scene_root=root)
-        except (OSError, ValueError):
+        except FileNotFoundError:
             continue
+        except (OSError, ValueError) as exc:
+            warnings.warn(f"look file {path} ignored, {name!r} keeps its default material: {exc}", stacklevel=2)
     return looks
 
 

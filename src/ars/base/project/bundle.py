@@ -5,8 +5,7 @@ import importlib.metadata
 import io
 import json
 import os
-import re
-from pathlib import Path, PureWindowsPath
+from pathlib import Path
 import shutil
 import sys
 import tarfile
@@ -14,6 +13,7 @@ import tempfile
 import time
 
 from ars.base.contracts.scene.repo import RULE as REFERENCE_RULE, EVIDENCE_FILES, EVIDENCE_PATH_KEYS, ExtractedFrames, VIDEO_EVIDENCE_FIELDS, dependency_payload, mesh_collections, package_errors, reference_errors, resolve_reference, scene_references
+from ars.base.project.mesh_files import mesh_materials, mjcf_mesh_bytes
 from ars.base.project.store import PackReader, ProjectStore, pack, unpack
 from ars.base.project.scene_repo import SceneRepo, _run
 from ars.base.project.plan import plan_files, read_plan, save_plan, validate_plan
@@ -241,33 +241,6 @@ def _resolve_input(value, target, source_root_id):
     return path
 
 
-def _mjcf_mesh_bytes(asset, raw):
-    # MJCF assigns geom materials itself. Some upstream OBJs declare a sibling MTL that was never shipped.
-    # Keywords are found with bytes.find and kept only at a line start: a (?m)^ regex scans every line, ~15 ms per
-    # catalogue mesh when open_scene reads referenced meshes back. Same bytes as dropping
-    # (?m)^(?:mtllib|usemtl)[ \t]+[^\n]*\n? lines.
-    if asset.suffix.lower() == '.obj' and b'mtllib' in raw:
-        libraries = [m.group(1) for m in re.finditer(rb'mtllib[ \t]+([^\r\n]+)', raw)
-                     if m.start() == 0 or raw[m.start() - 1] == 10]
-        if libraries and all(PureWindowsPath(name).name == name and not (asset.parent/name).exists()
-                             for name in (line.decode().strip() for line in libraries)):
-            spans = sorted(_material_lines(raw, b'mtllib') + _material_lines(raw, b'usemtl'))
-            return b''.join(raw[end:start] for end, (start, _) in zip([0] + [e for _, e in spans], spans)) + raw[spans[-1][1]:]
-    return raw
-
-
-def _material_lines(raw, keyword):
-    """(start, end) of each line of `raw` that starts with `keyword` and a space or tab, its newline included."""
-    spans, at = [], raw.find(keyword)
-    while at >= 0:
-        after = at + len(keyword)
-        if (at == 0 or raw[at - 1] == 10) and raw[after:after + 1] in (b' ', b'\t'):
-            end = raw.find(b'\n', after)
-            spans.append((at, len(raw) if end < 0 else end + 1))
-        at = raw.find(keyword, at + 1)
-    return spans
-
-
 def _seal_provenance(provenance):
     """Keep source revisions and file digests without paths to the composition machine."""
     refs = provenance.pop('references', [])
@@ -341,8 +314,18 @@ def _copy_pack(item, target, source_root_id, *, robot_manager, passive=False):
                         asset = (source/Path(xml).parent/options.get('meshdir' if node.tag == 'mesh' else 'texturedir', '')/node.get('file')).resolve()
                         content = asset.read_bytes()
                         if allowed.get(str(asset)) != sha(content):raise ValueError('unlisted or changed robot asset')
-                        if node.tag == 'mesh':content = _mjcf_mesh_bytes(asset, content)
-                        destination = Path(xml).parent/'sealed-assets'/(sha(content)+'-'+asset.name)
+                        materials = {}
+                        if node.tag == 'mesh':
+                            content = mjcf_mesh_bytes(asset, content)
+                            materials = mesh_materials(asset, content)
+                        folder = Path(xml).parent/'sealed-assets'
+                        destination = folder/(sha(content)+'-'+asset.name)
+                        if materials:  # the mesh names them by relative path: one folder holds it and them
+                            for part, data in materials.items():
+                                if allowed.get(str((asset.parent/part).resolve())) != sha(data):raise ValueError('unlisted or changed robot asset')
+                            folder /= sha(canonical({n: sha(d) for n, d in {**materials, asset.name: content}.items()}))
+                            destination = folder/asset.name
+                            files.update({(folder/part).as_posix(): data for part, data in materials.items()})
                         files[destination.as_posix()] = content
                         if 'name' not in node.attrib:  # MuJoCo names an unnamed asset after its file stem
                             node.set('name', Path(node.get('file')).stem)

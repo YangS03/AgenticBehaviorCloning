@@ -250,7 +250,8 @@ TOOLS = {
                                       'kind': {'type': 'string', 'enum': ['arrow', 'box', 'circle', 'label']},
                                       'coords': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 4},
                                       'text': {'type': 'string'}}, ('kind', 'coords'))}}, ('image_id', 'shapes'))}, ('text',))),
-    'ars_student_wait': (False, 'Wait until the student\'s turn ends; returns its status, turn result and last reply.',
+    'ars_student_wait': (False, 'Wait until the student\'s turn ends; returns its status, turn result, last reply and '
+                         'the simulation step. TIMEOUT gives a reply only once.',
                          obj({'timeout_s': {'type': 'number', 'minimum': 1, 'maximum': 600, 'default': 60}})),
     'ars_interventions': (False, 'Teacher interventions of this run or a closed episode\'s run_dir, with blocked attempts and '
                           'rule hits.',
@@ -261,7 +262,7 @@ TOOLS = {
         'run_dir': {'type': 'string'}},
         ('intervention_id', 'reason')), auto_approve=lambda _: True),
     'ars_plan_read': (False, 'Read the scene plan, or one step of it; images only when selected.', PLAN_SCHEMA),
-    'ars_student_read': (False, 'Read the student\'s events after `since` (at most 50 per call; `next` continues) and the list of '
+    'ars_student_read': (False, 'Read the student\'s events after `since` (at most 50 per call; `next` continues, `more` are left) and the list of '
                          'its images, newest first (index 0). Image content comes only for image_count (newest N), image_range '
                          '[first, last] or image_ids; each image costs about 1,200 tokens at 1024 px.',
                          obj({'since': {'type': 'integer', 'minimum': 0},
@@ -384,8 +385,8 @@ TOOL_TAGS = {
     # The student's events mix every level (its own tier decides what it saw): world, so only a teacher tier that sees
     # world data gets them (tier 2 sees every tag).
     'ars_student_send': ('peer', {'status': 'meta', 'session': 'meta', 'hits': 'meta'}),
-    'ars_student_wait': ('peer', {'status': 'meta', 'session': 'meta', 'turn': 'meta', 'reply': 'world'}),
-    'ars_student_read': ('peer', {'session': 'meta', 'state': 'meta', 'next': 'meta', 'events': 'world', 'images': 'meta',
+    'ars_student_wait': ('peer', {'status': 'meta', 'session': 'meta', 'step': 'meta', 'time_s': 'meta', 'turn': 'meta', 'reply': 'world'}),
+    'ars_student_read': ('peer', {'session': 'meta', 'state': 'meta', 'next': 'meta', 'more': 'meta', 'events': 'world', 'images': 'meta',
                                   'returned': 'meta', 'budget': 'meta', tags.IMAGE: 'image-any'}),
     'ars_student_interrupt': ('peer', {'status': 'meta', 'session': 'meta'}),
     # The student's policy is its robot spec; the version / pending state and record path are meta.
@@ -427,7 +428,7 @@ def rules(access=tags.FULL, ars_python=None):
     has = access.classes.__contains__
     read = has('scene-read')
     time = has('sim-time')
-    out = ["""You are working inside the ARS editor (agenticReal2Sim): a physics simulator of a real scene. The user watches the
+    out = ["""You are working inside the ARS editor: a physics simulator of a real scene. The user watches the
 same scene in the editor next to this panel."""]
     if access.withheld and not access.classes:
         out.append("""- This session has no ARS tools: the driver withholds them all, and a call to one is refused. Use your shell.""")

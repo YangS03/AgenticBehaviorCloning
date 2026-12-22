@@ -5,9 +5,10 @@ from typing import Any
 import newton
 import numpy as np
 import warp as wp
-from ars.base.contracts.physics.seam import FAULT_NONFINITE, FAULT_OVERFLOW, MUJOCO_CAPACITY_BITS
+from ars.base.contracts.physics.seam import FAULT_CONTROL, FAULT_NONFINITE, FAULT_OVERFLOW, MUJOCO_CAPACITY_BITS
 from ars.world.physics.core.execution.controls import RobotControls
 from ars.world.physics.core.execution.execution import Execution, stored_rounding
+from ars.world.physics.core.execution.speed_bounds import impossible_speeds
 
 # Per-world state columns of a batched reset / observation and the layout field giving their per-world width.
 STATE_COLUMNS = (('body_q', 'bodies'), ('body_qd', 'bodies'), ('joint_q', 'coords'), ('joint_qd', 'dofs'))
@@ -15,7 +16,9 @@ CONTROL_COLUMNS = (('joint_target_q', 'targets'), ('joint_target_qd', 'dofs'), (
 # Per-world health signals, reduced on the device after every
 # control step. PEAK columns are maxima (nonfinite: a count) since the last health_signals() call or that world's
 # reset; NOW columns belong to the last step (ROBOT_CONTACT: a robot geom touched a free body). Fault bits:
-# 1 = capacity overflow, 2 = non-finite state.
+# 1 = capacity overflow, 2 = invalid state (non-finite, or a robot speed beyond speed_bounds.impossible_speeds: a
+# diverged world passes through speeds of 1e9 m/s and more before its first NaN), 4 = a non-finite actuator input was
+# refused (the previous input stayed). PEAK_NONFINITE counts the invalid values of bit 2.
 PEAK_NONFINITE, PEAK_SPEED, PEAK_UP, PEAK_DEPTH, PEAK_PAIR_A, PEAK_PAIR_B, PEAK_LIMIT, PEAK_ITER = range(8)
 PEAK = wp.constant(8)
 NOW_NONFINITE, NOW_CONTACTS, NOW_ENERGY, NOW_DEPTH, NOW_ROBOT_CONTACT = range(5)
@@ -61,9 +64,9 @@ def _coord_signals(coords: int, lower: wp.array(dtype=float), upper: wp.array(dt
 
 
 @wp.kernel
-def _dof_signals(dofs: int, joint_qd: wp.array(dtype=float), now: wp.array(dtype=float)):
+def _dof_signals(dofs: int, bound: wp.array(dtype=float), joint_qd: wp.array(dtype=float), now: wp.array(dtype=float)):
     i = wp.tid()
-    if not wp.isfinite(joint_qd[i]):
+    if not wp.isfinite(joint_qd[i]) or wp.abs(joint_qd[i]) > bound[i]:
         wp.atomic_add(now, (i // dofs) * NOW + 0, 1.0)
 
 
@@ -209,11 +212,16 @@ def _take_health(peak: wp.array(dtype=float), now: wp.array(dtype=float), faults
 
 @wp.kernel
 def _gather_rows_clamped(rows: wp.array(dtype=wp.int32), width: int, src: wp.array(dtype=wp.float32),
-                         lower: wp.array(dtype=wp.float32), upper: wp.array(dtype=wp.float32), dst: wp.array(dtype=wp.float32)):
+                         lower: wp.array(dtype=wp.float32), upper: wp.array(dtype=wp.float32), dst: wp.array(dtype=wp.float32),
+                         faults: wp.array(dtype=wp.int32)):
     i = wp.tid()
     row = rows[i // width]
     if row >= 0:
-        dst[i] = wp.clamp(src[row * width + i % width], lower[i], upper[i])
+        value = src[row * width + i % width]
+        if wp.isfinite(value):
+            dst[i] = wp.clamp(value, lower[i], upper[i])
+        else:
+            wp.atomic_or(faults, i // width, FAULT_CONTROL)
 
 
 @dataclass(frozen=True)
@@ -288,6 +296,7 @@ class WorldExecution(Execution):
             for binding in self.model_bindings:
                 for name,index in binding.actuators.items():
                     if binding.ranges[name] is not None:lower[index],upper[index]=binding.ranges[name]
+            self._policy_driven=len({name for (world,_),drive in self._legged.items() if world==0 for name in ((drive.binding.instance,m) for m in drive.motor)})
             self._ctrl_lower,self._ctrl_upper=wp.array(lower,device=device),wp.array(upper,device=device)
         self._all_rows=wp.array(np.arange(layout.count,dtype=np.int32),device=device)
         self._mjw=self.solver.mjw_data if self.config.solver=="mujoco" and device.is_cuda else None
@@ -306,6 +315,7 @@ class WorldExecution(Execution):
         self._limit_lower,self._limit_upper=wp.array(lower,device=device),wp.array(upper,device=device)
         self._peak=wp.zeros(layout.count*int(PEAK),dtype=wp.float32,device=device);self._now=wp.zeros(layout.count*int(NOW),dtype=wp.float32,device=device)
         self._fault_bits=wp.zeros(layout.count,dtype=wp.int32,device=device);self._zero_int=wp.zeros(layout.count,dtype=wp.int32,device=device)
+        self.speed_bound=wp.array(impossible_speeds(self),dtype=wp.float32,device=device)
         self._contacted_zero=wp.zeros_like(self._contacted)
         # Reused by every reset: row maps (world -> source row, then world -> caller row; -1 = untouched) and the solver's
         # world mask. health_tensors() snapshots.
@@ -376,8 +386,8 @@ class WorldExecution(Execution):
                        per_world_faults=True,per_world_params=self.config.solver=="mujoco" and self.model.device.is_cuda)
 
     def _check_capacity(self):
-        """Per-world health reduction after each control step; capacity overflow and non-finite state flag their world
-        (``world_faults``) instead of latching the session. Before the signal buffers exist (Execution's warmup) the
+        """Per-world health reduction after each control step; capacity overflow and invalid state (non-finite, or an impossible
+        robot speed) flag their world (``world_faults``) instead of latching the session. Before the signal buffers exist (Execution's warmup) the
         single-world check applies, so a scene whose declared capacity overflows at rest still fails to build."""
         if getattr(self,'_fault_bits',None) is None:return super()._check_capacity()
         layout,device,launch=self.layout,self.model.device,wp.launch
@@ -385,7 +395,8 @@ class WorldExecution(Execution):
         launch(_body_signals,dim=self.model.body_count,inputs=[layout.bodies,self._free,self._contacted,self.model.body_mass,self.model.body_inertia,self.model.body_com,
                                                                  self.config.gravity,self.state_0.body_q,self.state_0.body_qd,self._peak,self._now],device=device)
         if layout.coords:launch(_coord_signals,dim=self.model.joint_coord_count,inputs=[layout.coords,self._limit_lower,self._limit_upper,self.state_0.joint_q,self._peak,self._now],device=device)
-        if layout.dofs:launch(_dof_signals,dim=self.model.joint_dof_count,inputs=[layout.dofs,self.state_0.joint_qd,self._now],device=device)
+        if layout.dofs:launch(_dof_signals,dim=self.model.joint_dof_count,inputs=[layout.dofs,self.speed_bound,self.state_0.joint_qd,self._now],device=device)
+        for (world,_),drive in self._legged.items():drive.flag(self._fault_bits,world)
         overflow=niter=self._zero_int
         if self._mjw is not None:
             d=self._mjw;contact=[d.nacon,d.contact.worldid,d.contact.dist,d.contact.geom,self._ngeom,self._geom_body,self._free]
@@ -587,15 +598,20 @@ class WorldExecution(Execution):
     def set_controls(self,values,*,world_ids=None):
         """Batched actuator inputs of the imported robots: one row of ``actuators`` float32 per world in ``world_ids``
         (all worlds when None), torch tensor or Warp array on this device. Each input is clamped to its declared
-        ctrlrange on the device; position actuators take joint position targets this way. Inputs of control-stack
+        ctrlrange on the device; position actuators take joint position targets this way. A non-finite input is refused
+        on the device: the actuator keeps its previous input and the world gets the fault bit FAULT_CONTROL. The motors
+        of a robot driven by its gait policy (LeggedDrive) ignore their columns. Inputs of control-stack
         robots become joint_target waypoints (ramped at the stack's limits), the others are written directly."""
         if not self.actuators:raise ValueError('scene has no imported robot actuators')
+        if self._policy_driven==self.actuators:
+            raise ValueError('every actuator of this scene is driven by a gait policy (locomotion pack): set_controls has no '
+                             'effect; command the base twist, or train on a pack without a locomotion policy')
         worlds=None if world_ids is None else self._worlds(world_ids)
         with self._access():
             self._require_checkpoint_action()
             ctrl=self.control.mujoco.ctrl
             src=self._column(values,'ctrl',ctrl,self.layout.count if worlds is None else len(worlds),keep=True)
-            write=lambda:wp.launch(_gather_rows_clamped,dim=len(ctrl),inputs=[self._rows(worlds,True),self.actuators,src,self._ctrl_lower,self._ctrl_upper,ctrl],device=self.model.device)
+            write=lambda:wp.launch(_gather_rows_clamped,dim=len(ctrl),inputs=[self._rows(worlds,True),self.actuators,src,self._ctrl_lower,self._ctrl_upper,ctrl,self._fault_bits],device=self.model.device)
             from ars.world.physics.control.stack import control_stack_of
             if (stack:=control_stack_of(self)) is None:return write()
             mask=None

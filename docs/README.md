@@ -7,6 +7,7 @@ Where each feature of ARS lives, how you select it, how mature it is, and which 
 | You want to | Read |
 |---|---|
 | install ARS and check the installation | [SETUP.md](../SETUP.md) |
+| know what machine ARS needs, and how long it takes to start | [requirements](requirements.md) |
 | see examples | [examples](../examples/README.md) |
 | run a command | [command line](../src/ars/front/cli/README.md) |
 | use one task from Python | [`ars.env`](../src/ars/env/README.md) |

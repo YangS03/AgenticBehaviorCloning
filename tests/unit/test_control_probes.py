@@ -135,6 +135,37 @@ def ctx(record):
 TRIAL = {"driver_trial": {"samples": {"path": "s.npz"}, "outcome": {"path": "o.json"}}}
 
 
+class Rollouts(unittest.TestCase):
+    """How the checkers run the probe rollouts of a trial."""
+
+    def test_a_long_replay_reports_its_progress(self):
+        from ars.app.evaluation import control_replay
+        status = SimpleNamespace(step=0, done=False)
+        env = SimpleNamespace(evaluate=lambda: status, replay_controls=lambda samples: None,
+                              step=lambda action: setattr(status, "step", status.step + action["payload"]["count"]))
+        long = dict(arrays=dict(tick=np.arange(1200)))
+        with mock.patch.object(control_replay, "emit_progress") as progress:
+            control_replay.run_stream(env, "s.npz", long)
+        self.assertEqual([(c.args[1], c.args[2]) for c in progress.call_args_list], [(500, 1200), (1000, 1200), (1200, 1200)])
+
+    def test_the_idle_rollout_runs_on_the_device_of_the_trial(self):
+        from ars.agent_workflows_verified.checks import probes
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, value in {"scene.json": {}, "task.json": dict(max_steps=50),
+                                "outcome.json": dict(coord=dict(step=40), device="cuda:0")}.items():
+                (root / name).write_text(json.dumps(value))
+            from ars.agent_workflows_verified.scene_tools.lib import sha256_file
+            ref = lambda name: dict(path=name, sha256=sha256_file(root / name))
+            ws = SimpleNamespace(root=root, scene_json=root / "scene.json", config=dict(ars=dict(candidate="c")))
+            run = SimpleNamespace(ws=ws, run_dir=root / "run", th=ctx({}).th)
+            trial = {"driver_trial": dict(task=ref("task.json"), outcome=ref("outcome.json"))}
+            with mock.patch.object(probes, "run_ars", return_value=(False, None, "", "stop")) as call:
+                probes.idle_rollout(run, trial)
+            args = call.call_args.args[1]
+            self.assertEqual(args[args.index("--device") + 1], "cuda:0")
+
+
 class Checkers(unittest.TestCase):
     def setUp(self):
         patch = mock.patch.object(control, "_trial", return_value=(Path("s.npz"), {"state": "succeeded"}))

@@ -32,6 +32,8 @@ This page starts from nothing: get the code and the data, build the environment,
 | uv download cache | 10–12 GB in `<artifact root>/cache/uv`; you can delete it after the build. The build needs 16 GB of free space to start. |
 | OVRTX environment | about 2.6 GB, plus about 0.5 GB for each shader cache slot |
 
+Start times, RAM and GPU memory are in [What ARS needs](docs/requirements.md).
+
 Reserve at least 30 GB. Kernel caches and run outputs grow with use and lie outside the repository.
 
 ## 2. Get the code

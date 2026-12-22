@@ -8,7 +8,7 @@ from ars.base.contracts.scene.rules import resolve
 from ars.base.contracts.scene.stitches import stitch_value
 from ars.base.contracts.world_frame import METRES_PER_UNIT, rotation_matrix
 from ars.base.tasks.measures import MEASURES, measure
-from ars.base.tasks.particle_goals import normalised, particle_value
+from ars.base.tasks.particle_goals import body_index, normalised, particle_value
 from ars.base.tasks.python_goal import python_check
 
 
@@ -224,7 +224,7 @@ class GoalEvaluator:
                 # fraction of the area with gloss >= k / 100 at k = ceil(100 gloss) (wiping snapshot `polish`)
                 polish=s["surface_state"][g.subject]["polish"]
                 value=(polish["regions"][g.other] if g.other else polish["gloss_at_least"])[math.ceil(round(g.level*100,9))]
-            elif g.kind=="body_axis":value=s['body_q'][resolve(s['body_names'],g.subject)][g.index]
+            elif g.kind=="body_axis":value=s['body_q'][body_index(s,g.subject)][g.index]
             elif g.kind in {"piece_count","piece_volume","piece_length"}:
                 state = s['pieces'][g.subject.split('/')[0]]
                 if g.kind=="piece_count":
@@ -263,7 +263,7 @@ class GoalEvaluator:
                                               f"{label}.presses":s['surface_canvas'][g.subject]['presses'],label:success})
             elif g.kind=="particle_load":
                 # Downward force (N) the particles applied to the body over the last control step (two-way scenes).
-                body=s['body_names'][resolve(s['body_names'],g.subject)]
+                body=s['body_names'][body_index(s,g.subject)]
                 value=-s['particle_loads'].get(body,[0.,0.,0.])[2]
             elif g.kind=="film_state":value=s['film_state'][g.subject][g.other]
             elif g.kind in {"object_joint","object_joint_velocity"}:
@@ -336,10 +336,10 @@ def finish(verdict,*,diverged,request,step,limit,terminate_on_success):
 
 
 def _relative(snapshot, subject, frame):
-    pose=snapshot['body_q'][resolve(snapshot['body_names'],subject)]
+    pose=snapshot['body_q'][body_index(snapshot,subject)]
     rotation=rotation_matrix(normalised(pose[3:]));position=pose[:3]
     if frame=="world":return position,rotation
-    base=snapshot['body_q'][resolve(snapshot['body_names'],frame)];basis=rotation_matrix(normalised(base[3:]))
+    base=snapshot['body_q'][body_index(snapshot,frame)];basis=rotation_matrix(normalised(base[3:]))
     return ([sum(basis[j][i]*(position[j]-base[j]) for j in range(3)) for i in range(3)],
             [[sum(basis[k][i]*rotation[k][j] for k in range(3)) for j in range(3)] for i in range(3)])
 

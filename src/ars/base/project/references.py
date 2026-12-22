@@ -45,8 +45,8 @@ def _catalogue(ref):
         return where, None, f"no file at {path}"
     candidates = _line_endings(path.read_bytes())
     if ref.get("transform") == "mjcf-mesh":
-        from ars.base.project.bundle import _mjcf_mesh_bytes
-        candidates = (_mjcf_mesh_bytes(path, raw) for raw in candidates)  # lazily: read stops at the first match
+        from ars.base.project.mesh_files import mjcf_mesh_bytes
+        candidates = (mjcf_mesh_bytes(path, raw) for raw in candidates)  # lazily: read stops at the first match
     elif ref.get("transform") is not None:
         raise SceneReferenceError(f"unknown reference transform {ref['transform']!r}")
     return f"{where} ({path})", candidates, None

@@ -22,6 +22,7 @@ import mujoco
 import numpy as np
 import torch
 
+from ars.base.contracts.physics.seam import FAULT_CONTROL, FAULT_OVERFLOW
 from ars.base.contracts.scene.config import SceneConfig
 from ars.app.learning.speed import learning_speed
 from ars.world.scene.compiler import compile_scene
@@ -33,6 +34,7 @@ from ars.app.learning.tasks.motion_tracking.motion import MotionSet
 PHYSICS = dict(control_hz=50, substeps=4, solver_iterations=10, mujoco_integrator='implicitfast',
                solver_options=dict(ls_iterations=20, cone='pyramidal', impratio=1), mujoco_njmax=250, mujoco_nconmax=35)
 GRAVITY_DIR = (0., 0., -1.)
+REWARD_FLOOR = 10.  # a step costs at most this many times the largest step reward
 
 
 @dataclass(frozen=True)
@@ -107,6 +109,13 @@ class MotionTrackingEnv:
         self.nominal_params = None
         self.randomization = None
         self.clip_end = torch.zeros(w, dtype=torch.bool, device=device)
+        # Worlds the last step ended for a simulation fault (not a task outcome), and running counts of their causes:
+        # invalid state, capacity overflow, refused non-finite action. The counts are device tensors; read them rarely.
+        self.diverged = torch.zeros(w, dtype=torch.bool, device=device)
+        self.fault_counts = torch.zeros(3, dtype=torch.long, device=device)
+        # The reward of one step without a fault, bounded below: the penalties are unbounded in the action and the state.
+        self.min_step_reward = -REWARD_FLOOR * self.max_step_reward()
+        self._bad_actions = torch.zeros(1, dtype=torch.long, pin_memory=str(device).startswith('cuda'))
 
     # -- model layout ------------------------------------------------------------------------------------------------
     def _layout(self, m):
@@ -256,7 +265,14 @@ class MotionTrackingEnv:
 
     def step(self, action):
         """One control step for every world; ended worlds restart. Returns (reward (W,) already x step_dt,
-        terminated (W,) bool: fell or non-finite state, truncated (W,) bool: clip end or time limit)."""
+        terminated (W,) bool: fell or a simulation fault, truncated (W,) bool: clip end or time limit).
+
+        A simulation fault (``diverged``: invalid state, capacity overflow or a non-finite action) ends the world with
+        zero reward, counted in ``fault_counts``. A non-finite action also raises FloatingPointError at one of the next
+        steps: the check does not wait for the device."""
+        if int(self._bad_actions[0]):
+            raise FloatingPointError(f'the policy gave non-finite actions in {int(self._bad_actions[0])} world steps '
+                                     '(NaN or infinity in the action tensor); those worlds were ended and reset')
         self.prev_action, self.action = self.action, action
         target = self.default_joint_pos + self.action_scale * action - self.encoder_bias
         self.execution.set_controls(target[:, self.ctrl_columns].contiguous())
@@ -265,11 +281,18 @@ class MotionTrackingEnv:
         self.read_state()
         terminated, truncated = self._terminations()
         reward = self._reward()
-        # A world whose physics state blew up (NaN/Inf) ends as a fall with zero reward and restarts, as mjlab's
-        # nan_detection termination does; otherwise its NaN reward reaches the learners and the reset sampler.
-        broken = ~torch.isfinite(self.full_state()).all(-1)
-        terminated = terminated | broken
-        reward = torch.where(broken | ~torch.isfinite(reward), 0., reward)
+        # A world whose physics is not a valid result (invalid state, dropped contacts or constraint rows) ends as a
+        # fall with zero reward and restarts, as mjlab's nan_detection termination does; otherwise its reward reaches
+        # the learners and the reset sampler.
+        faults = self.execution.health_tensors()['faults']
+        refused = (faults & FAULT_CONTROL) != 0
+        overflow = (faults & FAULT_OVERFLOW) != 0
+        invalid = ((faults & ~(FAULT_CONTROL | FAULT_OVERFLOW)) != 0) | ~torch.isfinite(self.full_state()).all(-1)
+        self.diverged = invalid | overflow | refused
+        self.fault_counts += torch.stack((invalid, overflow, refused), -1).sum(0)
+        self._bad_actions.copy_(self.fault_counts[2:], non_blocking=True)
+        terminated = terminated | self.diverged
+        reward = torch.where(self.diverged | ~torch.isfinite(reward), 0., reward.clamp(min=self.min_step_reward))
         done = terminated | truncated
         self.reset(done)
         self.observe()

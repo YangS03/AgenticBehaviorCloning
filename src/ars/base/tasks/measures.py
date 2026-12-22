@@ -8,9 +8,8 @@ newtons; positions in world units are scaled by METRES_PER_UNIT as relative_pose
 """
 import math
 from functools import lru_cache
-from ars.base.contracts.scene.rules import resolve
 from ars.base.contracts.world_frame import METRES_PER_UNIT, rotation_matrix
-from ars.base.tasks.particle_goals import normalised, particle_points, shell_readout
+from ars.base.tasks.particle_goals import body_index, normalised, particle_points, shell_readout
 
 
 def _stat(values, stat):
@@ -22,7 +21,7 @@ def _stat(values, stat):
 def _frame(sample, frame):
     """(origin, basis) of `frame` ('world' or a body) in the sample: local = basis^T (p - origin)."""
     if frame == 'world':return (0., 0., 0.), ((1., 0., 0.), (0., 1., 0.), (0., 0., 1.))
-    pose = sample['body_q'][resolve(sample['body_names'], frame)]
+    pose = sample['body_q'][body_index(sample, frame)]
     return pose[:3], rotation_matrix(normalised(pose[3:]))
 
 
@@ -127,7 +126,7 @@ def _indentation(goal, sample, rest):
 
 def _body_speed(goal, sample):
     """World-frame speed of a body: its centre of mass (linear, m/s) or its rotation (angular, rad/s)."""
-    twist = sample['body_qd'][resolve(sample['body_names'], goal.subject)]
+    twist = sample['body_qd'][body_index(sample, goal.subject)]
     return math.hypot(*twist[3:6]) if goal.stat == 'angular' else math.hypot(*twist[:3])*METRES_PER_UNIT
 
 
@@ -220,22 +219,9 @@ def _inside(p,region,position,axis):
 
 def body_points(sample, body, points):
     """World positions of body-local `points` (a tool tip, a spoon bowl's centre) of `body` in the sample."""
-    pose = sample['body_q'][_body(sample,body)]
+    pose = sample['body_q'][body_index(sample,body)]
     basis = rotation_matrix(normalised(pose[3:]))
     return [[float(pose[j]) + sum(basis[j][i]*p[i] for i in range(3)) for j in range(3)] for p in points]
-
-
-def _body(sample,name):
-    """An instance names its unique articulation root. A single-link instance also works in pose-only samples."""
-    labels = sample['body_names']
-    if '/' in name or name in labels:return resolve(labels,name)
-    links = [i for i,label in enumerate(labels) if label.startswith(name+'/')]
-    if len(links)==1:return links[0]
-    for entity in sample.get('articulations',{}).get('entities',()):
-        if entity.get('entity_id')==name:
-            roots = [b['index'] for b in entity['bodies'] if b['parent'] not in links]
-            if len(roots)==1:return roots[0]
-    raise ValueError(f'{name} needs a unique root body; give <instance>/<link> or record articulations')
 
 
 def _piece_points(goal,sample,root):
@@ -269,7 +255,7 @@ def _members(goal,sample,names):
         elif goal.points:
             yield from body_points(sample,name,goal.points)
         else:
-            yield sample['body_q'][_body(sample,name)][:3]
+            yield sample['body_q'][body_index(sample,name)][:3]
 
 
 @lru_cache(maxsize=16)

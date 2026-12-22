@@ -7,12 +7,16 @@ stream ends or the trial is judged, then compares the replayed samples with the 
 of the first success and, per common step, every recorded state key (numeric: largest absolute difference; other
 values: equal or not). The replay records its own stream, so the compare also checks it re-executed the same commands.
 With a deterministic solver the replayed state is identical; otherwise it drifts only as the physics does."""
+import time
 from pathlib import Path
+
+from ars.base.process.watched import emit_progress
 
 # Publication bookkeeping, not world state: which worker and generation published, the editor's history and pacing.
 SKIP = frozenset({'worker_session_id', 'generation', 'usage', 'time_wall_s', 'checkpoints', 'run_health',
                   'history_version', 'playback', 'paced_step'})
 SCHEMA = 'ars.control-replay.v1'
+BATCH = 500  # control steps between two progress events
 
 
 def _flat(value):
@@ -116,10 +120,11 @@ def run_stream(env, samples, stream=None, *, max_steps=None, on_status=None):
                          '(start from its reset or a checkpoint of the recorded episode)')
     env.replay_controls(samples)
     limit = last + 1 if max_steps is None else min(last + 1, step + max_steps)
-    status = env.evaluate()
+    status, started = env.evaluate(), time.monotonic()
     while not status.done and status.step < limit:
-        env.step(dict(name='step', payload=dict(count=limit - status.step)))
+        env.step(dict(name='step', payload=dict(count=min(BATCH, limit - status.step))))
         status = env.evaluate()
+        emit_progress('control replay', status.step - step, limit - step, started)
         if on_status is not None:
             on_status(status)
     return status

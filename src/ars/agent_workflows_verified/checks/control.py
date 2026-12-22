@@ -63,7 +63,7 @@ def control_runs(ctx, data, kinds):
     cache, key = ctx._control_probe, tuple(kinds)
     if key in cache:
         return cache[key]
-    from ars.agent_workflows_verified.checks.probes import bound_task
+    from ars.agent_workflows_verified.checks.probes import bound_task, trial_device
     task, _ = bound_task(ctx, data)
     work = ctx.run_dir / "probes" / ("control-" + ("derived" if set(kinds) <= set(DERIVED) else "-".join(kinds)))
     work.mkdir(parents=True, exist_ok=True)
@@ -76,7 +76,7 @@ def control_runs(ctx, data, kinds):
         args += ["--reruns", str(int(ctx.th("EFF-08", "reruns")))]
     if "resume" in kinds:
         args += ["--resume-steps", str(int(ctx.th("EFF-07", "resume_steps")))]
-    device = outcome.get("device") or (data.get("driver_trial") or {}).get("device")
+    device = trial_device(ctx, data)
     if device:
         args += ["--device", str(device)]
     ok, parsed, _, err = run_ars(ctx.ws, args, work)

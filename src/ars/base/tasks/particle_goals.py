@@ -21,6 +21,19 @@ def particle_points(snapshot, subject):
     return [snapshot['particle_q'][i] for i in indices]
 
 
+def body_index(sample,name):
+    """An instance names its unique articulation root. A single-link instance also works in pose-only samples."""
+    labels = sample['body_names']
+    if '/' in name or name in labels:return resolve(labels,name)
+    links = [i for i,label in enumerate(labels) if label.startswith(name+'/')]
+    if len(links)==1:return links[0]
+    for entity in sample.get('articulations',{}).get('entities',()):
+        if entity.get('entity_id')==name:
+            roots = [b['index'] for b in entity['bodies'] if b['parent'] not in links]
+            if len(roots)==1:return roots[0]
+    raise ValueError(f'{name} needs a unique root body; give <instance>/<link> or record articulations')
+
+
 def particle_value(goal, snapshot):
     """Host float64 interval measurement shared by goals and cloth state reads."""
     points = particle_points(snapshot, goal.subject)
@@ -30,7 +43,7 @@ def particle_value(goal, snapshot):
         if not other:return None
         return math.sqrt(sum((sum(p[i] for p in points)/len(points)-sum(p[i] for p in other)/len(other))**2 for i in range(3)))
     if goal.frame != 'world':
-        pose = snapshot['body_q'][resolve(snapshot['body_names'], goal.frame)]
+        pose = snapshot['body_q'][body_index(snapshot, goal.frame)]
         basis = rotation_matrix(normalised(pose[3:]))
         points = [[sum(basis[j][i]*(p[j]-pose[j]) for j in range(3)) for i in range(3)] for p in points]
     values = [float(p[goal.index]) for p in points]

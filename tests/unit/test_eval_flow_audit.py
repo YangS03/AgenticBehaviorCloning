@@ -222,10 +222,11 @@ class CollectionStall(unittest.TestCase):
         self.seq += 1
         r.event(dict(session=1, kind='done', status='completed', seq=self.seq))
 
-    def act(self, r, count, *, move=0., seconds=0., failed=False):
+    def act(self, r, count, *, move=0., seconds=0., failed=False, sim_s=.1):
         for _ in range(count):
             self.pose[0] += move
             self.clock += seconds
+            r.episode.sample['time_s'] += sim_s
             r.tool(NS(session=2), 'ars_act', {}, {}, failed, None, dict(step=0))
 
     def notices(self, r):
@@ -236,8 +237,8 @@ class CollectionStall(unittest.TestCase):
         self.act(r, 5, move=.05)
         for _ in range(3):
             self.act(r, 13, move=.0001)           # closing on the object, many small calls within a second
-            self.assertEqual(len(self.notices(r)), 1)
-            self.silent_turn(r)                   # the teacher answers the notice without acting
+            self.assertEqual(self.notices(r), [])
+            self.silent_turn(r)
             self.act(r, 20, move=.0001)
             self.assertFalse(r.stuck())
             self.act(r, 3, move=.05, seconds=30.)  # the lift
@@ -279,12 +280,12 @@ class CollectionStall(unittest.TestCase):
 
     def test_standstill_notice_comes_once_until_the_robot_moves(self):
         r = self.rollout()
-        self.act(r, 40)
+        self.act(r, 40, sim_s=.5)
         self.assertEqual([n['fact'] for n in self.notices(r)], ['TCP displacement below threshold'])
         self.act(r, 1, move=.02)
         self.act(r, 6)
         self.assertEqual(self.notices(r), [])
-        self.act(r, 30)
+        self.act(r, 30, sim_s=.5)
         self.assertEqual(len(self.notices(r)), 1)
 
 

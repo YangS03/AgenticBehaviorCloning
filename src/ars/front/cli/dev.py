@@ -38,7 +38,7 @@ AGENT_WORKFLOW_DEPENDENCIES = {"base.contracts", "base.process"}
 LIGHT_READ_EDGES = {
     "base.tasks": ("ars.base.project.loading",),
     WORKFLOWS: ("ars.base.records.state", "ars.base.records.frames", "ars.base.records.samples", "ars.world.assets.mjcf.surface",
-                "ars.base.records.checkpoint.store"),
+                "ars.base.records.checkpoint.store", "ars.base.records.checkpoint.packaged"),
 }
 HEAVY_IMPORTS = ("newton", "warp", "numpy")
 # Engine-free packages: no newton/warp/numpy and no ars.base.sim/scene/runtime imports (array_functions below excepted).
@@ -265,7 +265,7 @@ def check_source(repo, *, exceptions_used=None, exceptions=LAYER_EXCEPTIONS):
                 array_functions = {"base/contracts/render/image_content.py": {"stats", "_luma", "compare", "colour"},  # RGB pixel reductions only
                                    "base/records/camera_observation.py": {"read_camera_observation"}, "base/records/samples.py": {"write_columns", "read_samples"},
                                    "base/records/checkpoint/store.py": {"_manifest", "write_checkpoint", "read_manifest", "read_blob",
-                                                                       "read_checkpoint", "diff"},
+                                                                       "read_checkpoint", "diff"}, "base/records/checkpoint/packaged.py": {"_name_files_by_content"},
                                    "base/records/control_stream.py": {"empty", "concatenate", "timeline", "contiguous", "write_entries", "read_control"}}
                 array_import = (
                     name == "numpy"

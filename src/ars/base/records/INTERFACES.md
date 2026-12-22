@@ -145,6 +145,8 @@ register_branch(context, branch, *, parent_path=None)
 query_checkpoints(run_path, branch, *, limit=100, cursor=None, start_step=0, end_step=None)
 export_checkpoints(context, branch, *, start_step=0, end_step=None)
 write_checkpoint(context, checkpoint, *, transaction_id, branch, parent, kind='operation', label=None, description=None); read_checkpoint(path, *, scene_start=False)
+# checkpoint/packaged.py
+copy_settled_store(receipt, directory)
 # png.py
 encode_rgb(width, height, pixels)
 ```

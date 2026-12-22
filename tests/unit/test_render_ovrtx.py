@@ -6,6 +6,7 @@ import math
 import os
 from pathlib import Path
 import tempfile
+import threading
 import unittest
 from types import SimpleNamespace
 from unittest import mock
@@ -223,6 +224,41 @@ class ShaderCache(unittest.TestCase):
         self.assertEqual(os.sched_getaffinity(0), before)
         self.assertEqual(len(workers), 1)
         self.assertTrue(workers <= before)
+
+    def test_few_compile_threads_only_when_memory_is_short(self):
+        from ars.world.render.ovrtx import memory
+        for free, offered, wanted in ((64, True, []), (14, True, ['--/plugins/carb.tasking.plugin/threadCount=4']), (14, False, None)):
+            seen = []
+            with self.subTest(free=free, offered=offered),                     mock.patch.object(memory, 'free_memory', lambda: free * 2**30),                     mock.patch.object(memory, '_apply', lambda ovrtx, text: seen.append(text) or offered):
+                with self.assertLogs(memory.log) if free < 24 else self.assertNoLogs(memory.log):
+                    self.assertEqual(memory.limit_compile_threads(None, self.tmp), bool(offered and wanted))
+                if wanted is not None:
+                    self.assertEqual(seen, wanted)
+        (self.tmp / 'shadercache').mkdir()  # a later start: same threads, no line
+        with mock.patch.object(memory, 'free_memory', lambda: 14 * 2**30),                 mock.patch.object(memory, '_apply', lambda ovrtx, text: True), self.assertNoLogs(memory.log):
+            self.assertTrue(memory.limit_compile_threads(None, self.tmp))
+
+    def test_an_ovrtx_without_the_setting_starts_as_before(self):
+        from ars.world.render.ovrtx import memory
+        (self.tmp / 'bin').mkdir()
+        here = str(self.tmp / '__init__.py')
+        self.assertFalse(memory._apply(SimpleNamespace(__version__='0.7.0', __file__=here), '--/a=1'))
+        self.assertFalse(memory._apply(SimpleNamespace(__version__='0.6.0', __file__=here), '--/a=1'))  # no library
+        (self.tmp / 'bin' / 'libovrtx-dynamic.so').write_bytes(b'')
+        self.assertFalse(memory._apply(SimpleNamespace(__version__='0.6.0', __file__=here), '--/a=1'))  # not loadable
+
+    def test_freed_memory_goes_back_after_the_first_step_and_during_it_when_short(self):
+        from ars.world.render.ovrtx import memory
+        calls, during = [], threading.Event()
+        library = SimpleNamespace(malloc_trim=lambda pad: (calls.append(pad), during.set()))
+        with mock.patch.object(memory.sys, 'platform', 'linux'), mock.patch.object(memory, 'TRIM_S', .001),                 mock.patch.object(memory.ctypes, 'CDLL', lambda name: library):
+            with mock.patch.object(memory, 'free_memory', lambda: 64 * 2**30), memory.trimmed_compile():
+                self.assertFalse(during.wait(.05))
+            self.assertEqual(len(calls), 1)
+            during.clear()
+            with mock.patch.object(memory, 'free_memory', lambda: 14 * 2**30), memory.trimmed_compile():
+                self.assertTrue(during.wait(30.))
+            self.assertGreaterEqual(len(calls), 3)
 
     def test_a_failed_session_writes_nothing(self):
         """A renderer that fails to start, or closes, leaves the slot as it is and writes nowhere else."""

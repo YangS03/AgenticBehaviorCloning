@@ -117,6 +117,32 @@ class LeggedDrive:
 class Go1Tests(LeggedDrive, unittest.TestCase):
     PACK, NAME, HEIGHT = 'unitree-go1-loco', 'go1', .27
 
+    def test_4_broken_policy_is_reported(self):
+        # A diverged training run: the policy gives NaN. The motors hold their last targets and the step says why.
+        import torch
+        drive = self.e.base_drives[0, self.NAME]
+        policy, targets = drive.policy, self.e.control.mujoco.ctrl
+        self.addCleanup(self.e.reset)
+        self.addCleanup(setattr, drive, 'policy', policy)
+        self.e.reset()
+        self.e.step(5)
+        self.e.settle()
+        before = targets.numpy().copy()
+        drive.policy = lambda observation: torch.full_like(policy(observation), float('nan'))
+        with self.assertRaisesRegex(FloatingPointError, 'non-finite action'):
+            self.e.step(2)
+            self.e.settle()
+        np.testing.assert_array_equal(targets.numpy(), before)
+        drive.policy = policy
+        self.e.reset()
+        self.e.step(5)
+        self.assertEqual(int(self.e.health_signals()['nonfinite'].max()), 0)
+        # A robot joint at a finite speed no simulation step resolves counts as an invalid state.
+        speeds = self.e.state_0.joint_qd.numpy()
+        speeds[drive.dofs.numpy()[0]] = 1e6
+        self.e.state_0.joint_qd.assign(speeds)
+        self.assertGreater(int(self.e.health_signals()['nonfinite'].max()), 0)
+
 
 class G1Tests(LeggedDrive, unittest.TestCase):
     PACK, NAME, HEIGHT, MOVE_TIMEOUT_S = 'unitree-g1-loco', 'g1', .75, 20

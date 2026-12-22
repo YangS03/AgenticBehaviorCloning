@@ -306,7 +306,7 @@ class SceneCheckpoints:
         self._addresses = self._address_signature()
         self._execution_fields = frozenset('''_checkpoint_mode _checkpoint_permit _checkpoint_operation _health _health_contacts _cloth_health _sleep_steps
             _checkpoints _initial_checkpoint _checkpoint_context _model_writes _tcp_goals model solver collision config _config_sha256 caps _owner robots
-            state_0 state_1 _initial bindings model_bindings render_materials render_srgb render_skins particle_spans _deformable_topology rod_spans
+            state_0 state_1 _initial speed_bound bindings model_bindings render_materials render_srgb render_skins particle_spans _deformable_topology rod_spans
             base_drives _wheel_drives _legged _odometry _body_twists _parked _odom_steps
             _rigid_draggers _rigid_body_indices _rigid_effective_mass control contacts step_count generation
             motion_monitor step_progress _gripper_caps _skipped_substeps _last_substep
@@ -319,7 +319,7 @@ class SceneCheckpoints:
         # the compiler refuses an effect without one when checkpoints are on.
         # WorldExecution's batched reset/control constants are built once with the layout and never change; its per-world
         # health signals (peaks, fault bits, contact history) are observations, not simulation state, and are not captured.
-        if self.worlds:self._execution_fields |= {'layout','_world_steps','_world_generations','_clock_steps','_unfolded','_reset_count','_reset_at','_folded_count','actuators','_initial_control','_all_rows','_ctrl_lower','_ctrl_upper',
+        if self.worlds:self._execution_fields |= {'layout','_world_steps','_world_generations','_clock_steps','_unfolded','_reset_count','_reset_at','_folded_count','actuators','_initial_control','_all_rows','_ctrl_lower','_ctrl_upper','_policy_driven',
             '_mjw','_gravcomp_map','_free','_robot','_contacted','_contacted_zero','_limit_lower','_limit_upper','_peak','_now','_fault_bits','_zero_int','_ngeom','_geom_body',
             '_reset_rows','_reset_mask','_health_peak','_health_now','_health_faults','_health_overflow','_iteration_cap'}
         self._bindings = deepcopy((execution.bindings, execution.model_bindings))

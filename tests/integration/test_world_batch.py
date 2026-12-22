@@ -10,6 +10,7 @@ import numpy as np
 import warp as wp
 
 from ars.base.records.artifacts import RunContext
+from ars.base.contracts.physics.seam import FAULT_CONTROL, FAULT_NONFINITE
 from ars.base.contracts.scene.config import SceneConfig
 from ars.world.scene.compiler import compile_scene
 
@@ -254,6 +255,41 @@ class WorldBatch(unittest.TestCase):
         recovered(lambda: e.reset([1, 2], initial={k: v[1:] for k, v in start.items()}))
         poison(1)
         recovered(lambda: e.reset_where(torch.tensor([False, True, True], device="cuda:0"), initial=start))
+
+    def test_bad_controls_and_impossible_speeds_flag_only_their_world(self):
+        # A bad policy: world 1 gives NaN, world 2 is at a finite speed no simulation step resolves. Both are flagged in
+        # the step where it happens, the neighbours are bit for bit those of a run without them, and a reset clears both.
+        torch = self.torch
+        e = self.build(worlds=4, model_robots=[self.arm], solver_options=dict(deterministic="run_to_run"))
+        columns = ("body_q", "body_qd", "joint_q", "joint_qd")
+        dof = next(iter(e.model_bindings[0].dofs.values()))
+
+        def run(bad):
+            e.reset()
+            controls = torch.full((4, e.actuators), .1, device="cuda:0")
+            e.set_controls(controls)
+            e.step(1)
+            held = e.observe_tensors()["ctrl"].clone()
+            for step in range(10):
+                if bad:
+                    controls[1] = float("nan") if step % 2 else float("inf")
+                    if step == 5:
+                        e.observe_tensors()["joint_qd"][2, dof] = 1e6
+                e.set_controls(controls)
+                e.step(1)
+                if bad and step == 5:
+                    self.assertEqual(e.world_faults.tolist(), [0, FAULT_CONTROL, FAULT_NONFINITE, 0])
+            obs = e.observe_tensors()
+            self.assertTrue(torch.equal(obs["ctrl"][1], held[1]), "a refused input keeps the previous one")
+            self.assertTrue(torch.isfinite(obs["joint_q"][1]).all())
+            return {k: obs[k].clone() for k in columns}
+
+        clean, dirty = run(False), run(True)
+        for k in columns:
+            self.assertTrue(torch.equal(clean[k][[0, 3]], dirty[k][[0, 3]]), k)
+        e.reset([1, 2])
+        e.step(5)
+        self.assertFalse(e.world_faults.any())
 
     def test_batched_controls_clamp_to_declared_ranges(self):
         e = self.build(model_robots=[self.arm])

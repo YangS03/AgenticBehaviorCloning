@@ -539,5 +539,20 @@ class OutcomeTests(unittest.TestCase):
                 self.assertEqual(holds(goal,sample).success,expected)
 
 
+class BodyNames(unittest.TestCase):
+    """A leaf that reads a body takes an instance for its root, as bodies_in_region does."""
+
+    def test_an_instance_is_its_root_in_every_leaf(self):
+        sample = dict(body_names=['cup/cup/worldbody/cup', 'spoon/spoon/worldbody/spoon'],
+                      body_q=[[1., 0., 0., 0., 0., 0., 1.], [1.01, 0., 0., 0., 0., 0., 1.]], body_qd=[[0.]*6, [.1, 0., 0., 0., 0., 0.]])
+        region = dict(kind='point_in_region', region=dict(box=[.05, .05, .05]), position=[0, 0, 0], points=[[0, 0, 0]], lower=1)
+        for cup, spoon in (('cup', 'spoon'), ('cup/cup', 'spoon/spoon')):
+            for leaf in (dict(region, subject=spoon, frame=cup), dict(kind='body_speed', subject=spoon, lower=.05)):
+                with self.subTest(leaf=leaf):
+                    self.assertTrue(GoalEvaluator(Goal.parse(leaf))(sample).success)
+        with self.assertRaisesRegex(ValueError, 'plate'):
+            GoalEvaluator(Goal.parse(dict(region, subject='spoon', frame='plate')))(sample)
+
+
 if __name__ == '__main__':
     unittest.main()
